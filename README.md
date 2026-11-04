@@ -33,6 +33,19 @@ Assoc. Prof. Ts. Dr. Ahmad Razin Zainal Abidin, Faculty of Civil Engineering, Un
   choice of features, the mathematics, the verification against exact results (`npm test`) and all release decisions
   are the author's.
 
+## How to cite
+
+2D NURBS-based Geometry Explorer:
+
+> Zainal Abidin, A. R., Mohd Yakin, M. H. N., Mohd Yassin, A. Y., & Abdul Rahman, A. F. (2026).
+> *2D NURBS-based Geometry Explorer* (Version 1.4.0) [Computer software]. Universiti Teknologi Malaysia.
+> https://people.utm.my/arazin/2d-nurbs-based-geometry-explorer/
+
+The collection as a whole: Zainal Abidin, A. R. (2026). *rz-tools: interactive teaching tools for computational
+mechanics* (Version 1.4.0) [Computer software]. https://github.com/RazinUTM/rz-tools
+
+`CITATION.cff` holds the same information (GitHub shows it under "Cite this repository").
+
 ## Embedding
 
 Load the bundle once, then place a placeholder wherever a tool should appear:

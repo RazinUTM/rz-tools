@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: >-
+  If you use these tools, please cite them as below. The 2D NURBS-based Geometry
+  Explorer (nurbs2d) is (c) 2026 Universiti Teknologi Malaysia - All Rights Reserved,
+  copyright filing no. LY2026E09924; please cite it with the reference listed under
+  "references" (see also README, "How to cite").
+type: software
+title: "rz-tools: interactive teaching tools for computational mechanics"
+abstract: >-
+  Browser-based interactive tools for teaching meshfree, NURBS-based and finite
+  element methods (MLS, 2D FEM, 1D bar FEM, EFG, N-RPIM, NDM and the 2D NURBS-based
+  Geometry Explorer), used on people.utm.my/arazin.
+authors:
+  - family-names: Zainal Abidin
+    given-names: Ahmad Razin
+    affiliation: Universiti Teknologi Malaysia
+version: 1.4.0
+date-released: "2026-11-04"
+repository-code: "https://github.com/RazinUTM/rz-tools"
+url: "https://people.utm.my/arazin/"
+keywords:
+  - meshfree methods
+  - NURBS
+  - isogeometric analysis
+  - finite element method
+  - engineering education
+references:
+  - type: software
+    title: "2D NURBS-based Geometry Explorer"
+    version: 1.4.0
+    year: 2026
+    authors:
+      - family-names: Zainal Abidin
+        given-names: Ahmad Razin
+        affiliation: Universiti Teknologi Malaysia
+      - family-names: Mohd Yakin
+        given-names: Mohd Hilmy Naim
+        affiliation: Universiti Teknologi Malaysia
+      - family-names: Mohd Yassin
+        given-names: Airil Yasreen
+        affiliation: Heriot-Watt University Malaysia
+      - family-names: Abdul Rahman
+        given-names: Abdul Fatah
+        affiliation: Universiti Teknologi Malaysia
+    url: "https://people.utm.my/arazin/2d-nurbs-based-geometry-explorer/"
+    repository-code: "https://github.com/RazinUTM/rz-tools"
+    notes: >-
+      (c) 2026 Universiti Teknologi Malaysia - All Rights Reserved. Copyright filing
+      no. LY2026E09924 (23 October 2026), UTM Innovation and Commercialisation Centre.
