@@ -20,6 +20,8 @@ const TOOLS = [
   { name: 'efg2d', files: ['src/efg/core.js', 'src/efg/ui.js'] },
   { name: 'nrpim2d', files: ['src/nurbs/core.js', 'src/nurbs/view.js', 'src/nrpim/core.js', 'src/nrpim/ui.js'] },
   { name: 'ndm2d', files: ['src/ndm/core.js', 'src/ndm/ui.js'] },
+  // uses RZNURBS and RZNURBS.view, loaded above with nrpim2d
+  { name: 'nurbs2d', files: ['src/geo/core.js', 'src/geo/ui.js'] },
 ];
 
 const css = read('./src/base.css');
@@ -28,12 +30,13 @@ const injectCss =
   "s.id='rzt-css';s.textContent=" + JSON.stringify(css) + ";(document.head||document.documentElement).appendChild(s);})();\n";
 
 const banner = `/*! rz-tools v${V} | A. R. Zainal Abidin, Universiti Teknologi Malaysia | https://github.com/RazinUTM/rz-tools */\n`;
+const notice = `/*! 2D NURBS-based Geometry Explorer (nurbs2d): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Copyright filing no. LY2026E09924. */\n`;
 const boot =
   `window.RZTools.version='${V}';\n` +
   "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.RZTools.boot);else window.RZTools.boot();\n";
 
 const body = [...SHARED, ...TOOLS.flatMap((t) => t.files)].map((f) => read('./' + f)).join('\n');
-const bundle = banner + injectCss + body + '\n' + boot;
+const bundle = banner + notice + injectCss + body + '\n' + boot;
 
 const min = await minify(bundle, {
   compress: { passes: 2 },
@@ -72,6 +75,10 @@ const DEMOS = {
     desc: 'Interactive NURBS-Divergence-Meshless (NDM) solver for steady heat conduction: cell equations from the divergence theorem in the NURBS parameter space, MLS or RBF approximation, direct Dirichlet conditions, and a comparison with finite elements.',
     en: 'The divergence theorem turns the heat equation over each cell into four line integrals, and NURBS make every cell a rectangle in the parameter space, so each normal is simply (0, ±1) or (±1, 0). Inspect the equation of any cell, switch between MLS and RBF, let the cells overlap, and compare the accuracy with finite elements.',
     ms: 'Teorem divergence menukar persamaan haba bagi setiap cell kepada empat line integral, dan NURBS menjadikan setiap cell segi empat tepat dalam ruang parameter, jadi setiap normal hanyalah (0, ±1) atau (±1, 0). Teliti persamaan mana-mana cell, tukar antara MLS dan RBF, biarkan cell bertindih, dan bandingkan ketepatannya dengan finite element.' },
+  nurbs2d: { title: '2D NURBS-based Geometry Explorer', eyebrow: 'Isogeometric analysis · NURBS', doc: 'src/geo/doc.html',
+    desc: 'Interactive NURBS geometry explorer: drag control points, change weights, refine by knot insertion and degree elevation, and compare exact NURBS with B-splines and Lagrange finite element meshes.',
+    en: 'Drag the control points and change the weights of a NURBS patch, and see why a few numbers describe a circle, an annulus or a fan blade exactly. Add control points by knot insertion or degree elevation without moving the shape, then switch to a B-spline, a finite element mesh or a meshfree node cloud and measure what is lost.',
+    ms: 'Seret control points dan ubah weight bagi satu patch NURBS, dan lihat mengapa beberapa nombor sahaja dapat memerihalkan bulatan, anulus atau bilah kipas secara exact. Tambah control points melalui knot insertion atau degree elevation tanpa menggerakkan bentuk, kemudian tukar kepada B-spline, mesh finite element atau awan nod meshfree dan ukur apa yang hilang.' },
 };
 const tpl = read('./demo/template.html');
 for (const [name, d] of Object.entries(DEMOS)) {

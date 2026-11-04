@@ -17,6 +17,21 @@ Assoc. Prof. Ts. Dr. Ahmad Razin Zainal Abidin, Faculty of Civil Engineering, Un
 | `bar1d` | 1D Bar FEM Explorer | Browser version of the earlier Streamlit app: fixed–free axial bar with tip load, plus a uniform distributed load, a linearly tapered section and quadratic elements. Deformed bar shaded by stress, u(x) and σ(x) against the exact solution, convergence, nodal and element tables, and the equivalent Python code. |
 | `nrpim2d` | 2D N-RPIM Explorer | NURBS geometry with radial point interpolation (Mokhtaram et al., 2022): MQ or TPS radial basis functions with polynomial terms, built in the NURBS parameter space, Galerkin integration on knot-span cells, direct essential conditions. Plate with a hole, cantilever, patch test and the paper's cellular-beam unit cell with its COMSOL references. Physical and parameter-space views linked by hover, control net and knot lines, and a comparison with Q4 elements on the same nodes. |
 | `ndm2d` | 2D NDM Explorer | NURBS-Divergence-Meshless method for steady heat conduction (Rasin et al., 2025): one balance equation per cell from the divergence theorem, written as four line integrals in the parameter space; MLS or Gaussian RBF approximation; non-overlapping or overlapping cells; 1, 3 or 5 Gauss points per side; direct Dirichlet rows. Radial flow with an exact solution, the paper's quarter annulus and fan blade, and a patch test. A cell inspector shows the four side integrals of any node. |
+| `nurbs2d` | 2D NURBS-based Geometry Explorer | What a NURBS patch is: drag control points, change weights, insert knots, h-refine and p-elevate without moving the shape. Shapes from basic patches and exact conics (disc, quarter annulus, arch, Hughes' plate with a hole) to the geometries of our papers (quarter annulus, plate, fan blade, cellular-beam unit cell). Compares NURBS with a B-spline (weights 1), Q4/Q9 Lagrange meshes and two meshfree node views (EFG-type nodes in x, y; N-RPIM/NDM-type nodes in the parameter space): area, radius error on circular edges, det J, basis functions and Greville points in the parameter space. |
+
+## Copyright and use
+
+- **2D NURBS-based Geometry Explorer** (`nurbs2d`: `src/geo/`, `test/geo.test.mjs`, the `nurbs2d` demo and its part of
+  the bundle): **© 2026 Universiti Teknologi Malaysia - All Rights Reserved.** Copyright filing no. **LY2026E09924**, 23 October 2026, approved by the UTM Innovation and
+  Commercialisation Centre (ICC).
+- No open-source licence is granted for this repository. Any licensing or agreement with a third party is handled by
+  UTM ICC; please contact the author first.
+- The tools are provided for teaching and learning on [people.utm.my/arazin](https://people.utm.my/arazin/). They are
+  research and teaching software provided as is: results must be checked independently before any use in design or
+  safety decisions.
+- Development: written with the help of an AI coding assistant (Claude, by Anthropic) under the author's direction; the
+  choice of features, the mathematics, the verification against exact results (`npm test`) and all release decisions
+  are the author's.
 
 ## Embedding
 
@@ -45,7 +60,7 @@ npm run build   # dist/rz-tools.js, dist/rz-tools.min.js, demo/<tool>.html
 npm test        # numerical checks of every core
 ```
 
-Open any page in `demo/` (mls, fem2d, efg2d, bar1d, nrpim2d, ndm2d) in a browser to try the tools without the website.
+Open any page in `demo/` (mls, fem2d, efg2d, bar1d, nrpim2d, ndm2d, nurbs2d) in a browser to try the tools without the website.
 
 ```
 src/registry.js     RZTools.register / mount / boot
@@ -68,6 +83,8 @@ src/nrpim/core.js   2D N-RPIM plane stress (window.RZNRPIM); Q4 on the same node
 src/nrpim/ui.js     N-RPIM user interface
 src/ndm/core.js     2D NDM heat conduction (window.RZNDM); Q4 on the same nodes for comparison
 src/ndm/ui.js       NDM user interface
+src/geo/core.js     editable NURBS surface, exact refinement, FE meshes on the geometry, area / radius / det J checks (window.RZGEO)
+src/geo/ui.js       NURBS-based Geometry Explorer user interface
 demo/template.html  demo page template (build writes demo/<tool>.html)
 ```
 
@@ -165,3 +182,39 @@ browser refuse any file that differs from the reviewed build.
 - Quarter annulus with the paper's conditions: no closed form; the references T(P) = 39.1487 °C at (ξ, η) = (0, 0.5)
   and T(Q) = 33.1757 °C at (0.5, 0.5) come from Q4 on 16 × 32 to 128 × 256 cells, Richardson-extrapolated (observed
   order 2.00), and NDM-MLS approaches them from above.
+
+## Notes on the 2D NURBS-based Geometry Explorer
+
+- One editable tensor-product patch { p, q, U, V, P = [x, y, w] }. Evaluation as NURBS, or as a B-spline that keeps the
+  control points and sets every weight to 1. The B-spline basis and the geometry library come from RZNURBS.
+- Refinement is an exact change of basis in homogeneous coordinates (w x, w y, w): the old curve lies in the new spline
+  space, so collocation at the Greville points of the new basis (Schoenberg–Whitney holds) returns its new control points
+  to round-off. h-refinement inserts every span midpoint; p-elevation raises the degree and repeats every distinct knot
+  once more (continuity kept); single knots are refused at the ends or when the multiplicity would exceed the degree.
+- Lagrange meshes (Q4, Q9): m elements per knot span, nodes evenly spaced in the parameter and placed on the rational
+  geometry. Area by Green's theorem on the boundary (8 sub-intervals × 6 Gauss points per smooth piece); radius error
+  from 400 points per arc; det J on a 9 × 9 grid per span (5 × 5 per element), normalised by the mean det J.
+- Shapes: minimal quarter annulus (linear × quadratic, 6 control points); the one-patch disc (det J = 0 at the four
+  parameter corners); Hughes et al. (2005) plate with a hole (doubled corner, det J = 0); semicircular arch (repeated knot
+  but geometrically smooth); L-shape (C⁰ corner); the papers' quarter annulus, plate, fan blade and unit cell (web post),
+  and the same unit cell centred on its opening (one patch with a seam, eight C⁰ spans, same area).
+- Typed knot vectors (same degree and end values): a superset of the old vector is exact knot insertion; the same number
+  of knots keeps the control points and moves the knots; anything else is a least-squares projection of the homogeneous
+  rows onto the new space with the end control points fixed (6 Gauss points on every piece between the knots of both
+  vectors). Knot removal uses the same projection. The largest shift over a 25 × 25 grid is reported, and the shape is
+  treated as unchanged below 10⁻¹⁰ of its size.
+- Meshfree views: nodes = corner nodes of the Q4 lattice (m intervals per knot span) on the exact geometry. EFG-type:
+  support radius α h_I in x, y (h_I = longest distance to the grid neighbours); boundary = polygon through the boundary
+  nodes; a node in the support is flagged as across the boundary when the straight segment to it crosses a real boundary
+  edge or leaves the polygon (seam edges of a closed patch are ignored). N-RPIM/NDM-type: support radius α in lattice
+  units in the parameter space, clipped at C⁰ knot lines. 1D MLS along a node line: quadratic basis, weight
+  exp(−(r/(0.3 d))²), as RZNURBS.Approx.
+- Text format RZNURBS 1 (import / export / template): keywords DEGREE, KNOTS_XI, KNOTS_ETA, CONTROL_POINTS n_xi n_eta,
+  rows "i j x y w" (or "x y [w]" in order with i fastest), END; # starts a comment. Open knot vectors, weights > 0,
+  up to 60 control points per direction and degree 6.
+- Tests check exact areas and circles for every shape, partition of unity, that h, p and single-knot refinement leave
+  the geometry unchanged to 10⁻¹², continuity after elevation and insertion, that the minimal annulus after one
+  p-elevation in ξ and one h-refinement in η equals the paper's control net, the B-spline convergence on the circle,
+  geometric error rates of about 2 (Q4) and 3 (Q9) in the radius, fold detection, the three outcomes of a typed
+  knot vector, exact and approximate knot removal, the meshfree supports (none across the boundary for convex shapes or in the
+  parameter space, some for holes and re-entrant corners in x, y) and MLS reproduction, and the text format (round trip for every shape, sequential rows, errors).

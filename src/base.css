@@ -174,3 +174,25 @@ body.razin-dark .rzt.rzt-on, .rzt.rzt-on.is-dark {
 .rzt.rzt-on .rzt-eq-t .rzt-eq-f { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--fg2, #5D6B85); }
 .rzt.rzt-on .rzt-eq-t .rzt-eq-f em { font-family: 'Poppins', system-ui, sans-serif; font-style: normal; font-size: 11px; color: var(--gold, #C8A020); }
 .rzt.rzt-on .rzt-eq-t .rzt-eq-s td { font-weight: 600; border-top: 1px solid var(--fg2, #5D6B85); }
+
+/* NURBS geometry explorer: selected-point inputs, button grids, inline segment, drag canvas */
+.rzt.rzt-on .rzt-xyw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.rzt.rzt-on .rzt-xyw label { display: flex; flex-direction: column; gap: 3px; margin: 0; min-width: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; color: var(--fg2, #5D6B85); white-space: nowrap; overflow: hidden; }
+.rzt.rzt-on .rzt-xyw .rzt-sel { padding: 6px 6px; font-size: 13px; }
+.rzt.rzt-on [data-box="sel"] { display: flex; flex-direction: column; gap: 6px; }
+.rzt.rzt-on [data-box="sel"][hidden], .rzt.rzt-on .rzt-size[hidden] { display: none; }
+.rzt.rzt-on .rzt-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.rzt.rzt-on .rzt-btns .rzt-btn { align-self: stretch; text-align: center; padding: 7px 6px; }
+.rzt.rzt-on .rzt-insrow { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 6px; align-items: stretch; margin-bottom: 6px; }
+.rzt.rzt-on .rzt-insrow .rzt-sel { padding: 6px 8px; }
+.rzt.rzt-on .rzt-insrow .rzt-btn { align-self: stretch; }
+.rzt.rzt-on .rzt-seg-inline { display: inline-flex; vertical-align: middle; margin-left: 6px; }
+.rzt.rzt-on .rzt-seg-inline button { flex: 0 0 auto; padding: 3px 12px; font-size: 13px; }
+.rzt.rzt-on .rzt-cv-geo { height: 360px; cursor: crosshair; }
+.rzt.rzt-on [data-ov="1"] { touch-action: none; }
+.rzt.rzt-on .rzt-btns3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rzt.rzt-on .rzt-knot { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12.5px; padding: 7px 8px; }
+.rzt.rzt-on .rzt-paste { margin: 6px 0 0; }
+.rzt.rzt-on .rzt-paste > summary { cursor: pointer; font-size: 12.5px; color: var(--accent, #7B1535); margin-bottom: 6px; }
+.rzt.rzt-on .rzt-ta { display: block; width: 100%; min-height: 120px; margin: 0 0 6px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.4; white-space: pre; overflow: auto; resize: vertical; }
+.rzt.rzt-on .rzt-copy { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--fg2, #5D6B85); }
