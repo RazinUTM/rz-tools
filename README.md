@@ -18,12 +18,17 @@ Assoc. Prof. Ts. Dr. Ahmad Razin Zainal Abidin, Faculty of Civil Engineering, Un
 | `nrpim2d` | 2D N-RPIM Explorer | NURBS geometry with radial point interpolation (Mokhtaram et al., 2022): MQ or TPS radial basis functions with polynomial terms, built in the NURBS parameter space, Galerkin integration on knot-span cells, direct essential conditions. Plate with a hole, cantilever, patch test and the paper's cellular-beam unit cell with its COMSOL references. Physical and parameter-space views linked by hover, control net and knot lines, and a comparison with Q4 elements on the same nodes. |
 | `ndm2d` | 2D NDM Explorer | NURBS-Divergence-Meshless method for steady heat conduction (Rasin et al., 2025): one balance equation per cell from the divergence theorem, written as four line integrals in the parameter space; MLS or Gaussian RBF approximation; non-overlapping or overlapping cells; 1, 3 or 5 Gauss points per side; direct Dirichlet rows. Radial flow with an exact solution, the paper's quarter annulus and fan blade, and a patch test. A cell inspector shows the four side integrals of any node. |
 | `nurbs2d` | 2D NURBS-based Geometry Explorer | What a NURBS patch is: drag control points, change weights, insert knots, h-refine and p-elevate without moving the shape. Shapes from basic patches and exact conics (disc, quarter annulus, arch, Hughes' plate with a hole) to the geometries of our papers (quarter annulus, plate, fan blade, cellular-beam unit cell). Compares NURBS with a B-spline (weights 1), Q4/Q9 Lagrange meshes and two meshfree node views (EFG-type nodes in x, y; N-RPIM/NDM-type nodes in the parameter space): area, radius error on circular edges, det J, basis functions and Greville points in the parameter space. |
+| `form2d` | 2D Formulation and Discretization Explorer | From a PDE (steady heat conduction or plane stress) to its matrix system, without solving: Galerkin weak form or the divergence theorem cell by cell; geometry as an exact NURBS patch, a Q4/Q9 mesh or a meshfree map (MLS or RBF); field as NURBS, Lagrange or meshfree (MLS, RPIM, in the parameter or the physical space). The six-step derivation is rewritten for every pairing with the numbers of the model; the physical and parameter spaces, Gauss points, one cell's local matrix and the sparsity pattern are drawn; essential conditions by partition, penalty, Nitsche's method (symmetric; β_N = 100 k/h or 100 E/h with h the local width of the cell at Γ_D; optimal convergence checked by `npm test`) or Lagrange multipliers; every pairing is named (IGA, CVFEM, CV-IGA, N-RPIM, NDM, NDFEM, EFG, MLPG5-type, …). A detailed derivation of the current choice, with a worked example of one cell and a verification table, opens as a PDF print view or downloads as a LaTeX file; a Python script of the same choice (numpy) rebuilds the matrix system, checks it against the numbers of the tool, then solves it and plots the field. Mathematics typeset by KaTeX in the notation of the MSNM textbooks and the NDM paper (script loaded from jsDelivr on mount, stylesheet vendored; the only run-time dependency). |
 
 ## Copyright and use
 
 - **2D NURBS-based Geometry Explorer** (`nurbs2d`: `src/geo/`, `test/geo.test.mjs`, the `nurbs2d` demo and its part of
   the bundle): **© 2026 Universiti Teknologi Malaysia - All Rights Reserved.** Copyright filing no. **LY2026E09924**, 23 October 2026, approved by the UTM Innovation and
   Commercialisation Centre (ICC).
+- **2D Formulation and Discretization Explorer** (`form2d`: `src/form/`, `test/form.test.mjs`, `test/notes.test.mjs`,
+  `test/python.test.mjs`, the `form2d` demo and its part of the bundle): **© 2026 Universiti Teknologi Malaysia - All Rights
+  Reserved.** Authors: A. R. Zainal Abidin (UTM), A. Y. Mohd Yassin (Heriot-Watt University Malaysia), H. Hirol (UTM),
+  M. H. Mokhtaram and M. A. A. Mohd Noor (Universiti Selangor) and N. Rasin (MILA University).
 - No open-source licence is granted for this repository. Any licensing or agreement with a third party is handled by
   UTM ICC; please contact the author first.
 - The tools are provided for teaching and learning on [people.utm.my/arazin](https://people.utm.my/arazin/). They are
@@ -31,7 +36,7 @@ Assoc. Prof. Ts. Dr. Ahmad Razin Zainal Abidin, Faculty of Civil Engineering, Un
   safety decisions.
 - Development: written with the help of an AI coding assistant (Claude, by Anthropic) under the author's direction; the
   choice of features, the mathematics, the verification against exact results (`npm test`) and all release decisions
-  are the author's.
+  are the author's. See `AI_USAGE.md`, `DECISIONS.md` and `THIRD_PARTY_LICENSES.md`.
 
 ## How to cite
 
@@ -41,8 +46,14 @@ Assoc. Prof. Ts. Dr. Ahmad Razin Zainal Abidin, Faculty of Civil Engineering, Un
 > *2D NURBS-based Geometry Explorer* (Version 1.4.0) [Computer software]. Universiti Teknologi Malaysia.
 > https://people.utm.my/arazin/2d-nurbs-based-geometry-explorer/
 
+2D Formulation and Discretization Explorer:
+
+> Zainal Abidin, A. R., Mohd Yassin, A. Y., Hirol, H., Mokhtaram, M. H., Mohd Noor, M. A. A., & Rasin, N. (2026).
+> *2D Formulation and Discretization Explorer* (Version 1.5.0) [Computer software]. Universiti Teknologi Malaysia.
+> https://people.utm.my/arazin/2d-formulation-and-discretization-explorer/
+
 The collection as a whole: Zainal Abidin, A. R. (2026). *rz-tools: interactive teaching tools for computational
-mechanics* (Version 1.4.0) [Computer software]. https://github.com/RazinUTM/rz-tools
+mechanics* (Version 1.5.0) [Computer software]. https://github.com/RazinUTM/rz-tools
 
 `CITATION.cff` holds the same information (GitHub shows it under "Cite this repository").
 
@@ -73,7 +84,7 @@ npm run build   # dist/rz-tools.js, dist/rz-tools.min.js, demo/<tool>.html
 npm test        # numerical checks of every core
 ```
 
-Open any page in `demo/` (mls, fem2d, efg2d, bar1d, nrpim2d, ndm2d, nurbs2d) in a browser to try the tools without the website.
+Open any page in `demo/` (mls, fem2d, efg2d, bar1d, nrpim2d, ndm2d, nurbs2d, form2d) in a browser to try the tools without the website.
 
 ```
 src/registry.js     RZTools.register / mount / boot
@@ -98,6 +109,15 @@ src/ndm/core.js     2D NDM heat conduction (window.RZNDM); Q4 on the same nodes 
 src/ndm/ui.js       NDM user interface
 src/geo/core.js     editable NURBS surface, exact refinement, FE meshes on the geometry, area / radius / det J checks (window.RZGEO)
 src/geo/ui.js       NURBS-based Geometry Explorer user interface
+src/form/core.js    geometry maps, field interpolations, Galerkin and divergence assembly, essential-BC variants (window.RZFORM)
+src/form/math.js    the six-step derivation (LaTeX + EN/BM narration) filled with the model's numbers (RZFORM.derive)
+src/form/notes.js   Formulation and Discretization Explorer: document model of the detailed derivation, print (HTML/KaTeX) and LaTeX renderers
+src/form/notes-content.js  Formulation and Discretization Explorer: content of the detailed derivation, built for the current model
+src/form/python-template.py  Formulation and Discretization Explorer: the Python script of every pairing in one file; `#@if` lines select the code
+src/form/python.js  Formulation and Discretization Explorer: cuts the template for the current pairing and writes the model data (RZFORM.python);
+                    build.mjs injects the template into the bundle as RZFORM._py
+src/form/ui.js      Formulation and Discretization Explorer user interface; loads KaTeX 0.16.11 (SRI-pinned) when mounted
+src/form/katex.min.css  KaTeX stylesheet (MIT, see KATEX-LICENSE), injected into the bundle by build.mjs
 demo/template.html  demo page template (build writes demo/<tool>.html)
 ```
 

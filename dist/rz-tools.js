@@ -1,6 +1,7 @@
-/*! rz-tools v1.4.0 | A. R. Zainal Abidin, Universiti Teknologi Malaysia | https://github.com/RazinUTM/rz-tools */
+/*! rz-tools v1.5.0 | A. R. Zainal Abidin, Universiti Teknologi Malaysia | https://github.com/RazinUTM/rz-tools */
 /*! 2D NURBS-based Geometry Explorer (nurbs2d): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Copyright filing no. LY2026E09924. */
-(function(){if(document.getElementById('rzt-css'))return;var s=document.createElement('style');s.id='rzt-css';s.textContent="/* ═══════════════════════════════════════════════════════════════\n   Shared styles for interactive tools (.rzt). Every selector starts with\n   .rzt.rzt-on so it outranks theme rules like `body.x .entry-content p`.\n   Colours come from the host tokens with UTM fallbacks.\n   ═══════════════════════════════════════════════════════════════ */\n.rzt.rzt-on {\n  --rzt-ok: #2A6B2A; --rzt-ok-bg: #EAF5EA; --rzt-warn: #8B5E00; --rzt-warn-bg: #FFF4E0; --rzt-bad: #A52A2A; --rzt-bad-bg: #FBECEC;\n  font-family: 'Poppins', system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.5;\n  color: var(--fg, #0F1624); text-align: left;\n}\nbody.razin-dark .rzt.rzt-on, .rzt.rzt-on.is-dark {\n  --rzt-ok: #7AC97A; --rzt-ok-bg: #0D2B0D; --rzt-warn: #E0B44A; --rzt-warn-bg: #2B1E00; --rzt-bad: #F08A8A; --rzt-bad-bg: #3A1414;\n}\n.rzt.rzt-on *, .rzt.rzt-on *::before, .rzt.rzt-on *::after { box-sizing: border-box; }\n.rzt.rzt-on .rzt-body { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 20px; align-items: start; }\n@media (max-width: 880px) { .rzt.rzt-on .rzt-body { grid-template-columns: minmax(0, 1fr); } }\n\n/* controls */\n.rzt.rzt-on .rzt-ctrl {\n  display: flex; flex-direction: column; gap: 16px; padding: 18px;\n  background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px;\n  position: sticky; top: calc(var(--rz-nav-h, 0px) + 14px);\n}\n@media (max-width: 880px) { .rzt.rzt-on .rzt-ctrl { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 12px; padding: 14px; } }\n.rzt.rzt-on .rzt-nt { text-transform: none; }\n.rzt.rzt-on .rzt-field { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; min-width: 0; }\n.rzt.rzt-on .rzt-lab {\n  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0;\n  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500;\n  letter-spacing: .07em; text-transform: uppercase; color: var(--fg2, #5D6B85);\n}\n.rzt.rzt-on .rzt-lab output { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent, #7B1535); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-sel {\n  width: 100%; margin: 0; padding: 8px 10px; font: inherit; font-size: 14px; line-height: 1.3;\n  color: var(--fg, #0F1624); background: var(--bg, #F4F6FA); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; height: auto;\n}\n.rzt.rzt-on .rzt-sel:focus-visible, .rzt.rzt-on .rzt-rng:focus-visible, .rzt.rzt-on button:focus-visible { outline: 2px solid var(--accent, #7B1535); outline-offset: 2px; }\n.rzt.rzt-on .rzt-rng { width: 100%; margin: 4px 0 0; padding: 0; accent-color: var(--accent, #7B1535); background: transparent; border: 0; height: 22px; }\n.rzt.rzt-on .rzt-seg { display: flex; margin: 0; border: 1px solid var(--border, #DDE3EF); border-radius: 4px; overflow: hidden; }\n.rzt.rzt-on .rzt-seg button {\n  flex: 1; margin: 0; padding: 7px 6px; font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 0; border-radius: 0; box-shadow: none;\n}\n.rzt.rzt-on .rzt-seg button + button { border-left: 1px solid var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-seg button[aria-pressed=\"true\"] { background: var(--accent, #7B1535); color: #fff; }\n.rzt.rzt-on .rzt-btn {\n  margin: 0; padding: 6px 12px; font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer; align-self: flex-start;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; box-shadow: none;\n}\n.rzt.rzt-on .rzt-btn:hover { border-color: var(--accent, #7B1535); color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-stepper { display: flex; align-items: center; gap: 8px; }\n.rzt.rzt-on .rzt-stepper output { flex: 1; text-align: center; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-stepper .rzt-btn { padding: 4px 12px; font-size: 16px; }\n.rzt.rzt-on .rzt-reset { align-self: stretch; text-align: center; }\n\n/* metrics */\n.rzt.rzt-on .rzt-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }\n.rzt.rzt-on .rzt-metrics {\n  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0;\n  background: var(--border, #DDE3EF); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; overflow: hidden;\n}\n@media (max-width: 560px) { .rzt.rzt-on .rzt-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n.rzt.rzt-on .rzt-m { display: flex; flex-direction: column; gap: 3px; padding: 11px 14px; background: var(--surface, #fff); min-width: 0; }\n.rzt.rzt-on .rzt-mv { font-size: 19px; font-weight: 600; line-height: 1.15; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; white-space: nowrap; }\n.rzt.rzt-on .rzt-ml { font-size: 12px; line-height: 1.35; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-chip { display: inline-block; margin-left: 2px; padding: 0 6px; border-radius: 3px; font-size: 11px; font-weight: 600; white-space: nowrap; }\n.rzt.rzt-on .rzt-chip.is-good { background: var(--rzt-ok-bg); color: var(--rzt-ok); }\n.rzt.rzt-on .rzt-chip.is-ok { background: var(--rzt-warn-bg); color: var(--rzt-warn); }\n.rzt.rzt-on .rzt-chip.is-bad { background: var(--rzt-bad-bg); color: var(--rzt-bad); }\n.rzt.rzt-on .rzt-note { margin: 0; padding: 10px 14px; font-size: 13.5px; line-height: 1.5; border-radius: 0 4px 4px 0; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-warn { background: var(--rzt-warn-bg); border-left: 3px solid var(--rzt-warn); }\n.rzt.rzt-on .rzt-ok { background: var(--rzt-ok-bg); border-left: 3px solid var(--rzt-ok); }\n\n/* plots */\n.rzt.rzt-on .rzt-plot { position: relative; margin: 0; padding: 14px 14px 8px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt.rzt-on .rzt-ph { display: flex; flex-direction: column; gap: 3px; margin: 0 0 8px; }\n.rzt.rzt-on .rzt-h { font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-sub { font-size: 12.5px; line-height: 1.45; color: var(--fg2, #5D6B85); max-width: 68ch; }\n.rzt.rzt-on .rzt-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 12px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-legend span { display: inline-flex; align-items: center; gap: 6px; }\n.rzt.rzt-on .rzt-sw { display: inline-block; flex-shrink: 0; }\n.rzt.rzt-on .rzt-sw.line { width: 18px; height: 0; border-top: 2.5px solid; }\n.rzt.rzt-on .rzt-sw.dash { width: 18px; height: 0; border-top: 2px dashed; }\n.rzt.rzt-on .rzt-sw.dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid; }\n.rzt.rzt-on .rzt-sw.band { width: 14px; height: 10px; border-radius: 2px; }\n.rzt.rzt-on .rzt-cv { display: block; width: 100%; height: 210px; margin: 0; cursor: pointer; touch-action: manipulation; }\n.rzt.rzt-on .rzt-cv-main { height: 270px; }\n@media (max-width: 560px) { .rzt.rzt-on .rzt-cv { height: 180px; } .rzt.rzt-on .rzt-cv-main { height: 220px; } }\n.rzt.rzt-on .rzt-read { position: absolute; right: 16px; top: 14px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; }\n\n/* shared additions: groups, size line, overlays, colour bar, markers */\n@media (min-width: 881px) { .rzt.rzt-on .rzt-ctrl { max-height: calc(100vh - var(--rz-nav-h, 0px) - 28px); overflow-y: auto; } }\n.rzt.rzt-on .rzt-grp { grid-column: 1 / -1; margin: 2px 0 -6px; padding: 12px 0 0; border-top: 1px solid var(--border, #DDE3EF); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-grp:first-child { border-top: 0; padding-top: 0; }\n.rzt.rzt-on .rzt-wide { grid-column: 1 / -1; }\n.rzt.rzt-on .rzt-field[hidden] { display: none; }\n.rzt.rzt-on .rzt-field.is-off { opacity: .45; }\n.rzt.rzt-on .rzt-size { font-size: 11.5px; line-height: 1.35; color: var(--fg2, #5D6B85); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }\n.rzt.rzt-on .rzt-primary { background: var(--accent, #7B1535); border-color: var(--accent, #7B1535); color: #fff; }\n.rzt.rzt-on .rzt-primary:hover { color: #fff; opacity: .9; }\n.rzt.rzt-on .rzt-btn:disabled { opacity: .5; cursor: default; }\n.rzt.rzt-on .rzt-sel-inline { width: auto; max-width: 100%; margin: 2px 0 0; padding: 6px 8px; font-size: 13px; }\n.rzt.rzt-on .rzt-cvwrap { position: relative; }\n.rzt.rzt-on .rzt-cv-fem { height: 320px; cursor: crosshair; }\n.rzt.rzt-on .rzt-ov { position: absolute; left: 0; top: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }\n.rzt.rzt-on .rzt-cbar { position: relative; margin: 6px 0 0; padding-right: 40px; }\n.rzt.rzt-on .rzt-cb-sw { display: flex; height: 12px; border-radius: 2px; overflow: hidden; }\n.rzt.rzt-on .rzt-cb-sw i { flex: 1; }\n.rzt.rzt-on .rzt-cb-tk { position: relative; height: 20px; }\n.rzt.rzt-on .rzt-cb-tk b, .rzt.rzt-on .rzt-cb-u { position: absolute; top: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; line-height: 1.2; color: var(--fg2, #5D6B85); white-space: nowrap; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-cb-u { top: -1px; right: 0; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-read-b, .rzt.rzt-on .rzt-plot .rzt-read[data-read=\"2\"], .rzt.rzt-on .rzt-plot .rzt-read[data-read=\"3\"] { position: static; display: block; min-height: 18px; margin-top: 4px; }\n.rzt.rzt-on .rzt-sw.mk { width: 10px; height: 10px; }\n.rzt.rzt-on .rzt-sw.mk-circle { border-radius: 50%; }\n.rzt.rzt-on .rzt-sw.mk-square { border-radius: 1px; }\n.rzt.rzt-on .rzt-sw.mk-tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); }\n.rzt.rzt-on .rzt-sw.mk-diamond { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }\n\n/* 1D bar: number inputs, paired plots, tables, code */\n.rzt.rzt-on .rzt-num { -moz-appearance: textfield; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-cv-bar { height: 170px; cursor: default; }\n.rzt.rzt-on .rzt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }\n@media (max-width: 1100px) { .rzt.rzt-on .rzt-pair { grid-template-columns: minmax(0, 1fr); } }\n.rzt.rzt-on details.rzt-acc { margin: 0; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt.rzt-on details.rzt-acc > summary { cursor: pointer; padding: 12px 16px; font-size: 14.5px; font-weight: 600; color: var(--fg, #0F1624); list-style: none; display: flex; justify-content: space-between; }\n.rzt.rzt-on details.rzt-acc > summary::-webkit-details-marker { display: none; }\n.rzt.rzt-on details.rzt-acc > summary::after { content: '+'; font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent, #7B1535); }\n.rzt.rzt-on details.rzt-acc[open] > summary::after { content: '\\2212'; }\n.rzt.rzt-on .rzt-tblwrap { overflow-x: auto; padding: 0 16px 14px; }\n.rzt.rzt-on .rzt-tbl { width: 100%; margin: 0; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-tbl th, .rzt.rzt-on .rzt-tbl td { padding: 6px 10px; border: 0; border-bottom: 1px solid var(--border, #DDE3EF); text-align: right; white-space: nowrap; color: var(--fg, #0F1624); background: transparent; }\n.rzt.rzt-on .rzt-tbl th { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; font-weight: 500; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-tbl th:first-child, .rzt.rzt-on .rzt-tbl td:first-child, .rzt.rzt-on .rzt-tbl td:last-child, .rzt.rzt-on .rzt-tbl th:last-child { text-align: left; }\n.rzt.rzt-on .rzt-code { position: relative; padding: 0 16px 14px; }\n.rzt.rzt-on .rzt-code .rzt-btn { position: absolute; right: 24px; top: 8px; }\n.rzt.rzt-on .rzt-code pre { margin: 0; padding: 14px 16px; overflow-x: auto; background: var(--bg, #F4F6FA); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12.5px; line-height: 1.55; color: var(--fg, #0F1624); white-space: pre; }\n.rzt.rzt-on .rzt-code code { font: inherit; color: inherit; background: none; padding: 0; }\n\n/* toggle chips (EFG overlays) */\n.rzt.rzt-on .rzt-chips { display: flex; flex-wrap: wrap; gap: 6px; }\n.rzt.rzt-on .rzt-chips button { margin: 0; padding: 5px 10px; font: inherit; font-size: 12.5px; line-height: 1.2; cursor: pointer; border-radius: 999px;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); box-shadow: none; }\n.rzt.rzt-on .rzt-chips button[aria-pressed=\"true\"] { color: var(--accent, #7B1535); border-color: var(--accent, #7B1535); background: var(--tag-bg, #F8EEF0); }\n\n/* explanation blocks (rendered by the host page, styled here) */\n.rzt-doc details { margin: 0 0 10px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt-doc summary { cursor: pointer; padding: 13px 16px; font-weight: 600; color: var(--fg, #0F1624); }\n.rzt-doc details > div { padding: 0 18px 14px; color: var(--fg2, #5D6B85); font-size: 14.5px; line-height: 1.65; }\n.rzt-doc .rzt-eq { margin: 10px 0; padding: 10px 14px; overflow-x: auto; white-space: nowrap; background: var(--bg, #F4F6FA); border-radius: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13.5px; color: var(--fg, #0F1624); }\n.rzt-doc ul, .rzt-doc ol { margin: 8px 0; padding-left: 1.3em; }\n.rzt-doc li { margin-bottom: 6px; }\n.rzt-doc b { color: var(--fg, #0F1624); }\n/* themes such as Divi reset sub/sup to the baseline; restore them without disturbing line height */\n.rzt-doc sub, .rzt-doc sup, .rzt.rzt-on sub, .rzt.rzt-on sup { position: relative; font-size: 75%; line-height: 0; vertical-align: baseline; }\n.rzt-doc sub, .rzt.rzt-on sub { bottom: -0.25em; }\n.rzt-doc sup, .rzt.rzt-on sup { top: -0.5em; }\n@media (prefers-reduced-motion: reduce) { .rzt.rzt-on * { transition: none !important; } }\n\n/* NURBS explorers: parameter-space panel with an info list */\n.rzt.rzt-on .rzt-ps { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }\n@media (max-width: 720px) { .rzt.rzt-on .rzt-ps { grid-template-columns: minmax(0, 1fr); } }\n.rzt.rzt-on .rzt-cv-ps { height: 300px; cursor: crosshair; }\n.rzt.rzt-on .rzt-info { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; }\n.rzt.rzt-on .rzt-info dt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--fg2, #5D6B85); padding-top: 1px; }\n.rzt.rzt-on .rzt-info dd { margin: 0; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }\n.rzt.rzt-on .rzt-info dd [data-out=\"hover\"] { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; }\n.rzt.rzt-on .rzt-eq { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-eq p { margin: 0 0 6px; }\n.rzt.rzt-on .rzt-eq .rzt-eq-h { font-weight: 600; font-size: 13.5px; }\n.rzt.rzt-on .rzt-eq .rzt-eq-n { margin-top: 6px; font-size: 12px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-eq-t td { padding: 4px 6px; font-size: 12.5px; white-space: normal; }\n.rzt.rzt-on .rzt-eq-t td:last-child { text-align: right; white-space: nowrap; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-f { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-f em { font-family: 'Poppins', system-ui, sans-serif; font-style: normal; font-size: 11px; color: var(--gold, #C8A020); }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-s td { font-weight: 600; border-top: 1px solid var(--fg2, #5D6B85); }\n\n/* NURBS geometry explorer: selected-point inputs, button grids, inline segment, drag canvas */\n.rzt.rzt-on .rzt-xyw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }\n.rzt.rzt-on .rzt-xyw label { display: flex; flex-direction: column; gap: 3px; margin: 0; min-width: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; color: var(--fg2, #5D6B85); white-space: nowrap; overflow: hidden; }\n.rzt.rzt-on .rzt-xyw .rzt-sel { padding: 6px 6px; font-size: 13px; }\n.rzt.rzt-on [data-box=\"sel\"] { display: flex; flex-direction: column; gap: 6px; }\n.rzt.rzt-on [data-box=\"sel\"][hidden], .rzt.rzt-on .rzt-size[hidden] { display: none; }\n.rzt.rzt-on .rzt-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }\n.rzt.rzt-on .rzt-btns .rzt-btn { align-self: stretch; text-align: center; padding: 7px 6px; }\n.rzt.rzt-on .rzt-insrow { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 6px; align-items: stretch; margin-bottom: 6px; }\n.rzt.rzt-on .rzt-insrow .rzt-sel { padding: 6px 8px; }\n.rzt.rzt-on .rzt-insrow .rzt-btn { align-self: stretch; }\n.rzt.rzt-on .rzt-seg-inline { display: inline-flex; vertical-align: middle; margin-left: 6px; }\n.rzt.rzt-on .rzt-seg-inline button { flex: 0 0 auto; padding: 3px 12px; font-size: 13px; }\n.rzt.rzt-on .rzt-cv-geo { height: 360px; cursor: crosshair; }\n.rzt.rzt-on [data-ov=\"1\"] { touch-action: none; }\n.rzt.rzt-on .rzt-btns3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }\n.rzt.rzt-on .rzt-knot { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12.5px; padding: 7px 8px; }\n.rzt.rzt-on .rzt-paste { margin: 6px 0 0; }\n.rzt.rzt-on .rzt-paste > summary { cursor: pointer; font-size: 12.5px; color: var(--accent, #7B1535); margin-bottom: 6px; }\n.rzt.rzt-on .rzt-ta { display: block; width: 100%; min-height: 120px; margin: 0 0 6px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.4; white-space: pre; overflow: auto; resize: vertical; }\n.rzt.rzt-on .rzt-copy { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--fg2, #5D6B85); }\n";(document.head||document.documentElement).appendChild(s);})();
+/*! 2D Formulation and Discretization Explorer (form2d): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. */
+(function(){if(document.getElementById('rzt-css'))return;var s=document.createElement('style');s.id='rzt-css';s.textContent="/* ═══════════════════════════════════════════════════════════════\n   Shared styles for interactive tools (.rzt). Every selector starts with\n   .rzt.rzt-on so it outranks theme rules like `body.x .entry-content p`.\n   Colours come from the host tokens with UTM fallbacks.\n   ═══════════════════════════════════════════════════════════════ */\n.rzt.rzt-on {\n  --rzt-ok: #2A6B2A; --rzt-ok-bg: #EAF5EA; --rzt-warn: #8B5E00; --rzt-warn-bg: #FFF4E0; --rzt-bad: #A52A2A; --rzt-bad-bg: #FBECEC;\n  font-family: 'Poppins', system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.5;\n  color: var(--fg, #0F1624); text-align: left;\n}\nbody.razin-dark .rzt.rzt-on, .rzt.rzt-on.is-dark {\n  --rzt-ok: #7AC97A; --rzt-ok-bg: #0D2B0D; --rzt-warn: #E0B44A; --rzt-warn-bg: #2B1E00; --rzt-bad: #F08A8A; --rzt-bad-bg: #3A1414;\n}\n.rzt.rzt-on *, .rzt.rzt-on *::before, .rzt.rzt-on *::after { box-sizing: border-box; }\n.rzt.rzt-on .rzt-body { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 20px; align-items: start; }\n@media (max-width: 880px) { .rzt.rzt-on .rzt-body { grid-template-columns: minmax(0, 1fr); } }\n\n/* controls */\n.rzt.rzt-on .rzt-ctrl {\n  display: flex; flex-direction: column; gap: 16px; padding: 18px;\n  background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px;\n  position: sticky; top: calc(var(--rz-nav-h, 0px) + 14px);\n}\n@media (max-width: 880px) { .rzt.rzt-on .rzt-ctrl { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 12px; padding: 14px; } }\n.rzt.rzt-on .rzt-nt { text-transform: none; }\n.rzt.rzt-on .rzt-field { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; min-width: 0; }\n.rzt.rzt-on .rzt-lab {\n  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0;\n  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500;\n  letter-spacing: .07em; text-transform: uppercase; color: var(--fg2, #5D6B85);\n}\n.rzt.rzt-on .rzt-lab output { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent, #7B1535); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-sel {\n  width: 100%; margin: 0; padding: 8px 10px; font: inherit; font-size: 14px; line-height: 1.3;\n  color: var(--fg, #0F1624); background: var(--bg, #F4F6FA); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; height: auto;\n}\n.rzt.rzt-on .rzt-sel:focus-visible, .rzt.rzt-on .rzt-rng:focus-visible, .rzt.rzt-on button:focus-visible { outline: 2px solid var(--accent, #7B1535); outline-offset: 2px; }\n.rzt.rzt-on .rzt-rng { width: 100%; margin: 4px 0 0; padding: 0; accent-color: var(--accent, #7B1535); background: transparent; border: 0; height: 22px; }\n.rzt.rzt-on .rzt-seg { display: flex; margin: 0; border: 1px solid var(--border, #DDE3EF); border-radius: 4px; overflow: hidden; }\n.rzt.rzt-on .rzt-seg button {\n  flex: 1; margin: 0; padding: 7px 6px; font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 0; border-radius: 0; box-shadow: none;\n}\n.rzt.rzt-on .rzt-seg button + button { border-left: 1px solid var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-seg button[aria-pressed=\"true\"] { background: var(--accent, #7B1535); color: #fff; }\n.rzt.rzt-on .rzt-btn {\n  margin: 0; padding: 6px 12px; font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer; align-self: flex-start;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; box-shadow: none;\n}\n.rzt.rzt-on .rzt-btn:hover { border-color: var(--accent, #7B1535); color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-stepper { display: flex; align-items: center; gap: 8px; }\n.rzt.rzt-on .rzt-stepper output { flex: 1; text-align: center; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-stepper .rzt-btn { padding: 4px 12px; font-size: 16px; }\n.rzt.rzt-on .rzt-reset { align-self: stretch; text-align: center; }\n\n/* metrics */\n.rzt.rzt-on .rzt-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }\n.rzt.rzt-on .rzt-metrics {\n  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0;\n  background: var(--border, #DDE3EF); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; overflow: hidden;\n}\n@media (max-width: 560px) { .rzt.rzt-on .rzt-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n.rzt.rzt-on .rzt-m { display: flex; flex-direction: column; gap: 3px; padding: 11px 14px; background: var(--surface, #fff); min-width: 0; }\n.rzt.rzt-on .rzt-mv { font-size: 19px; font-weight: 600; line-height: 1.15; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; white-space: nowrap; }\n.rzt.rzt-on .rzt-ml { font-size: 12px; line-height: 1.35; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-chip { display: inline-block; margin-left: 2px; padding: 0 6px; border-radius: 3px; font-size: 11px; font-weight: 600; white-space: nowrap; }\n.rzt.rzt-on .rzt-chip.is-good { background: var(--rzt-ok-bg); color: var(--rzt-ok); }\n.rzt.rzt-on .rzt-chip.is-ok { background: var(--rzt-warn-bg); color: var(--rzt-warn); }\n.rzt.rzt-on .rzt-chip.is-bad { background: var(--rzt-bad-bg); color: var(--rzt-bad); }\n.rzt.rzt-on .rzt-note { margin: 0; padding: 10px 14px; font-size: 13.5px; line-height: 1.5; border-radius: 0 4px 4px 0; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-warn { background: var(--rzt-warn-bg); border-left: 3px solid var(--rzt-warn); }\n.rzt.rzt-on .rzt-ok { background: var(--rzt-ok-bg); border-left: 3px solid var(--rzt-ok); }\n\n/* plots */\n.rzt.rzt-on .rzt-plot { position: relative; margin: 0; padding: 14px 14px 8px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt.rzt-on .rzt-ph { display: flex; flex-direction: column; gap: 3px; margin: 0 0 8px; }\n.rzt.rzt-on .rzt-h { font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-sub { font-size: 12.5px; line-height: 1.45; color: var(--fg2, #5D6B85); max-width: 68ch; }\n.rzt.rzt-on .rzt-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 12px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-legend span { display: inline-flex; align-items: center; gap: 6px; }\n.rzt.rzt-on .rzt-sw { display: inline-block; flex-shrink: 0; }\n.rzt.rzt-on .rzt-sw.line { width: 18px; height: 0; border-top: 2.5px solid; }\n.rzt.rzt-on .rzt-sw.dash { width: 18px; height: 0; border-top: 2px dashed; }\n.rzt.rzt-on .rzt-sw.dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid; }\n.rzt.rzt-on .rzt-sw.band { width: 14px; height: 10px; border-radius: 2px; }\n.rzt.rzt-on .rzt-cv { display: block; width: 100%; height: 210px; margin: 0; cursor: pointer; touch-action: manipulation; }\n.rzt.rzt-on .rzt-cv-main { height: 270px; }\n@media (max-width: 560px) { .rzt.rzt-on .rzt-cv { height: 180px; } .rzt.rzt-on .rzt-cv-main { height: 220px; } }\n.rzt.rzt-on .rzt-read { position: absolute; right: 16px; top: 14px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; }\n\n/* shared additions: groups, size line, overlays, colour bar, markers */\n@media (min-width: 881px) { .rzt.rzt-on .rzt-ctrl { max-height: calc(100vh - var(--rz-nav-h, 0px) - 28px); overflow-y: auto; } }\n.rzt.rzt-on .rzt-grp { grid-column: 1 / -1; margin: 2px 0 -6px; padding: 12px 0 0; border-top: 1px solid var(--border, #DDE3EF); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-grp:first-child { border-top: 0; padding-top: 0; }\n.rzt.rzt-on .rzt-wide { grid-column: 1 / -1; }\n.rzt.rzt-on .rzt-field[hidden] { display: none; }\n.rzt.rzt-on .rzt-field.is-off { opacity: .45; }\n.rzt.rzt-on .rzt-size { font-size: 11.5px; line-height: 1.35; color: var(--fg2, #5D6B85); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }\n.rzt.rzt-on .rzt-primary { background: var(--accent, #7B1535); border-color: var(--accent, #7B1535); color: #fff; }\n.rzt.rzt-on .rzt-primary:hover { color: #fff; opacity: .9; }\n.rzt.rzt-on .rzt-btn:disabled { opacity: .5; cursor: default; }\n.rzt.rzt-on .rzt-sel-inline { width: auto; max-width: 100%; margin: 2px 0 0; padding: 6px 8px; font-size: 13px; }\n.rzt.rzt-on .rzt-cvwrap { position: relative; }\n.rzt.rzt-on .rzt-cv-fem { height: 320px; cursor: crosshair; }\n.rzt.rzt-on .rzt-ov { position: absolute; left: 0; top: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }\n.rzt.rzt-on .rzt-cbar { position: relative; margin: 6px 0 0; padding-right: 40px; }\n.rzt.rzt-on .rzt-cb-sw { display: flex; height: 12px; border-radius: 2px; overflow: hidden; }\n.rzt.rzt-on .rzt-cb-sw i { flex: 1; }\n.rzt.rzt-on .rzt-cb-tk { position: relative; height: 20px; }\n.rzt.rzt-on .rzt-cb-tk b, .rzt.rzt-on .rzt-cb-u { position: absolute; top: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; line-height: 1.2; color: var(--fg2, #5D6B85); white-space: nowrap; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-cb-u { top: -1px; right: 0; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-read-b, .rzt.rzt-on .rzt-plot .rzt-read[data-read=\"2\"], .rzt.rzt-on .rzt-plot .rzt-read[data-read=\"3\"] { position: static; display: block; min-height: 18px; margin-top: 4px; }\n.rzt.rzt-on .rzt-sw.mk { width: 10px; height: 10px; }\n.rzt.rzt-on .rzt-sw.mk-circle { border-radius: 50%; }\n.rzt.rzt-on .rzt-sw.mk-square { border-radius: 1px; }\n.rzt.rzt-on .rzt-sw.mk-tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); }\n.rzt.rzt-on .rzt-sw.mk-diamond { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }\n\n/* 1D bar: number inputs, paired plots, tables, code */\n.rzt.rzt-on .rzt-num { -moz-appearance: textfield; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-cv-bar { height: 170px; cursor: default; }\n.rzt.rzt-on .rzt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }\n@media (max-width: 1100px) { .rzt.rzt-on .rzt-pair { grid-template-columns: minmax(0, 1fr); } }\n.rzt.rzt-on details.rzt-acc { margin: 0; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt.rzt-on details.rzt-acc > summary { cursor: pointer; padding: 12px 16px; font-size: 14.5px; font-weight: 600; color: var(--fg, #0F1624); list-style: none; display: flex; justify-content: space-between; }\n.rzt.rzt-on details.rzt-acc > summary::-webkit-details-marker { display: none; }\n.rzt.rzt-on details.rzt-acc > summary::after { content: '+'; font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent, #7B1535); }\n.rzt.rzt-on details.rzt-acc[open] > summary::after { content: '\\2212'; }\n.rzt.rzt-on .rzt-tblwrap { overflow-x: auto; padding: 0 16px 14px; }\n.rzt.rzt-on .rzt-tbl { width: 100%; margin: 0; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-tbl th, .rzt.rzt-on .rzt-tbl td { padding: 6px 10px; border: 0; border-bottom: 1px solid var(--border, #DDE3EF); text-align: right; white-space: nowrap; color: var(--fg, #0F1624); background: transparent; }\n.rzt.rzt-on .rzt-tbl th { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; font-weight: 500; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-tbl th:first-child, .rzt.rzt-on .rzt-tbl td:first-child, .rzt.rzt-on .rzt-tbl td:last-child, .rzt.rzt-on .rzt-tbl th:last-child { text-align: left; }\n.rzt.rzt-on .rzt-code { position: relative; padding: 0 16px 14px; }\n.rzt.rzt-on .rzt-code .rzt-btn { position: absolute; right: 24px; top: 8px; }\n.rzt.rzt-on .rzt-code pre { margin: 0; padding: 14px 16px; overflow-x: auto; background: var(--bg, #F4F6FA); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12.5px; line-height: 1.55; color: var(--fg, #0F1624); white-space: pre; }\n.rzt.rzt-on .rzt-code code { font: inherit; color: inherit; background: none; padding: 0; }\n\n/* toggle chips (EFG overlays) */\n.rzt.rzt-on .rzt-chips { display: flex; flex-wrap: wrap; gap: 6px; }\n.rzt.rzt-on .rzt-chips button { margin: 0; padding: 5px 10px; font: inherit; font-size: 12.5px; line-height: 1.2; cursor: pointer; border-radius: 999px;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); box-shadow: none; }\n.rzt.rzt-on .rzt-chips button[aria-pressed=\"true\"] { color: var(--accent, #7B1535); border-color: var(--accent, #7B1535); background: var(--tag-bg, #F8EEF0); }\n\n/* explanation blocks (rendered by the host page, styled here) */\n.rzt-doc details { margin: 0 0 10px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt-doc summary { cursor: pointer; padding: 13px 16px; font-weight: 600; color: var(--fg, #0F1624); }\n.rzt-doc details > div { padding: 0 18px 14px; color: var(--fg2, #5D6B85); font-size: 14.5px; line-height: 1.65; }\n.rzt-doc .rzt-eq { margin: 10px 0; padding: 10px 14px; overflow-x: auto; white-space: nowrap; background: var(--bg, #F4F6FA); border-radius: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13.5px; color: var(--fg, #0F1624); }\n.rzt-doc ul, .rzt-doc ol { margin: 8px 0; padding-left: 1.3em; }\n.rzt-doc li { margin-bottom: 6px; }\n.rzt-doc b { color: var(--fg, #0F1624); }\n/* themes such as Divi reset sub/sup to the baseline; restore them without disturbing line height */\n.rzt-doc sub, .rzt-doc sup, .rzt.rzt-on sub, .rzt.rzt-on sup { position: relative; font-size: 75%; line-height: 0; vertical-align: baseline; }\n.rzt-doc sub, .rzt.rzt-on sub { bottom: -0.25em; }\n.rzt-doc sup, .rzt.rzt-on sup { top: -0.5em; }\n@media (prefers-reduced-motion: reduce) { .rzt.rzt-on * { transition: none !important; } }\n\n/* NURBS explorers: parameter-space panel with an info list */\n.rzt.rzt-on .rzt-ps { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }\n@media (max-width: 720px) { .rzt.rzt-on .rzt-ps { grid-template-columns: minmax(0, 1fr); } }\n.rzt.rzt-on .rzt-cv-ps { height: 300px; cursor: crosshair; }\n.rzt.rzt-on .rzt-info { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; }\n.rzt.rzt-on .rzt-info dt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--fg2, #5D6B85); padding-top: 1px; }\n.rzt.rzt-on .rzt-info dd { margin: 0; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }\n.rzt.rzt-on .rzt-info dd [data-out=\"hover\"] { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; }\n.rzt.rzt-on .rzt-eq { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-eq p { margin: 0 0 6px; }\n.rzt.rzt-on .rzt-eq .rzt-eq-h { font-weight: 600; font-size: 13.5px; }\n.rzt.rzt-on .rzt-eq .rzt-eq-n { margin-top: 6px; font-size: 12px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-eq-t td { padding: 4px 6px; font-size: 12.5px; white-space: normal; }\n.rzt.rzt-on .rzt-eq-t td:last-child { text-align: right; white-space: nowrap; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-f { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-f em { font-family: 'Poppins', system-ui, sans-serif; font-style: normal; font-size: 11px; color: var(--gold, #C8A020); }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-s td { font-weight: 600; border-top: 1px solid var(--fg2, #5D6B85); }\n\n/* NURBS geometry explorer: selected-point inputs, button grids, inline segment, drag canvas */\n.rzt.rzt-on .rzt-xyw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }\n.rzt.rzt-on .rzt-xyw label { display: flex; flex-direction: column; gap: 3px; margin: 0; min-width: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; color: var(--fg2, #5D6B85); white-space: nowrap; overflow: hidden; }\n.rzt.rzt-on .rzt-xyw .rzt-sel { padding: 6px 6px; font-size: 13px; }\n.rzt.rzt-on [data-box=\"sel\"] { display: flex; flex-direction: column; gap: 6px; }\n.rzt.rzt-on [data-box=\"sel\"][hidden], .rzt.rzt-on .rzt-size[hidden] { display: none; }\n.rzt.rzt-on .rzt-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }\n.rzt.rzt-on .rzt-btns .rzt-btn { align-self: stretch; text-align: center; padding: 7px 6px; }\n.rzt.rzt-on .rzt-insrow { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 6px; align-items: stretch; margin-bottom: 6px; }\n.rzt.rzt-on .rzt-insrow .rzt-sel { padding: 6px 8px; }\n.rzt.rzt-on .rzt-insrow .rzt-btn { align-self: stretch; }\n.rzt.rzt-on .rzt-seg-inline { display: inline-flex; vertical-align: middle; margin-left: 6px; }\n.rzt.rzt-on .rzt-seg-inline button { flex: 0 0 auto; padding: 3px 12px; font-size: 13px; }\n.rzt.rzt-on .rzt-cv-geo { height: 360px; cursor: crosshair; }\n.rzt.rzt-on [data-ov=\"1\"] { touch-action: none; }\n.rzt.rzt-on .rzt-btns3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }\n.rzt.rzt-on .rzt-knot { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12.5px; padding: 7px 8px; }\n.rzt.rzt-on .rzt-paste { margin: 6px 0 0; }\n.rzt.rzt-on .rzt-paste > summary { cursor: pointer; font-size: 12.5px; color: var(--accent, #7B1535); margin-bottom: 6px; }\n.rzt.rzt-on .rzt-ta { display: block; width: 100%; min-height: 120px; margin: 0 0 6px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.4; white-space: pre; overflow: auto; resize: vertical; }\n\n.rzt.rzt-on .rzt-copy { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--fg2, #5D6B85); }\n/* Formulation explorer: method line, derivation steps, KaTeX blocks, local matrices, BC rows */\n.rzt.rzt-on .rzt-method { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-left: 3px solid var(--gold, #C8A020); border-radius: 0 6px 6px 0; }\n.rzt.rzt-on .rzt-method-t { font-size: 14px; line-height: 1.5; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-bcrow { flex-direction: row; align-items: center; gap: 8px; }\n.rzt.rzt-on .rzt-bclab { flex: 0 0 50px; justify-content: flex-start; }\n.rzt.rzt-on .rzt-bcrow .rzt-seg { flex: 1; }\n.rzt.rzt-on .rzt-bcrow .rzt-seg button { padding: 5px 4px; font-size: 12px; }\n.rzt.rzt-on .rzt-steps { display: flex; flex-direction: column; gap: 10px; }\n.rzt.rzt-on details.rzt-step > summary { font-size: 15px; }\n.rzt.rzt-on .rzt-der { padding: 2px 22px 16px; font-family: KaTeX_Main, 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', serif; font-size: 16.5px; line-height: 1.6; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-der p { margin: 0 0 10px; }\n.rzt.rzt-on .rzt-der .katex { font-size: 1.04em; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-der .rzt-tex .katex { font-size: 1.12em; }\n.rzt.rzt-on .rzt-symwrap { padding: 0; margin: 6px 0 4px; }\n.rzt.rzt-on .rzt-symtbl td { text-align: left; white-space: normal; vertical-align: top; padding: 7px 10px; font-size: 13.5px; line-height: 1.5; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-symtbl td.rzt-sym { width: 1%; white-space: nowrap; color: var(--fg, #0F1624); padding-right: 18px; }\n.rzt.rzt-on .rzt-symtbl td.rzt-sym .katex { font-size: 1.15em; }\n.rzt.rzt-on .rzt-step0 > summary { color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-tex { display: flex; justify-content: safe center; margin: 8px 0 14px; padding: 4px 0; overflow-x: auto; overflow-y: hidden; }\n.rzt.rzt-on .rzt-tex .katex-display { margin: 4px 0; text-align: left; }\n.rzt.rzt-on .rzt-tex .katex-display > .katex { display: inline-block; white-space: nowrap; text-align: left; }\n.rzt.rzt-on .rzt-method-t .katex { font-size: 1em; }\n.rzt.rzt-on .rzt-texraw { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--fg, #0F1624); white-space: pre-wrap; }\n.rzt.rzt-on .rzt-bctbl { margin: 6px 0 10px; }\n.rzt.rzt-on .rzt-bctbl td, .rzt.rzt-on .rzt-bctbl th { text-align: left; white-space: normal; }\n.rzt.rzt-on .rzt-bctbl tr.is-ess td:first-child { border-left: 3px solid var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-bctbl tr.is-nat td:first-child { border-left: 3px solid var(--gold, #C8A020); }\n.rzt.rzt-on .rzt-bctbl tr.is-zero td:first-child { border-left: 3px solid var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-cellbox { padding: 0 18px 16px; border-top: 1px dashed var(--border, #DDE3EF); font-size: 14px; line-height: 1.55; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-cellbox .rzt-eq-h { margin: 12px 0 6px; font-weight: 600; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-cellbox .rzt-tblwrap { padding: 0 0 10px; }\n.rzt.rzt-on .rzt-cellbox p { margin: 0 0 8px; }\n.rzt.rzt-on .rzt-loc th, .rzt.rzt-on .rzt-loc td { text-align: right; padding: 3px 7px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; }\n.rzt.rzt-on .rzt-loc td.is-zero { color: var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-loc .rzt-loc-f { border-left: 1px solid var(--fg2, #5D6B85); color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-locgrid { display: grid; gap: 1px; max-width: 360px; aspect-ratio: 1; background: var(--border, #DDE3EF); border: 1px solid var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-locgrid i { display: block; background: var(--surface, #fff); }\n.rzt.rzt-on .rzt-cv-mat { cursor: crosshair; }\n/* form2d explanation: table of pairing names */\n.rzt-doc .rzt-names-wrap { overflow-x: auto; margin: 10px 0 6px; }\n.rzt-doc table.rzt-names { border-collapse: collapse; font-size: 13.5px; line-height: 1.4; min-width: 640px; }\n.rzt-doc table.rzt-names th, .rzt-doc table.rzt-names td { border: 1px solid var(--border, #DDE3EF); padding: 6px 9px; text-align: left; vertical-align: top; color: var(--fg, #0F1624); background: transparent; }\n.rzt-doc table.rzt-names thead th, .rzt-doc table.rzt-names tbody th { background: var(--bg, #F4F6FA); font-weight: 600; white-space: nowrap; }\n.rzt-doc table.rzt-names small { color: var(--fg2, #5D6B85); font-size: 12px; }\n.rzt-doc .rzt-names-note { font-size: 13px; margin-top: 0; }\n/* form2d: the bar that downloads the detailed derivation */\n/* downloads of the derivation (PDF, LaTeX) and of the Python script, right under the method box; folded at first */\n.rzt.rzt-on details.rzt-docbar { border: 1px solid var(--border, #DDE3EF); border-left: 3px solid var(--accent, #7B1535); border-radius: 0 6px 6px 0; background: var(--surface, #fff); }\n.rzt.rzt-on details.rzt-docbar > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 14px; }\n.rzt.rzt-on details.rzt-docbar > summary::-webkit-details-marker { display: none; }\n.rzt.rzt-on details.rzt-docbar > summary::after { content: '+'; margin-left: auto; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 16px; line-height: 1; color: var(--accent, #7B1535); }\n.rzt.rzt-on details.rzt-docbar[open] > summary::after { content: '\\2212'; }\n.rzt.rzt-on details.rzt-docbar > summary:hover .rzt-doc-t { color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-doc-t { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-doc-f { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-doc-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 10px 18px; padding: 0 14px 14px; }\n.rzt.rzt-on .rzt-doc-b .rzt-btns .rzt-btn { padding: 9px 8px; font-weight: 500; }\n@media (max-width: 760px) { .rzt.rzt-on .rzt-doc-b { grid-template-columns: minmax(0, 1fr); } }\n@media (max-width: 420px) { .rzt.rzt-on .rzt-doc-b .rzt-btns { grid-template-columns: minmax(0, 1fr); } }\n";(document.head||document.documentElement).appendChild(s);})();
 /* ═══════════════════════════════════════════════════════════════
    Tool registry. Each tool calls RZTools.register(name, mountFn).
    Any element <div data-rz-tool="name"></div> on the page is mounted
@@ -8034,5 +8035,4415 @@
   });
 })();
 
-window.RZTools.version='1.4.0';
+/* ═══════════════════════════════════════════════════════════════
+   2D Formulation and Discretization Explorer core — window.RZFORM
+   © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Not covered by any open-source licence.
+   Authors: A. R. Zainal Abidin (UTM), A. Y. Mohd Yassin (Heriot-Watt University Malaysia), H. Hirol (UTM),
+   M. H. Mokhtaram and M. A. A. Mohd Noor (Universiti Selangor), N. Rasin (MILA University).
+   From a PDE to its matrix system, without solving it.
+   · Two problems: steady heat conduction (scalar T) and plane stress (vector u).
+   · Two integral forms: the Galerkin weak form ([K]{T̂} = {R}, symmetric) and the
+     divergence theorem applied cell by cell ([K]{T̂} = {R}, one row per cell, as in NDM).
+   · Three geometry representations and three field interpolations, all built on
+     the same parameter square (ξ, η) ∈ [0, 1]²:
+       geometry  nurbs  exact rational map of the patch
+                 fe     Lagrange mesh (Q4 or Q9) through points of the patch
+                 mf     meshfree map: MLS or RBF through nodes on the patch, lowest worthwhile order
+       field     nurbs  NURBS / B-spline basis (control variables)
+                 fe     Lagrange basis on the cell partition (nodal values)
+                 mf     meshfree MLS or RPIM, built in (ξ, η) or in (x, y)
+   · Everything is assembled numerically (dense storage, n ≤ a few hundred) so the
+     sparsity pattern, one cell's local matrix and the boundary-condition terms can be shown.
+   ═══════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+  var N = root.RZNURBS, G = root.RZGEO, GL = N.GL;
+
+  /* ── constants of the model problems ─────────────────────────── */
+  var HEAT = { k: 1, Tbar: 1, qbar: 1, s: 1 };                        // conductivity, prescribed T, inflow flux, source
+  var STRESS = { E: 1, nu: 0.3, t: 1, ubar: 0, tbar: 1, b: [0, -1] };  // Young, Poisson, thickness, prescribed u, traction (normal), body force
+  function Dmat(E, nu) { var c = E / (1 - nu * nu); return [c, c * nu, 0, c * nu, c, 0, 0, 0, c * (1 - nu) / 2]; }
+
+  var SHAPES = ['square', 'lshape', 'arch', 'annMin', 'plate', 'blade', 'cell'];   // the paper's annulus (annPaper) is annMin after one p-elevation and one h-refinement: kept in the Geometry Explorer only
+  var EDGES = ['s0', 's1', 't0', 't1'];     // ξ = 0, ξ = 1, η = 0, η = 1
+  var NITSCHE_ALPHA = 100;                    // α_N in β_N = α_N e / h̄ (Nitsche's method)
+
+  function refine(S, r) { for (var i = 0; i < r; i++) S = G.hRefine(G.hRefine(S, 'u'), 'v'); return S; }
+  function locate(d, u, side) {         // span index in the distinct values d; side < 0 takes the left span on a break
+    var n = d.length - 1, i;
+    if (u <= d[0]) return 0;
+    if (u >= d[n]) return n - 1;
+    for (i = 0; i < n; i++) if (u < d[i + 1]) break;
+    if (i > 0 && side < 0 && Math.abs(u - d[i]) < 1e-12) i--;
+    return Math.min(i, n - 1);
+  }
+
+  /* ── geometry: map (ξ, η) → (x, y) with first derivatives ─────── */
+  // out = [x, y, x_ξ, y_ξ, x_η, y_η]
+  //   nurbs  the exact rational map of the (refined) patch
+  //   fe     Lagrange elements (Q4 / Q9) through points of the patch
+  //   mf     meshfree map: nodes on the patch at the lattice points (ξ_k, η_k); x(ξ, η) = Σ N^geo_k(ξ, η) x_k with MLS or RBF
+  //          built in the index space of the lattice (as the N-RPIM / NDM fields), of the lowest order that is worth it
+  var GEO_MF = { mls: { d: 2.5, c: 0.3 }, rbf: { d: 3 } };
+  function mfLattice(S0, m) {
+    var c0u = G.knotInfo(S0.p, S0.U).filter(function (k) { return k.cont <= 0; }).map(function (k) { return k.v; });
+    var c0v = G.knotInfo(S0.q, S0.V).filter(function (k) { return k.cont <= 0; }).map(function (k) { return k.v; });
+    var ax = new N.Axis(G.distinct(S0.U), m, c0u), ay = new N.Axis(G.distinct(S0.V), m, c0v);
+    return { ax: ax, ay: ay, lat: new N.Lattice(ax, ay, {}) };
+  }
+  function mfApprox(lat, kind, order, X, Y) {
+    var nt = order === 2 ? 6 : 3;
+    return kind === 'rbf' ? new RbfMap(lat, X, Y, nt, GEO_MF.rbf.d) : new N.Approx(lat, { kind: 'mls', m: nt, d: GEO_MF.mls.d, c: GEO_MF.mls.c });
+  }
+  // RBF interpolation of the node coordinates (multiquadric + polynomial, as RPIM). The interpolant depends only on the set of
+  // nodes in the support, not on the evaluation point (the polynomial space is translation invariant, so it is centred on the
+  // first node of the set): the coefficients are solved once per support set and reused, and an evaluation is a plain sum.
+  function RbfMap(lat, X, Y, nt, d) {
+    this.lat = lat; this.X = X; this.Y = Y; this.nt = nt; this.d = d;
+    this.A = new N.Approx(lat, { kind: 'rpim', rbf: 'mq', m: nt, d: d });      // its gather() and rbfAt() are reused
+    this.cache = {}; this.size = 0; this.pat = {}; this.r = [0, 0];
+  }
+  RbfMap.prototype.coef = function (n) {
+    var A = this.A, lat = this.lat, key = '', k, l;
+    for (k = 0; k < n; k++) key += A.idx[k] + ',';
+    var c = this.cache[key]; if (c) return c;
+    var nt = this.nt, M = n + nt, r = this.r, ak = new Float64Array(n), bk = new Float64Array(n), ix = new Int32Array(n);
+    for (k = 0; k < n; k++) { ix[k] = A.idx[k]; ak[k] = lat.A[ix[k]]; bk[k] = lat.B[ix[k]]; }
+    var a0 = ak[0], b0 = bk[0], pkey = '';
+    // the moment matrix depends only on the pattern of the set (integer offsets on the lattice), which repeats across the domain
+    for (k = 0; k < n; k++) pkey += (ak[k] - a0) + ':' + (bk[k] - b0) + ',';
+    var P = this.pat[pkey];
+    if (!P) {
+      var G = new Float64Array(M * M), piv = new Int32Array(M);
+      for (k = 0; k < n; k++) {
+        for (l = k; l < n; l++) { var da = ak[k] - ak[l], db = bk[k] - bk[l]; A.rbfAt(da * da + db * db, r); G[k * M + l] = r[0]; G[l * M + k] = r[0]; }
+        var pa = ak[k] - a0, pb = bk[k] - b0, pk = [1, pa, pb, pa * pa, pa * pb, pb * pb];
+        for (l = 0; l < nt; l++) { G[k * M + n + l] = pk[l]; G[(n + l) * M + k] = pk[l]; }
+      }
+      P = this.pat[pkey] = N.luFactor(G, M, piv) ? { G: G, piv: piv } : { bad: true };
+    }
+    if (P.bad) return null;
+    var cx = new Float64Array(M), cy = new Float64Array(M);
+    for (k = 0; k < n; k++) { cx[k] = this.X[ix[k]]; cy[k] = this.Y[ix[k]]; }
+    N.luSolve(P.G, M, P.piv, cx); N.luSolve(P.G, M, P.piv, cy);
+    if (this.size > 50000) { this.cache = {}; this.size = 0; }
+    c = { n: n, ak: ak, bk: bk, a0: a0, b0: b0, cx: cx, cy: cy }; this.cache[key] = c; this.size++;
+    return c;
+  };
+  // out = [x, y, x_a, y_a, x_b, y_b] at index point (a, b); false where the support is too small or singular
+  RbfMap.prototype.at = function (a, b, sa, sb, out) {
+    var n = this.A.gather(a, b, this.d, sa, sb); if (n < Math.max(1, this.nt)) return false;
+    var c = this.coef(n); if (!c) return false;
+    var r = this.r, x = 0, y = 0, xa = 0, ya = 0, xb = 0, yb = 0, k, nt = this.nt;
+    for (k = 0; k < n; k++) {
+      var da = a - c.ak[k], db = b - c.bk[k]; this.A.rbfAt(da * da + db * db, r);
+      x += c.cx[k] * r[0]; y += c.cy[k] * r[0];
+      // dR/da = R'(r) (a − a_k) / r = g (a − a_k)
+      xa += c.cx[k] * r[1] * da; ya += c.cy[k] * r[1] * da; xb += c.cx[k] * r[1] * db; yb += c.cy[k] * r[1] * db;
+    }
+    var pa = a - c.a0, pb = b - c.b0, p = [1, pa, pb, pa * pa, pa * pb, pb * pb], pA = [0, 1, 0, 2 * pa, pb, 0], pB = [0, 0, 1, 0, pa, 2 * pb];
+    for (k = 0; k < nt; k++) { var ux = c.cx[n + k], uy = c.cy[n + k]; x += ux * p[k]; y += uy * p[k]; xa += ux * pA[k]; ya += uy * pA[k]; xb += ux * pB[k]; yb += uy * pB[k]; }
+    out[0] = x; out[1] = y; out[2] = xa; out[3] = ya; out[4] = xb; out[5] = yb;
+    return true;
+  };
+  function Geometry(cfg, S0, Sr, level) {
+    var kind = cfg.geom, m = 1 << level;
+    this.kind = kind; this.S0 = S0; this.Sr = Sr;
+    this.du = G.distinct(Sr.U); this.dv = G.distinct(Sr.V);
+    this.o6 = new Float64Array(6);
+    if (kind === 'nurbs') { this.order = Sr.p; return; }
+    this.order = kind === 'mf' ? 1 : (cfg.gOrder || 1);
+    this.M = G.feMesh(S0, m, this.order);
+    this.loop = G.boundaryLoop(this.M); this.edges = G.realEdges(this.M, this.loop);
+    if (kind !== 'mf') return;
+    // meshfree map: lattice of the corner nodes of the mesh, positions on the exact patch
+    var L = mfLattice(S0, m), lat = L.lat, X = new Float64Array(lat.nn), Y = new Float64Array(lat.nn), k;
+    for (k = 0; k < lat.nn; k++) { var q = lat.LI[k] * this.M.J + lat.LJ[k]; X[k] = this.M.X[q]; Y[k] = this.M.Y[q]; }
+    this.ax = L.ax; this.ay = L.ay; this.lat = lat; this.X = X; this.Y = Y;
+    var gk = cfg.gBasis === 'rbf' ? 'rbf' : 'mls', want = cfg.gOrd === 1 || cfg.gOrd === 2 || cfg.gOrd === '1' || cfg.gOrd === '2' ? +cfg.gOrd : 0;
+    // boundary error of both orders against the exact patch, relative to the size of the domain
+    var err = [NaN, NaN, NaN];
+    for (var od = 1; od <= 2; od++) { this.A = mfApprox(lat, gk, od, X, Y); err[od] = this.boundaryError(); }
+    // optimum: the lowest order whose error the next order does not at least halve (an exact map stays linear)
+    var auto = (err[1] <= 1e-10 || !(err[2] < 0.5 * err[1])) ? 1 : 2, order = want || auto;
+    this.A = mfApprox(lat, gk, order, X, Y);
+    this.mf = { basis: gk, order: order, auto: !want, autoOrder: auto, err: err, d: GEO_MF[gk].d, nn: lat.nn };
+  }
+  Geometry.prototype.map = function (u, v, out, su, sv) {
+    out = out || new Float64Array(6);
+    if (this.kind === 'nurbs') return G.evalS(this.Sr, u, v, out, true, su || 1, sv || 1);
+    if (this.kind === 'mf') {
+      var sa = su || 1, sb = sv || 1, a = this.ax.index(u), b = this.ay.index(v), A = this.A, z;
+      if (A instanceof RbfMap) { if (!A.at(a, b, sa, sb, out)) for (z = 0; z < 6; z++) out[z] = NaN; }
+      else {
+        var n = A.at(a, b, true, sa, sb), x = 0, y = 0, xa = 0, ya = 0, xb = 0, yb = 0;
+        if (n < 0) { for (z = 0; z < 6; z++) out[z] = NaN; return out; }
+        for (var k = 0; k < n; k++) { var I = A.idx[k], X = this.X[I], Y = this.Y[I]; x += A.phi[k] * X; y += A.phi[k] * Y; xa += A.da[k] * X; ya += A.da[k] * Y; xb += A.db[k] * X; yb += A.db[k] * Y; }
+        out[0] = x; out[1] = y; out[2] = xa; out[3] = ya; out[4] = xb; out[5] = yb;
+      }
+      // index derivatives → parameter derivatives
+      var ka = 1 / this.ax.dparam(a, sa), kb = 1 / this.ay.dparam(b, sb);
+      out[2] *= ka; out[3] *= ka; out[4] *= kb; out[5] *= kb;
+      return out;
+    }
+    var M = this.M, ei = locate(this.du, u, su), ej = locate(this.dv, v, sv);
+    var u0 = this.du[ei], u1 = this.du[ei + 1], v0 = this.dv[ej], v1 = this.dv[ej + 1];
+    var s = Math.max(-1, Math.min(1, -1 + 2 * (u - u0) / (u1 - u0))), t = Math.max(-1, Math.min(1, -1 + 2 * (v - v0) / (v1 - v0)));
+    G.feEval(M, ei, ej, s, t, out);
+    var ku = 2 / (u1 - u0), kv = 2 / (v1 - v0);
+    out[2] *= ku; out[3] *= ku; out[4] *= kv; out[5] *= kv;
+    return out;
+  };
+  // largest distance between the represented and the exact boundary at equal (ξ, η), ÷ the diagonal of the bounding box
+  Geometry.prototype.boundaryError = function () {
+    var S0 = this.S0, o = new Float64Array(6), p = new Float64Array(6), e = 0, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, ns = 40;
+    for (var i = 0; i <= ns; i++) for (var j = 0; j <= ns; j++) {
+      if (i > 0 && i < ns && j > 0 && j < ns) continue;
+      var u = i / ns, v = j / ns, su = i === ns ? -1 : 1, sv = j === ns ? -1 : 1;
+      G.evalS(S0, u, v, o, true, su, sv); this.map(u, v, p, su, sv);
+      x0 = Math.min(x0, o[0]); x1 = Math.max(x1, o[0]); y0 = Math.min(y0, o[1]); y1 = Math.max(y1, o[1]);
+      var d = Math.hypot(p[0] - o[0], p[1] - o[1]); e = isFinite(d) ? Math.max(e, d) : Infinity;
+    }
+    return e / Math.hypot(x1 - x0, y1 - y0);
+  };
+  // drawable nodes of the representation: control points (nurbs) or mesh / meshfree nodes
+  Geometry.prototype.points = function () {
+    var out = [], k;
+    if (this.kind === 'nurbs') { for (k = 0; k < this.Sr.P.length; k++) out.push([this.Sr.P[k][0], this.Sr.P[k][1]]); }
+    else for (k = 0; k < this.M.nn; k++) out.push([this.M.X[k], this.M.Y[k]]);
+    return out;
+  };
+  Geometry.prototype.count = function () { return this.kind === 'nurbs' ? this.Sr.P.length : this.M.nn; };
+  // outward unit normal and length factor of a boundary edge at (u, v): returns [nx, ny, |dΓ/dt|] with t the edge parameter
+  Geometry.prototype.edgeNormal = function (tag, u, v, out) {
+    var o = this.map(u, v, this.o6, tag === 's1' ? -1 : 1, tag === 't1' ? -1 : 1), tx, ty;
+    // tangent along the edge in the counter-clockwise sense of the parameter square (det J > 0 keeps it counter-clockwise in x, y)
+    if (tag === 't0') { tx = o[2]; ty = o[3]; } else if (tag === 's1') { tx = o[4]; ty = o[5]; }
+    else if (tag === 't1') { tx = -o[2]; ty = -o[3]; } else { tx = -o[4]; ty = -o[5]; }
+    var L = Math.hypot(tx, ty) || 1;
+    out = out || [0, 0, 0]; out[0] = ty / L; out[1] = -tx / L; out[2] = L; return out;
+  };
+
+  /* ── fields: shape functions and their derivatives ────────────── */
+  // A field exposes: n (nodes), dof (1 | 2), space ('param' | 'phys'), kronecker (bool), nodesUV or nodesXY (for drawing and cells),
+  // at(u, v, su, sv) → count, filling idx[], phi[], d1[], d2[] (∂/∂ξ, ∂/∂η in 'param'; ∂/∂x, ∂/∂y in 'phys', then at(x, y)).
+
+  // NURBS or B-spline basis of the patch S (rational when `rat`)
+  function NurbsField(S, rat) {
+    this.kind = 'nurbs'; this.space = 'param'; this.S = S; this.rat = rat; this.kronecker = false;
+    this.n = S.nu * S.nv; this.cap = (S.p + 1) * (S.q + 1);
+    this.idx = new Int32Array(this.cap); this.phi = new Float64Array(this.cap); this.d1 = new Float64Array(this.cap); this.d2 = new Float64Array(this.cap);
+    this.Nu = new Float64Array(S.p + 1); this.Du = new Float64Array(S.p + 1); this.Nv = new Float64Array(S.q + 1); this.Dv = new Float64Array(S.q + 1);
+    var gu = G.greville(S.p, S.U), gv = G.greville(S.q, S.V), uv = [];
+    for (var i = 0; i < S.nu; i++) for (var j = 0; j < S.nv; j++) uv.push([gu[i], gv[j]]);
+    this.nodesUV = uv; this.gu = gu; this.gv = gv;
+  }
+  NurbsField.prototype.at = function (u, v, su, sv) {
+    var S = this.S, p = S.p, q = S.q, nv = S.nv, iu = G.span(S.nu, p, u, S.U, su || 1), iv = G.span(nv, q, v, S.V, sv || 1), a, b, k = 0;
+    N.basis(iu, u, p, S.U, this.Nu, this.Du); N.basis(iv, v, q, S.V, this.Nv, this.Dv);
+    var W = 0, Wu = 0, Wv = 0;
+    for (a = 0; a <= p; a++) for (b = 0; b <= q; b++) {
+      var id = (iu - p + a) * nv + iv - q + b, w = this.rat ? S.P[id][2] : 1;
+      var n0 = this.Nu[a] * this.Nv[b] * w, n1 = this.Du[a] * this.Nv[b] * w, n2 = this.Nu[a] * this.Dv[b] * w;
+      this.idx[k] = id; this.phi[k] = n0; this.d1[k] = n1; this.d2[k] = n2; k++;
+      W += n0; Wu += n1; Wv += n2;
+    }
+    for (a = 0; a < k; a++) {       // quotient rule R = N w / W
+      var R = this.phi[a] / W;
+      this.d1[a] = (this.d1[a] - Wu * R) / W; this.d2[a] = (this.d2[a] - Wv * R) / W; this.phi[a] = R;
+    }
+    return k;
+  };
+
+  // Lagrange basis (order 1 or 2) on the cell partition du × dv of the parameter square
+  function FeField(du, dv, order) {
+    this.kind = 'fe'; this.space = 'param'; this.kronecker = true; this.order = order; this.du = du; this.dv = dv;
+    var o = order, I = (du.length - 1) * o + 1, J = (dv.length - 1) * o + 1, i, j, us = [], vs = [];
+    for (i = 0; i < du.length - 1; i++) for (var k = 0; k < o; k++) us.push(du[i] + (du[i + 1] - du[i]) * k / o); us.push(du[du.length - 1]);
+    for (j = 0; j < dv.length - 1; j++) for (var l = 0; l < o; l++) vs.push(dv[j] + (dv[j + 1] - dv[j]) * l / o); vs.push(dv[dv.length - 1]);
+    this.I = I; this.J = J; this.us = us; this.vs = vs; this.n = I * J;
+    var uv = []; for (i = 0; i < I; i++) for (j = 0; j < J; j++) uv.push([us[i], vs[j]]);
+    this.nodesUV = uv; this.cap = (o + 1) * (o + 1);
+    this.idx = new Int32Array(this.cap); this.phi = new Float64Array(this.cap); this.d1 = new Float64Array(this.cap); this.d2 = new Float64Array(this.cap);
+    this.LA = new Float64Array(3); this.LB = new Float64Array(3); this.DA = new Float64Array(3); this.DB = new Float64Array(3);
+  }
+  FeField.prototype.node = function (i, j) { return i * this.J + j; };
+  FeField.prototype.at = function (u, v, su, sv) {
+    var o = this.order, ei = locate(this.du, u, su), ej = locate(this.dv, v, sv);
+    var u0 = this.du[ei], u1 = this.du[ei + 1], v0 = this.dv[ej], v1 = this.dv[ej + 1];
+    var s = -1 + 2 * (u - u0) / (u1 - u0), t = -1 + 2 * (v - v0) / (v1 - v0), ku = 2 / (u1 - u0), kv = 2 / (v1 - v0), k = 0;
+    G.lag1(o, s, this.LA, this.DA); G.lag1(o, t, this.LB, this.DB);
+    for (var a = 0; a <= o; a++) for (var b = 0; b <= o; b++) {
+      this.idx[k] = (ei * o + a) * this.J + ej * o + b;
+      this.phi[k] = this.LA[a] * this.LB[b]; this.d1[k] = this.DA[a] * this.LB[b] * ku; this.d2[k] = this.LA[a] * this.DB[b] * kv; k++;
+    }
+    return k;
+  };
+
+  // meshfree in the parameter space: lattice nodes at the corners of the cell partition, MLS or RPIM in the index space (RZNURBS.Approx)
+  function MfParamField(S0, level, opt) {
+    var m = 1 << level, c0u = G.knotInfo(S0.p, S0.U).filter(function (k) { return k.cont <= 0; }).map(function (k) { return k.v; });
+    var c0v = G.knotInfo(S0.q, S0.V).filter(function (k) { return k.cont <= 0; }).map(function (k) { return k.v; });
+    this.kind = 'mf'; this.space = 'param'; this.kronecker = false; this.basis = opt.mfKind;
+    this.ax = new N.Axis(G.distinct(S0.U), m, c0u); this.ay = new N.Axis(G.distinct(S0.V), m, c0v);
+    this.lat = new N.Lattice(this.ax, this.ay, {});
+    this.n = this.lat.nn; this.alpha = opt.alpha;
+    this.S = new N.Approx(this.lat, opt.mfKind === 'rpim' ? { kind: 'rpim', rbf: 'mq', m: 3, d: opt.alpha } : { kind: 'mls', m: 6, d: opt.alpha, c: 0.3 });
+    this.idx = this.S.idx; this.phi = this.S.phi; this.d1 = this.S.da; this.d2 = this.S.db;
+    var uv = []; for (var k = 0; k < this.n; k++) uv.push([this.ax.param(this.lat.A[k], 1), this.ay.param(this.lat.B[k], 1)]);
+    this.nodesUV = uv; this.fail = null;
+  }
+  MfParamField.prototype.at = function (u, v, su, sv) {
+    var a = this.ax.index(u), b = this.ay.index(v), n = this.S.at(a, b, true, su || 1, sv || 1);
+    if (n < 0) { this.fail = this.S.fail; return -1; }
+    var ku = 1 / this.ax.dparam(a, su || 1), kv = 1 / this.ay.dparam(b, sv || 1);
+    for (var k = 0; k < n; k++) { this.d1[k] *= ku; this.d2[k] *= kv; }
+    return n;
+  };
+  MfParamField.prototype.support = function (I) {
+    var n = this.S.gather(this.lat.A[I], this.lat.B[I], this.alpha, 1, 1), inside = [];
+    for (var k = 0; k < n; k++) inside.push(this.S.idx[k]);
+    return { d: this.alpha, inside: inside, across: [] };
+  };
+
+  // meshfree in the physical space: the same nodes stored as (x, y), MLS with circular supports d_I = α h_I and a visibility test
+  // Visibility polygon. The Gauss points lie in the domain of the geometry representation (Galerkin cells) or in the polygon of
+  // the node lattice (dual cells in x, y), so the test uses the outer envelope of both: per interval between two boundary nodes,
+  // `sub` samples of the representation's boundary, replaced by the chord where the boundary bends inward; then every vertex is
+  // moved outward by 3 % of the local node spacing so that points on the boundary itself (edge Gauss points, boundary nodes) stay
+  // inside. The polygon through the boundary nodes alone cuts the segment between a convex curved edge and its chord off the
+  // domain, and a Gauss point there would see no node. A sub-edge is real boundary when its node edge is (a seam or a collapsed
+  // edge of the node loop stays out of the test).
+  function visPoly(M, loop, edges, geo, sub) {
+    var J = M.J, n = loop.length, X = [], Y = [], E = [], H = [], o = new Float64Array(6), real = {}, e, k, s, area = 0;
+    edges.forEach(function (ed) { real[ed[0] + ',' + ed[1]] = 1; });
+    for (e = 0; e < n; e++) { var p0 = loop[e], p1 = loop[(e + 1) % n]; area += M.X[p0] * M.Y[p1] - M.X[p1] * M.Y[p0]; }
+    var sg = area > 0 ? 1 : -1;     // +1: counter-clockwise loop, outward normal of (dx, dy) is (dy, −dx)
+    function uv(q) { return [M.us[Math.floor(q / J)], M.vs[q % J]]; }
+    for (e = 0; e < n; e++) {
+      var a = loop[e], b = loop[(e + 1) % n], pa = uv(a), pb = uv(b), first = X.length;
+      var cx = M.X[b] - M.X[a], cy = M.Y[b] - M.Y[a], Lab = Math.hypot(cx, cy), nx0 = Lab ? sg * cy / Lab : 0, ny0 = Lab ? -sg * cx / Lab : 0;
+      X.push(M.X[a]); Y.push(M.Y[a]); H.push(Lab);
+      for (s = 1; s < sub; s++) {
+        var u = pa[0] + (pb[0] - pa[0]) * s / sub, v = pa[1] + (pb[1] - pa[1]) * s / sub, qx = M.X[a] + cx * s / sub, qy = M.Y[a] + cy * s / sub;
+        geo.map(u, v, o, u >= 1 ? -1 : 1, v >= 1 ? -1 : 1);
+        if ((o[0] - qx) * nx0 + (o[1] - qy) * ny0 >= 0) { X.push(o[0]); Y.push(o[1]); } else { X.push(qx); Y.push(qy); }
+        H.push(Lab);
+      }
+      if (real[a + ',' + b]) for (k = first; k < first + sub; k++) E.push([k, k + 1]);
+    }
+    var nv = X.length, lp = [];
+    E.forEach(function (ed) { ed[1] %= nv; });
+    var H0 = H.slice();      // the shorter of the two intervals at each vertex (from a copy: an in-place pass would chain the minimum)
+    for (k = 0; k < nv; k++) { lp.push(k); H[k] = Math.min(H0[k], H0[(k + nv - 1) % nv] || H0[k]); }
+    // outward offset of the vertices on real edges: unit normals of the adjacent edges, averaged
+    var NX = new Float64Array(nv), NY = new Float64Array(nv), CN = new Float64Array(nv);
+    E.forEach(function (ed) {
+      var dx = X[ed[1]] - X[ed[0]], dy = Y[ed[1]] - Y[ed[0]], L = Math.hypot(dx, dy); if (!L) return;
+      var nx = sg * dy / L, ny = -sg * dx / L;
+      NX[ed[0]] += nx; NY[ed[0]] += ny; NX[ed[1]] += nx; NY[ed[1]] += ny; CN[ed[0]] = nx; CN[ed[1]] = ny;   // CN: last normal seen (for the corner factor)
+    });
+    var X2 = new Float64Array(nv), Y2 = new Float64Array(nv);
+    for (k = 0; k < nv; k++) {
+      var m = Math.hypot(NX[k], NY[k]); X2[k] = X[k]; Y2[k] = Y[k]; if (!m) continue;
+      var mx = NX[k] / m, my = NY[k] / m, ed2 = E.filter(function (q) { return q[0] === k || q[1] === k; })[0];
+      var ex = X[ed2[1]] - X[ed2[0]], ey = Y[ed2[1]] - Y[ed2[0]], el = Math.hypot(ex, ey) || 1, c = Math.max(0.5, mx * sg * ey / el - my * sg * ex / el);
+      var off = 0.03 * H[k] / c; X2[k] = X[k] + off * mx; Y2[k] = Y[k] + off * my;
+    }
+    X = X2; Y = Y2;
+    // uniform grid of buckets over the edges, so that a segment is tested against the nearby edges only
+    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (k = 0; k < nv; k++) { x0 = Math.min(x0, X[k]); x1 = Math.max(x1, X[k]); y0 = Math.min(y0, Y[k]); y1 = Math.max(y1, Y[k]); }
+    var nb = Math.max(4, Math.min(64, Math.ceil(Math.sqrt(E.length)))), cw = (x1 - x0) / nb || 1, chh = (y1 - y0) / nb || 1, bins = [];
+    for (k = 0; k < nb * nb; k++) bins.push([]);
+    E.forEach(function (ed, q) {
+      var i0 = bin(Math.min(X[ed[0]], X[ed[1]]), x0, cw, nb), i1 = bin(Math.max(X[ed[0]], X[ed[1]]), x0, cw, nb);
+      var j0 = bin(Math.min(Y[ed[0]], Y[ed[1]]), y0, chh, nb), j1 = bin(Math.max(Y[ed[0]], Y[ed[1]]), y0, chh, nb);
+      for (var i = i0; i <= i1; i++) for (var j = j0; j <= j1; j++) bins[i * nb + j].push(q);
+    });
+    return { X: X, Y: Y, loop: lp, edges: E, grid: { x0: x0, y0: y0, cw: cw, ch: chh, nb: nb, bins: bins, stamp: new Int32Array(E.length), tick: 0 } };
+  }
+  function bin(v, v0, w, nb) { return Math.max(0, Math.min(nb - 1, Math.floor((v - v0) / w))); }
+  function MfPhysField(M, alpha, loop, edges, poly) {
+    this.kind = 'mf'; this.space = 'phys'; this.kronecker = false; this.basis = 'mls'; this.M = M; this.n = M.nn; this.alpha = alpha;
+    this.loop = loop; this.edges = edges; this.poly = poly || { X: M.X, Y: M.Y, loop: loop, edges: edges };
+    var d = new Float64Array(M.nn), k; for (k = 0; k < M.nn; k++) d[k] = alpha * G.nodeSpacing(M, k);
+    this.d = d; this.cap = M.nn;
+    this.idx = new Int32Array(this.cap); this.phi = new Float64Array(this.cap); this.d1 = new Float64Array(this.cap); this.d2 = new Float64Array(this.cap);
+    this.w = new Float64Array(this.cap); this.wx = new Float64Array(this.cap); this.wy = new Float64Array(this.cap);
+    this.A = new Float64Array(36); this.Ax = new Float64Array(36); this.Ay = new Float64Array(36); this.L = new Float64Array(36);
+    this.P = new Float64Array(this.cap * 6);
+    var xy = []; for (k = 0; k < M.nn; k++) xy.push([M.X[k], M.Y[k]]);
+    this.nodesXY = xy; this.fail = null; this.hbar = 0;
+    for (k = 0; k < M.nn; k++) this.hbar += d[k] / alpha; this.hbar /= M.nn;
+  }
+  function quartic(r, out) {      // weight and dw/dr on r = |x − x_I| / d
+    if (r >= 1) { out[0] = 0; out[1] = 0; return; }
+    var r2 = r * r; out[0] = 1 - 6 * r2 + 8 * r2 * r - 3 * r2 * r2; out[1] = -12 * r + 24 * r2 - 12 * r2 * r;
+  }
+  // in0: the first point is known to lie strictly inside; a segment from it that crosses no boundary edge stays inside
+  MfPhysField.prototype.visible = function (x0, y0, x1, y1, in0) {
+    var P = this.poly, E = P.edges, PX = P.X, PY = P.Y, gr = P.grid;
+    var lx = Math.min(x0, x1), hx = Math.max(x0, x1), ly = Math.min(y0, y1), hy = Math.max(y0, y1);
+    if (gr) {
+      var tick = ++gr.tick, st = gr.stamp, nb = gr.nb;
+      var i0 = bin(lx, gr.x0, gr.cw, nb), i1 = bin(hx, gr.x0, gr.cw, nb), j0 = bin(ly, gr.y0, gr.ch, nb), j1 = bin(hy, gr.y0, gr.ch, nb);
+      for (var i = i0; i <= i1; i++) for (var j = j0; j <= j1; j++) {
+        var bk = gr.bins[i * nb + j];
+        for (var q = 0; q < bk.length; q++) {
+          var e = bk[q]; if (st[e] === tick) continue; st[e] = tick;
+          if (segCross(x0, y0, x1, y1, PX[E[e][0]], PY[E[e][0]], PX[E[e][1]], PY[E[e][1]])) return false;
+        }
+      }
+    } else {
+      for (var e2 = 0; e2 < E.length; e2++) if (segCross(x0, y0, x1, y1, PX[E[e2][0]], PY[E[e2][0]], PX[E[e2][1]], PY[E[e2][1]])) return false;
+    }
+    if (in0) return true;
+    return G.inPoly(PX, PY, P.loop, (x0 + x1) / 2, (y0 + y1) / 2);
+  };
+  function segCross(ax, ay, bx, by, cx, cy, dx, dy) {
+    function o(px, py, qx, qy, rx, ry) { return (qx - px) * (ry - py) - (qy - py) * (rx - px); }
+    var d1 = o(cx, cy, dx, dy, ax, ay), d2 = o(cx, cy, dx, dy, bx, by), d3 = o(ax, ay, bx, by, cx, cy), d4 = o(ax, ay, bx, by, dx, dy);
+    return d1 * d2 < 0 && d3 * d4 < 0;
+  }
+  MfPhysField.prototype.at = function (x, y) {
+    var M = this.M, nn = M.nn, n = 0, k, i, j, tmp = [0, 0], A = this.A, Ax = this.Ax, Ay = this.Ay, P = this.P;
+    A.fill(0); Ax.fill(0); Ay.fill(0);
+    var Pp = this.poly, in0 = G.inPoly(Pp.X, Pp.Y, Pp.loop, x, y);
+    for (k = 0; k < nn; k++) {
+      var dx = M.X[k] - x, dy = M.Y[k] - y, r = Math.hypot(dx, dy), d = this.d[k];
+      if (r >= d) continue;
+      if (r > 1e-12 * d && !this.visible(x, y, M.X[k], M.Y[k], in0)) continue;
+      quartic(r / d, tmp);
+      var w = tmp[0], dw = tmp[1] / d, rr = r > 1e-300 ? r : 1e-300;
+      // ∂w/∂x at the evaluation point: dw/dr · ∂r/∂x, r = |x − x_k| → ∂r/∂x = (x − x_k)/r = −dx/r
+      this.idx[n] = k; this.w[n] = w; this.wx[n] = -dw * dx / rr; this.wy[n] = -dw * dy / rr;
+      var o = n * 6, sx = dx / this.hbar, sy = dy / this.hbar;     // scaled local coordinates for a well-conditioned moment matrix
+      P[o] = 1; P[o + 1] = sx; P[o + 2] = sy; P[o + 3] = sx * sx; P[o + 4] = sx * sy; P[o + 5] = sy * sy;
+      for (i = 0; i < 6; i++) for (j = i; j < 6; j++) { var pp = P[o + i] * P[o + j]; A[i * 6 + j] += w * pp; Ax[i * 6 + j] += this.wx[n] * pp; Ay[i * 6 + j] += this.wy[n] * pp; }
+      n++;
+    }
+    if (n < 6) { this.fail = 'few'; return -1; }
+    for (i = 0; i < 6; i++) for (j = 0; j < i; j++) { A[i * 6 + j] = A[j * 6 + i]; Ax[i * 6 + j] = Ax[j * 6 + i]; Ay[i * 6 + j] = Ay[j * 6 + i]; }
+    if (!N.chol(A, 6, this.L)) { this.fail = 'singular'; return -1; }
+    // Basis centred at the evaluation point and held fixed while differentiating (MLS does not depend on where the basis is
+    // centred): γ = A⁻¹ p(x) with p(x) = e₁; ∂γ/∂x = A⁻¹ (∂p/∂x − ∂A/∂x γ) with ∂p/∂x = [0, 1/h̄, 0, 0, 0, 0] and ∂A/∂x from the weights only
+    var e = new Float64Array(6), g = new Float64Array(6), tx = new Float64Array(6), ty = new Float64Array(6), gx = new Float64Array(6), gy = new Float64Array(6);
+    e[0] = 1; N.cholSolve(this.L, 6, e, g);
+    tx[1] = 1 / this.hbar; ty[2] = 1 / this.hbar;
+    for (i = 0; i < 6; i++) for (j = 0; j < 6; j++) { tx[i] -= Ax[i * 6 + j] * g[j]; ty[i] -= Ay[i * 6 + j] * g[j]; }
+    N.cholSolve(this.L, 6, tx, gx); N.cholSolve(this.L, 6, ty, gy);
+    for (k = 0; k < n; k++) {
+      var o2 = k * 6, gp = 0, gxp = 0, gyp = 0;
+      for (i = 0; i < 6; i++) { var pv = P[o2 + i]; gp += g[i] * pv; gxp += gx[i] * pv; gyp += gy[i] * pv; }
+      this.phi[k] = this.w[k] * gp;
+      this.d1[k] = this.wx[k] * gp + this.w[k] * gxp; this.d2[k] = this.wy[k] * gp + this.w[k] * gyp;
+    }
+    this.fail = null;
+    return n;
+  };
+  // nodes inside the support circle of node I; 'across' = inside the circle but not visible from the node
+  MfPhysField.prototype.support = function (I) {
+    var M = this.M, d = this.d[I], x0 = M.X[I], y0 = M.Y[I], inside = [], across = [];
+    for (var m = 0; m < M.nn; m++) {
+      if (m === I) { inside.push(m); continue; }
+      if (Math.hypot(M.X[m] - x0, M.Y[m] - y0) >= d) continue;
+      inside.push(m); if (!this.visible(x0, y0, M.X[m], M.Y[m])) across.push(m);
+    }
+    return { d: d, inside: inside, across: across };
+  };
+
+  /* ── model set-up ─────────────────────────────────────────────── */
+  // every geometry × field pair is feasible: each representation is a map from the same parameter square
+  // (kept for callers of the API; it returned 'noparam' / 'nomesh' for the node cloud of v1.5.0-rc)
+  function combo() { return null; }
+  function setup(cfg) {
+    var S0 = cfg.surf ? cfg.surf : G.shape(cfg.shape).surf, why = combo(cfg);
+    if (why) return { error: 'combo', why: why };
+    // meshfree maps and fields need two node intervals per knot span at least
+    var level = Math.max(cfg.geom === 'mf' || cfg.field === 'mf' ? 1 : 0, cfg.level | 0), Sr = refine(S0, level), geo = new Geometry(cfg, S0, Sr, level), field, space;
+    space = cfg.field === 'mf' ? (cfg.space || 'param') : 'param';
+    if (cfg.field === 'nurbs') field = new NurbsField(Sr, cfg.geom === 'nurbs');
+    else if (cfg.field === 'fe') field = new FeField(geo.du, geo.dv, cfg.fOrder || 1);
+    else if (space === 'param') field = new MfParamField(S0, level, { mfKind: cfg.mfKind || 'mls', alpha: cfg.alpha || 3 });
+    else {
+      var M = cfg.geom === 'mf' || (cfg.geom === 'fe' && geo.order === 1) ? geo.M : G.feMesh(S0, 1 << level, 1);
+      var loop = G.boundaryLoop(M), edges = G.realEdges(M, loop);
+      field = new MfPhysField(M, cfg.alpha || 3, loop, edges, visPoly(M, loop, edges, geo, 4));
+    }
+    var dof = cfg.pde === 'stress' ? 2 : 1;
+    // physical positions of the field's nodes
+    var xy = [], o = new Float64Array(6), k;
+    if (field.space === 'param') for (k = 0; k < field.n; k++) { var uv = field.nodesUV[k]; geo.map(uv[0], uv[1], o, uv[0] >= 1 ? -1 : 1, uv[1] >= 1 ? -1 : 1); xy.push([o[0], o[1]]); }
+    else xy = field.nodesXY;
+    // Galerkin integration cells: the spans of the refined partition
+    var cells = [], du = geo.du, dv = geo.dv, i, j;
+    for (i = 0; i < du.length - 1; i++) for (j = 0; j < dv.length - 1; j++) cells.push({ i: i, j: j, u0: du[i], u1: du[i + 1], v0: dv[j], v1: dv[j + 1] });
+    var bc = {}; EDGES.forEach(function (e) { bc[e] = (cfg.bc && cfg.bc[e]) || 'zero'; });
+    return { cfg: cfg, level: level, S0: S0, Sr: Sr, geo: geo, field: field, space: field.space, dof: dof, n: field.n * dof, xy: xy, cells: cells, bc: bc,
+             ng: Math.max(1, Math.min(6, cfg.ng || 2)), src: !!cfg.source, exactArea: cfg.surf ? null : G.shape(cfg.shape).area };
+  }
+
+  /* ── pointwise helpers ────────────────────────────────────────── */
+  var O6 = new Float64Array(6);
+  // shape functions with physical derivatives at parameter point (u, v): fills md.gx, md.gy (and uses field.idx/phi); returns count or −1
+  function shapeAt(md, u, v, su, sv, o) {
+    var f = md.field, n;
+    o = o || md.geo.map(u, v, O6, su, sv);
+    if (f.space === 'phys') n = f.at(o[0], o[1]);
+    else {
+      n = f.at(u, v, su, sv);
+      if (n > 0) {
+        var det = o[2] * o[5] - o[4] * o[3];
+        if (!md.gx || md.gx.length < n) { md.gx = new Float64Array(Math.max(n, 64)); md.gy = new Float64Array(Math.max(n, 64)); }
+        for (var k = 0; k < n; k++) {      // ∇ₓφ = J⁻ᵀ ∇_ξ φ with J = [[x_ξ, x_η], [y_ξ, y_η]]
+          md.gx[k] = (o[5] * f.d1[k] - o[3] * f.d2[k]) / det; md.gy[k] = (-o[4] * f.d1[k] + o[2] * f.d2[k]) / det;
+        }
+        return n;
+      }
+    }
+    if (n > 0) { md.gx = f.d1; md.gy = f.d2; }
+    return n;
+  }
+  // value of φ_I at a parameter point (0 outside the support, NaN on failure)
+  function phiAt(md, I, u, v, su, sv) {
+    var f = md.field, n, k;
+    if (f.space === 'phys') { var o = md.geo.map(u, v, O6, su, sv); n = f.at(o[0], o[1]); } else n = f.at(u, v, su, sv);
+    if (n < 0) return NaN;
+    for (k = 0; k < n; k++) if (f.idx[k] === I) return f.phi[k];
+    return 0;
+  }
+
+  /* ── Galerkin assembly ────────────────────────────────────────── */
+  function Dense(n) { this.n = n; this.a = new Float64Array(n * n); }
+  Dense.prototype.add = function (i, j, v) { this.a[i * this.n + j] += v; };
+  Dense.prototype.get = function (i, j) { return this.a[i * this.n + j]; };
+
+  // Gauss points of a Galerkin cell: [{u, v, w (incl. the parameter-cell measure), x, y, det}]
+  function cellPoints(md, c) {
+    var g = GL[md.ng], out = [], o = new Float64Array(6), hu = (c.u1 - c.u0) / 2, hv = (c.v1 - c.v0) / 2;
+    for (var a = 0; a < g.p.length; a++) for (var b = 0; b < g.p.length; b++) {
+      var u = c.u0 + hu * (1 + g.p[a]), v = c.v0 + hv * (1 + g.p[b]);
+      md.geo.map(u, v, o);
+      out.push({ u: u, v: v, w: g.w[a] * g.w[b] * hu * hv, x: o[0], y: o[1], det: o[2] * o[5] - o[4] * o[3], J: Array.prototype.slice.call(o, 2) });
+    }
+    return out;
+  }
+  // Gauss points along a boundary edge piece [t0, t1] of edge tag (edge parameter = ξ for t0/t1, η for s0/s1)
+  function edgePoints(md, tag, t0, t1) {
+    var g = GL[Math.max(2, md.ng)], out = [], h = (t1 - t0) / 2, nrm = [0, 0, 0], o = new Float64Array(6);
+    for (var a = 0; a < g.p.length; a++) {
+      var t = t0 + h * (1 + g.p[a]), u = tag === 's0' ? 0 : tag === 's1' ? 1 : t, v = tag === 't0' ? 0 : tag === 't1' ? 1 : t;
+      md.geo.edgeNormal(tag, u, v, nrm); md.geo.map(u, v, o, tag === 's1' ? -1 : 1, tag === 't1' ? -1 : 1);
+      out.push({ u: u, v: v, su: tag === 's1' ? -1 : 1, sv: tag === 't1' ? -1 : 1, w: g.w[a] * h * nrm[2], nx: nrm[0], ny: nrm[1], x: o[0], y: o[1], L: nrm[2], det: o[2] * o[5] - o[4] * o[3] });
+    }
+    return out;
+  }
+  // pieces of a boundary edge: the cell partition along it, each with the cell index and the parameter range
+  function edgePieces(md, tag) {
+    var d = (tag === 's0' || tag === 's1') ? md.geo.dv : md.geo.du, out = [];
+    for (var k = 0; k < d.length - 1; k++) out.push([d[k], d[k + 1]]);
+    return out;
+  }
+  // prescribed values: heat → T̄ on essential edges, q̄ (inflow) on loaded edges; stress → ū = 0, normal traction t̄ n on loaded edges
+  function loadAt(md, tag, P) {
+    var b = md.bc[tag];
+    if (b !== 'nat') return null;
+    if (md.dof === 1) return [HEAT.qbar];
+    return [STRESS.tbar * P.nx, STRESS.tbar * P.ny];
+  }
+
+  function galerkin(md) {
+    var n = md.n, dof = md.dof, K = new Dense(n), f = new Float64Array(n), f0 = md.field, c, q, I, J, a, b, bad = 0;
+    var D = Dmat(STRESS.E, STRESS.nu), k = HEAT.k, t = STRESS.t, gps = [];
+    for (c = 0; c < md.cells.length; c++) {
+      var pts = cellPoints(md, md.cells[c]); gps.push(pts);
+      for (q = 0; q < pts.length; q++) {
+        var P = pts[q], m = shapeAt(md, P.u, P.v, 1, 1, [P.x, P.y].concat(P.J)), wq = P.w * P.det;
+        if (m < 0) { bad++; continue; }
+        var gx = md.gx, gy = md.gy, idx = f0.idx, phi = f0.phi;
+        if (dof === 1) {
+          for (a = 0; a < m; a++) {
+            I = idx[a];
+            if (md.src) f[I] += wq * phi[a] * HEAT.s;
+            for (b = 0; b < m; b++) K.add(I, idx[b], wq * k * (gx[a] * gx[b] + gy[a] * gy[b]));
+          }
+        } else {
+          for (a = 0; a < m; a++) {
+            I = idx[a];
+            if (md.src) { f[2 * I] += wq * t * phi[a] * STRESS.b[0]; f[2 * I + 1] += wq * t * phi[a] * STRESS.b[1]; }
+            // Bᵀ D B with B_a = [[gx, 0], [0, gy], [gy, gx]]
+            var ax = gx[a], ay = gy[a];
+            for (b = 0; b < m; b++) {
+              var bx = gx[b], by = gy[b], J2 = idx[b];
+              K.add(2 * I, 2 * J2, wq * t * (ax * D[0] * bx + ay * D[8] * by));
+              K.add(2 * I, 2 * J2 + 1, wq * t * (ax * D[1] * by + ay * D[8] * bx));
+              K.add(2 * I + 1, 2 * J2, wq * t * (ay * D[3] * bx + ax * D[8] * by));
+              K.add(2 * I + 1, 2 * J2 + 1, wq * t * (ay * D[4] * by + ax * D[8] * bx));
+            }
+          }
+        }
+      }
+    }
+    // natural boundary terms ∫ φ_I q̄ dΓ or ∫ φ_I t̄ dΓ on loaded edges
+    var epts = {};
+    EDGES.forEach(function (tag) {
+      epts[tag] = [];
+      edgePieces(md, tag).forEach(function (pc) {
+        var pts = edgePoints(md, tag, pc[0], pc[1]); epts[tag].push(pts);
+        if (md.bc[tag] !== 'nat') return;
+        pts.forEach(function (P) {
+          var m = shapeAt(md, P.u, P.v, P.su, P.sv), load = loadAt(md, tag, P); if (m < 0) { bad++; return; }
+          for (var a2 = 0; a2 < m; a2++) for (var d = 0; d < dof; d++) f[dof * f0.idx[a2] + d] += P.w * t * f0.phi[a2] * load[d];
+        });
+      });
+    });
+    return { K: K, f: f, gps: gps, epts: epts, bad: bad };
+  }
+
+  /* ── essential boundary conditions (Galerkin) ─────────────────── */
+  // nodes of the field that lie on an essential edge (for the direct method and for the drawing)
+  function essentialNodes(md) {
+    var f = md.field, out = [], k, tol = 1e-9;
+    for (k = 0; k < f.n; k++) {
+      var on = [];
+      if (f.space === 'param') {
+        var uv = f.nodesUV[k];
+        if (md.bc.s0 === 'ess' && uv[0] < tol) on.push('s0'); if (md.bc.s1 === 'ess' && uv[0] > 1 - tol) on.push('s1');
+        if (md.bc.t0 === 'ess' && uv[1] < tol) on.push('t0'); if (md.bc.t1 === 'ess' && uv[1] > 1 - tol) on.push('t1');
+      } else {
+        var M = f.M, i = Math.floor(k / M.J), j = k % M.J;
+        if (md.bc.s0 === 'ess' && i === 0) on.push('s0'); if (md.bc.s1 === 'ess' && i === M.I - 1) on.push('s1');
+        if (md.bc.t0 === 'ess' && j === 0) on.push('t0'); if (md.bc.t1 === 'ess' && j === M.J - 1) on.push('t1');
+      }
+      if (on.length) out.push({ node: k, edges: on });
+    }
+    return out;
+  }
+  // multiplier nodes along the essential edges: at the ends of each edge piece, corners shared
+  function multiplierNodes(md) {
+    var nodes = [], key = {}, segs = [];
+    function id(u, v) { var k = u.toFixed(9) + ',' + v.toFixed(9); if (key[k] == null) { key[k] = nodes.length; nodes.push([u, v]); } return key[k]; }
+    EDGES.forEach(function (tag) {
+      if (md.bc[tag] !== 'ess') return;
+      edgePieces(md, tag).forEach(function (pc) {
+        var p0 = tag === 's0' ? [0, pc[0]] : tag === 's1' ? [1, pc[0]] : tag === 't0' ? [pc[0], 0] : [pc[0], 1];
+        var p1 = tag === 's0' ? [0, pc[1]] : tag === 's1' ? [1, pc[1]] : tag === 't0' ? [pc[1], 0] : [pc[1], 1];
+        segs.push({ tag: tag, t0: pc[0], t1: pc[1], a: id(p0[0], p0[1]), b: id(p1[0], p1[1]) });
+      });
+    });
+    return { nodes: nodes, segs: segs };
+  }
+  // apply the chosen essential-BC method; returns the system to display
+  function applyEssential(md, sys) {
+    var n = md.n, dof = md.dof, f0 = md.field, method = md.cfg.ebc || 'direct', K = sys.K, f = sys.f, out = { method: method };
+    var ubar = dof === 1 ? [HEAT.Tbar] : [STRESS.ubar, STRESS.ubar], t = dof === 1 ? 1 : STRESS.t;
+    var ess = essentialNodes(md), anyEss = EDGES.some(function (e) { return md.bc[e] === 'ess'; });
+    out.essNodes = ess;
+    if (!anyEss) { out.A = K; out.b = f; out.size = n; out.nfree = n; out.method = 'none'; return out; }
+    if (method === 'direct') {
+      if (!f0.kronecker && f0.kind !== 'nurbs') { out.unavailable = true; out.A = K; out.b = f; out.size = n; out.nfree = n; return out; }
+      // partition: prescribed dofs p (nodes on the essential edges), free dofs f; K_ff u_f = f_f − K_fp ū_p
+      var fixed = new Uint8Array(n), k, i, j;
+      ess.forEach(function (e) { for (var d = 0; d < dof; d++) fixed[dof * e.node + d] = 1; });
+      var free = [], pres = []; for (k = 0; k < n; k++) (fixed[k] ? pres : free).push(k);
+      var nf = free.length, Kff = new Dense(nf), bf = new Float64Array(nf);
+      for (i = 0; i < nf; i++) {
+        bf[i] = f[free[i]];
+        for (j = 0; j < nf; j++) Kff.a[i * nf + j] = K.get(free[i], free[j]);
+        for (j = 0; j < pres.length; j++) bf[i] -= K.get(free[i], pres[j]) * ubar[pres[j] % dof];
+      }
+      out.A = Kff; out.b = bf; out.size = nf; out.nfree = nf; out.fixed = fixed; out.free = free; out.pres = pres; out.npres = pres.length;
+      return out;
+    }
+    var segs = multiplierNodes(md), a, b;
+    if (method === 'penalty') {
+      // β ∫_Γ_D φ_I φ_J dΓ added to K, β ∫ φ_I ū dΓ to f, β = 10⁴ · (max diagonal of K) / h̄
+      var kmax = 0; for (k = 0; k < n; k++) kmax = Math.max(kmax, K.get(k, k));
+      var beta = 1e4 * kmax / meanSpacing(md), Kp = new Dense(n), fp = Float64Array.from(f);
+      Kp.a.set(K.a);
+      segs.segs.forEach(function (sg) {
+        edgePoints(md, sg.tag, sg.t0, sg.t1).forEach(function (P) {
+          var m = shapeAt(md, P.u, P.v, P.su, P.sv); if (m < 0) return;
+          for (a = 0; a < m; a++) for (var d = 0; d < dof; d++) {
+            var I = dof * f0.idx[a] + d; fp[I] += beta * P.w * f0.phi[a] * ubar[d];
+            for (b = 0; b < m; b++) Kp.add(I, dof * f0.idx[b] + d, beta * P.w * f0.phi[a] * f0.phi[b]);
+          }
+        });
+      });
+      out.A = Kp; out.b = fp; out.size = n; out.nfree = n; out.beta = beta; out.penaltyEdges = segs.segs.length;
+      return out;
+    }
+    if (method === 'nitsche') {
+      // symmetric Nitsche (Nitsche 1971): K − ∫ N_I [n][E][B_J] − ∫ ([n][E][B_I])ᵀ N_J + β_N ∫ N_I N_J on Γ_D (times t),
+      // R − ∫ ([n][E][B_I])ᵀ ū + β_N ∫ N_I ū; β_N = α_N e / h̄ with e = k or E and α_N = 100 (the same choice as the EFG explorer)
+      // β_N is set at every edge point with the local width of the cell next to the edge, h = |det J| Δ / |dΓ/dt| (Δ the
+      // parameter width of that cell across the edge): a mean node spacing is far too large for thin or tapered cells along
+      // Γ_D (the blade), and the matrix would then lose positive definiteness
+      var D = Dmat(STRESS.E, STRESS.nu), e = dof === 1 ? HEAT.k : STRESS.E, alphaN = md.cfg.alphaN > 0 ? md.cfg.alphaN : NITSCHE_ALPHA;
+      var Kn = new Dense(n), fn = Float64Array.from(f), tr = new Float64Array(4), hmin = Infinity, hmax = 0;
+      Kn.a.set(K.a);
+      segs.segs.forEach(function (sg) {
+        var across = cellAcross(md, sg.tag);
+        edgePoints(md, sg.tag, sg.t0, sg.t1).forEach(function (P) {
+          var hP = Math.abs(P.det) * across / P.L, betaN = alphaN * e / hP;
+          hmin = Math.min(hmin, hP); hmax = Math.max(hmax, hP);
+          var m = shapeAt(md, P.u, P.v, P.su, P.sv); if (m < 0) return;
+          var phi = f0.phi, idx = f0.idx, gx = md.gx, gy = md.gy, nx = P.nx, ny = P.ny, wt = P.w * t;
+          // flux or traction of node b on the boundary: q_b = [n][E][B_b] (1×1 for heat, 2×2 for plane stress)
+          function trac(b2) {
+            if (dof === 1) { tr[0] = HEAT.k * (nx * gx[b2] + ny * gy[b2]); return; }
+            var bx = gx[b2], by = gy[b2];                  // [E][B_b] columns: σ from unit u (bx, 0, by) and unit v (0, by, bx)
+            var sxu = D[0] * bx, syu = D[3] * bx, txu = D[8] * by, sxv = D[1] * by, syv = D[4] * by, txv = D[8] * bx;
+            tr[0] = nx * sxu + ny * txu; tr[1] = nx * sxv + ny * txv;     // row x of [n][E][B_b]
+            tr[2] = nx * txu + ny * syu; tr[3] = nx * txv + ny * syv;     // row y
+          }
+          for (b = 0; b < m; b++) {
+            trac(b);
+            for (var dI = 0; dI < dof; dI++) {
+              var J = dof * idx[b] + dI;
+              // right-hand side of row J: − ([n][E][B_b])ᵀ ū + β_N N_b ū
+              var gsum = 0; for (var c2 = 0; c2 < dof; c2++) gsum += tr[c2 * dof + dI] * ubar[c2];
+              fn[J] += wt * (-gsum + betaN * phi[b] * ubar[dI]);
+              for (a = 0; a < m; a++) for (var c3 = 0; c3 < dof; c3++) {
+                var I = dof * idx[a] + c3, q = tr[c3 * dof + dI];       // component c3 of the traction of (b, dI)
+                Kn.add(I, J, -wt * phi[a] * q);                         // − ∫ N_a [n][E][B_b]
+                Kn.add(J, I, -wt * phi[a] * q);                         // its transpose
+                if (c3 === dI) Kn.add(I, J, wt * betaN * phi[a] * phi[b]);
+              }
+            }
+          }
+        });
+      });
+      out.A = Kn; out.b = fn; out.size = n; out.nfree = n; out.alphaN = alphaN; out.hmin = hmin; out.hmax = hmax;
+      out.betaMin = alphaN * e / hmax; out.betaMax = alphaN * e / hmin; out.nitscheEdges = segs.segs.length;
+      return out;
+    }
+    // Lagrange multipliers: λ interpolated linearly between multiplier nodes along each edge piece; [[K, G], [Gᵀ, 0]] [u; λ] = [f; q]
+    var nl = segs.nodes.length * dof, N2 = n + nl, Ka = new Dense(N2), fa = new Float64Array(N2);
+    for (i = 0; i < n; i++) { fa[i] = f[i]; for (j = 0; j < n; j++) Ka.a[i * N2 + j] = K.a[i * n + j]; }
+    segs.segs.forEach(function (sg) {
+      edgePoints(md, sg.tag, sg.t0, sg.t1).forEach(function (P) {
+        var m = shapeAt(md, P.u, P.v, P.su, P.sv); if (m < 0) return;
+        var s = ((sg.tag === 's0' || sg.tag === 's1') ? P.v : P.u), r = (s - sg.t0) / (sg.t1 - sg.t0), psi = [1 - r, r], lm = [sg.a, sg.b];
+        for (var l = 0; l < 2; l++) for (var d = 0; d < dof; d++) {
+          var L = n + dof * lm[l] + d;
+          fa[L] -= P.w * t * psi[l] * ubar[d];          // g_l = −∫ ψ_l ū t dΓ (t = 1 for heat)
+          for (a = 0; a < m; a++) { var I = dof * f0.idx[a] + d, g = -P.w * t * f0.phi[a] * psi[l]; Ka.add(I, L, g); Ka.add(L, I, g); }
+        }
+      });
+    });
+    out.A = Ka; out.b = fa; out.size = N2; out.nfree = n; out.nlambda = nl; out.lambdaNodes = segs.nodes;
+    return out;
+  }
+  // parameter width, across the edge, of the integration cells along a boundary edge
+  function cellAcross(md, tag) {
+    var d = (tag === 's0' || tag === 's1') ? md.geo.du : md.geo.dv, m = d.length - 1;
+    return (tag === 's0' || tag === 't0') ? d[1] - d[0] : d[m] - d[m - 1];
+  }
+  function meanSpacing(md) {
+    var s = 0, c = 0, xy = md.xy, f = md.field;
+    if (f.space === 'phys') return f.hbar;
+    var J = f.kind === 'fe' ? f.J : f.kind === 'nurbs' ? f.S.nv : f.lat.J;
+    for (var k = 0; k + 1 < xy.length; k++) if ((k + 1) % J) { s += Math.hypot(xy[k + 1][0] - xy[k][0], xy[k + 1][1] - xy[k][1]); c++; }
+    return c ? s / c : 1;
+  }
+
+  /* ── divergence form: one balance equation per node of the field ── */
+  // The cell of node I is a polygon in the field's own space: the rectangle between the mid-points of neighbouring node
+  // coordinates in (ξ, η) for parameter-space fields, or the dual cell of the node lattice in (x, y) for the physical-space field.
+  // Each side is a straight segment there; on a parameter-space side the physical normal follows from the map.
+  function dualCells(md) {
+    var f = md.field, cells = [], k, mode = md.cfg.cellMode === 'grid' ? 'grid' : 'node', gam = md.cfg.gamma > 0 ? md.cfg.gamma : 1;
+    if (f.space === 'param') {
+      var us, vs, I, J;
+      if (f.kind === 'nurbs') { us = f.gu; vs = f.gv; I = f.S.nu; J = f.S.nv; }
+      else if (f.kind === 'fe') { us = f.us; vs = f.vs; I = f.I; J = f.J; }
+      else { us = []; vs = []; I = f.lat.I; J = f.lat.J; for (k = 0; k < I; k++) us.push(f.ax.param(k, 1)); for (k = 0; k < J; k++) vs.push(f.ay.param(k, 1)); }
+      // the cell of node (i, j) along one direction: 'node' = around the node coordinate, half-way to its neighbours;
+      // 'grid' = the (i, j) cell of a regular I × J grid laid over the node index s ∈ [0, n − 1] (node i at s = i) and
+      // mapped to the parameter piecewise linearly through the node coordinates. With evenly spaced nodes this is the
+      // regular grid of the parameter square used by NDM ((i + 0.5)/n ± 1/(2n)); with uneven nodes (unequal knot spans)
+      // it still keeps every node inside its own cell, which a grid ignoring the nodes does not (rank loss).
+      // γ scales the cell about its centre (γ < 1 leaves gaps, γ > 1 overlaps the neighbours); cells are clipped to [0, 1].
+      function at(a, s, n) {          // parameter of the fractional node index s
+        if (s <= 0) return a[0]; if (s >= n - 1) return a[n - 1];
+        var k = Math.floor(s); return a[k] + (s - k) * (a[k + 1] - a[k]);
+      }
+      function range(a, i, n) {
+        var lo, hi;
+        if (mode === 'grid') { var c = (i + 0.5) * (n - 1) / n, h = gam * (n - 1) / (2 * n); lo = c - h < 0 ? -1 : at(a, c - h, n); hi = c + h > n - 1 ? 2 : at(a, c + h, n); }
+        else { var c2 = a[i], hl = i > 0 ? (a[i] - a[i - 1]) / 2 : 0, hr = i < n - 1 ? (a[i + 1] - a[i]) / 2 : 0; lo = c2 - gam * hl; hi = c2 + gam * hr; }
+        return [Math.max(0, lo), Math.min(1, hi)];
+      }
+      for (k = 0; k < f.n; k++) {
+        var i, j;
+        if (f.kind === 'mf') { i = f.lat.LI[k]; j = f.lat.LJ[k]; } else { i = Math.floor(k / J); j = k % J; }
+        var ru = range(us, i, I), rv = range(vs, j, J), u0 = ru[0], u1 = ru[1], v0 = rv[0], v1 = rv[1], e = 1e-12;
+        // counter-clockwise polygon with the boundary tag of each side (null inside)
+        cells.push({ node: k, space: 'param', pts: [[u0, v0], [u1, v0], [u1, v1], [u0, v1]],
+                     tags: [v0 <= e ? 't0' : null, u1 >= 1 - e ? 's1' : null, v1 >= 1 - e ? 't1' : null, u0 <= e ? 's0' : null] });
+      }
+      return cells;
+    }
+    // physical space: dual cell of the node lattice M (vertices at cell centroids and edge mid-points); layout and γ do not apply
+    var M = f.M, I2 = M.I, J2 = M.J;
+    function node(i, j) { return i * J2 + j; }
+    function mid(a, b) { return [(M.X[a] + M.X[b]) / 2, (M.Y[a] + M.Y[b]) / 2]; }
+    function cen(i, j) { var a = node(i, j), b = node(i + 1, j), c = node(i + 1, j + 1), d = node(i, j + 1); return [(M.X[a] + M.X[b] + M.X[c] + M.X[d]) / 4, (M.Y[a] + M.Y[b] + M.Y[c] + M.Y[d]) / 4]; }
+    for (k = 0; k < f.n; k++) {
+      var ii = Math.floor(k / J2), jj = k % J2, dirs = [], P = [M.X[k], M.Y[k]];
+      // around the node, counter-clockwise from +ξ: E, NE, N, NW, W, SW, S, SE (missing at the boundary)
+      var E = ii + 1 < I2, Nn = jj + 1 < J2, W = ii > 0, S = jj > 0;
+      dirs.push(E ? { p: mid(k, node(ii + 1, jj)), tag: jj === 0 ? 't0' : jj === J2 - 1 ? 't1' : null } : null);
+      dirs.push(E && Nn ? { p: cen(ii, jj), tag: null } : null);
+      dirs.push(Nn ? { p: mid(k, node(ii, jj + 1)), tag: ii === 0 ? 's0' : ii === I2 - 1 ? 's1' : null } : null);
+      dirs.push(W && Nn ? { p: cen(ii - 1, jj), tag: null } : null);
+      dirs.push(W ? { p: mid(k, node(ii - 1, jj)), tag: jj === 0 ? 't0' : jj === J2 - 1 ? 't1' : null } : null);
+      dirs.push(W && S ? { p: cen(ii - 1, jj - 1), tag: null } : null);
+      dirs.push(S ? { p: mid(k, node(ii, jj - 1)), tag: ii === 0 ? 's0' : ii === I2 - 1 ? 's1' : null } : null);
+      dirs.push(E && S ? { p: cen(ii, jj - 1), tag: null } : null);
+      var start = 0, anyMissing = dirs.some(function (d) { return !d; });
+      if (anyMissing) { for (var s2 = 0; s2 < 8; s2++) if (!dirs[(s2 + 7) % 8] && dirs[s2]) { start = s2; break; } }
+      var pts = [], vt = [];
+      for (var s3 = 0; s3 < 8; s3++) { var d = dirs[(start + s3) % 8]; if (d) { pts.push(d.p); vt.push(d.tag); } }
+      if (anyMissing) { pts.push(P); vt.push('node'); }
+      // side tags: a side between two vertices on the same boundary edge (or a mid-point and the node itself on that edge) lies on the boundary
+      var tags = [], ne = pts.length;
+      for (var s4 = 0; s4 < ne; s4++) {
+        var ta = vt[s4], tb = vt[(s4 + 1) % ne], tag = null;
+        if (ta && tb) { if (ta === tb) tag = ta; else if (ta === 'node') tag = tb; else if (tb === 'node') tag = ta; }
+        tags.push(tag);
+      }
+      cells.push({ node: k, space: 'phys', pts: pts, tags: tags });
+    }
+    return cells;
+  }
+  // Gauss points on the sides of a dual cell: each with x, y, the outward normal times dΓ (nx, ny include w and dΓ), the side tag
+  function sidePoints(md, cell) {
+    var out = [], g = GL[Math.max(2, md.ng)], f = md.field, o = new Float64Array(6), np = cell.pts.length;
+    for (var s = 0; s < np; s++) {
+      var A = cell.pts[s], B = cell.pts[(s + 1) % np], tag = cell.tags[s];
+      // split parameter-space sides at the knot lines (the map may have a kink there)
+      var brk = [0, 1];
+      if (cell.space === 'param') {
+        var along = Math.abs(B[1] - A[1]) < 1e-14 ? 'u' : 'v', lines = along === 'u' ? md.geo.du : md.geo.dv, lo = Math.min(A[along === 'u' ? 0 : 1], B[along === 'u' ? 0 : 1]), hi = Math.max(A[along === 'u' ? 0 : 1], B[along === 'u' ? 0 : 1]);
+        lines.forEach(function (x) { if (x > lo + 1e-12 && x < hi - 1e-12) brk.push((x - A[along === 'u' ? 0 : 1]) / (B[along === 'u' ? 0 : 1] - A[along === 'u' ? 0 : 1])); });
+        brk.sort(function (a, b) { return a - b; });
+      }
+      for (var p = 0; p + 1 < brk.length; p++) for (var q = 0; q < g.p.length; q++) {
+        var r = brk[p] + (brk[p + 1] - brk[p]) * (1 + g.p[q]) / 2, w = g.w[q] * (brk[p + 1] - brk[p]) / 2;
+        var px = A[0] + r * (B[0] - A[0]), py = A[1] + r * (B[1] - A[1]), tx = B[0] - A[0], ty = B[1] - A[1], pt;
+        if (cell.space === 'param') {
+          // Gauss points never sit on a break; the hints only matter on the far edges of the parameter square
+          var su = px >= 1 - 1e-12 ? -1 : 1, sv = py >= 1 - 1e-12 ? -1 : 1;
+          md.geo.map(px, py, o, su, sv);
+          var Tx = o[2] * tx + o[4] * ty, Ty = o[3] * tx + o[5] * ty;      // physical tangent · dt
+          pt = { u: px, v: py, su: su, sv: sv, x: o[0], y: o[1], nx: Ty * w, ny: -Tx * w, len: Math.hypot(Tx, Ty) * w, tag: tag, side: s, o: Array.prototype.slice.call(o) };
+        } else pt = { x: px, y: py, nx: ty * w, ny: -tx * w, len: Math.hypot(tx, ty) * w, tag: tag, side: s };
+        out.push(pt);
+      }
+    }
+    return out;
+  }
+  function cellArea(md, cell, fn) {      // ∫ fn dΩ over a dual cell by triangulation from the centroid and Gauss on each triangle (used for the source term)
+    var pts = cell.pts, np = pts.length, cx = 0, cy = 0, k, tot = 0, o = new Float64Array(6);
+    for (k = 0; k < np; k++) { cx += pts[k][0]; cy += pts[k][1]; } cx /= np; cy /= np;
+    var tri = [[1 / 6, 1 / 6], [2 / 3, 1 / 6], [1 / 6, 2 / 3]];
+    for (k = 0; k < np; k++) {
+      var A = pts[k], B = pts[(k + 1) % np];
+      var ar2 = (A[0] - cx) * (B[1] - cy) - (B[0] - cx) * (A[1] - cy);
+      for (var q = 0; q < 3; q++) {
+        var l1 = tri[q][0], l2 = tri[q][1], l0 = 1 - l1 - l2, px = l0 * cx + l1 * A[0] + l2 * B[0], py = l0 * cy + l1 * A[1] + l2 * B[1], det = 1;
+        if (cell.space === 'param') { md.geo.map(px, py, o); det = o[2] * o[5] - o[4] * o[3]; px = o[0]; py = o[1]; }
+        tot += ar2 / 2 / 3 * det * fn(px, py);
+      }
+    }
+    return tot;
+  }
+  function divergence(md) {
+    var n = md.n, dof = md.dof, f0 = md.field, A = new Dense(n), b = new Float64Array(n), cells = dualCells(md), D = Dmat(STRESS.E, STRESS.nu), k = HEAT.k, t = STRESS.t;
+    var rows = [], bad = 0, I, c, q, a, d, essSet = {};
+    essentialNodes(md).forEach(function (e) { essSet[e.node] = 1; });
+    for (c = 0; c < cells.length; c++) {
+      var cell = cells[c], node = cell.node, ess = !!essSet[node];
+      var pts = sidePoints(md, cell), info = { node: node, pts: pts, kind: ess ? 'dirichlet' : 'cell', cols: 0 };
+      if (ess) {
+        // the node lies on an essential edge: its row is the collocation condition Σ φ_J(x_I) u_J = ū
+        var uv = f0.space === 'param' ? f0.nodesUV[node] : null, m;
+        m = f0.space === 'param' ? f0.at(uv[0], uv[1], uv[0] >= 1 ? -1 : 1, uv[1] >= 1 ? -1 : 1) : f0.at(f0.nodesXY[node][0], f0.nodesXY[node][1]);
+        if (m < 0) { bad++; rows.push(info); continue; }
+        for (a = 0; a < m; a++) for (d = 0; d < dof; d++) A.add(dof * node + d, dof * f0.idx[a] + d, f0.phi[a]);
+        for (d = 0; d < dof; d++) b[dof * node + d] = dof === 1 ? HEAT.Tbar : STRESS.ubar;
+        info.cols = m; rows.push(info); continue;
+      }
+      for (q = 0; q < pts.length; q++) {
+        var P = pts[q], tag = P.tag;
+        if (tag && md.bc[tag] !== 'ess') {
+          // known flux or traction on a boundary side goes to the right-hand side (nothing on an insulated or free side)
+          if (md.bc[tag] === 'nat') {
+            if (dof === 1) b[node] -= HEAT.qbar * P.len;
+            else { b[2 * node] -= t * STRESS.tbar * P.nx; b[2 * node + 1] -= t * STRESS.tbar * P.ny; }
+          }
+          continue;
+        }
+        var m2 = cell.space === 'param' ? shapeAt(md, P.u, P.v, P.su, P.sv, P.o) : f0.at(P.x, P.y);
+        if (m2 < 0) { bad++; continue; }
+        var gx = cell.space === 'param' ? md.gx : f0.d1, gy = cell.space === 'param' ? md.gy : f0.d2;
+        for (a = 0; a < m2; a++) {
+          var J = f0.idx[a], px = gx[a], py = gy[a];
+          if (dof === 1) A.add(node, J, k * (px * P.nx + py * P.ny));
+          else {
+            // traction of the field of node J: N D B_J with N = [[nx, 0, ny], [0, ny, nx]]
+            A.add(2 * node, 2 * J, t * (P.nx * D[0] * px + P.ny * D[8] * py)); A.add(2 * node, 2 * J + 1, t * (P.nx * D[1] * py + P.ny * D[8] * px));
+            A.add(2 * node + 1, 2 * J, t * (P.ny * D[3] * px + P.nx * D[8] * py)); A.add(2 * node + 1, 2 * J + 1, t * (P.ny * D[4] * py + P.nx * D[8] * px));
+          }
+        }
+      }
+      if (md.src) {
+        if (dof === 1) b[node] -= cellArea(md, cell, function () { return HEAT.s; });
+        else { b[2 * node] -= t * cellArea(md, cell, function () { return STRESS.b[0]; }); b[2 * node + 1] -= t * cellArea(md, cell, function () { return STRESS.b[1]; }); }
+      }
+      rows.push(info);
+    }
+    return { A: A, b: b, cells: cells, rows: rows, bad: bad };
+  }
+
+  /* ── statistics of the assembled matrix ───────────────────────── */
+  function stats(M) {
+    var n = M.n, a = M.a, mx = 0, k, i, j, nnz = 0, bw = 0, asym = 0;
+    for (k = 0; k < a.length; k++) mx = Math.max(mx, Math.abs(a[k]));
+    var tol = 1e-13 * (mx || 1);
+    for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
+      var v = a[i * n + j];
+      if (Math.abs(v) > tol) { nnz++; bw = Math.max(bw, Math.abs(i - j)); }
+      asym = Math.max(asym, Math.abs(v - a[j * n + i]));
+    }
+    return { n: n, nnz: nnz, bandwidth: bw, max: mx, symmetric: asym <= 1e-10 * (mx || 1), density: n ? nnz / (n * n) : 0 };
+  }
+
+  /* ── the whole pipeline ───────────────────────────────────────── */
+  function run(cfg) {
+    var md = setup(cfg); if (md.error) return md;
+    var t0 = N.now(), out = { md: md, cfg: cfg, form: cfg.form };
+    if (cfg.form === 'div') {
+      var dv = divergence(md); out.A = dv.A; out.b = dv.b; out.dual = dv.cells; out.rows = dv.rows; out.bad = dv.bad; out.size = md.n; out.sys = { A: dv.A, b: dv.b, size: md.n, method: 'collocation' };
+      // Galerkin cells are still drawn for the geometry (the cell partition) but carry no Gauss points here
+    } else {
+      var gk = galerkin(md); out.K = gk.K; out.f = gk.f; out.gps = gk.gps; out.epts = gk.epts; out.bad = gk.bad;
+      out.sys = applyEssential(md, gk); out.size = out.sys.size;
+    }
+    out.stats = stats(out.sys.A);
+    // geometry measures: area from the Galerkin cells (Gauss), range of det J at the Gauss points
+    var area = 0, jmin = Infinity, jmax = -Infinity, c, q;
+    for (c = 0; c < md.cells.length; c++) { var pts = cellPoints(md, md.cells[c]); for (q = 0; q < pts.length; q++) { area += pts[q].w * pts[q].det; jmin = Math.min(jmin, pts[q].det); jmax = Math.max(jmax, pts[q].det); } }
+    out.area = area; out.jmin = jmin; out.jmax = jmax; out.time = N.now() - t0;
+    return out;
+  }
+
+  /* ── one cell in detail (for the panel) ───────────────────────── */
+  // Galerkin: local matrix of cell c over the union of the shape functions met at its Gauss points, and where it scatters
+  function localGalerkin(model, c) {
+    var md = model.md, dof = md.dof, f0 = md.field, pts = cellPoints(md, md.cells[c]), D = Dmat(STRESS.E, STRESS.nu), k = HEAT.k, t = STRESS.t;
+    var nodes = [], pos = {}, q, a, b, bad = 0, per = [];
+    for (q = 0; q < pts.length; q++) {
+      var P = pts[q], m = shapeAt(md, P.u, P.v, 1, 1, [P.x, P.y].concat(P.J)); if (m < 0) { bad++; per.push(null); continue; }
+      var ids = [], phis = [], gxs = [], gys = [];
+      for (a = 0; a < m; a++) { var I = f0.idx[a]; if (pos[I] == null) { pos[I] = nodes.length; nodes.push(I); } ids.push(I); phis.push(f0.phi[a]); gxs.push(md.gx[a]); gys.push(md.gy[a]); }
+      per.push({ ids: ids, phi: phis, gx: gxs, gy: gys, m: m });
+    }
+    var nl = nodes.length * dof, ke = new Float64Array(nl * nl), fe = new Float64Array(nl);
+    for (q = 0; q < pts.length; q++) {
+      var S = per[q]; if (!S) continue;
+      var wq = pts[q].w * pts[q].det;
+      for (a = 0; a < S.m; a++) {
+        var ia = pos[S.ids[a]];
+        if (dof === 1 && md.src) fe[ia] += wq * S.phi[a] * HEAT.s;
+        if (dof === 2 && md.src) { fe[2 * ia] += wq * t * S.phi[a] * STRESS.b[0]; fe[2 * ia + 1] += wq * t * S.phi[a] * STRESS.b[1]; }
+        for (b = 0; b < S.m; b++) {
+          var ib = pos[S.ids[b]];
+          if (dof === 1) ke[ia * nl + ib] += wq * k * (S.gx[a] * S.gx[b] + S.gy[a] * S.gy[b]);
+          else {
+            var ax = S.gx[a], ay = S.gy[a], bx = S.gx[b], by = S.gy[b];
+            ke[(2 * ia) * nl + 2 * ib] += wq * t * (ax * D[0] * bx + ay * D[8] * by); ke[(2 * ia) * nl + 2 * ib + 1] += wq * t * (ax * D[1] * by + ay * D[8] * bx);
+            ke[(2 * ia + 1) * nl + 2 * ib] += wq * t * (ay * D[3] * bx + ax * D[8] * by); ke[(2 * ia + 1) * nl + 2 * ib + 1] += wq * t * (ay * D[4] * by + ax * D[8] * bx);
+          }
+        }
+      }
+    }
+    return { cell: md.cells[c], pts: pts, nodes: nodes, per: per, ke: ke, fe: fe, nl: nl, bad: bad };
+  }
+  // divergence: the row(s) of node I with their non-zero columns and the flux contribution of each side
+  function localDivergence(model, I) {
+    var md = model.md, dof = md.dof, n = md.n, A = model.A, cols = [], k, d;
+    for (k = 0; k < md.field.n; k++) {
+      var nz = false;
+      for (d = 0; d < dof; d++) for (var e = 0; e < dof; e++) if (Math.abs(A.get(dof * I + d, dof * k + e)) > 1e-13 * (model.stats.max || 1)) nz = true;
+      if (nz) cols.push(k);
+    }
+    var info = model.rows[I], cell = model.dual[I], side = [];
+    if (info.kind === 'cell') {
+      var np = cell.pts.length; for (k = 0; k < np; k++) side.push({ tag: cell.tags[k], len: 0, known: cell.tags[k] ? md.bc[cell.tags[k]] : null });
+      info.pts.forEach(function (P) { side[P.side].len += P.len; });
+    }
+    return { row: info, cell: cell, cols: cols, sides: side, rhs: dof === 1 ? [model.b[I]] : [model.b[2 * I], model.b[2 * I + 1]] };
+  }
+
+  /* ── pointwise checks for the narrative ───────────────────────── */
+  function checks(model) {
+    var md = model.md, f = md.field, out = {}, k, m, s;
+    // partition of unity and the value of a shape function at its own node, at an interior node
+    var pick = -1, best = -1;
+    for (k = 0; k < f.n; k++) {
+      var uv = f.space === 'param' ? f.nodesUV[k] : null, dist;
+      if (uv) dist = Math.min(uv[0], 1 - uv[0], uv[1], 1 - uv[1]); else { var i = Math.floor(k / f.M.J), j = k % f.M.J; dist = Math.min(i, f.M.I - 1 - i, j, f.M.J - 1 - j); }
+      if (dist > best) { best = dist; pick = k; }
+    }
+    out.node = pick;
+    if (f.space === 'param') { var p = f.nodesUV[pick]; m = f.at(p[0], p[1], 1, 1); } else m = f.at(f.nodesXY[pick][0], f.nodesXY[pick][1]);
+    if (m > 0) {
+      s = 0; out.own = 0; for (k = 0; k < m; k++) { s += f.phi[k]; if (f.idx[k] === pick) out.own = f.phi[k]; }
+      out.pu = s; out.support = m;
+    }
+    // support size at the first Gauss point of the middle cell
+    var c = md.cells[Math.floor(md.cells.length / 2)], P = cellPoints(md, c)[0];
+    m = shapeAt(md, P.u, P.v, 1, 1); out.supportGp = m > 0 ? m : 0;
+    return out;
+  }
+
+  // who wrote the tool, shown under it, in the derivation document and in the Python script
+  var CREDIT = {
+    copy: '© 2026 Universiti Teknologi Malaysia - All Rights Reserved.',
+    authors: 'A. R. Zainal Abidin, A. Y. Mohd Yassin, H. Hirol, M. H. Mokhtaram, M. A. A. Mohd Noor and N. Rasin',
+    long: { en: 'A. R. Zainal Abidin (UTM), A. Y. Mohd Yassin (Heriot-Watt University Malaysia), H. Hirol (UTM), M. H. Mokhtaram and M. A. A. Mohd Noor (Universiti Selangor) and N. Rasin (MILA University)',
+            ms: 'A. R. Zainal Abidin (UTM), A. Y. Mohd Yassin (Heriot-Watt University Malaysia), H. Hirol (UTM), M. H. Mokhtaram dan M. A. A. Mohd Noor (Universiti Selangor) serta N. Rasin (MILA University)' }
+  };
+
+  root.RZFORM = { CREDIT: CREDIT, HEAT: HEAT, STRESS: STRESS, SHAPES: SHAPES, EDGES: EDGES, Dmat: Dmat, combo: combo, setup: setup, run: run, galerkin: galerkin, divergence: divergence,
+                  applyEssential: applyEssential, essentialNodes: essentialNodes, multiplierNodes: multiplierNodes, dualCells: dualCells, sidePoints: sidePoints,
+                  cellPoints: cellPoints, edgePoints: edgePoints, shapeAt: shapeAt, phiAt: phiAt, stats: stats, localGalerkin: localGalerkin, localDivergence: localDivergence,
+                  checks: checks, refine: refine, Dense: Dense, meanSpacing: meanSpacing, NITSCHE_ALPHA: NITSCHE_ALPHA };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ═══════════════════════════════════════════════════════════════
+   2D Formulation and Discretization Explorer — the derivation, step by step (RZFORM.derive)
+   © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Not covered by any open-source licence.
+   Authors: A. R. Zainal Abidin (UTM), A. Y. Mohd Yassin (Heriot-Watt University Malaysia), H. Hirol (UTM),
+   M. H. Mokhtaram and M. A. A. Mohd Noor (Universiti Selangor), N. Rasin (MILA University).
+   Six steps from the strong form to the matrix system, written for the
+   choices made in the tool and filled with the numbers of the current model.
+   One set of symbols for every pairing (FEM, IGA, EFG, N-RPIM, NDM, …), in the
+   notation of the MSNM textbooks and the N-RPIM / NDM papers:
+   · fraction derivatives ∂T/∂x; the operator vector {∂} and matrix [∂]; [E] for the material
+   · matrices in [ ], column vectors in { }; unknowns {T̂}, {û}; prescribed T̄, ū
+   · field shape functions N_J of every kind (Lagrange, NURBS / B-spline, MLS, RPIM);
+     geometry basis N^geo_k; Galerkin weight functions w_I = N_I
+   · global entries K_IJ (row I, column J), local entries k_ij; Galerkin cells Ω_e, divergence cells Ω_I
+   · one system for both forms: [K]{T̂} = {R}; locally [k]{T̂_e} = {q} + {b} = {r}
+   · parent coordinates of a cell (ξ̃, η̃) ∈ [−1, 1]², parameter (ξ, η) ∈ [0, 1]², physical (x, y)
+   · NDM flux {H} = k[G]{∂T/∂ξ ∂T/∂η}ᵀ, [G] = |det J|[J]⁻ᵀ[J]⁻¹, sides b, r, t, l
+   LaTeX for KaTeX; narration in English and Bahasa Melayu; paragraphs may hold inline mathematics in \( \).
+   No boxed equations: the result of each step is the last display of that step.
+   ═══════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+  var F = root.RZFORM;
+
+  /* ── the symbol table, shared by every pairing: [LaTeX, English, Bahasa Melayu] ── */
+  var SYMBOLS = [
+    ['x,\\ y;\\ \\ \\Omega,\\ \\Gamma;\\ \\ n_x,\\ n_y', 'Physical coordinates; the domain and its boundary; the outward unit normal.', 'Koordinat fizikal; domain dan sempadannya; normal unit keluar.'],
+    ['\\Gamma_D,\\ \\Gamma_N', 'Parts of the boundary with an essential (Dirichlet) and a natural (Neumann) condition.', 'Bahagian sempadan dengan essential (Dirichlet) condition dan natural (Neumann) condition.'],
+    ['\\xi,\\ \\eta', 'Parameter coordinates in the unit square \\(\\widehat\\Omega = [0,1]^2\\): the NURBS parameters, or the global coordinates of the mesh or of the node lattice. Every representation maps this square onto \\(\\Omega\\).', 'Koordinat parameter dalam segi empat sama unit \\(\\widehat\\Omega = [0,1]^2\\): parameter NURBS, atau koordinat global mesh atau kekisi nod. Setiap perwakilan memetakan segi empat ini ke \\(\\Omega\\).'],
+    ['\\tilde\\xi,\\ \\tilde\\eta', 'Parent coordinates of one cell, \\([-1,1]^2\\): Lagrange elements and Gauss rules.', 'Koordinat parent bagi satu cell, \\([-1,1]^2\\): element Lagrange dan petua Gauss.'],
+    ['[J],\\ \\det[J]', 'Jacobian matrix of the map \\(x(\\xi,\\eta),\\,y(\\xi,\\eta)\\), rows \\(\\partial/\\partial\\xi\\) and \\(\\partial/\\partial\\eta\\) (as in NDM), and its determinant.', 'Matrix Jacobian bagi map \\(x(\\xi,\\eta),\\,y(\\xi,\\eta)\\), baris \\(\\partial/\\partial\\xi\\) dan \\(\\partial/\\partial\\eta\\) (seperti NDM), dan penentunya.'],
+    ['N^{\\mathrm{geo}}_k,\\ \\ x_k,\\ y_k', 'Geometry basis and geometry points: NURBS functions with control points, Lagrange functions with mesh nodes, or MLS / RBF functions with meshfree nodes.', 'Basis geometri dan titik geometri: fungsi NURBS dengan control points, fungsi Lagrange dengan nod mesh, atau fungsi MLS / RBF dengan nod meshfree.'],
+    ['R^{p,q}_{k,l},\\ w_{k,l};\\ \\ N_{k,p}(\\xi),\\ M_{l,q}(\\eta)', 'NURBS basis function and NURBS weight of control point \\((k,l)\\); 1D B-spline functions of degree \\(p\\) and \\(q\\) (always two subscripts).', 'Basis function NURBS dan weight NURBS bagi control point \\((k,l)\\); fungsi B-spline 1D berdarjah \\(p\\) dan \\(q\\) (sentiasa dua subskrip).'],
+    ['N_J', 'Field shape function \\(J\\), whatever its kind: Lagrange, NURBS / B-spline, MLS or RPIM. The papers write \\(\\Phi_J\\) for RPIM (N-RPIM) and a modified \\(N\\) for MLS (NDM); one symbol is used here for all.', 'Shape function field \\(J\\), apa jua jenisnya: Lagrange, NURBS / B-spline, MLS atau RPIM. Paper menulis \\(\\Phi_J\\) bagi RPIM (N-RPIM) dan \\(N\\) yang diubah suai bagi MLS (NDM); satu simbol digunakan di sini untuk semua.'],
+    ['\\hat T_J;\\ \\ \\hat u_J,\\ \\hat v_J', 'Degrees of freedom: nodal values where \\(N_J\\) interpolates (Lagrange, RPIM; NURBS of degree 1), coefficients otherwise (NURBS in general, MLS).', 'Degrees of freedom: nilai nod di mana \\(N_J\\) menginterpolasi (Lagrange, RPIM; NURBS darjah 1), pekali jika tidak (NURBS secara umum, MLS).'],
+    ['\\bar T;\\ \\ \\bar u,\\ \\bar v', 'Prescribed values on \\(\\Gamma_D\\).', 'Nilai ditetapkan pada \\(\\Gamma_D\\).'],
+    ['q_b;\\ \\ \\{\\bar b\\}', 'Prescribed heat flux into the domain; prescribed traction, on \\(\\Gamma_N\\).', 'Flux haba ditetapkan masuk ke domain; traction ditetapkan, pada \\(\\Gamma_N\\).'],
+    ['q_h;\\ \\ \\{f\\};\\ \\ t', 'Heat generation; body force; thickness.', 'Penjanaan haba; body force; ketebalan.'],
+    ['[E]', 'Material matrix: conductivity (heat) or plane-stress elasticity (written \\([D]\\) in the N-RPIM paper).', 'Matrix bahan: kekonduksian (haba) atau keanjalan plane stress (ditulis \\([D]\\) dalam paper N-RPIM).'],
+    ['\\{\\partial\\},\\ [\\partial];\\ \\ [B_J];\\ \\ [n]', 'Differential operator vector (heat) and matrix (plane stress); strain matrix of node \\(J\\); normal matrix.', 'Vektor operator pembezaan (haba) dan matrix (plane stress); strain matrix nod \\(J\\); matrix normal.'],
+    ['w_I', 'Galerkin weight function, \\(w_I = N_I\\) (Bubnov–Galerkin).', 'Weight function Galerkin, \\(w_I = N_I\\) (Bubnov–Galerkin).'],
+    ['\\Omega_e,\\ n_e', 'Integration cell \\(e\\) of the Galerkin form (knot span, element or background cell) and the number of such cells.', 'Cell kamiran \\(e\\) bagi Galerkin form (knot span, element atau background cell) dan bilangannya.'],
+    ['\\Omega_I', 'Cell of row \\(I\\) in the divergence form: one cell per unknown, placed around node \\(I\\) or on a regular grid.', 'Cell bagi baris \\(I\\) dalam divergence form: satu cell setiap anu, di sekeliling nod \\(I\\) atau pada grid sekata.'],
+    ['[K]\\{\\hat T\\} = \\{R\\}', 'The global system in both forms: matrix, unknowns, right-hand side (\\(\\{F\\}\\) in the NDM paper).', 'Sistem global dalam kedua-dua bentuk: matrix, anu, sebelah kanan (\\(\\{F\\}\\) dalam paper NDM).'],
+    ['K_{IJ};\\ \\ k_{ij}', 'Global entry (row \\(I\\), column \\(J\\)); local entry of one cell, added into \\(K_{IJ}\\) during assembly.', 'Entri global (baris \\(I\\), lajur \\(J\\)); entri local satu cell, ditambah ke \\(K_{IJ}\\) semasa assembly.'],
+    ['[k],\\ \\{r\\} = \\{q\\} + \\{b\\};\\ \\ \\{R\\} = \\{Q\\} + \\{B\\}', 'Local matrix and vectors of one Galerkin cell (heat generation, natural boundary), as in the MSNM books; their global sums.', 'Matrix dan vektor local satu cell Galerkin (penjanaan haba, natural boundary), seperti dalam buku MSNM; jumlah globalnya.'],
+    ['[G],\\ \\{H\\}', 'NDM metric \\([G] = |\\det[J]|\\,[J]^{-T}[J]^{-1}\\) and the flux in the parameter directions.', 'Metrik NDM \\([G] = |\\det[J]|\\,[J]^{-T}[J]^{-1}\\) dan flux dalam arah parameter.'],
+    ['[A],\\ \\omega_K(r)', 'Moment matrix of a meshfree support (MLS; for RPIM the augmented matrix, written \\([G]\\) in the N-RPIM paper) and the MLS weight function of node \\(K\\).', 'Moment matrix bagi satu support meshfree (MLS; bagi RPIM matrix teraugmentasi, ditulis \\([G]\\) dalam paper N-RPIM) dan MLS weight function nod \\(K\\).'],
+    ['R_K(r),\\ \\ \\alpha', 'Radial basis function of node \\(K\\) (one subscript, argument \\(r\\)); support radius in node spacings.', 'Radial basis function nod \\(K\\) (satu subskrip, argumen \\(r\\)); jejari support dalam jarak nod.'],
+    ['W_g,\\ \\ n_g', 'Gauss weight; Gauss points per direction.', 'Weight Gauss; Gauss points setiap arah.'],
+    ['\\beta;\\ \\ \\beta_N,\\ \\alpha_N;\\ \\ \\lambda,\\ \\psi_l,\\ [C];\\ \\ \\gamma', 'Penalty factor; Nitsche parameter \\(\\beta_N = \\alpha_N k/h\\) (or \\(\\alpha_N E/h\\), \\(h\\) the local cell width at \\(\\Gamma_D\\)) and its dimensionless factor; Lagrange multipliers, their interpolation and the constraint matrix; size factor of the divergence cells.', 'Faktor penalty; parameter Nitsche \\(\\beta_N = \\alpha_N k/h\\) (atau \\(\\alpha_N E/h\\), \\(h\\) lebar cell setempat pada \\(\\Gamma_D\\)) dan faktor tanpa dimensinya; Lagrange multipliers, interpolasinya dan matrix kekangan; faktor saiz cell divergence.']
+  ];
+
+  var T = {
+    en: {
+      s0: 'Symbols (the same in every pairing)', s0p: 'Every pairing in this tool is written with the symbols below, so that FEM, IGA, EFG, N-RPIM and NDM can be read side by side. Where a paper uses another symbol, it is noted.',
+      s1: 'Governing equation and boundary conditions', s2: 'From the PDE to an integral statement', s3: 'Geometry: the map from the parameter square', s4: 'Shape functions and degrees of freedom', s5: 'Discretization: the component equations', s6: 'The matrix system',
+      in: 'in', on: 'on', edges: 'Boundary of this model', eEss: 'essential (Dirichlet)', eNat: 'natural, loaded', eZero: 'natural, zero', eHeatEss: '\\(T = \\bar T = {v}\\)', eHeatNat: '\\(q_b = {v}\\) (flux into the domain)', eHeatZero: '\\(q_b = 0\\) (insulated)',
+      eStressEss: '\\(u = \\bar u = 0,\\ v = \\bar v = 0\\) (fixed)', eStressNat: '\\(\\{\\bar b\\} = \\bar\\sigma_n\\{n\\},\\ \\bar\\sigma_n = {v}\\) (normal pull)', eStressZero: '\\(\\{\\bar b\\} = \\{0\\}\\) (free)',
+      // step 1
+      p1heat: 'The unknown is the temperature \\(T(x,y)\\). From the energy balance of a differential element with Fourier\'s law, steady heat conduction with heat generation \\(q_h\\) is governed by',
+      p1heatOp: 'It is convenient to write this with the differential operator vector \\(\\{\\partial\\}\\) and the conductivity matrix \\([E]\\); here the material is isotropic, \\(k_x = k_y = k = {k}\\), and \\(q_h = {s}\\):',
+      p1stress: 'The unknowns are the displacements \\(u(x,y)\\) and \\(v(x,y)\\). Conservation of linear momentum on a differential element gives the equilibrium equations in terms of the stresses, with body forces \\(f_x, f_y\\):',
+      p1stressOp: 'With the operator matrix \\([\\partial]\\), the plane-stress constitutive law \\(\\{\\sigma\\} = [E]\\{\\varepsilon\\}\\) and the strain–displacement relation \\(\\{\\varepsilon\\} = [\\partial]^T\\{u\\}\\), the PDE in terms of displacements is',
+      p1stressData: 'Here \\(E = {E}\\), \\(\\nu = {nu}\\), thickness \\(t = {t}\\) and \\(\\{f\\} = {b}\\). Note that \\(\\gamma_{xy} = \\partial u/\\partial y + \\partial v/\\partial x\\) is the engineering shear strain.',
+      p1bc: 'The PDE must be supplemented by boundary condition equations. On \\(\\Gamma_N\\) the natural (Neumann) condition prescribes the flux or the traction; on \\(\\Gamma_D\\) the essential (Dirichlet) condition prescribes the unknown itself. Every edge of the patch is one or the other, \\(\\Gamma_D \\cup \\Gamma_N = \\Gamma\\):',
+      p1choose: 'Change the edges in the control panel and watch which terms survive in the following steps.',
+      // step 2, Galerkin
+      g2a: 'Inserting an approximation \\(T^h\\) with \\(n\\) unknowns into the PDE does not satisfy it pointwise; the residual is made to vanish in a weighted-integral sense instead. To obtain \\(n\\) independent equations, the residual is multiplied by each weight function \\(w_I\\) in turn and integrated over the domain (weighted residual method):',
+      g2as: 'Inserting an approximation \\(\\{u^h\\}\\) with \\(2n\\) unknowns into the PDE leaves a residual; to obtain \\(2n\\) equations it is weighted by each weight function and integrated over the domain:',
+      g2b: 'Integration by parts (the divergence theorem applied to the product \\(w_I\\,k\\,\\partial T^h/\\partial x\\), and likewise in \\(y\\)) relaxes the continuity requirement, one derivative moving from \\(T^h\\) to \\(w_I\\), and induces the natural boundary terms explicitly:',
+      g2bs: 'Integration by parts moves one derivative from the displacements to the weight functions and brings out the boundary traction \\(\\{b\\} = [n]\\{\\sigma\\}\\), where \\([n]\\) has the pattern of \\([\\partial]\\) with the normal components in place of the derivatives:',
+      g2c: 'On \\(\\Gamma_D\\) the weight function is taken as zero (the value is known there), and on \\(\\Gamma_N\\) the flux is the prescribed \\(q_b\\). Rearranging gives the weak form:',
+      g2cs: 'On \\(\\Gamma_D\\) the weight functions vanish, on \\(\\Gamma_N\\) the traction is the prescribed \\(\\{\\bar b\\}\\). Rearranging gives the weak form (the principle of virtual work):',
+      g2d: 'Both \\(w_I\\) and \\(T^h\\) now carry first derivatives only, so \\(C^0\\) shape functions suffice. The natural condition has entered by itself through the boundary integral; the essential condition has to be imposed on the discretized system (step 6).',
+      g2dS: 'Both the weight functions and the displacements now carry first derivatives only, so \\(C^0\\) shape functions suffice. The natural condition has entered by itself through the boundary integral; the essential condition has to be imposed on the discretized system (step 6).',
+      // step 2, divergence
+      d2a: 'No weight function is used. The PDE is integrated as it stands over one cell \\(\\Omega_I\\) for each unknown, \\(I = 1,\\dots,n\\) (the cells are drawn in the physical view):',
+      d2b: 'The divergence theorem turns the integral of the divergence over the cell into the flux through its boundary \\(\\partial\\Omega_I\\), with outward normal \\((n_x, n_y)\\). This is the heat balance of the cell:',
+      d2c: 'On a side that lies on \\(\\Gamma_N\\) the flux is the prescribed \\(q_b\\) and moves to the right-hand side. A node on \\(\\Gamma_D\\) does not need a balance; its equation is the value condition at the node, \\(T^h(x_I, y_I) = \\bar T\\).',
+      d2d: 'Nothing has been moved onto a weight function, so the unknown keeps its full first derivative on the cell sides, and each equation is the balance of one cell rather than a weighted average: the resulting system is not symmetric. The cells may be chosen independently of the nodes, as long as there is one cell per unknown; this is the construction of our NDM (Rasin et al. 2025), where the field is built in the NURBS parameter space and every cell is a rectangle there.',
+      d2as: 'No weight function is used. The equilibrium equations are integrated over one cell \\(\\Omega_I\\) per node, and the divergence theorem turns the stress divergence into the resultant of the tractions on the cell boundary: the equilibrium of the cell, two equations per cell.',
+      d2cs: 'Sides on \\(\\Gamma_N\\) carry the prescribed traction \\(\\{\\bar b\\}\\); a node on \\(\\Gamma_D\\) gets the value conditions \\(u^h(x_I, y_I) = \\bar u\\), \\(v^h(x_I, y_I) = \\bar v\\) instead of a balance.',
+      // step 3
+      g3: 'Every representation offered here is a map from the same parameter square \\(\\widehat\\Omega = [0,1]^2\\) onto the physical domain \\(\\Omega\\), written with a geometry basis \\(N^{\\mathrm{geo}}_k\\) and geometry points \\((x_k, y_k)\\). Derivatives with respect to \\(x, y\\) follow from derivatives with respect to \\(\\xi, \\eta\\) through the Jacobian matrix, and an area element is scaled by its determinant:',
+      g3nurbs: 'NURBS: \\(N^{\\mathrm{geo}}_k\\) are the NURBS functions and \\((x_k, y_k)\\) the {np} control points of the patch, degrees \\((p, q) = ({p}, {q})\\); the geometry is exact. The knot lines cut \\(\\widehat\\Omega\\) into {nc} knot spans, which serve as the integration cells. Refinement (level {lev}) inserts knots and control points without moving the shape. Area by Gauss quadrature {area} against the exact {exact} (ratio {ratio}).',
+      g3nurbsE: 'NURBS: the exact geometry of the patch, {np} control points, degrees ({p}, {q}), {nc} knot spans, refinement level {lev}. Area by Gauss quadrature {area}.',
+      g3fe: 'Finite element mesh: \\(N^{\\mathrm{geo}}_k\\) are the Lagrange functions of the {el} elements and \\((x_k, y_k)\\) the {nn} mesh nodes, placed on the exact geometry; {ne} {kind} elements. Inside element \\(e\\) the map is written in the parent coordinates \\((\\tilde\\xi,\\tilde\\eta)\\in[-1,1]^2\\); the elements tile \\(\\widehat\\Omega\\), so \\((\\xi,\\eta)\\) picks the element and its parent coordinates. Area {area} against the exact {exact} (ratio {ratio}): the geometry error of the mesh.',
+      g3feE: 'Finite element mesh: {nn} nodes on the geometry, {ne} {kind} elements ({el}); Lagrange map per element in the parent coordinates. Area {area}.',
+      g3mf: 'Meshfree map: \\((x_k, y_k)\\) are {nn} nodes placed on the exact geometry at the lattice points \\((\\xi_k,\\eta_k)\\), and \\(N^{\\mathrm{geo}}_k\\) are {basis} functions built in the index space of the lattice, exactly as the meshfree fields of step 4 are: a {ord} basis, support radius {d} node spacings. {interp} The {nc} lattice cells serve as the integration cells.',
+      g3mfMls: 'MLS does not pass through the nodes, so the boundary nodes lie only close to the represented boundary.', g3mfRbf: 'RBF interpolation passes through every node; between the nodes it is accurate but not exact and, as in RPIM, it changes slightly where a node enters or leaves the support.',
+      g3mfOrd: 'Order of the geometry basis, judged by the boundary error (the largest distance to the exact boundary at equal \\((\\xi,\\eta)\\), divided by the diagonal of the domain): linear {e1}, quadratic {e2}. {choice}',
+      g3mfAuto: 'The optimum order is the lowest one whose error the next order does not at least halve: {o}. No higher order is needed for the geometry.', g3mfHand: 'Order set by hand: {o} (the optimum would be {a}).',
+      g3mfArea: 'Area by Gauss quadrature {area} against the exact {exact} (ratio {ratio}).', g3mfAreaE: 'Area by Gauss quadrature {area}.',
+      oLin: 'linear', oQuad: 'quadratic',
+      g3jac: 'Over the Gauss points \\(\\det[J]\\) ranges from {jmin} to {jmax}: {state}.', jOk: 'the map is valid everywhere sampled', jBad: 'the map folds or degenerates somewhere',
+      // step 4
+      g4: 'The temperature is interpolated from {n} unknowns \\(\\hat T_J\\) (the degrees of freedom) by {n} shape functions, in scalar and in vector form:',
+      g4s: 'The displacements are interpolated from the nodal unknowns \\(\\hat u_J, \\hat v_J\\) ({n} nodes, \\(2n\\) degrees of freedom, ordered \\(\\{\\hat u\\} = \\{\\hat u_1\\ \\hat v_1\\ \\hat u_2\\ \\hat v_2\\ \\cdots\\}^T\\)):',
+      g4w: 'In the Galerkin method the weight functions are the shape functions themselves, \\(w_I = N_I\\) (Bubnov–Galerkin).',
+      g4nurbs: 'Here \\(N_J\\) are the NURBS basis functions of the patch, the same functions that describe the geometry (isoparametric: isogeometric analysis). They are non-negative, sum to 1, are \\(C^{p-m}\\) across a knot of multiplicity \\(m\\), and each is non-zero on at most \\((p+1)(q+1)\\) knot spans. {interp}',
+      g4iAll: 'With \\(p = q = 1\\) they are bilinear and interpolate at every node: \\(\\hat T_J\\) is the value of the field at node \\(J\\).',
+      g4iXi: 'With \\(p = 1\\) in \\(\\xi\\) they interpolate at the {k} nodes of the edges \\(\\eta = 0, 1\\), but not at the other nodes, where \\(\\hat T_J\\) is a control value, not the field at a point (at the Greville point of an interior function \\(N_J = {own}\\)).',
+      g4iEta: 'With \\(q = 1\\) in \\(\\eta\\) they interpolate at the {k} nodes of the edges \\(\\xi = 0, 1\\), but not at the other nodes, where \\(\\hat T_J\\) is a control value, not the field at a point (at the Greville point of an interior function \\(N_J = {own}\\)).',
+      g4iCorner: 'They interpolate only at the four corners of the patch: elsewhere \\(\\hat T_J\\) is a control value, not the field at a point (at the Greville point of an interior function \\(N_J = {own}\\)).',
+      g4bspline: 'Here \\(N_J\\) are the B-spline basis functions of the knot vectors of level {lev}, built on a map that is not NURBS: field and geometry use different functions. Non-negative, partition of unity. {interp}',
+      g4fe: 'Here \\(N_J\\) are the Lagrange polynomials of the {el} element ({nn} nodes), written in the parent coordinates \\((\\tilde\\xi,\\tilde\\eta)\\) of each cell: each equals 1 at its own node and 0 at the others, \\(N_I(x_J, y_J) = \\delta_{IJ}\\) (checked: {own}), so \\(\\hat T_J\\) is the temperature at node \\(J\\). They are \\(C^0\\) across cell edges and vanish outside the cells that share the node.',
+      g4mls: 'Here \\(N_J\\) come from moving least squares in {sp}: at every point a quadratic polynomial \\(\\{p\\}^T\\{a\\}\\) is fitted to the nodes inside the support by weighted least squares, which gives',
+      g4mlsP: 'with \\(\\{p\\} = \\{1\\ \\ \\xi\\ \\ \\eta\\ \\ \\xi^2\\ \\ \\xi\\eta\\ \\ \\eta^2\\}^T\\), Gaussian weight \\(\\omega_K = e^{-(r/0.3\\alpha)^2}\\) inside a circle of radius \\(\\alpha = {alpha}\\) node spacings in the lattice of nodes in \\((\\xi,\\eta)\\). The support is a circle in the parameter space and bends with the geometry in \\(x, y\\); it stops only at the \\(C^0\\) knot lines of the unrefined patch (refinement knots do not cut it), as in our N-RPIM and NDM. The functions sum to 1 and are smooth apart from jumps of about \\(1.5\\times10^{-5}\\) where a node leaves a support (the Gaussian is truncated), but do not interpolate: \\(N_J(\\xi_J,\\eta_J) = {own}\\), so \\(\\hat T_J\\) is a coefficient, not the temperature at the node.',
+      g4mlsX: 'with \\(\\{p\\} = \\{1\\ \\ x\\ \\ y\\ \\ x^2\\ \\ xy\\ \\ y^2\\}^T\\), a quartic spline weight \\(\\omega_K\\) inside a circle of radius \\(d_K = \\alpha h_K\\), \\(\\alpha = {alpha}\\), in \\(x, y\\) (EFG). A node is in the support of a point only if the straight line between them stays inside the domain (visibility criterion; the boundary used is that of the representation itself, sampled between the boundary nodes). Smooth, partition of unity, not interpolating: \\(N_J(x_J, y_J) = {own}\\).',
+      g4rpim: 'Here \\(N_J\\) come from radial point interpolation in the parameter lattice \\((\\xi,\\eta)\\): at every point, the nodes in the support (radius \\(\\alpha = {alpha}\\) spacings) are interpolated exactly by multiquadric radial functions \\(R_K(r) = (r^2 + c^2)^{q}\\) plus a linear polynomial,',
+      g4rpimP: 'The moment matrix \\([A]\\) of the support is the augmented matrix above (written \\([G]\\) in the N-RPIM paper; here \\([G]\\) is kept for the NDM metric). The shape functions satisfy \\(N_I(\\xi_J,\\eta_J) = \\delta_{IJ}\\) (checked: {own}) and \\(\\sum_J N_J = 1\\): this is the interpolation of our N-RPIM (Mokhtaram et al. 2022); the support stops at \\(C^0\\) knot lines.',
+      g4iso: 'Geometry and field use the same functions here (\\(N^{\\mathrm{geo}}_k = N_k\\)): an isoparametric pairing, which reproduces any linear field in \\(x, y\\) exactly.',
+      g4noniso: 'Geometry (step 3) and field use different functions here, so the pairing is not isoparametric: a linear field in \\(x, y\\) is reproduced exactly only if the field space contains the map, or if the field is built directly in \\(x, y\\).',
+      g4grad: 'The shape functions are built in \\((\\xi,\\eta)\\), so the derivatives needed in the integral statement come from the chain rule with the Jacobian of step 3:',
+      g4gradX: 'The shape functions are built directly in \\(x, y\\), so their derivatives need no Jacobian; the map of step 3 is used only to place and weight the Gauss points.',
+      g4num: 'Checked at an interior node: \\(\\sum_J N_J = {pu}\\), \\(N_J\\) at its own node \\(= {own}\\); {sup} shape functions are non-zero at a typical Gauss point.',
+      // step 5, Galerkin
+      g5: 'Inserting the approximation into the weak form with \\(w_I = N_I\\), and taking the unknowns (constants) outside the integrals, gives one equation for each \\(I\\):',
+      g5s: 'Inserting \\(\\{u^h\\} = [N]\\{\\hat u\\}\\) into the weak form and weighting with \\([N]^T\\) gives \\(2n\\) equations; with the strain matrix \\([B] = [\\partial]^T[N]\\) they read',
+      g5B: 'A typical \\(2\\times2\\) block of the stiffness matrix couples nodes \\(I\\) and \\(J\\) through their strain matrices:',
+      g5def: 'Now let us define the following matrix and vectors. The integral on the left is the conductance matrix, the integrals on the right the heat-generation vector and the natural boundary condition vector:',
+      g5defs: 'Now let us define the stiffness matrix, the body force vector and the natural boundary condition vector:',
+      g5typ: 'A typical entry, for example \\(K_{34}\\), is obtained by carrying the multiplication from left to right and integrating:',
+      g5pull: 'The integrals are evaluated cell by cell: \\(\\Omega\\) is the union of \\(n_e = {nc}\\) cells \\(\\Omega_e\\) ({cells}), each the image of a parameter cell \\(\\widehat\\Omega_e\\), which in turn is the image of the parent square. With the derivative transformation of step 4 and Gauss quadrature, \\(n_g\\times n_g = {ng}\\times{ng}\\) points per cell,',
+      g5pullX: 'The integrals are evaluated cell by cell over the \\(n_e = {nc}\\) background cells \\(\\Omega_e\\) with Gauss quadrature, \\(n_g\\times n_g = {ng}\\times{ng}\\) points per cell; the shape functions and their derivatives are evaluated in \\(x, y\\) at each Gauss point:',
+      g5W: 'where \\(W_g\\) is the product of the two 1D Gauss weights and \\(\\Delta\\xi_e\\,\\Delta\\eta_e/4\\) is the Jacobian from the parent square to the parameter cell.',
+      g5asm: 'The sum over cells is the assembly. Each cell \\(e\\) gives a local matrix \\([k]\\) over the shape functions that are non-zero inside it, \\([k]\\{\\hat T_e\\} = \\{q\\} + \\{b\\} = \\{r\\}\\), and its entries are added into the rows and columns of the corresponding global degrees of freedom, \\(K_{IJ} \\mathrel{+}= k_{ij}\\). Tap a cell in the physical view to see its Gauss points, \\([k]\\) and where it lands in \\([K]\\).',
+      g5nat: 'The loaded edges contribute to \\(\\{B\\}\\) through line integrals of the shape functions times the prescribed flux or traction, with Gauss points along the edge (gold arrows).',
+      // step 5, divergence
+      d5: 'Inserting the approximation \\(T^h = \\sum_J N_J \\hat T_J\\) into the balance of cell \\(\\Omega_I\\), with the unknowns outside the integrals, gives row \\(I\\) of the system, one coefficient \\(K_{IJ}\\) per shape function that reaches the cell boundary:',
+      d5s: 'Inserting \\(\\{u^h\\} = [N]\\{\\hat u\\}\\) into the equilibrium of cell \\(\\Omega_I\\), with \\(\\{\\sigma^h\\} = [E][B]\\{\\hat u\\}\\), gives two rows of the system, a \\(2\\times2\\) block per node that reaches the cell boundary:',
+      d5map: 'Where the field is built in \\((\\xi,\\eta)\\), the cell is a rectangle in the parameter square with sides bottom (b), right (r), top (t) and left (l). The physical flux through a side follows from the map: with the row-derivative Jacobian of step 3 the flux components in the parameter directions are',
+      d5sides: 'and the outward normals of the four sides are simply \\((0,-1)\\), \\((1,0)\\), \\((0,1)\\), \\((-1,0)\\) in the parameter square, so the cell balance becomes four one-dimensional integrals (each with \\(n_g = {ng}\\) Gauss points per knot interval):',
+      d5sidesS: 'Along a side, with \\(\\tau\\) the running parameter (\\(\\xi\\) or \\(\\eta\\), counter-clockwise), the normal times the length element follows from the map, so each side is a one-dimensional integral with \\(n_g = {ng}\\) Gauss points per knot interval:',
+      d5sidesX: 'The cell of node \\(I\\) is the dual cell of the node lattice in \\(x, y\\) (through the mid-points and centroids of the background cells); each straight side is integrated with \\(n_g = {ng}\\) Gauss points and its normal is the geometric normal of the side. The derivatives of the shape functions are taken directly in \\(x, y\\).',
+      d5layoutNode: 'Cell layout: each cell \\(\\Omega_I\\) is centred on its node, reaching half-way to the neighbouring nodes (γ = {g}); at the boundary the node sits on the cell side.',
+      d5layoutGrid: 'Cell layout: a regular {I} × {J} grid over the node indices, mapped to the parameter square through the node coordinates and scaled by γ = {g}; with evenly spaced nodes it is the regular grid of the parameter square used by NDM. Node \\(I\\) is paired with cell \\(\\Omega_I\\) by its index and lies inside it, but the cell is not centred on it: the freedom that the divergence form offers. A grid that ignored uneven nodes (unequal knot spans, as in the cellular-beam web post) would leave nodes outside their cells and can make the system singular.',
+      d5gamma1: 'With γ < 1 the cells leave gaps and with γ > 1 they overlap; the system stays square because there is still one cell per unknown.',
+      d5ess: 'Nodes on \\(\\Gamma_D\\) replace their balance by the collocation row \\(\\sum_J N_J(x_I, y_I)\\,\\hat T_J = \\bar T\\), which is simply \\(\\hat T_I = \\bar T\\) for an interpolating field; for MLS it is a genuine equation over the support, since \\(\\hat T_I\\) is not the temperature at the node.',
+      d5essS: 'Nodes on \\(\\Gamma_D\\) replace their equilibrium by \\(\\sum_J N_J(x_I, y_I)\\,\\hat u_J = \\bar u\\) and \\(\\sum_J N_J(x_I, y_I)\\,\\hat v_J = \\bar v\\).',
+      d5tap: 'Tap a node in the physical view to see its cell, the Gauss points on its sides and the row of \\([K]\\) it produces.',
+      // step 6
+      g6: 'Collecting the {n} component equations gives the discretized equation of the problem, a linear system for the {n} unknowns (which would be solved here; this tool stops before that):',
+      g6props: '\\([K]\\) is symmetric, \\(K_{IJ} = K_{JI}\\), because the weak form treats \\(w_I\\) and \\(T^h\\) alike, and sparse because each shape function overlaps few others: {nnz} non-zero entries of {n}² ({dens}), bandwidth {bw}.',
+      g6propsS: '\\([K]\\) is symmetric, \\(K_{IJ} = K_{JI}\\), because the weak form treats the weight functions and the displacements alike, and sparse because each shape function overlaps few others: {nnz} non-zero entries of {n}² ({dens}), bandwidth {bw}.',
+      g6ess: 'The essential boundary condition has not been used yet; without it the system is singular. Methods:',
+      g6direct: 'Row–column condensation (partition). The unknowns on \\(\\Gamma_D\\) are known ({np} of them, subscript \\(c\\)); the rest are free (\\(f\\)). Partitioning the system and moving the known columns to the right-hand side:',
+      g6directN: 'With {np} values prescribed the system to be solved shrinks to {nf} equations. The second row, \\([K_{cf}]\\{\\hat T_f\\} + [K_{cc}]\\{\\bar T_c\\} = \\{R_c\\}\\), gives the reactions (the boundary fluxes) afterwards. The method needs the boundary values to be nodal values, \\(N_I(x_J,y_J) = \\delta_{IJ}\\) on \\(\\Gamma_D\\), or, for NURBS, that the boundary depends only on the boundary control values (true for an open knot vector; exact here because \\(\\bar T\\) is constant).',
+      g6directNS: 'With {np} values prescribed the system to be solved shrinks to {nf} equations. The second row, \\([K_{cf}]\\{\\hat u_f\\} + [K_{cc}]\\{\\bar u_c\\} = \\{R_c\\}\\), gives the support reactions afterwards. The method needs the boundary values to be nodal values, \\(N_I(x_J,y_J) = \\delta_{IJ}\\) on \\(\\Gamma_D\\), or, for NURBS, that the boundary depends only on the boundary control values (true for an open knot vector; exact here because \\(\\bar u = 0\\)).',
+      g6directU: 'Condensation is not available for this field: the unknowns are not nodal values, \\(N_I(x_J,y_J)\\ne\\delta_{IJ}\\), so fixing \\(\\hat T_c\\) does not fix \\(T^h\\) on \\(\\Gamma_D\\). The system is shown without the essential condition; choose penalty or Lagrange multipliers.',
+      g6pen: 'Penalty. The condition is added to the weak form as a boundary integral weighted by a large number \\(\\beta\\) (here \\(\\beta = {beta}\\)): the system keeps its size and symmetry, the condition is satisfied only approximately, and the conditioning worsens as \\(\\beta\\) grows.',
+      g6nit: 'Nitsche\u2019s method (Nitsche 1971). The reaction on \\(\\Gamma_D\\) is written with the field itself, the term is made symmetric, and a penalty term with \\(\\beta_N = \\alpha_N {e}/h\\) keeps the matrix positive definite (\\(\\alpha_N = {alpha}\\); \\(h\\) is the width of the cell next to \\(\\Gamma_D\\) at each boundary point; here \\(\\beta_N\\) {brange}): the system keeps its size and symmetry, and unlike the penalty method it is consistent, so the exact solution satisfies it for any \\(\\beta_N\\) and a moderate \\(\\beta_N\\) suffices.',
+      g6nitEq: '= {v}', g6nitRange: 'runs from {a} to {b}',
+      g6lag: 'Lagrange multipliers. A multiplier field \\(\\lambda\\) on \\(\\Gamma_D\\) ({nl} values, interpolated linearly between the edge nodes by \\(\\psi_l\\)) enforces the condition exactly; the system grows to {N} equations and becomes a symmetric saddle-point system with a zero block, indefinite but exact.',
+      g6none: 'No essential edge has been chosen, so \\([K]\\) is singular: the constant temperature is a null mode, \\([K]\\{1\\} = \\{0\\}\\) (the row sums vanish). At least one value must be prescribed before the system can be solved.',
+      g6noneS: 'No essential edge has been chosen, so \\([K]\\) is singular: the three rigid-body motions (two translations and a rotation) are null modes.',
+      d6: 'Collecting the rows, one balance per cell plus one value condition per node on \\(\\Gamma_D\\), gives a system of {n} equations for the {n} unknowns:',
+      d6props: '\\([K]\\) is not symmetric: row \\(I\\) is the balance of cell \\(\\Omega_I\\), column \\(J\\) the influence of unknown \\(J\\); {nnz} non-zero entries of {n}² ({dens}), bandwidth {bw}. A non-symmetric solver (LU) would be needed; the essential condition is already inside through the collocation rows, so no condensation step follows.',
+      d6none: 'No essential edge has been chosen: every row is a balance and the constant temperature is a null mode, \\([K]\\{1\\} = \\{0\\}\\), so \\([K]\\) is singular.',
+      // names of the pairings
+      m_iga: 'Isogeometric analysis (IGA): the same NURBS basis for the geometry and the field (Hughes, Cottrell and Bazilevs 2005).',
+      m_igafv: 'NURBS field with cell balances: control volume isogeometric analysis (CV-IGA, Kamber, Gotovac, Kozulić and Gotovac 2022), one cell per basis function with its sides midway between neighbouring Greville points in the parameter space, as with the cells around the nodes here. They use Fup basis functions; here the basis is NURBS.',
+      m_fenurbs: 'Lagrange field on the exact NURBS geometry: the map is exact, the field is \\(C^0\\) finite elements in the parameter space. Geometry and field are chosen independently, as in the Geometry-Independent Field approximaTion (GIFT, Atroshchenko et al. 2018). NEFEM (Sevilla et al. 2008) has the same aim, an exact NURBS boundary with a polynomial field, but it uses the NURBS only on the boundary, standard elements inside and polynomials in \\(x, y\\): a different construction.',
+      m_fenurbsD: 'Lagrange field ({el}) on the exact NURBS geometry with cell balances: NDFEM, the NURBS-Divergence FEM (Rasin et al. 2026, with Q4 elements). Lines half-way between neighbouring nodes cut every element into one sub-area per node (for Q4, its two mid-lines), and the cell of a node is the union of its sub-areas, so the balances are those of the control-volume finite element method (CVFEM, Baliga and Patankar 1980), here on the exact NURBS map, as NDM does with meshless fields.',
+      m_nrpim: 'N-RPIM (Mokhtaram et al. 2022): meshfree radial point interpolation built in the NURBS parameter space, Galerkin weak form.',
+      m_nmls: 'Meshfree MLS built in the NURBS parameter space with the Galerkin weak form: the N-RPIM construction with the MLS approximation of NDM. No established name.',
+      m_ndm: 'NDM, NURBS-Divergence-Meshless (Rasin et al. 2025): cells in the NURBS parameter space, divergence theorem, {b} approximation.',
+      m_efgN: 'Element-free Galerkin (EFG, Belytschko, Lu and Gu 1994) on the exact geometry: nodes mapped by the NURBS, shape functions and supports in \\(x, y\\). The exact map is used only for integration.',
+      m_efgND: 'Meshfree MLS in \\(x, y\\) with the balance of the dual cell of every node: an MLPG5-type scheme (meshless local Petrov–Galerkin with the Heaviside step function as test function, Atluri and Shen 2002), here on an exact map and with polygonal cells instead of circles.',
+      m_bsfe: 'B-spline field on a finite element map: the geometry is the mesh, the field is the smooth B-spline basis of the same partition. Unusual (the field is smoother than the map) and shown to make the point that geometry and field need not share a basis.',
+      m_bsfeD: 'B-spline field on a finite element map with cell balances.',
+      m_fem: 'Isoparametric finite element method: the same Lagrange functions for the geometry and the field ({el}).',
+      m_femSub: 'Finite elements with a field of higher order than the map (sub-parametric): {g} geometry, {f} field.',
+      m_femSuper: 'Finite elements with a field of lower order than the map (super-parametric): {g} geometry, {f} field. Linear fields in \\(x, y\\) are no longer reproduced exactly.',
+      m_femD: 'Lagrange field with cell balances: the control-volume finite element method (CVFEM, Baliga and Patankar 1980), a vertex-centred finite-volume scheme whose fluxes are evaluated with the element shape functions.',
+      m_efgFe: 'Element-free Galerkin with a background mesh: the elements only place the Gauss points; the field is meshfree in \\(x, y\\).',
+      m_mfFeP: 'Meshfree field built in the parameter space of the mesh (the global \\((\\xi,\\eta)\\) of the structured mesh), Galerkin weak form.',
+      m_mfFePD: 'Meshfree field built in the parameter space of the mesh with cell balances: the NDM construction on a finite element map instead of a NURBS map.',
+      m_efgFeD: 'Meshfree MLS in \\(x, y\\) with cell balances on the dual cells of the mesh nodes: an MLPG5-type scheme (Atluri and Shen 2002) with polygonal cells.',
+      m_bsmf: 'B-spline field on a meshfree map: the geometry is interpolated from the nodes by {gb}, the field is the B-spline basis of the same partition.',
+      m_bsmfD: 'B-spline field on a meshfree map ({gb}) with cell balances.',
+      m_femf: 'Lagrange field on a meshfree map: {gb} geometry from the nodes, \\(C^0\\) finite elements in the parameter space for the field.',
+      m_femfD: 'Lagrange field on a meshfree map ({gb}) with cell balances: CVFEM-type, without NURBS or mesh.',
+      m_mfmf: 'Meshfree geometry and meshfree field on the same node lattice ({gb} map, {fb} field), Galerkin weak form. Meshfree in the sense that neither approximation needs element connectivity, only nodes and their parameter coordinates; the integration still uses background cells.',
+      m_mfmfD: 'The NDM construction on a meshfree map: cells in the parameter lattice, divergence theorem, {fb} field, and a {gb} geometry from the nodes instead of NURBS.',
+      m_efg: 'Element-free Galerkin (EFG, Belytschko, Lu and Gu 1994): MLS in \\(x, y\\); the meshfree map from the same nodes ({gb}) only places and weights the Gauss points. EFG is meshfree in the approximation, not in the integration.',
+      m_efgD: 'MLS in \\(x, y\\) with the balance of the dual cell of every node: an MLPG5-type scheme (Atluri and Shen 2002); the meshfree map ({gb}) only places the Gauss points.',
+      c_span: 'knot spans', c_el: 'elements', c_bg: 'lattice cells', q4: 'Q4, bilinear', q9: 'Q9, biquadratic', spP: 'the parameter space (ξ, η)', spX: 'the physical space (x, y)',
+      gbMls: 'MLS', gbRbf: 'RBF'
+    },
+    ms: {
+      s0: 'Simbol (sama dalam setiap gandingan)', s0p: 'Setiap gandingan dalam tool ini ditulis dengan simbol di bawah, supaya FEM, IGA, EFG, N-RPIM dan NDM boleh dibaca bersebelahan. Jika sesuatu paper menggunakan simbol lain, ia dinyatakan.',
+      s1: 'Governing equation dan boundary conditions', s2: 'Daripada PDE kepada pernyataan kamiran', s3: 'Geometri: map daripada parameter square', s4: 'Shape functions dan degrees of freedom', s5: 'Discretization: persamaan komponen', s6: 'Matrix system',
+      in: 'dalam', on: 'pada', edges: 'Sempadan model ini', eEss: 'essential (Dirichlet)', eNat: 'natural, berbeban', eZero: 'natural, sifar', eHeatEss: '\\(T = \\bar T = {v}\\)', eHeatNat: '\\(q_b = {v}\\) (flux masuk ke domain)', eHeatZero: '\\(q_b = 0\\) (tertebat)',
+      eStressEss: '\\(u = \\bar u = 0,\\ v = \\bar v = 0\\) (tetap)', eStressNat: '\\(\\{\\bar b\\} = \\bar\\sigma_n\\{n\\},\\ \\bar\\sigma_n = {v}\\) (tarikan normal)', eStressZero: '\\(\\{\\bar b\\} = \\{0\\}\\) (bebas)',
+      p1heat: 'Anu ialah suhu \\(T(x,y)\\). Daripada imbangan tenaga satu unsur pembezaan dengan hukum Fourier, steady heat conduction dengan penjanaan haba \\(q_h\\) ditadbir oleh',
+      p1heatOp: 'Lebih mudah ditulis dengan vektor operator pembezaan \\(\\{\\partial\\}\\) dan matrix kekonduksian \\([E]\\); di sini bahan isotropik, \\(k_x = k_y = k = {k}\\), dan \\(q_h = {s}\\):',
+      p1stress: 'Anu ialah sesaran \\(u(x,y)\\) dan \\(v(x,y)\\). Keabadian momentum linear pada satu unsur pembezaan memberi persamaan keseimbangan dalam sebutan tegasan, dengan body force \\(f_x, f_y\\):',
+      p1stressOp: 'Dengan matrix operator \\([\\partial]\\), hukum konstitutif plane stress \\(\\{\\sigma\\} = [E]\\{\\varepsilon\\}\\) dan hubungan terikan–sesaran \\(\\{\\varepsilon\\} = [\\partial]^T\\{u\\}\\), PDE dalam sebutan sesaran ialah',
+      p1stressData: 'Di sini \\(E = {E}\\), \\(\\nu = {nu}\\), ketebalan \\(t = {t}\\) dan \\(\\{f\\} = {b}\\). Perhatikan \\(\\gamma_{xy} = \\partial u/\\partial y + \\partial v/\\partial x\\) ialah terikan ricih kejuruteraan.',
+      p1bc: 'PDE mesti dilengkapi dengan persamaan boundary condition. Pada \\(\\Gamma_N\\) natural (Neumann) condition menetapkan flux atau traction; pada \\(\\Gamma_D\\) essential (Dirichlet) condition menetapkan anu itu sendiri. Setiap sisi patch ialah salah satu daripadanya, \\(\\Gamma_D \\cup \\Gamma_N = \\Gamma\\):',
+      p1choose: 'Ubah sisi dalam panel kawalan dan perhatikan sebutan mana yang kekal dalam langkah seterusnya.',
+      g2a: 'Memasukkan approximation \\(T^h\\) dengan \\(n\\) anu ke dalam PDE tidak memenuhinya secara pointwise; sebaliknya residual dilenyapkan dalam erti kamiran berpemberat. Untuk mendapat \\(n\\) persamaan tak bersandar, residual didarab dengan setiap weight function \\(w_I\\) secara bergilir dan dikamirkan atas domain (weighted residual method):',
+      g2as: 'Memasukkan approximation \\(\\{u^h\\}\\) dengan \\(2n\\) anu ke dalam PDE meninggalkan residual; untuk mendapat \\(2n\\) persamaan, ia diberi pemberat dengan setiap weight function dan dikamirkan atas domain:',
+      g2b: 'Integration by parts (divergence theorem dikenakan pada hasil darab \\(w_I\\,k\\,\\partial T^h/\\partial x\\), dan begitu juga dalam \\(y\\)) melonggarkan keperluan keselanjaran, satu derivative berpindah daripada \\(T^h\\) kepada \\(w_I\\), dan menimbulkan sebutan natural boundary secara eksplisit:',
+      g2bs: 'Integration by parts memindahkan satu derivative daripada sesaran kepada weight functions dan mengeluarkan traction sempadan \\(\\{b\\} = [n]\\{\\sigma\\}\\), dengan \\([n]\\) berpola seperti \\([\\partial]\\) tetapi komponen normal menggantikan derivative:',
+      g2c: 'Pada \\(\\Gamma_D\\) weight function diambil sifar (nilainya diketahui di situ), dan pada \\(\\Gamma_N\\) flux ialah \\(q_b\\) yang ditetapkan. Menyusun semula memberi weak form:',
+      g2cs: 'Pada \\(\\Gamma_D\\) weight functions sifar, pada \\(\\Gamma_N\\) traction ialah \\(\\{\\bar b\\}\\) yang ditetapkan. Menyusun semula memberi weak form (prinsip virtual work):',
+      g2d: 'Kini \\(w_I\\) dan \\(T^h\\) hanya membawa derivative pertama, jadi shape functions \\(C^0\\) memadai. Natural condition telah masuk dengan sendirinya melalui kamiran sempadan; essential condition perlu dikenakan pada sistem yang telah di-discretize (langkah 6).',
+      g2dS: 'Kini weight functions dan sesaran hanya membawa derivative pertama, jadi shape functions \\(C^0\\) memadai. Natural condition telah masuk dengan sendirinya melalui kamiran sempadan; essential condition perlu dikenakan pada sistem yang telah di-discretize (langkah 6).',
+      d2a: 'Tiada weight function digunakan. PDE dikamirkan seadanya atas satu cell \\(\\Omega_I\\) bagi setiap anu, \\(I = 1,\\dots,n\\) (cell dilukis dalam paparan fizikal):',
+      d2b: 'Divergence theorem menukar kamiran divergence atas cell kepada flux melalui sempadannya \\(\\partial\\Omega_I\\), dengan normal keluar \\((n_x, n_y)\\). Inilah imbangan haba cell itu:',
+      d2c: 'Pada sisi yang terletak pada \\(\\Gamma_N\\), flux ialah \\(q_b\\) yang ditetapkan dan berpindah ke sebelah kanan. Nod pada \\(\\Gamma_D\\) tidak memerlukan imbangan; persamaannya ialah syarat nilai pada nod, \\(T^h(x_I, y_I) = \\bar T\\).',
+      d2d: 'Tiada apa yang dipindahkan ke weight function, jadi anu mengekalkan derivative pertama penuhnya pada sisi cell, dan setiap persamaan ialah imbangan satu cell dan bukannya purata berpemberat: sistem yang terhasil tidak simetri. Cell boleh dipilih bebas daripada nod, asalkan ada satu cell bagi setiap anu; inilah binaan NDM kami (Rasin et al. 2025), dengan field dibina dalam ruang parameter NURBS dan setiap cell ialah segi empat tepat di situ.',
+      d2as: 'Tiada weight function digunakan. Persamaan keseimbangan dikamirkan atas satu cell \\(\\Omega_I\\) setiap nod, dan divergence theorem menukar divergence tegasan kepada paduan traction pada sempadan cell: keseimbangan cell itu, dua persamaan setiap cell.',
+      d2cs: 'Sisi pada \\(\\Gamma_N\\) membawa traction \\(\\{\\bar b\\}\\) yang ditetapkan; nod pada \\(\\Gamma_D\\) mendapat syarat nilai \\(u^h(x_I, y_I) = \\bar u\\), \\(v^h(x_I, y_I) = \\bar v\\) dan bukannya imbangan.',
+      g3: 'Setiap perwakilan di sini ialah map daripada parameter square yang sama \\(\\widehat\\Omega = [0,1]^2\\) ke domain fizikal \\(\\Omega\\), ditulis dengan basis geometri \\(N^{\\mathrm{geo}}_k\\) dan titik geometri \\((x_k, y_k)\\). Derivative terhadap \\(x, y\\) diperoleh daripada derivative terhadap \\(\\xi, \\eta\\) melalui matrix Jacobian, dan unsur luas diskala oleh penentunya:',
+      g3nurbs: 'NURBS: \\(N^{\\mathrm{geo}}_k\\) ialah fungsi NURBS dan \\((x_k, y_k)\\) ialah {np} control points patch, darjah \\((p, q) = ({p}, {q})\\); geometri exact. Knot lines memotong \\(\\widehat\\Omega\\) kepada {nc} knot spans, yang menjadi cell kamiran. Refinement (level {lev}) menyisip knot dan control points tanpa menggerakkan bentuk. Luas melalui Gauss quadrature {area} berbanding exact {exact} (nisbah {ratio}).',
+      g3nurbsE: 'NURBS: geometri exact bagi patch, {np} control points, darjah ({p}, {q}), {nc} knot spans, refinement level {lev}. Luas melalui Gauss quadrature {area}.',
+      g3fe: 'Mesh finite element: \\(N^{\\mathrm{geo}}_k\\) ialah fungsi Lagrange element {el} dan \\((x_k, y_k)\\) ialah {nn} nod mesh, diletakkan pada geometri exact; {ne} element {kind}. Di dalam element \\(e\\), map ditulis dalam koordinat parent \\((\\tilde\\xi,\\tilde\\eta)\\in[-1,1]^2\\); element-element menjubin \\(\\widehat\\Omega\\), jadi \\((\\xi,\\eta)\\) memilih element dan koordinat parent-nya. Luas {area} berbanding exact {exact} (nisbah {ratio}): ralat geometri mesh.',
+      g3feE: 'Mesh finite element: {nn} nod pada geometri, {ne} element {kind} ({el}); map Lagrange setiap element dalam koordinat parent. Luas {area}.',
+      g3mf: 'Map meshfree: \\((x_k, y_k)\\) ialah {nn} nod yang diletakkan pada geometri exact di titik kekisi \\((\\xi_k,\\eta_k)\\), dan \\(N^{\\mathrm{geo}}_k\\) ialah fungsi {basis} yang dibina dalam index space kekisi, sama seperti field meshfree dalam langkah 4: basis {ord}, jejari support {d} jarak nod. {interp} {nc} cell kekisi menjadi cell kamiran.',
+      g3mfMls: 'MLS tidak melalui nod, jadi nod sempadan hanya berhampiran dengan sempadan yang diwakili.', g3mfRbf: 'Interpolasi RBF melalui setiap nod; di antara nod ia tepat tetapi tidak exact dan, seperti RPIM, berubah sedikit apabila satu nod masuk atau keluar daripada support.',
+      g3mfOrd: 'Darjah basis geometri, dinilai melalui ralat sempadan (jarak terbesar ke sempadan exact pada \\((\\xi,\\eta)\\) yang sama, dibahagi pepenjuru domain): linear {e1}, kuadratik {e2}. {choice}',
+      g3mfAuto: 'Darjah optimum ialah darjah terendah yang ralatnya tidak dapat dikurangkan sekurang-kurangnya separuh oleh darjah seterusnya: {o}. Darjah lebih tinggi tidak diperlukan untuk geometri.', g3mfHand: 'Darjah ditetapkan secara manual: {o} (optimum ialah {a}).',
+      g3mfArea: 'Luas melalui Gauss quadrature {area} berbanding exact {exact} (nisbah {ratio}).', g3mfAreaE: 'Luas melalui Gauss quadrature {area}.',
+      oLin: 'linear', oQuad: 'kuadratik',
+      g3jac: 'Pada Gauss points, \\(\\det[J]\\) berjulat dari {jmin} hingga {jmax}: {state}.', jOk: 'map sah di semua titik sampel', jBad: 'map terlipat atau merosot di suatu tempat',
+      g4: 'Suhu diinterpolasi daripada {n} anu \\(\\hat T_J\\) (degrees of freedom) oleh {n} shape functions, dalam bentuk skalar dan bentuk vektor:',
+      g4s: 'Sesaran diinterpolasi daripada anu nod \\(\\hat u_J, \\hat v_J\\) ({n} nod, \\(2n\\) degrees of freedom, disusun \\(\\{\\hat u\\} = \\{\\hat u_1\\ \\hat v_1\\ \\hat u_2\\ \\hat v_2\\ \\cdots\\}^T\\)):',
+      g4w: 'Dalam kaedah Galerkin, weight functions ialah shape functions itu sendiri, \\(w_I = N_I\\) (Bubnov–Galerkin).',
+      g4nurbs: 'Di sini \\(N_J\\) ialah basis functions NURBS bagi patch, fungsi yang sama yang memerihalkan geometri (isoparametric: isogeometric analysis). Ia tidak negatif, berjumlah 1, \\(C^{p-m}\\) merentasi knot bermultiplicity \\(m\\), dan setiap satu tidak sifar pada paling banyak \\((p+1)(q+1)\\) knot spans. {interp}',
+      g4iAll: 'Dengan \\(p = q = 1\\) ia bilinear dan menginterpolasi pada setiap nod: \\(\\hat T_J\\) ialah nilai field pada nod \\(J\\).',
+      g4iXi: 'Dengan \\(p = 1\\) dalam \\(\\xi\\) ia menginterpolasi pada {k} nod di sisi \\(\\eta = 0, 1\\), tetapi tidak pada nod lain, di mana \\(\\hat T_J\\) ialah control value, bukan nilai field pada satu titik (pada Greville point fungsi dalaman \\(N_J = {own}\\)).',
+      g4iEta: 'Dengan \\(q = 1\\) dalam \\(\\eta\\) ia menginterpolasi pada {k} nod di sisi \\(\\xi = 0, 1\\), tetapi tidak pada nod lain, di mana \\(\\hat T_J\\) ialah control value, bukan nilai field pada satu titik (pada Greville point fungsi dalaman \\(N_J = {own}\\)).',
+      g4iCorner: 'Ia menginterpolasi hanya pada empat bucu patch: di tempat lain \\(\\hat T_J\\) ialah control value, bukan nilai field pada satu titik (pada Greville point fungsi dalaman \\(N_J = {own}\\)).',
+      g4bspline: 'Di sini \\(N_J\\) ialah basis functions B-spline bagi knot vector level {lev}, dibina atas map yang bukan NURBS: field dan geometri menggunakan fungsi berbeza. Tidak negatif, partition of unity. {interp}',
+      g4fe: 'Di sini \\(N_J\\) ialah polinomial Lagrange bagi element {el} ({nn} nod), ditulis dalam koordinat parent \\((\\tilde\\xi,\\tilde\\eta)\\) setiap cell: setiap satu bernilai 1 pada nodnya sendiri dan 0 pada nod lain, \\(N_I(x_J, y_J) = \\delta_{IJ}\\) (disemak: {own}), jadi \\(\\hat T_J\\) ialah suhu pada nod \\(J\\). Ia \\(C^0\\) merentasi sisi cell dan sifar di luar cell yang berkongsi nod itu.',
+      g4mls: 'Di sini \\(N_J\\) datang daripada moving least squares dalam {sp}: pada setiap titik satu polinomial kuadratik \\(\\{p\\}^T\\{a\\}\\) dipadankan kepada nod di dalam support melalui weighted least squares, yang memberi',
+      g4mlsP: 'dengan \\(\\{p\\} = \\{1\\ \\ \\xi\\ \\ \\eta\\ \\ \\xi^2\\ \\ \\xi\\eta\\ \\ \\eta^2\\}^T\\), weight Gaussian \\(\\omega_K = e^{-(r/0.3\\alpha)^2}\\) di dalam bulatan berjejari \\(\\alpha = {alpha}\\) jarak nod dalam kekisi nod \\((\\xi,\\eta)\\). Support ialah bulatan dalam ruang parameter dan melengkung mengikut geometri dalam \\(x, y\\); ia berhenti hanya pada knot lines \\(C^0\\) bagi patch asal (knot daripada refinement tidak memotongnya), seperti N-RPIM dan NDM kami. Fungsinya berjumlah 1 dan licin kecuali lompatan sekitar \\(1.5\\times10^{-5}\\) apabila satu nod keluar daripada support (Gaussian dipotong), tetapi tidak menginterpolasi: \\(N_J(\\xi_J,\\eta_J) = {own}\\), jadi \\(\\hat T_J\\) ialah pekali, bukan suhu pada nod.',
+      g4mlsX: 'dengan \\(\\{p\\} = \\{1\\ \\ x\\ \\ y\\ \\ x^2\\ \\ xy\\ \\ y^2\\}^T\\), weight quartic spline \\(\\omega_K\\) di dalam bulatan berjejari \\(d_K = \\alpha h_K\\), \\(\\alpha = {alpha}\\), dalam \\(x, y\\) (EFG). Satu nod berada dalam support sesuatu titik hanya jika garis lurus antara keduanya kekal di dalam domain (visibility criterion; sempadan yang digunakan ialah sempadan perwakilan itu sendiri, disampel antara nod sempadan). Licin, partition of unity, tidak menginterpolasi: \\(N_J(x_J, y_J) = {own}\\).',
+      g4rpim: 'Di sini \\(N_J\\) datang daripada radial point interpolation dalam kekisi parameter \\((\\xi,\\eta)\\): pada setiap titik, nod di dalam support (jejari \\(\\alpha = {alpha}\\) jarak nod) diinterpolasi secara exact oleh fungsi radial multiquadric \\(R_K(r) = (r^2 + c^2)^{q}\\) ditambah polinomial linear,',
+      g4rpimP: 'Moment matrix \\([A]\\) bagi support ialah matrix teraugmentasi di atas (ditulis \\([G]\\) dalam paper N-RPIM; di sini \\([G]\\) dikhaskan untuk metrik NDM). Shape functions memenuhi \\(N_I(\\xi_J,\\eta_J) = \\delta_{IJ}\\) (disemak: {own}) dan \\(\\sum_J N_J = 1\\): inilah interpolasi N-RPIM kami (Mokhtaram et al. 2022); support berhenti pada knot lines \\(C^0\\).',
+      g4iso: 'Geometri dan field menggunakan fungsi yang sama di sini (\\(N^{\\mathrm{geo}}_k = N_k\\)): gandingan isoparametric, yang menghasilkan semula sebarang field linear dalam \\(x, y\\) secara exact.',
+      g4noniso: 'Geometri (langkah 3) dan field menggunakan fungsi berbeza di sini, jadi gandingan ini bukan isoparametric: field linear dalam \\(x, y\\) dihasilkan semula secara exact hanya jika ruang field mengandungi map, atau jika field dibina terus dalam \\(x, y\\).',
+      g4grad: 'Shape functions dibina dalam \\((\\xi,\\eta)\\), jadi derivative yang diperlukan dalam pernyataan kamiran datang daripada chain rule dengan Jacobian langkah 3:',
+      g4gradX: 'Shape functions dibina terus dalam \\(x, y\\), jadi derivative-nya tidak memerlukan Jacobian; map langkah 3 digunakan hanya untuk meletakkan dan memberi weight kepada Gauss points.',
+      g4num: 'Disemak pada satu nod dalaman: \\(\\sum_J N_J = {pu}\\), \\(N_J\\) pada nodnya sendiri \\(= {own}\\); {sup} shape functions tidak sifar pada satu Gauss point tipikal.',
+      g5: 'Memasukkan approximation ke dalam weak form dengan \\(w_I = N_I\\), dan mengeluarkan anu (pemalar) daripada kamiran, memberi satu persamaan bagi setiap \\(I\\):',
+      g5s: 'Memasukkan \\(\\{u^h\\} = [N]\\{\\hat u\\}\\) ke dalam weak form dan memberi pemberat dengan \\([N]^T\\) memberi \\(2n\\) persamaan; dengan strain matrix \\([B] = [\\partial]^T[N]\\) ia berbunyi',
+      g5B: 'Satu blok \\(2\\times2\\) tipikal stiffness matrix menggandingkan nod \\(I\\) dan \\(J\\) melalui strain matrix masing-masing:',
+      g5def: 'Sekarang mari kita takrifkan matrix dan vektor berikut. Kamiran di sebelah kiri ialah conductance matrix, kamiran di sebelah kanan ialah vektor penjanaan haba dan vektor natural boundary condition:',
+      g5defs: 'Sekarang mari kita takrifkan stiffness matrix, vektor body force dan vektor natural boundary condition:',
+      g5typ: 'Satu entri tipikal, contohnya \\(K_{34}\\), diperoleh dengan membuat pendaraban dari kiri ke kanan dan mengamirkan:',
+      g5pull: 'Kamiran dinilai cell demi cell: \\(\\Omega\\) ialah kesatuan \\(n_e = {nc}\\) cell \\(\\Omega_e\\) ({cells}), setiap satu imej bagi satu cell parameter \\(\\widehat\\Omega_e\\), yang pula imej bagi parent square. Dengan transformasi derivative langkah 4 dan Gauss quadrature, \\(n_g\\times n_g = {ng}\\times{ng}\\) titik setiap cell,',
+      g5pullX: 'Kamiran dinilai cell demi cell atas \\(n_e = {nc}\\) background cells \\(\\Omega_e\\) dengan Gauss quadrature, \\(n_g\\times n_g = {ng}\\times{ng}\\) titik setiap cell; shape functions dan derivative-nya dinilai dalam \\(x, y\\) pada setiap Gauss point:',
+      g5W: 'dengan \\(W_g\\) hasil darab dua weight Gauss 1D dan \\(\\Delta\\xi_e\\,\\Delta\\eta_e/4\\) ialah Jacobian daripada parent square ke cell parameter.',
+      g5asm: 'Jumlah atas cell ialah assembly. Setiap cell \\(e\\) memberi satu local matrix \\([k]\\) atas shape functions yang tidak sifar di dalamnya, \\([k]\\{\\hat T_e\\} = \\{q\\} + \\{b\\} = \\{r\\}\\), dan entrinya ditambah ke baris dan lajur degrees of freedom global yang sepadan, \\(K_{IJ} \\mathrel{+}= k_{ij}\\). Ketik satu cell dalam paparan fizikal untuk melihat Gauss points-nya, \\([k]\\) dan tempat ia mendarat dalam \\([K]\\).',
+      g5nat: 'Sisi berbeban menyumbang kepada \\(\\{B\\}\\) melalui kamiran garis shape functions darab flux atau traction yang ditetapkan, dengan Gauss points sepanjang sisi (anak panah emas).',
+      d5: 'Memasukkan approximation \\(T^h = \\sum_J N_J \\hat T_J\\) ke dalam imbangan cell \\(\\Omega_I\\), dengan anu di luar kamiran, memberi baris \\(I\\) sistem, satu pekali \\(K_{IJ}\\) bagi setiap shape function yang mencapai sempadan cell:',
+      d5s: 'Memasukkan \\(\\{u^h\\} = [N]\\{\\hat u\\}\\) ke dalam keseimbangan cell \\(\\Omega_I\\), dengan \\(\\{\\sigma^h\\} = [E][B]\\{\\hat u\\}\\), memberi dua baris sistem, satu blok \\(2\\times2\\) bagi setiap nod yang mencapai sempadan cell:',
+      d5map: 'Apabila field dibina dalam \\((\\xi,\\eta)\\), cell ialah segi empat tepat dalam parameter square dengan sisi bawah (b), kanan (r), atas (t) dan kiri (l). Flux fizikal melalui satu sisi datang daripada map: dengan Jacobian row-derivative langkah 3, komponen flux dalam arah parameter ialah',
+      d5sides: 'dan normal keluar empat sisi hanyalah \\((0,-1)\\), \\((1,0)\\), \\((0,1)\\), \\((-1,0)\\) dalam parameter square, jadi imbangan cell menjadi empat kamiran satu dimensi (setiap satu dengan \\(n_g = {ng}\\) Gauss points setiap selang knot):',
+      d5sidesS: 'Sepanjang satu sisi, dengan \\(\\tau\\) parameter berjalan (\\(\\xi\\) atau \\(\\eta\\), lawan arah jam), normal darab unsur panjang datang daripada map, jadi setiap sisi ialah kamiran satu dimensi dengan \\(n_g = {ng}\\) Gauss points setiap selang knot:',
+      d5sidesX: 'Cell bagi nod \\(I\\) ialah dual cell kekisi nod dalam \\(x, y\\) (melalui titik tengah dan sentroid background cells); setiap sisi lurus dikamirkan dengan \\(n_g = {ng}\\) Gauss points dan normalnya ialah normal geometri sisi itu. Derivative shape functions diambil terus dalam \\(x, y\\).',
+      d5layoutNode: 'Layout cell: setiap cell \\(\\Omega_I\\) berpusat pada nodnya, mencapai separuh jalan ke nod jiran (γ = {g}); di sempadan, nod terletak pada sisi cell.',
+      d5layoutGrid: 'Layout cell: grid sekata {I} × {J} atas indeks nod, dipetakan ke parameter square melalui koordinat nod dan diskala oleh γ = {g}; jika nod dijarakkan sama rata, ia ialah grid sekata parameter square yang digunakan oleh NDM. Nod \\(I\\) dipasangkan dengan cell \\(\\Omega_I\\) melalui indeksnya dan terletak di dalamnya, tetapi cell itu tidak berpusat padanya: inilah kebebasan yang ditawarkan oleh divergence form. Grid yang mengabaikan nod tidak sekata (knot span tidak sama, seperti web post cellular beam) akan meninggalkan nod di luar cell-nya dan boleh menjadikan sistem singular.',
+      d5gamma1: 'Dengan γ < 1 cell meninggalkan jurang dan dengan γ > 1 ia bertindih; sistem kekal segi empat sama kerana masih ada satu cell bagi setiap anu.',
+      d5ess: 'Nod pada \\(\\Gamma_D\\) menggantikan imbangannya dengan baris collocation \\(\\sum_J N_J(x_I, y_I)\\,\\hat T_J = \\bar T\\), iaitu hanya \\(\\hat T_I = \\bar T\\) bagi field yang menginterpolasi; bagi MLS ia persamaan sebenar atas support, kerana \\(\\hat T_I\\) bukan suhu pada nod.',
+      d5essS: 'Nod pada \\(\\Gamma_D\\) menggantikan keseimbangannya dengan \\(\\sum_J N_J(x_I, y_I)\\,\\hat u_J = \\bar u\\) dan \\(\\sum_J N_J(x_I, y_I)\\,\\hat v_J = \\bar v\\).',
+      d5tap: 'Ketik satu nod dalam paparan fizikal untuk melihat cell-nya, Gauss points pada sisinya dan baris \\([K]\\) yang dihasilkannya.',
+      g6: 'Mengumpulkan {n} persamaan komponen memberi persamaan masalah yang telah di-discretize, satu sistem linear bagi {n} anu (yang akan diselesaikan di sini; tool ini berhenti sebelum itu):',
+      g6props: '\\([K]\\) simetri, \\(K_{IJ} = K_{JI}\\), kerana weak form melayan \\(w_I\\) dan \\(T^h\\) secara sama, dan sparse kerana setiap shape function bertindih dengan sedikit sahaja yang lain: {nnz} entri tidak sifar daripada {n}² ({dens}), bandwidth {bw}.',
+      g6propsS: '\\([K]\\) simetri, \\(K_{IJ} = K_{JI}\\), kerana weak form melayan weight functions dan sesaran secara sama, dan sparse kerana setiap shape function bertindih dengan sedikit sahaja yang lain: {nnz} entri tidak sifar daripada {n}² ({dens}), bandwidth {bw}.',
+      g6ess: 'Essential boundary condition belum digunakan lagi; tanpanya sistem singular. Kaedah:',
+      g6direct: 'Row–column condensation (partition). Anu pada \\(\\Gamma_D\\) diketahui ({np} daripadanya, subskrip \\(c\\)); selebihnya bebas (\\(f\\)). Memisahkan sistem dan memindahkan lajur yang diketahui ke sebelah kanan:',
+      g6directN: 'Dengan {np} nilai ditetapkan, sistem yang perlu diselesaikan mengecil kepada {nf} persamaan. Baris kedua, \\([K_{cf}]\\{\\hat T_f\\} + [K_{cc}]\\{\\bar T_c\\} = \\{R_c\\}\\), memberi tindak balas (flux sempadan) selepas itu. Kaedah ini memerlukan nilai sempadan menjadi nilai nod, \\(N_I(x_J,y_J) = \\delta_{IJ}\\) pada \\(\\Gamma_D\\), atau, bagi NURBS, sempadan hanya bergantung pada control values sempadan (benar bagi open knot vector; exact di sini kerana \\(\\bar T\\) malar).',
+      g6directNS: 'Dengan {np} nilai ditetapkan, sistem yang perlu diselesaikan mengecil kepada {nf} persamaan. Baris kedua, \\([K_{cf}]\\{\\hat u_f\\} + [K_{cc}]\\{\\bar u_c\\} = \\{R_c\\}\\), memberi tindak balas penyokong selepas itu. Kaedah ini memerlukan nilai sempadan menjadi nilai nod, \\(N_I(x_J,y_J) = \\delta_{IJ}\\) pada \\(\\Gamma_D\\), atau, bagi NURBS, sempadan hanya bergantung pada control values sempadan (benar bagi open knot vector; exact di sini kerana \\(\\bar u = 0\\)).',
+      g6directU: 'Condensation tidak tersedia bagi field ini: anu bukan nilai nod, \\(N_I(x_J,y_J)\\ne\\delta_{IJ}\\), jadi menetapkan \\(\\hat T_c\\) tidak menetapkan \\(T^h\\) pada \\(\\Gamma_D\\). Sistem dipaparkan tanpa essential condition; pilih penalty atau Lagrange multipliers.',
+      g6pen: 'Penalty. Syarat ditambah ke dalam weak form sebagai kamiran sempadan yang diberi pemberat nombor besar \\(\\beta\\) (di sini \\(\\beta = {beta}\\)): sistem mengekalkan saiz dan simetrinya, syarat dipenuhi secara anggaran sahaja, dan conditioning memburuk apabila \\(\\beta\\) membesar.',
+      g6nit: 'Kaedah Nitsche (Nitsche 1971). Tindak balas pada \\(\\Gamma_D\\) ditulis menggunakan field itu sendiri, sebutan itu dijadikan simetri, dan sebutan penalty dengan \\(\\beta_N = \\alpha_N {e}/h\\) mengekalkan matrix positive definite (\\(\\alpha_N = {alpha}\\); \\(h\\) ialah lebar cell bersebelahan \\(\\Gamma_D\\) pada setiap titik sempadan; di sini \\(\\beta_N\\) {brange}): sistem mengekalkan saiz dan simetrinya, dan tidak seperti kaedah penalty ia konsisten, jadi penyelesaian exact memenuhinya bagi sebarang \\(\\beta_N\\) dan \\(\\beta_N\\) yang sederhana sudah memadai.',
+      g6nitEq: '= {v}', g6nitRange: 'berjulat dari {a} hingga {b}',
+      g6lag: 'Lagrange multipliers. Field pendarab \\(\\lambda\\) pada \\(\\Gamma_D\\) ({nl} nilai, diinterpolasi linear antara nod sisi oleh \\(\\psi_l\\)) mengenakan syarat secara exact; sistem membesar kepada {N} persamaan dan menjadi sistem saddle-point simetri dengan blok sifar, indefinite tetapi exact.',
+      g6none: 'Tiada sisi essential dipilih, jadi \\([K]\\) singular: suhu malar ialah null mode, \\([K]\\{1\\} = \\{0\\}\\) (jumlah baris sifar). Sekurang-kurangnya satu nilai mesti ditetapkan sebelum sistem boleh diselesaikan.',
+      g6noneS: 'Tiada sisi essential dipilih, jadi \\([K]\\) singular: tiga gerakan jasad tegar (dua translasi dan satu putaran) ialah null modes.',
+      d6: 'Mengumpulkan baris-baris, satu imbangan setiap cell ditambah satu syarat nilai setiap nod pada \\(\\Gamma_D\\), memberi sistem {n} persamaan bagi {n} anu:',
+      d6props: '\\([K]\\) tidak simetri: baris \\(I\\) ialah imbangan cell \\(\\Omega_I\\), lajur \\(J\\) pengaruh anu \\(J\\); {nnz} entri tidak sifar daripada {n}² ({dens}), bandwidth {bw}. Penyelesai tidak simetri (LU) diperlukan; essential condition sudah ada di dalamnya melalui baris collocation, jadi tiada langkah condensation selepas ini.',
+      d6none: 'Tiada sisi essential dipilih: setiap baris ialah imbangan dan suhu malar ialah null mode, \\([K]\\{1\\} = \\{0\\}\\), jadi \\([K]\\) singular.',
+      m_iga: 'Isogeometric analysis (IGA): basis NURBS yang sama untuk geometri dan field (Hughes, Cottrell dan Bazilevs 2005).',
+      m_igafv: 'Field NURBS dengan imbangan cell: control volume isogeometric analysis (CV-IGA, Kamber, Gotovac, Kozulić dan Gotovac 2022), satu cell bagi setiap basis function dengan sisinya di tengah-tengah antara Greville points berjiran dalam ruang parameter, sama seperti cell di sekeliling nod di sini. Mereka menggunakan basis functions Fup; di sini basisnya NURBS.',
+      m_fenurbs: 'Field Lagrange atas geometri NURBS exact: map exact, field ialah finite element \\(C^0\\) dalam ruang parameter. Geometri dan field dipilih secara bebas, seperti dalam Geometry-Independent Field approximaTion (GIFT, Atroshchenko et al. 2018). NEFEM (Sevilla et al. 2008) mempunyai matlamat yang sama, sempadan NURBS exact dengan field polinomial, tetapi ia menggunakan NURBS hanya pada sempadan, element biasa di dalam dan polinomial dalam \\(x, y\\): binaan yang berbeza.',
+      m_fenurbsD: 'Field Lagrange ({el}) atas geometri NURBS exact dengan imbangan cell: NDFEM, NURBS-Divergence FEM (Rasin et al. 2026, dengan element Q4). Garis di pertengahan antara nod jiran memotong setiap element kepada satu sub-area bagi setiap nod (bagi Q4, dua garis tengahnya), dan cell sesuatu nod ialah gabungan sub-area itu, jadi imbangannya ialah imbangan control-volume finite element method (CVFEM, Baliga dan Patankar 1980), di sini atas map NURBS exact, seperti NDM bagi field meshless.',
+      m_nrpim: 'N-RPIM (Mokhtaram et al. 2022): radial point interpolation meshfree yang dibina dalam ruang parameter NURBS, Galerkin weak form.',
+      m_nmls: 'MLS meshfree dibina dalam ruang parameter NURBS dengan Galerkin weak form: binaan N-RPIM dengan approximation MLS seperti NDM. Tiada nama mantap.',
+      m_ndm: 'NDM, NURBS-Divergence-Meshless (Rasin et al. 2025): cell dalam ruang parameter NURBS, divergence theorem, approximation {b}.',
+      m_efgN: 'Element-free Galerkin (EFG, Belytschko, Lu dan Gu 1994) atas geometri exact: nod dipetakan oleh NURBS, shape functions dan support dalam \\(x, y\\). Map exact digunakan hanya untuk kamiran.',
+      m_efgND: 'MLS meshfree dalam \\(x, y\\) dengan imbangan dual cell setiap nod: skim jenis MLPG5 (meshless local Petrov–Galerkin dengan Heaviside step function sebagai test function, Atluri dan Shen 2002), di sini atas map exact dan dengan cell poligon menggantikan bulatan.',
+      m_bsfe: 'Field B-spline atas map finite element: geometri ialah mesh, field ialah basis B-spline licin bagi pembahagian yang sama. Luar biasa (field lebih licin daripada map) dan dipaparkan untuk menegaskan bahawa geometri dan field tidak semestinya berkongsi basis.',
+      m_bsfeD: 'Field B-spline atas map finite element dengan imbangan cell.',
+      m_fem: 'Finite element method isoparametric: fungsi Lagrange yang sama untuk geometri dan field ({el}).',
+      m_femSub: 'Finite element dengan field berdarjah lebih tinggi daripada map (sub-parametric): geometri {g}, field {f}.',
+      m_femSuper: 'Finite element dengan field berdarjah lebih rendah daripada map (super-parametric): geometri {g}, field {f}. Field linear dalam \\(x, y\\) tidak lagi dihasilkan semula secara exact.',
+      m_femD: 'Field Lagrange dengan imbangan cell: control-volume finite element method (CVFEM, Baliga dan Patankar 1980), skim finite-volume berpusat bucu yang flux-nya dinilai dengan shape functions element.',
+      m_efgFe: 'Element-free Galerkin dengan background mesh: element hanya meletakkan Gauss points; field adalah meshfree dalam \\(x, y\\).',
+      m_mfFeP: 'Field meshfree dibina dalam ruang parameter mesh (\\((\\xi,\\eta)\\) global bagi mesh berstruktur), Galerkin weak form.',
+      m_mfFePD: 'Field meshfree dibina dalam ruang parameter mesh dengan imbangan cell: binaan NDM atas map finite element dan bukannya map NURBS.',
+      m_efgFeD: 'MLS meshfree dalam \\(x, y\\) dengan imbangan cell atas dual cells nod mesh: skim jenis MLPG5 (Atluri dan Shen 2002) dengan cell poligon.',
+      m_bsmf: 'Field B-spline atas map meshfree: geometri diinterpolasi daripada nod oleh {gb}, field ialah basis B-spline bagi pembahagian yang sama.',
+      m_bsmfD: 'Field B-spline atas map meshfree ({gb}) dengan imbangan cell.',
+      m_femf: 'Field Lagrange atas map meshfree: geometri {gb} daripada nod, finite element \\(C^0\\) dalam ruang parameter untuk field.',
+      m_femfD: 'Field Lagrange atas map meshfree ({gb}) dengan imbangan cell: jenis CVFEM, tanpa NURBS atau mesh.',
+      m_mfmf: 'Geometri meshfree dan field meshfree atas kekisi nod yang sama (map {gb}, field {fb}), Galerkin weak form. Meshfree dalam erti kata kedua-dua approximation tidak memerlukan connectivity element, hanya nod dan koordinat parameternya; kamiran masih menggunakan background cells.',
+      m_mfmfD: 'Binaan NDM atas map meshfree: cell dalam kekisi parameter, divergence theorem, field {fb}, dan geometri {gb} daripada nod menggantikan NURBS.',
+      m_efg: 'Element-free Galerkin (EFG, Belytschko, Lu dan Gu 1994): MLS dalam \\(x, y\\); map meshfree daripada nod yang sama ({gb}) hanya meletakkan dan memberi weight kepada Gauss points. EFG meshfree dari segi approximation, bukan dari segi kamiran.',
+      m_efgD: 'MLS dalam \\(x, y\\) dengan imbangan dual cell setiap nod: skim jenis MLPG5 (Atluri dan Shen 2002); map meshfree ({gb}) hanya meletakkan Gauss points.',
+      c_span: 'knot spans', c_el: 'element', c_bg: 'cell kekisi', q4: 'Q4, bilinear', q9: 'Q9, biquadratic', spP: 'ruang parameter (ξ, η)', spX: 'ruang fizikal (x, y)',
+      gbMls: 'MLS', gbRbf: 'RBF'
+    }
+  };
+
+  // short names of the pairings (bold at the start of the method line, title of the derivation document)
+  var NAMES = {
+    en: { m_iga: 'IGA', m_igafv: 'CV-IGA', m_fenurbs: 'Exact-geometry FEM (GIFT-type)', m_fenurbsD: 'NDFEM', m_nrpim: 'N-RPIM',
+          m_nmls: 'Parameter-space MLS, Galerkin', m_ndm: 'NDM', m_efgN: 'EFG on the exact geometry', m_efgND: 'MLPG5-type on the exact geometry',
+          m_bsfe: 'B-spline field on an FE map', m_bsfeD: 'B-spline field on an FE map, cell balances', m_fem: 'Isoparametric FEM', m_femSub: 'Sub-parametric FEM',
+          m_femSuper: 'Super-parametric FEM', m_femD: 'CVFEM', m_efgFe: 'EFG with a background mesh', m_mfFeP: 'Parameter-space meshfree on an FE map',
+          m_mfFePD: 'NDM-type on an FE map', m_efgFeD: 'MLPG5-type', m_bsmf: 'B-spline field on a meshfree map', m_bsmfD: 'B-spline field on a meshfree map, cell balances',
+          m_femf: 'Lagrange field on a meshfree map', m_femfD: 'CVFEM-type on a meshfree map', m_mfmf: 'Meshfree (map and field)', m_mfmfD: 'NDM-type on a meshfree map',
+          m_efg: 'EFG', m_efgD: 'MLPG5-type' },
+    ms: { m_iga: 'IGA', m_igafv: 'CV-IGA', m_fenurbs: 'FEM geometri exact (jenis GIFT)', m_fenurbsD: 'NDFEM', m_nrpim: 'N-RPIM',
+          m_nmls: 'MLS ruang parameter, Galerkin', m_ndm: 'NDM', m_efgN: 'EFG atas geometri exact', m_efgND: 'Jenis MLPG5 atas geometri exact',
+          m_bsfe: 'Field B-spline atas map FE', m_bsfeD: 'Field B-spline atas map FE, imbangan cell', m_fem: 'FEM isoparametric', m_femSub: 'FEM sub-parametric',
+          m_femSuper: 'FEM super-parametric', m_femD: 'CVFEM', m_efgFe: 'EFG dengan background mesh', m_mfFeP: 'Meshfree ruang parameter atas map FE',
+          m_mfFePD: 'Jenis NDM atas map FE', m_efgFeD: 'Jenis MLPG5', m_bsmf: 'Field B-spline atas map meshfree', m_bsmfD: 'Field B-spline atas map meshfree, imbangan cell',
+          m_femf: 'Field Lagrange atas map meshfree', m_femfD: 'Jenis CVFEM atas map meshfree', m_mfmf: 'Meshfree (map dan field)', m_mfmfD: 'Jenis NDM atas map meshfree',
+          m_efg: 'EFG', m_efgD: 'Jenis MLPG5' }
+  };
+  // a regular grid of cells, not centred on the nodes, turns a control-volume scheme with a Lagrange or spline field into the subdomain method
+  var GRID = {
+    en: { n: ', grid cells (subdomain method)', t: ' With the regular grid of cells, which are not centred on the nodes, this is the subdomain method of weighted residuals with these trial functions rather than a control-volume method.' },
+    ms: { n: ', cell grid (subdomain method)', t: ' Dengan grid cell sekata, yang tidak berpusat pada nod, ini ialah subdomain method of weighted residuals dengan trial functions ini, bukan kaedah control-volume.' }
+  };
+
+  function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : '{' + k + '}'; }); }
+  function fmt(v, d) { if (!isFinite(v)) return '—'; if (v === 0) return '0'; var a = Math.abs(v); if (a >= 1e4 || a < 1e-3) return v.toExponential(d == null ? 2 : d).replace(/e([+-]?\d+)/, function (_, e) { return ' \\times 10^{' + (+e) + '}'; }); return String(+v.toPrecision(d == null ? 4 : d)); }
+  function fmtT(v, d) { return fmt(v, d).replace(/ \\times 10\^\{(-?\d+)\}/, ' × 10^$1'); }
+
+  // name of the method made by the pair geometry × field × form
+  function methodKey(cfg, md) {
+    var g = cfg.geom, f = cfg.field, D = cfg.form === 'div', sp = md.space;
+    if (g === 'nurbs') {
+      if (f === 'nurbs') return D ? 'm_igafv' : 'm_iga';
+      if (f === 'fe') return D ? 'm_fenurbsD' : 'm_fenurbs';
+      if (sp === 'param') return D ? 'm_ndm' : (md.field.basis === 'rpim' ? 'm_nrpim' : 'm_nmls');
+      return D ? 'm_efgND' : 'm_efgN';
+    }
+    if (g === 'fe') {
+      if (f === 'nurbs') return D ? 'm_bsfeD' : 'm_bsfe';
+      if (f === 'fe') return D ? 'm_femD' : (md.field.order === md.geo.order ? 'm_fem' : md.field.order > md.geo.order ? 'm_femSub' : 'm_femSuper');
+      if (sp === 'param') return D ? 'm_mfFePD' : 'm_mfFeP';
+      return D ? 'm_efgFeD' : 'm_efgFe';
+    }
+    if (f === 'nurbs') return D ? 'm_bsmfD' : 'm_bsmf';
+    if (f === 'fe') return D ? 'm_femfD' : 'm_femf';
+    if (sp === 'param') return D ? 'm_mfmfD' : 'm_mfmf';
+    return D ? 'm_efgD' : 'm_efg';
+  }
+  // geometry and field share their functions: NURBS × NURBS, or Lagrange × Lagrange of the same order
+  function isoparametric(md) {
+    var g = md.geo, f = md.field;
+    return (g.kind === 'nurbs' && f.kind === 'nurbs' && f.rat) || (g.kind === 'fe' && f.kind === 'fe' && f.order === g.order);
+  }
+
+  /* ── recurring LaTeX pieces ───────────────────────────────────── */
+  var dX = '\\dfrac{\\partial}{\\partial x}', dY = '\\dfrac{\\partial}{\\partial y}';
+  var OPV = '\\{\\partial\\} = \\begin{Bmatrix}' + dX + ' & ' + dY + '\\end{Bmatrix}';                         // {∂} row vector (heat)
+  var OPM = '[\\partial] = \\begin{bmatrix}' + dX + ' & 0 & ' + dY + '\\\\[4pt] 0 & ' + dY + ' & ' + dX + '\\end{bmatrix}';   // [∂] operator matrix (stress)
+  var EH = '[E] = \\begin{bmatrix} k_x & 0\\\\ 0 & k_y\\end{bmatrix}';
+  var ES = '[E] = \\frac{E}{1-\\nu^2}\\begin{bmatrix}1 & \\nu & 0\\\\ \\nu & 1 & 0\\\\ 0 & 0 & \\frac{1-\\nu}{2}\\end{bmatrix}';
+  var NM = '[N] = \\begin{bmatrix} N_1 & 0 & N_2 & 0 & \\cdots & N_n & 0\\\\ 0 & N_1 & 0 & N_2 & \\cdots & 0 & N_n\\end{bmatrix}';
+  function BJ(J) { return '[B_' + J + '] = \\begin{bmatrix}\\frac{\\partial N_' + J + '}{\\partial x} & 0\\\\[3pt] 0 & \\frac{\\partial N_' + J + '}{\\partial y}\\\\[3pt] \\frac{\\partial N_' + J + '}{\\partial y} & \\frac{\\partial N_' + J + '}{\\partial x}\\end{bmatrix}'; }
+  var NMAT = '[n] = \\begin{bmatrix} n_x & 0 & n_y\\\\ 0 & n_y & n_x\\end{bmatrix}';
+  var JAC = '[J] = \\begin{bmatrix}\\dfrac{\\partial x}{\\partial\\xi} & \\dfrac{\\partial y}{\\partial\\xi}\\\\[6pt] \\dfrac{\\partial x}{\\partial\\eta} & \\dfrac{\\partial y}{\\partial\\eta}\\end{bmatrix}';
+  var MAPGEO = 'x(\\xi,\\eta) = \\sum_{k} N^{\\mathrm{geo}}_k(\\xi,\\eta)\\,x_k, \\quad y(\\xi,\\eta) = \\sum_{k} N^{\\mathrm{geo}}_k(\\xi,\\eta)\\,y_k, \\qquad \\frac{\\partial x}{\\partial\\xi} = \\sum_{k} \\frac{\\partial N^{\\mathrm{geo}}_k}{\\partial\\xi}\\,x_k,\\ \\ \\dots';
+  function gradT(f) { return '\\begin{Bmatrix}\\frac{\\partial ' + f + '}{\\partial x}\\\\[4pt] \\frac{\\partial ' + f + '}{\\partial y}\\end{Bmatrix} = [J]^{-1}\\begin{Bmatrix}\\frac{\\partial ' + f + '}{\\partial\\xi}\\\\[4pt] \\frac{\\partial ' + f + '}{\\partial\\eta}\\end{Bmatrix}'; }
+  var DKk = 'k\\frac{\\partial N_I}{\\partial x}\\frac{\\partial N_J}{\\partial x} + k\\frac{\\partial N_I}{\\partial y}\\frac{\\partial N_J}{\\partial y}';
+
+  function derive(model, lang) {
+    var L = T[lang] || T.en, cfg = model.cfg, md = model.md, heat = md.dof === 1, D = cfg.form === 'div', st = model.stats, sys = model.sys, chk = F.checks(model);
+    var H = F.HEAT, S = F.STRESS, steps = [], n = md.field.n, ndof = md.n, isP = md.space === 'param', fld = md.field, geo = md.geo;
+    function p(s, o) { return { p: fill(s, o || {}) }; }
+    function tex(s) { return { tex: s }; }
+    var el = function (o) { return L[o === 2 ? 'q9' : 'q4']; };
+    var ON = L.on, lev = md.level;
+    var gb = geo.mf ? (geo.mf.basis === 'rbf' ? L.gbRbf : L.gbMls) + ' (' + (geo.mf.order === 2 ? L.oQuad : L.oLin) + ')' : '';
+    var fb = fld.kind === 'mf' ? (fld.basis === 'rpim' ? 'RPIM' : 'MLS') : '';
+
+    /* 0 ── the symbols */
+    steps.push({ title: L.s0, blocks: [p(L.s0p), { symbols: SYMBOLS.map(function (r) { return [r[0], lang === 'ms' ? r[2] : r[1]]; }) }] });
+
+    /* 1 ── governing equation and boundary conditions */
+    var s1 = [];
+    if (heat) {
+      s1.push(p(L.p1heat));
+      s1.push(tex(dX + '\\!\\left(k_x\\frac{\\partial T}{\\partial x}\\right) + ' + dY + '\\!\\left(k_y\\frac{\\partial T}{\\partial y}\\right) = -q_h \\qquad \\text{' + L.in + '}\\ \\Omega'));
+      s1.push(p(L.p1heatOp, { k: H.k, s: md.src ? H.s : 0 }));
+      s1.push(tex('\\{\\partial\\}[E]\\{\\partial\\}^T T = -q_h, \\qquad ' + OPV + ', \\qquad ' + EH + ' = k\\begin{bmatrix}1 & 0\\\\ 0 & 1\\end{bmatrix}'));
+      s1.push(p(L.p1bc));
+      s1.push(tex('\\left(k_x\\frac{\\partial T}{\\partial x}\\right)\\!\\Big|_b\\, n_x + \\left(k_y\\frac{\\partial T}{\\partial y}\\right)\\!\\Big|_b\\, n_y = q_b \\quad \\text{' + ON + '}\\ \\Gamma_N, \\qquad T\\big|_b = \\bar T \\quad \\text{' + ON + '}\\ \\Gamma_D'));
+    } else {
+      s1.push(p(L.p1stress));
+      s1.push(tex('\\frac{\\partial\\sigma_{xx}}{\\partial x} + \\frac{\\partial\\sigma_{yx}}{\\partial y} + f_x = 0, \\qquad \\frac{\\partial\\sigma_{xy}}{\\partial x} + \\frac{\\partial\\sigma_{yy}}{\\partial y} + f_y = 0 \\qquad \\text{' + L.in + '}\\ \\Omega'));
+      s1.push(p(L.p1stressOp));
+      s1.push(tex('[\\partial]\\{\\sigma\\} = -\\{f\\}, \\qquad \\{\\sigma\\} = \\begin{Bmatrix}\\sigma_{xx}\\\\ \\sigma_{yy}\\\\ \\sigma_{xy}\\end{Bmatrix} = [E]\\{\\varepsilon\\}, \\qquad \\{\\varepsilon\\} = \\begin{Bmatrix}\\varepsilon_{xx}\\\\ \\varepsilon_{yy}\\\\ \\gamma_{xy}\\end{Bmatrix} = [\\partial]^T\\begin{Bmatrix}u\\\\ v\\end{Bmatrix} = [\\partial]^T\\{u\\}'));
+      s1.push(tex(OPM + ', \\qquad ' + ES));
+      s1.push(tex('[\\partial][E][\\partial]^T\\{u\\} = -\\{f\\} \\qquad \\text{' + L.in + '}\\ \\Omega'));
+      s1.push(p(L.p1stressData, { E: S.E, nu: S.nu, t: S.t, b: md.src ? '\\{' + S.b[0] + '\\ \\ ' + S.b[1] + '\\}^T' : '\\{0\\}' }));
+      s1.push(p(L.p1bc));
+      s1.push(tex('\\{b\\} = \\begin{Bmatrix}\\sigma_{xx}n_x + \\sigma_{yx}n_y\\\\ \\sigma_{xy}n_x + \\sigma_{yy}n_y\\end{Bmatrix}\\!\\Bigg|_b = [n]\\{\\sigma\\}\\big|_b = \\{\\bar b\\} \\quad \\text{' + ON + '}\\ \\Gamma_N, \\qquad u\\big|_b = \\bar u,\\ \\ v\\big|_b = \\bar v \\quad \\text{' + ON + '}\\ \\Gamma_D'));
+      s1.push(tex(NMAT));
+    }
+    var rows = F.EDGES.map(function (e) {
+      var b = md.bc[e], lab = '\\(' + (e === 's0' ? '\\xi = 0' : e === 's1' ? '\\xi = 1' : e === 't0' ? '\\eta = 0' : '\\eta = 1') + '\\)';
+      var kind = b === 'ess' ? L.eEss : b === 'nat' ? L.eNat : L.eZero, val = heat ? (b === 'ess' ? fill(L.eHeatEss, { v: H.Tbar }) : b === 'nat' ? fill(L.eHeatNat, { v: H.qbar }) : L.eHeatZero)
+        : (b === 'ess' ? L.eStressEss : b === 'nat' ? fill(L.eStressNat, { v: S.tbar }) : L.eStressZero);
+      return [lab, b === 'ess' ? '\\(\\Gamma_D\\)' : '\\(\\Gamma_N\\)', kind, val, b];
+    });
+    s1.push({ table: rows, head: L.edges });
+    s1.push(p(L.p1choose));
+    steps.push({ title: L.s1, blocks: s1 });
+
+    /* 2 ── integral statement */
+    var s2 = [];
+    if (!D) {
+      if (heat) {
+        s2.push(p(L.g2a));
+        s2.push(tex('\\int_\\Omega w_I\\left[' + dX + '\\!\\left(k\\frac{\\partial T^h}{\\partial x}\\right) + ' + dY + '\\!\\left(k\\frac{\\partial T^h}{\\partial y}\\right) + q_h\\right]d\\Omega = 0, \\qquad I = 1,\\dots,n'));
+        s2.push(p(L.g2b));
+        s2.push(tex('-\\int_\\Omega\\left(k\\frac{\\partial w_I}{\\partial x}\\frac{\\partial T^h}{\\partial x} + k\\frac{\\partial w_I}{\\partial y}\\frac{\\partial T^h}{\\partial y}\\right)d\\Omega + \\oint_\\Gamma w_I\\left(k\\frac{\\partial T^h}{\\partial x}n_x + k\\frac{\\partial T^h}{\\partial y}n_y\\right)d\\Gamma + \\int_\\Omega w_I\\,q_h\\,d\\Omega = 0'));
+        s2.push(p(L.g2c));
+        s2.push(tex('\\int_\\Omega\\left(k\\frac{\\partial w_I}{\\partial x}\\frac{\\partial T^h}{\\partial x} + k\\frac{\\partial w_I}{\\partial y}\\frac{\\partial T^h}{\\partial y}\\right)d\\Omega = \\int_\\Omega w_I\\,q_h\\,d\\Omega + \\int_{\\Gamma_N} w_I\\,q_b\\,d\\Gamma, \\qquad I = 1,\\dots,n'));
+        s2.push(p(L.g2d));
+      } else {
+        s2.push(p(L.g2as));
+        s2.push(tex('\\int_\\Omega [N]^T\\Big([\\partial][E][\\partial]^T\\{u^h\\} + \\{f\\}\\Big)\\,d\\Omega = \\{0\\}'));
+        s2.push(p(L.g2bs));
+        s2.push(tex('-\\int_\\Omega\\big([\\partial]^T[N]\\big)^T[E]\\,[\\partial]^T\\{u^h\\}\\,d\\Omega + \\oint_\\Gamma [N]^T[n][E][\\partial]^T\\{u^h\\}\\,d\\Gamma + \\int_\\Omega [N]^T\\{f\\}\\,d\\Omega = \\{0\\}'));
+        s2.push(p(L.g2cs));
+        s2.push(tex('\\int_\\Omega\\big([\\partial]^T[N]\\big)^T[E]\\,[\\partial]^T\\{u^h\\}\\,d\\Omega = \\int_\\Omega [N]^T\\{f\\}\\,d\\Omega + \\int_{\\Gamma_N}[N]^T\\{\\bar b\\}\\,d\\Gamma'));
+        s2.push(p(L.g2dS));
+      }
+    } else if (heat) {
+      s2.push(p(L.d2a));
+      s2.push(tex('\\int_{\\Omega_I}\\left[' + dX + '\\!\\left(k\\frac{\\partial T}{\\partial x}\\right) + ' + dY + '\\!\\left(k\\frac{\\partial T}{\\partial y}\\right)\\right]d\\Omega + \\int_{\\Omega_I} q_h\\,d\\Omega = 0'));
+      s2.push(p(L.d2b));
+      s2.push(tex('\\oint_{\\partial\\Omega_I}\\left(k\\frac{\\partial T}{\\partial x}\\,n_x + k\\frac{\\partial T}{\\partial y}\\,n_y\\right)d\\Gamma + \\int_{\\Omega_I} q_h\\,d\\Omega = 0, \\qquad I = 1,\\dots,n'));
+      s2.push(p(L.d2c));
+      s2.push(tex('\\oint_{\\partial\\Omega_I\\setminus\\Gamma_N}\\left(k\\frac{\\partial T}{\\partial x}\\,n_x + k\\frac{\\partial T}{\\partial y}\\,n_y\\right)d\\Gamma = -\\int_{\\Omega_I} q_h\\,d\\Omega - \\int_{\\partial\\Omega_I\\cap\\Gamma_N} q_b\\,d\\Gamma'));
+      s2.push(p(L.d2d));
+    } else {
+      s2.push(p(L.d2as));
+      s2.push(tex('\\int_{\\Omega_I}\\big([\\partial]\\{\\sigma\\} + \\{f\\}\\big)\\,d\\Omega = \\{0\\} \\quad\\Rightarrow\\quad \\oint_{\\partial\\Omega_I}[n]\\{\\sigma\\}\\,d\\Gamma + \\int_{\\Omega_I}\\{f\\}\\,d\\Omega = \\{0\\}, \\qquad I = 1,\\dots,n'));
+      s2.push(p(L.d2cs));
+      s2.push(tex('\\oint_{\\partial\\Omega_I\\setminus\\Gamma_N}[n]\\{\\sigma\\}\\,d\\Gamma = -\\int_{\\Omega_I}\\{f\\}\\,d\\Omega - \\int_{\\partial\\Omega_I\\cap\\Gamma_N}\\{\\bar b\\}\\,d\\Gamma'));
+      s2.push(p(L.d2d));
+    }
+    steps.push({ title: L.s2, blocks: s2 });
+
+    /* 3 ── geometry */
+    var s3 = [], nc = md.cells.length, ex = md.exactArea, ratio = ex ? fmtT(model.area / ex, 6) : null, area = fmtT(model.area, 6);
+    s3.push(p(L.g3));
+    s3.push(tex(MAPGEO));
+    s3.push(tex('\\begin{Bmatrix}\\frac{\\partial}{\\partial\\xi}\\\\[4pt] \\frac{\\partial}{\\partial\\eta}\\end{Bmatrix} = [J]\\begin{Bmatrix}\\frac{\\partial}{\\partial x}\\\\[4pt] \\frac{\\partial}{\\partial y}\\end{Bmatrix}, \\qquad ' + JAC + ', \\qquad d\\Omega = |\\det[J]|\\,d\\xi\\,d\\eta'));
+    if (geo.kind === 'nurbs') {
+      s3.push(tex('x(\\xi,\\eta) = \\sum_{k=1}^{n_\\xi}\\sum_{l=1}^{n_\\eta} R^{p,q}_{k,l}(\\xi,\\eta)\\,x_{k,l}, \\qquad R^{p,q}_{k,l} = \\frac{N_{k,p}(\\xi)\\,M_{l,q}(\\eta)\\,w_{k,l}}{\\sum_{a}\\sum_{b} N_{a,p}(\\xi)\\,M_{b,q}(\\eta)\\,w_{a,b}} \\qquad (N^{\\mathrm{geo}}_k \\to R^{p,q}_{k,l})'));
+      s3.push(p(ex ? L.g3nurbs : L.g3nurbsE, { np: geo.Sr.P.length, p: geo.Sr.p, q: geo.Sr.q, nc: nc, lev: lev, area: area, exact: ex ? fmtT(ex, 6) : '', ratio: ratio }));
+    } else if (geo.kind === 'fe') {
+      s3.push(tex('N^{\\mathrm{geo}}_k = N_a(\\tilde\\xi,\\tilde\\eta) \\ \\ (' + el(geo.order) + ',\\ a = 1,\\dots,' + (geo.order + 1) * (geo.order + 1) + '), \\qquad \\xi = \\xi_e + \\frac{1+\\tilde\\xi}{2}\\,\\Delta\\xi_e, \\quad \\eta = \\eta_e + \\frac{1+\\tilde\\eta}{2}\\,\\Delta\\eta_e'));
+      s3.push(p(ex ? L.g3fe : L.g3feE, { nn: geo.M.nn, ne: geo.M.nel, kind: geo.order === 2 ? 'Q9' : 'Q4', el: el(geo.order), area: area, exact: ex ? fmtT(ex, 6) : '', ratio: ratio }));
+    } else {
+      var mf = geo.mf, oName = function (o) { return o === 2 ? L.oQuad : L.oLin; };
+      s3.push(p(L.g3mf, { nn: mf.nn, basis: mf.basis === 'rbf' ? L.gbRbf : L.gbMls, ord: oName(mf.order), d: mf.d, nc: nc, interp: mf.basis === 'rbf' ? L.g3mfRbf : L.g3mfMls }));
+      if (mf.basis === 'rbf') s3.push(tex('\\{N^{\\mathrm{geo}}\\} = \\{R(r)\\ \\ p(\\xi,\\eta)\\}\\,[A]^{-1}, \\qquad [A] = \\begin{bmatrix}[R_0] & [P_0]\\\\ [P_0]^T & [0]\\end{bmatrix}, \\qquad \\{p\\} = ' + (mf.order === 2 ? '\\{1\\ \\ \\xi\\ \\ \\eta\\ \\ \\xi^2\\ \\ \\xi\\eta\\ \\ \\eta^2\\}^T' : '\\{1\\ \\ \\xi\\ \\ \\eta\\}^T')));
+      else s3.push(tex('N^{\\mathrm{geo}}_k = \\{p\\}^T[A]^{-1}\\{p_k\\}\\,\\omega_k, \\qquad [A] = \\sum_{K\\in S}\\omega_K\\,\\{p_K\\}\\{p_K\\}^T, \\qquad \\{p\\} = ' + (mf.order === 2 ? '\\{1\\ \\ \\xi\\ \\ \\eta\\ \\ \\xi^2\\ \\ \\xi\\eta\\ \\ \\eta^2\\}^T' : '\\{1\\ \\ \\xi\\ \\ \\eta\\}^T')));
+      s3.push(p(L.g3mfOrd, { e1: fmtT(mf.err[1], 2), e2: fmtT(mf.err[2], 2), choice: mf.auto ? fill(L.g3mfAuto, { o: oName(mf.order) }) : fill(L.g3mfHand, { o: oName(mf.order), a: oName(mf.autoOrder) }) }));
+      s3.push(p(ex ? L.g3mfArea : L.g3mfAreaE, { area: area, exact: ex ? fmtT(ex, 6) : '', ratio: ratio }));
+    }
+    s3.push(p(L.g3jac, { jmin: fmtT(model.jmin, 3), jmax: fmtT(model.jmax, 3), state: model.jmin > 0 ? L.jOk : L.jBad }));
+    steps.push({ title: L.s3, blocks: s3 });
+
+    /* 4 ── shape functions and degrees of freedom */
+    var s4 = [], own = fmtT(chk.own, 4), pu = fmtT(chk.pu, 6);
+    if (heat) {
+      s4.push(p(L.g4, { n: n }));
+      s4.push(tex('T^h = N_1\\hat T_1 + N_2\\hat T_2 + \\cdots + N_n\\hat T_n = \\sum_{J=1}^{n} N_J\\,\\hat T_J = \\{N\\}\\{\\hat T\\}, \\qquad \\{N\\} = \\{N_1\\ \\ N_2\\ \\cdots\\ N_n\\}, \\quad \\{\\hat T\\} = \\begin{Bmatrix}\\hat T_1\\\\ \\vdots\\\\ \\hat T_n\\end{Bmatrix}'));
+    } else {
+      s4.push(p(L.g4s, { n: n }));
+      s4.push(tex('u^h = \\sum_{J=1}^{n} N_J\\,\\hat u_J, \\quad v^h = \\sum_{J=1}^{n} N_J\\,\\hat v_J \\qquad\\Longrightarrow\\qquad \\{u^h\\} = \\begin{Bmatrix}u^h\\\\ v^h\\end{Bmatrix} = [N]\\{\\hat u\\}'));
+      s4.push(tex(NM));
+    }
+    if (!D) s4.push(p(L.g4w));
+    if (fld.kind === 'nurbs') {
+      s4.push(tex(fld.rat ? 'N_J(\\xi,\\eta) = R^{p,q}_{k,l}(\\xi,\\eta), \\qquad J \\leftrightarrow (k,l), \\quad n = n_\\xi n_\\eta = ' + fld.S.nu + '\\times' + fld.S.nv + ' = ' + n
+        : 'N_J(\\xi,\\eta) = N_{k,p}(\\xi)\\,M_{l,q}(\\eta), \\qquad J \\leftrightarrow (k,l), \\quad n = ' + fld.S.nu + '\\times' + fld.S.nv + ' = ' + n));
+      var NIa = fld.S.p === 1, NIb = fld.S.q === 1, NIk = (NIa ? fld.S.nu : 2) * (NIb ? fld.S.nv : 2);
+      s4.push(p(fld.rat ? L.g4nurbs : L.g4bspline, { own: own, lev: lev, interp: fill(NIa && NIb ? L.g4iAll : NIa ? L.g4iXi : NIb ? L.g4iEta : L.g4iCorner, { own: own, k: NIk }) }));
+    } else if (fld.kind === 'fe') {
+      s4.push(tex('N_J(\\xi,\\eta) = N_a(\\tilde\\xi,\\tilde\\eta) \\ \\ (' + el(fld.order) + '), \\qquad N_a(\\tilde\\xi_b, \\tilde\\eta_b) = \\delta_{ab}, \\qquad n = ' + fld.I + '\\times' + fld.J + ' = ' + n));
+      s4.push(p(L.g4fe, { el: el(fld.order), nn: n, own: own }));
+    } else if (fld.basis === 'rpim') {
+      s4.push(p(L.g4rpim, { alpha: fld.alpha }));
+      s4.push(tex('T^h(\\xi,\\eta) = \\sum_{K\\in S} R_K(r)\\,a_K + \\sum_{m=1}^{3} p_m(\\xi,\\eta)\\,b_m, \\qquad \\begin{bmatrix}[R_0] & [P_0]\\\\ [P_0]^T & [0]\\end{bmatrix}\\begin{Bmatrix}\\{a\\}\\\\ \\{b\\}\\end{Bmatrix} = \\begin{Bmatrix}\\{\\hat T_S\\}\\\\ \\{0\\}\\end{Bmatrix}'));
+      s4.push(tex('\\{N\\} = \\{R(r)\\ \\ p(\\xi,\\eta)\\}\\,[A]^{-1}, \\qquad [A] = \\begin{bmatrix}[R_0] & [P_0]\\\\ [P_0]^T & [0]\\end{bmatrix}'));
+      s4.push(p(L.g4rpimP, { own: own }));
+    } else {
+      s4.push(p(L.g4mls, { sp: isP ? L.spP : L.spX }));
+      s4.push(tex('N_J = \\{p\\}^T[A]^{-1}\\{p_J\\}\\,\\omega_J, \\qquad [A] = \\sum_{K\\in S} \\omega_K\\,\\{p_K\\}\\{p_K\\}^T, \\qquad \\{p_K\\} = \\{p\\}\\big|_{\\text{node }K}'));
+      s4.push(p(isP ? L.g4mlsP : L.g4mlsX, { alpha: fld.alpha, own: own }));
+    }
+    s4.push(p(isoparametric(md) ? L.g4iso : L.g4noniso));
+    if (isP) { s4.push(p(L.g4grad)); s4.push(tex(gradT('N_J') + ' = \\frac{1}{\\det[J]}\\begin{bmatrix}\\frac{\\partial y}{\\partial\\eta} & -\\frac{\\partial y}{\\partial\\xi}\\\\[4pt] -\\frac{\\partial x}{\\partial\\eta} & \\frac{\\partial x}{\\partial\\xi}\\end{bmatrix}\\begin{Bmatrix}\\frac{\\partial N_J}{\\partial\\xi}\\\\[4pt] \\frac{\\partial N_J}{\\partial\\eta}\\end{Bmatrix}')); }
+    else s4.push(p(L.g4gradX));
+    s4.push(p(L.g4num, { pu: pu, own: own, sup: chk.supportGp }));
+    steps.push({ title: L.s4, blocks: s4 });
+
+    /* 5 ── discretization: the component equations */
+    var s5 = [], ng = md.ng, cellsName = geo.kind === 'nurbs' ? L.c_span : geo.kind === 'fe' ? L.c_el : L.c_bg;
+    if (!D) {
+      if (heat) {
+        s5.push(p(L.g5));
+        s5.push(tex('\\sum_{J=1}^{n}\\left[\\int_\\Omega\\left(' + DKk + '\\right)d\\Omega\\right]\\hat T_J = \\int_\\Omega N_I\\,q_h\\,d\\Omega + \\int_{\\Gamma_N} N_I\\,q_b\\,d\\Gamma, \\qquad I = 1,\\dots,n'));
+        s5.push(p(L.g5def));
+        s5.push(tex('[K] = \\int_\\Omega \\{N\\}^T\\{\\partial\\}[E]\\{\\partial\\}^T\\{N\\}\\,d\\Omega, \\qquad \\{Q\\} = \\int_\\Omega \\{N\\}^T q_h\\,d\\Omega, \\qquad \\{B\\} = \\int_{\\Gamma_N}\\{N\\}^T q_b\\,d\\Gamma'));
+        s5.push(p(L.g5typ));
+        s5.push(tex('K_{34} = \\int_\\Omega\\left(k_x\\frac{\\partial N_3}{\\partial x}\\frac{\\partial N_4}{\\partial x} + k_y\\frac{\\partial N_3}{\\partial y}\\frac{\\partial N_4}{\\partial y}\\right)d\\Omega, \\qquad Q_3 = \\int_\\Omega N_3\\,q_h\\,d\\Omega, \\qquad B_3 = \\int_{\\Gamma_N} N_3\\,q_b\\,d\\Gamma'));
+      } else {
+        s5.push(p(L.g5s));
+        s5.push(tex('\\left[\\int_\\Omega [B]^T[E][B]\\,t\\,d\\Omega\\right]\\{\\hat u\\} = \\int_\\Omega [N]^T\\{f\\}\\,t\\,d\\Omega + \\int_{\\Gamma_N}[N]^T\\{\\bar b\\}\\,t\\,d\\Gamma'));
+        s5.push(tex('[B] = [\\partial]^T[N] = \\big[\\,[B_1]\\ \\ [B_2]\\ \\cdots\\ [B_n]\\,\\big]'));
+        s5.push(p(L.g5defs));
+        s5.push(tex('[K] = \\int_\\Omega [B]^T[E][B]\\,t\\,d\\Omega, \\qquad \\{Q\\} = \\int_\\Omega [N]^T\\{f\\}\\,t\\,d\\Omega, \\qquad \\{B\\} = \\int_{\\Gamma_N}[N]^T\\{\\bar b\\}\\,t\\,d\\Gamma'));
+        s5.push(p(L.g5B));
+        s5.push(tex('[K_{IJ}] = \\int_\\Omega [B_I]^T[E][B_J]\\,t\\,d\\Omega \\ \\ (2\\times2), \\qquad ' + BJ('J')));
+      }
+      s5.push(p(isP ? L.g5pull : L.g5pullX, { ng: ng, nc: nc, cells: cellsName }));
+      if (heat) {
+        s5.push(tex('K_{IJ} = \\sum_{e=1}^{n_e}\\int_{\\widehat\\Omega_e}\\left(' + DKk + '\\right)|\\det[J]|\\,d\\xi\\,d\\eta'));
+        s5.push(tex('\\approx \\sum_{e=1}^{n_e}\\sum_{g=1}^{' + (ng * ng) + '}\\left(' + DKk + '\\right)_{\\!g}|\\det[J]|_g\\,\\frac{\\Delta\\xi_e\\,\\Delta\\eta_e}{4}\\,W_g'));
+      } else {
+        s5.push(tex('[K_{IJ}] = \\sum_{e=1}^{n_e}\\int_{\\widehat\\Omega_e}[B_I]^T[E][B_J]\\,t\\,|\\det[J]|\\,d\\xi\\,d\\eta \\approx \\sum_{e=1}^{n_e}\\sum_{g=1}^{' + (ng * ng) + '}\\Big([B_I]^T[E][B_J]\\Big)_{\\!g}\\,t\\,|\\det[J]|_g\\,\\frac{\\Delta\\xi_e\\,\\Delta\\eta_e}{4}\\,W_g'));
+      }
+      s5.push(p(L.g5W));
+      s5.push(p(L.g5asm));
+      if (F.EDGES.some(function (e) { return md.bc[e] === 'nat'; })) s5.push(p(L.g5nat));
+    } else {
+      if (heat) {
+        s5.push(p(L.d5));
+        s5.push(tex('\\sum_{J=1}^{n}\\underbrace{\\left[\\oint_{\\partial\\Omega_I\\setminus\\Gamma_N}\\left(k\\frac{\\partial N_J}{\\partial x}\\,n_x + k\\frac{\\partial N_J}{\\partial y}\\,n_y\\right)d\\Gamma\\right]}_{K_{IJ}}\\hat T_J = \\underbrace{-\\int_{\\Omega_I} q_h\\,d\\Omega - \\int_{\\partial\\Omega_I\\cap\\Gamma_N} q_b\\,d\\Gamma}_{R_I}'));
+      } else {
+        s5.push(p(L.d5s));
+        s5.push(tex('\\sum_{J=1}^{n}\\underbrace{\\left[\\oint_{\\partial\\Omega_I\\setminus\\Gamma_N}[n][E][B_J]\\,t\\,d\\Gamma\\right]}_{[K_{IJ}]\\ (2\\times2)}\\{\\hat u_J\\} = \\underbrace{-\\int_{\\Omega_I}\\{f\\}\\,t\\,d\\Omega - \\int_{\\partial\\Omega_I\\cap\\Gamma_N}\\{\\bar b\\}\\,t\\,d\\Gamma}_{\\{R_I\\}}'));
+        s5.push(tex(NMAT + ', \\qquad ' + BJ('J')));
+      }
+      if (isP) {
+        if (heat) {
+          s5.push(p(L.d5map));
+          s5.push(tex('\\{H\\} = \\begin{Bmatrix}H_\\xi\\\\ H_\\eta\\end{Bmatrix} = k\\,[G]\\begin{Bmatrix}\\frac{\\partial T}{\\partial\\xi}\\\\[4pt] \\frac{\\partial T}{\\partial\\eta}\\end{Bmatrix}, \\qquad [G] = |\\det[J]|\\,[J]^{-T}[J]^{-1}'));
+          s5.push(tex('[G] = \\frac{1}{|\\det[J]|}\\begin{bmatrix}\\left(\\frac{\\partial x}{\\partial\\eta}\\right)^{\\!2} + \\left(\\frac{\\partial y}{\\partial\\eta}\\right)^{\\!2} & -\\left(\\frac{\\partial x}{\\partial\\xi}\\frac{\\partial x}{\\partial\\eta} + \\frac{\\partial y}{\\partial\\xi}\\frac{\\partial y}{\\partial\\eta}\\right)\\\\[8pt] -\\left(\\frac{\\partial x}{\\partial\\xi}\\frac{\\partial x}{\\partial\\eta} + \\frac{\\partial y}{\\partial\\xi}\\frac{\\partial y}{\\partial\\eta}\\right) & \\left(\\frac{\\partial x}{\\partial\\xi}\\right)^{\\!2} + \\left(\\frac{\\partial y}{\\partial\\xi}\\right)^{\\!2}\\end{bmatrix}'));
+          s5.push(p(L.d5sides, { ng: ng }));
+          s5.push(tex('-\\int_{\\mathrm b} H_\\eta\\,d\\xi + \\int_{\\mathrm r} H_\\xi\\,d\\eta + \\int_{\\mathrm t} H_\\eta\\,d\\xi - \\int_{\\mathrm l} H_\\xi\\,d\\eta = -\\int_{\\widehat\\Omega_I} q_h\\,|\\det[J]|\\,d\\xi\\,d\\eta - \\sum_{\\text{sides on }\\Gamma_N}\\int q_b\\,d\\Gamma'));
+          s5.push(tex('T \\to T^h = \\sum_{J} N_J\\hat T_J, \\qquad \\begin{Bmatrix}\\frac{\\partial T^h}{\\partial\\xi}\\\\[4pt] \\frac{\\partial T^h}{\\partial\\eta}\\end{Bmatrix} = \\sum_J\\begin{Bmatrix}\\frac{\\partial N_J}{\\partial\\xi}\\\\[4pt] \\frac{\\partial N_J}{\\partial\\eta}\\end{Bmatrix}\\hat T_J \\qquad\\Rightarrow\\qquad \\sum_{J=1}^{n} K_{IJ}\\,\\hat T_J = R_I'));
+        } else {
+          s5.push(p(L.d5sidesS, { ng: ng }));
+          s5.push(tex('n_x\\,d\\Gamma = \\frac{\\partial y}{\\partial\\tau}\\,d\\tau, \\quad n_y\\,d\\Gamma = -\\frac{\\partial x}{\\partial\\tau}\\,d\\tau, \\qquad [n]\\,d\\Gamma = [n_\\tau]\\,d\\tau, \\quad [n_\\tau] = \\begin{bmatrix}\\frac{\\partial y}{\\partial\\tau} & 0 & -\\frac{\\partial x}{\\partial\\tau}\\\\[4pt] 0 & -\\frac{\\partial x}{\\partial\\tau} & \\frac{\\partial y}{\\partial\\tau}\\end{bmatrix}'));
+          s5.push(tex('\\sum_{J=1}^{n}\\left[\\sum_{\\text{b, r, t, l}}\\int [n_\\tau][E][B_J]\\,t\\,d\\tau\\right]\\{\\hat u_J\\} = \\{R_I\\}'));
+        }
+        var fl = fld.kind === 'nurbs' ? [fld.S.nu, fld.S.nv] : fld.kind === 'fe' ? [fld.I, fld.J] : [fld.lat.I, fld.lat.J];
+        s5.push(p(cfg.cellMode === 'grid' ? L.d5layoutGrid : L.d5layoutNode, { g: (+cfg.gamma || 1).toFixed(1), I: fl[0], J: fl[1] }));
+        if (cfg.gamma && Math.abs(cfg.gamma - 1) > 1e-9) s5.push(p(L.d5gamma1));
+      } else s5.push(p(L.d5sidesX, { ng: ng }));
+      s5.push(p(heat ? L.d5ess : L.d5essS));
+      s5.push(p(L.d5tap));
+    }
+    steps.push({ title: L.s5, blocks: s5 });
+
+    /* 6 ── the matrix system */
+    var s6 = [], dens = (100 * st.density).toFixed(1) + ' %', anyEss = F.EDGES.some(function (e) { return md.bc[e] === 'ess'; });
+    var Uh = heat ? '\\hat T' : '\\hat u', Ub = heat ? '\\bar T' : '\\bar u';
+    if (!D) {
+      s6.push(p(L.g6, { n: ndof }));
+      s6.push(tex('[K]\\{' + Uh + '\\} = \\{Q\\} + \\{B\\} = \\{R\\}, \\qquad [K]\\in\\mathbb R^{' + ndof + '\\times' + ndof + '}'));
+      s6.push(p(heat ? L.g6props : L.g6propsS, { nnz: st.nnz, n: sys.size, dens: dens, bw: st.bandwidth }));
+      if (!anyEss) s6.push(p(heat ? L.g6none : L.g6noneS));
+      else {
+        s6.push(p(L.g6ess));
+        if (sys.method === 'direct' && !sys.unavailable) {
+          s6.push(p(L.g6direct, { np: sys.npres }));
+          s6.push(tex('\\begin{bmatrix}[K_{ff}] & [K_{fc}]\\\\ [K_{cf}] & [K_{cc}]\\end{bmatrix}\\begin{Bmatrix}\\{' + Uh + '_f\\}\\\\ \\{' + Ub + '_c\\}\\end{Bmatrix} = \\begin{Bmatrix}\\{R_f\\}\\\\ \\{R_c\\}\\end{Bmatrix} \\qquad\\Rightarrow\\qquad [K_{ff}]\\{' + Uh + '_f\\} = \\{R_f\\} - [K_{fc}]\\{' + Ub + '_c\\}, \\qquad ' + sys.size + '\\times' + sys.size));
+          s6.push(p(heat ? L.g6directN : L.g6directNS, { np: sys.npres, nf: sys.size }));
+        } else if (sys.method === 'direct') s6.push(p(L.g6directU));
+        else if (sys.method === 'penalty') {
+          s6.push(p(L.g6pen, { beta: fmtT(sys.beta, 3) }));
+          s6.push(tex('\\big([K] + \\beta\\,[M_\\Gamma]\\big)\\{' + Uh + '\\} = \\{R\\} + \\beta\\,\\{g_\\Gamma\\}, \\qquad M_{\\Gamma,IJ} = \\int_{\\Gamma_D} N_I\\,N_J\\,d\\Gamma, \\quad g_{\\Gamma,I} = \\int_{\\Gamma_D} N_I\\,' + Ub + '\\,d\\Gamma'));
+        } else if (sys.method === 'nitsche') {
+          var bm = '\\(' + fmtT(sys.betaMin, 3) + '\\)', bM = '\\(' + fmtT(sys.betaMax, 3) + '\\)';
+          s6.push(p(L.g6nit, { e: heat ? 'k' : 'E', alpha: fmtT(sys.alphaN, 3), brange: bm === bM ? fill(L.g6nitEq, { v: bm }) : fill(L.g6nitRange, { a: bm, b: bM }) }));
+          s6.push(tex('\\big([K] - [N_\\Gamma] - [N_\\Gamma]^T + \\beta_N[M_\\Gamma]\\big)\\{' + Uh + '\\} = \\{R\\} - \\{n_\\Gamma\\} + \\beta_N\\{g_\\Gamma\\}'));
+          s6.push(tex((heat ? 'N_{\\Gamma,IJ} = \\int_{\\Gamma_D} N_I\\,[n][E][B_J]\\,d\\Gamma, \\quad n_{\\Gamma,I} = \\int_{\\Gamma_D} [n][E][B_I]\\,' + Ub + '\\,d\\Gamma' : '[N_{\\Gamma,IJ}] = \\int_{\\Gamma_D} N_I\\,[n][E][B_J]\\,t\\,d\\Gamma, \\quad \\{n_{\\Gamma,I}\\} = \\int_{\\Gamma_D} \\big([n][E][B_I]\\big)^T\\{' + Ub + '\\}\\,t\\,d\\Gamma')));
+        } else {
+          s6.push(p(L.g6lag, { nl: sys.nlambda, N: sys.size }));
+          s6.push(tex('\\begin{bmatrix}[K] & [C]\\\\ [C]^T & [0]\\end{bmatrix}\\begin{Bmatrix}\\{' + Uh + '\\}\\\\ \\{\\lambda\\}\\end{Bmatrix} = \\begin{Bmatrix}\\{R\\}\\\\ \\{g\\}\\end{Bmatrix}, \\qquad C_{Il} = -\\int_{\\Gamma_D} N_I\\,\\psi_l\\,d\\Gamma, \\quad g_l = -\\int_{\\Gamma_D}\\psi_l\\,' + Ub + '\\,d\\Gamma, \\qquad ' + sys.size + '\\times' + sys.size));
+        }
+      }
+    } else {
+      s6.push(p(L.d6, { n: ndof }));
+      s6.push(tex('\\sum_{J=1}^{n} K_{IJ}\\,' + Uh + '_J = R_I, \\quad I = 1,\\dots,n \\qquad\\Longrightarrow\\qquad [K]\\{' + Uh + '\\} = \\{R\\}, \\qquad [K]\\in\\mathbb R^{' + ndof + '\\times' + ndof + '}, \\quad K_{IJ}\\ne K_{JI}'));
+      s6.push(p(L.d6props, { nnz: st.nnz, n: sys.size, dens: dens, bw: st.bandwidth }));
+      if (!anyEss) s6.push(p(L.d6none));
+    }
+    steps.push({ title: L.s6, blocks: s6 });
+
+    var mk = methodKey(cfg, md), method = fill(L[mk], { el: el(fld.order), g: el(geo.order), f: el(fld.order), b: fld.basis === 'rpim' ? 'RBF' : 'MLS', gb: gb, fb: fb });
+    var name = (NAMES[lang] || NAMES.en)[mk], gr = GRID[lang] || GRID.en;
+    if (cfg.form === 'div' && cfg.cellMode === 'grid' && md.space === 'param' && (fld.kind === 'fe' || fld.kind === 'nurbs')) {
+      if (mk === 'm_fenurbsD') name = lang === 'ms' ? 'Jenis NDFEM' : 'NDFEM-type';     // NDFEM's cells are the sub-areas around the nodes
+      name += gr.n; method += gr.t;
+    }
+    return { steps: steps, method: method, methodKey: mk, methodName: name };
+  }
+
+  F.derive = derive; F.T = T; F.SYMBOLS = SYMBOLS; F.NAMES = NAMES; F.methodKey = methodKey; F.isoparametric = isoparametric; F.fmtT = fmtT;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ═══════════════════════════════════════════════════════════════
+   2D Formulation and Discretization Explorer — the detailed derivation document (RZFORM.notes)
+   © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Not covered by any open-source licence.
+   Authors: A. R. Zainal Abidin (UTM), A. Y. Mohd Yassin (Heriot-Watt University Malaysia), H. Hirol (UTM),
+   M. H. Mokhtaram and M. A. A. Mohd Noor (Universiti Selangor), N. Rasin (MILA University).
+   A step-by-step derivation of the formulation chosen in the tool, written for
+   advanced students, from the balance of a differential element to the matrix
+   system, with a worked example computed from the same model (one cell, Gauss
+   point by Gauss point) and a verification table.
+   · notes(model, opt) builds a document model (a list of blocks): sections,
+     paragraphs with inline \( \) mathematics, numbered equations, tables,
+     algorithms, figures (a small vector model), labelled checks, references.
+   · notesHTML(doc, katex, opt) renders it as a print-ready A4 page (KaTeX, the
+     browser's “Save as PDF”); notesTeX(doc) renders it as a LaTeX source file
+     (article class, amsmath, longtable, TikZ) that compiles with pdflatex.
+   Deliverable language: English. Style: the MSNM textbooks (fraction derivatives,
+   [ ] matrices, { } column vectors, one typical entry before the full matrix).
+   ═══════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+  var F = root.RZFORM, NB = root.RZNURBS;
+
+  /* ── document model ───────────────────────────────────────────── */
+  function Doc() { this.blocks = []; this.neq = 0; this.ns = 0; this.nss = 0; this.nfig = 0; this.ntab = 0; this.nalg = 0; this.refs = []; this.refKey = {}; this.title = ''; this.meta = []; }
+  Doc.prototype.push = function (b) { this.blocks.push(b); return b; };
+  Doc.prototype.sec = function (t) { this.ns++; this.nss = 0; return this.push({ k: 'sec', n: String(this.ns), t: t }); };
+  Doc.prototype.sub = function (t) { this.nss++; return this.push({ k: 'sub', n: this.ns + '.' + this.nss, t: t }); };
+  Doc.prototype.p = function (t) { return this.push({ k: 'p', t: t }); };
+  Doc.prototype.eq = function (tex) { var n = ++this.neq; this.push({ k: 'eq', tex: tex, n: n }); return n; };      // numbered; returns its number
+  Doc.prototype.eqx = function (tex) { return this.push({ k: 'eq', tex: tex }); };                                   // unnumbered
+  // cols: [{ a: 'l' | 'r' | 'c' | 'p', w: fraction of the line for 'p' }], head: [cell], rows: [[cell]], cap, size: 'small' | 'tiny'
+  Doc.prototype.table = function (o) { o.k = 'table'; o.n = ++this.ntab; return this.push(o); };
+  Doc.prototype.algo = function (t, steps) { return this.push({ k: 'algo', n: ++this.nalg, t: t, steps: steps }); };
+  Doc.prototype.list = function (items, ord) { return this.push({ k: 'list', items: items, ord: !!ord }); };
+  Doc.prototype.fig = function (fg, cap) { return this.push({ k: 'fig', n: ++this.nfig, fig: fg, cap: cap }); };
+  Doc.prototype.note = function (kind, t) { return this.push({ k: 'note', kind: kind, t: t }); };
+  // citations are numbered in order of first use: cite('ndm') → '[3]'
+  Doc.prototype.cite = function (key) {
+    if (!REFS[key]) return '';
+    if (this.refKey[key] == null) { this.refs.push(key); this.refKey[key] = this.refs.length; }
+    return '[' + this.refKey[key] + ']';
+  };
+
+  // verified references only (authors, title, source), plain text
+  var REFS = {
+    book: 'Airil Yasreen Mohd Yassin, Ahmad Razin Zainal Abidin, Erwan Hafizi Kasiman, Mohd Al-Akhbar Mohd Noor and Mohd Zhafri Jamil Abd Nazir, Two-Dimensional Finite Element Formulations for Heat, Solids and Fluids (with Matlab), Malaysian Society for Numerical Methods, 2020.',
+    zienk: 'O. C. Zienkiewicz, R. L. Taylor and J. Z. Zhu, The Finite Element Method: Its Basis and Fundamentals, 7th ed., Butterworth-Heinemann, 2013.',
+    piegl: 'L. Piegl and W. Tiller, The NURBS Book, 2nd ed., Springer, 1997.',
+    iga: 'T. J. R. Hughes, J. A. Cottrell and Y. Bazilevs, Isogeometric analysis: CAD, finite elements, NURBS, exact geometry and mesh refinement, Computer Methods in Applied Mechanics and Engineering 194 (2005) 4135-4195.',
+    mls: 'P. Lancaster and K. Salkauskas, Surfaces generated by moving least squares methods, Mathematics of Computation 37 (1981) 141-158.',
+    efg: 'T. Belytschko, Y. Y. Lu and L. Gu, Element-free Galerkin methods, International Journal for Numerical Methods in Engineering 37 (1994) 229-256.',
+    liu: 'G. R. Liu, Meshfree Methods: Moving Beyond the Finite Element Method, 2nd ed., CRC Press, 2010.',
+    nrpim: 'Mokhtaram, Mohd Noor, Jamil Abd Nazir, Zainal Abidin and Mohd Yassin, Coupling of NURBS and meshfree RPIM for plane stress of web with openings, Engineering Analysis with Boundary Elements 138 (2022) 266-279.',
+    ndm: 'Rasin, Hirol, Zainal Abidin, Mokhtaram, Mohd Noor and Mohd Yassin, NURBS-Divergence-Meshless (NDM) method, Computers and Mathematics with Applications 196 (2025) 151-171.',
+    nitsche: 'J. Nitsche, \u00dcber ein Variationsprinzip zur L\u00f6sung von Dirichlet-Problemen bei Verwendung von Teilr\u00e4umen, die keinen Randbedingungen unterworfen sind, Abhandlungen aus dem Mathematischen Seminar der Universit\u00e4t Hamburg 36 (1971) 9-15.',
+    fmhuerta: 'S. Fern\u00e1ndez-M\u00e9ndez and A. Huerta, Imposing essential boundary conditions in mesh-free methods, Computer Methods in Applied Mechanics and Engineering 193 (2004) 1257-1275.',
+    ndfem: 'Rasin, Hirol, Zainal Abidin, Mokhtaram, Mohd Noor and Mohd Yassin, Formulation and performance of NURBS-Divergence FEM (NDFEM) for the scalar heat equation, Journal of Al-Azhar University Engineering Sector 21 (78) (2026) 175-185, doi:10.21608/auej.2026.482419.',
+    cvfem: 'B. R. Baliga and S. V. Patankar, A new finite-element formulation for convection-diffusion problems, Numerical Heat Transfer 3 (1980) 393-409.',
+    cviga: 'G. Kamber, H. Gotovac, V. Kozulić and B. Gotovac, 2-D local hp adaptive isogeometric analysis based on hierarchical Fup basis functions, Computer Methods in Applied Mechanics and Engineering 398 (2022) 115272.',
+    mlpg: 'S. N. Atluri and S. Shen, The meshless local Petrov-Galerkin (MLPG) method: a simple & less-costly alternative to the finite element and boundary element methods, Computer Modeling in Engineering & Sciences 3 (2002) 11-52.',
+    nefem: 'R. Sevilla, S. Fernández-Méndez and A. Huerta, NURBS-enhanced finite element method (NEFEM), International Journal for Numerical Methods in Engineering 76 (2008) 56-83.',
+    gift: 'E. Atroshchenko, S. Tomar, G. Xu and S. P. A. Bordas, Weakening the tight coupling between geometry and simulation in isogeometric analysis: from sub- and super-geometric analysis to Geometry-Independent Field approximaTion (GIFT), International Journal for Numerical Methods in Engineering 114 (2018) 1131-1159.'
+  };
+
+  /* ── numbers ──────────────────────────────────────────────────── */
+  function trimz(s) { return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s; }
+  // a number in LaTeX: p significant digits, scientific form outside [10⁻³, 10⁵)
+  function num(v, p) {
+    if (v == null || !isFinite(v)) return '\\mathrm{NaN}';
+    if (v === 0) return '0';
+    p = p || 5;
+    var a = Math.abs(v);
+    if (a >= 1e5 || a < 1e-3) {
+      var e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e);
+      if (Math.abs(+m.toFixed(p - 1)) >= 10) { m /= 10; e++; }
+      return trimz(m.toFixed(p - 1)) + '\\times 10^{' + e + '}';
+    }
+    var s = v.toPrecision(p); if (s.indexOf('e') >= 0) s = String(+s);
+    return trimz(s);
+  }
+  // as num(), but rounding noise below tol·scale prints as 0
+  function num0(v, scale, p) { return Math.abs(v) <= 1e-12 * (scale || 1) ? '0' : num(v, p); }
+  function m$(s) { return '\\(' + s + '\\)'; }        // inline mathematics in a text cell
+  function nm(v, p) { return m$(num(v, p)); }
+
+  /* ── figures: a small vector model in centimetres, y upwards ─────── */
+  // items: { t: 'path', pts, close, stroke, fill, op (fill opacity), lw (pt), dash }
+  //        { t: 'dot' | 'sq', x, y, r (cm), fill }   { t: 'cross', x, y, r, stroke, lw }
+  //        { t: 'arrow', a: [x, y], b: [x, y], stroke, lw }   { t: 'label', x, y, tex, anchor: 'c' | 'n' | 's' | 'e' | 'w' | 'ne' | …, size: 'small' | 'tiny' }
+  var COLORS = { ink: '1D2433', grid: '9AA3B5', soft: 'C9CFDB', acc: '2563EB', gold: 'E0A526', ess: 'C0392B', nat: '1F7A4D', fill: 'EEF2FA', passc: '1F7A4D', failc: 'B42318', openc: 'A15C00' };
+  function Fig(w, h) { this.w = w; this.h = h; this.items = []; this.clip = false; }
+  Fig.prototype.add = function (it) { this.items.push(it); return it; };
+  // fit a world box [x0, x1] × [y0, y1] into at most W × H centimetres, keeping the aspect ratio; returns the figure and the map
+  function fitFig(x0, x1, y0, y1, W, H, pad) {
+    pad = pad == null ? 0.4 : pad;
+    var sx = (W - 2 * pad) / Math.max(1e-12, x1 - x0), sy = (H - 2 * pad) / Math.max(1e-12, y1 - y0), s = Math.min(sx, sy);
+    var w = (x1 - x0) * s + 2 * pad, h = (y1 - y0) * s + 2 * pad, fg = new Fig(w, h);
+    fg.X = function (x) { return pad + (x - x0) * s; }; fg.Y = function (y) { return pad + (y - y0) * s; }; fg.s = s;
+    return fg;
+  }
+
+  /* ── inline text: \( math \) segments and **bold** ─────────────── */
+  function splitMath(s) {
+    var out = [], re = /\\\(([\s\S]+?)\\\)/g, last = 0, m;
+    s = String(s);
+    while ((m = re.exec(s))) { if (m.index > last) out.push({ t: s.slice(last, m.index) }); out.push({ m: m[1] }); last = re.lastIndex; }
+    if (last < s.length) out.push({ t: s.slice(last) });
+    return out;
+  }
+
+  /* ═════════════ HTML renderer (print to PDF) ═════════════ */
+  function escH(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function notesHTML(doc, katex, opt) {
+    opt = opt || {};
+    function texI(m) {
+      if (katex) { try { return katex.renderToString(m, { displayMode: false, throwOnError: false, strict: 'ignore', output: 'html' }); } catch (e) { /* raw below */ } }
+      return '<span class="tex" data-tex="' + escH(m) + '">\\(' + escH(m) + '\\)</span>';
+    }
+    // the equation number sits in its own column, so a wide equation can be scaled without running into it
+    function texD(m, n) {
+      var body = null;
+      if (katex) { try { body = katex.renderToString(m, { displayMode: true, throwOnError: false, strict: 'ignore', output: 'html' }); } catch (e) { body = null; } }
+      if (body == null) body = '<span class="tex" data-tex="' + escH(m) + '" data-d="1">\\[' + escH(m) + '\\]</span>';
+      return '<div class="eqb">' + body + '</div>' + (n ? '<div class="eqn">(' + n + ')</div>' : '');
+    }
+    function inl(s) {
+      return splitMath(s).map(function (x) {
+        if (x.m != null) return texI(x.m);
+        return escH(x.t).replace(/\[\[(PASS|FAIL|OPEN|NOTE)\]\]/g, '<span class="st st-$1">$1</span>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+      }).join('');
+    }
+    function fig(fg) {
+      var S = 37.8, W = fg.w * S, H = fg.h * S, svg = [], labels = [];
+      function X(x) { return (x * S).toFixed(2); } function Y(y) { return ((fg.h - y) * S).toFixed(2); }
+      function col(c) { return '#' + (COLORS[c] || c || COLORS.ink); }
+      var nclip = 0;
+      fg.items.forEach(function (it) {
+        if (it.t === 'clip') { nclip++; var cid = 'c' + Math.random().toString(36).slice(2, 8) + nclip; svg.push('<clipPath id="' + cid + '"><rect x="' + X(it.box[0]) + '" y="' + Y(it.box[3]) + '" width="' + ((it.box[2] - it.box[0]) * S).toFixed(2) + '" height="' + ((it.box[3] - it.box[1]) * S).toFixed(2) + '"/></clipPath><g clip-path="url(#' + cid + ')">'); return; }
+        if (it.t === 'unclip') { svg.push('</g>'); return; }
+        if (it.t === 'path') {
+          var d = it.pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]) + ' ' + Y(p[1]); }).join('') + (it.close ? 'Z' : '');
+          svg.push('<path d="' + d + '" fill="' + (it.fill ? col(it.fill) : 'none') + '"' + (it.fill && it.op != null ? ' fill-opacity="' + it.op + '"' : '') +
+            ' stroke="' + (it.stroke ? col(it.stroke) : 'none') + '" stroke-width="' + ((it.lw || 0.5) * S / 28.35).toFixed(2) + '"' + (it.dash ? ' stroke-dasharray="4 3"' : '') + ' stroke-linejoin="round" stroke-linecap="round"/>');
+        } else if (it.t === 'dot') svg.push('<circle cx="' + X(it.x) + '" cy="' + Y(it.y) + '" r="' + (it.r * S).toFixed(2) + '" fill="' + col(it.fill) + '"/>');
+        else if (it.t === 'sq') svg.push('<rect x="' + X(it.x - it.r) + '" y="' + Y(it.y + it.r) + '" width="' + (2 * it.r * S).toFixed(2) + '" height="' + (2 * it.r * S).toFixed(2) + '" fill="' + col(it.fill) + '"/>');
+        else if (it.t === 'cross') {
+          var r = it.r;
+          svg.push('<path d="M' + X(it.x - r) + ' ' + Y(it.y - r) + 'L' + X(it.x + r) + ' ' + Y(it.y + r) + 'M' + X(it.x - r) + ' ' + Y(it.y + r) + 'L' + X(it.x + r) + ' ' + Y(it.y - r) + '" stroke="' + col(it.stroke || 'acc') + '" stroke-width="' + ((it.lw || 0.8) * S / 28.35).toFixed(2) + '" stroke-linecap="round"/>');
+        } else if (it.t === 'arrow') {
+          var ax = it.a[0], ay = it.a[1], bx = it.b[0], by = it.b[1], L = Math.hypot(bx - ax, by - ay) || 1, ux = (bx - ax) / L, uy = (by - ay) / L, hl = Math.min(0.22, 0.4 * L), hw = hl * 0.45;
+          var cx = bx - ux * hl, cy = by - uy * hl;
+          svg.push('<path d="M' + X(ax) + ' ' + Y(ay) + 'L' + X(cx) + ' ' + Y(cy) + '" stroke="' + col(it.stroke) + '" stroke-width="' + ((it.lw || 0.7) * S / 28.35).toFixed(2) + '"/>');
+          svg.push('<path d="M' + X(bx) + ' ' + Y(by) + 'L' + X(cx - uy * hw) + ' ' + Y(cy + ux * hw) + 'L' + X(cx + uy * hw) + ' ' + Y(cy - ux * hw) + 'Z" fill="' + col(it.stroke) + '"/>');
+        } else if (it.t === 'label') {
+          var tr = { c: '-50%,-50%', n: '-50%,0', s: '-50%,-100%', e: '-100%,-50%', w: '0,-50%', ne: '-100%,0', nw: '0,0', se: '-100%,-100%', sw: '0,-100%' }[it.anchor || 'c'];
+          labels.push('<span class="fl fl-' + (it.size || 'small') + '" style="left:' + (100 * it.x / fg.w).toFixed(3) + '%;top:' + (100 * (fg.h - it.y) / fg.h).toFixed(3) + '%;transform:translate(' + tr + ')">' + texI(it.tex) + '</span>');
+        }
+      });
+      return '<div class="fg" style="width:' + Math.min(W, 640).toFixed(0) + 'px;max-width:100%"><div class="fgi" style="padding-top:' + (100 * H / W).toFixed(3) + '%"><svg viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '" preserveAspectRatio="xMidYMid meet">' + svg.join('') + '</svg>' + labels.join('') + '</div></div>';
+    }
+    var o = [];
+    o.push('<header><h1>' + inl(doc.title) + '</h1>' + doc.meta.map(function (m) { return '<p class="meta">' + inl(m) + '</p>'; }).join('') + '</header>');
+    doc.blocks.forEach(function (b) {
+      if (b.k === 'sec') o.push('<h2><span class="n">' + b.n + '</span>' + inl(b.t) + '</h2>');
+      else if (b.k === 'sub') o.push('<h3><span class="n">' + b.n + '</span>' + inl(b.t) + '</h3>');
+      else if (b.k === 'p') o.push('<p>' + inl(b.t) + '</p>');
+      else if (b.k === 'eq') o.push('<div class="eq">' + texD(b.tex, b.n) + '</div>');
+      else if (b.k === 'table') {
+        var cols = b.cols || [];
+        var cls = function (i) { var a = (cols[i] || {}).a || 'l'; return a === 'r' ? ' class="r"' : a === 'c' ? ' class="c"' : ''; };
+        o.push('<div class="tw"><table class="' + (b.size || '') + '"><caption><b>Table ' + b.n + '.</b> ' + inl(b.cap || '') + '</caption>' +
+          (b.head ? '<thead><tr>' + b.head.map(function (h, i) { return '<th' + cls(i) + '>' + inl(h) + '</th>'; }).join('') + '</tr></thead>' : '') +
+          '<tbody>' + b.rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td' + cls(i) + '>' + inl(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>');
+      } else if (b.k === 'algo') o.push('<div class="algo"><div class="algo-t"><b>Algorithm ' + b.n + '.</b> ' + inl(b.t) + '</div><ol>' + b.steps.map(function (s) { return '<li>' + inl(s) + '</li>'; }).join('') + '</ol></div>');
+      else if (b.k === 'list') o.push((b.ord ? '<ol>' : '<ul>') + b.items.map(function (s) { return '<li>' + inl(s) + '</li>'; }).join('') + (b.ord ? '</ol>' : '</ul>'));
+      else if (b.k === 'fig') o.push('<figure>' + fig(b.fig) + '<figcaption><b>Figure ' + b.n + '.</b> ' + inl(b.cap) + '</figcaption></figure>');
+      else if (b.k === 'note') o.push('<p class="note"><span class="st st-' + b.kind + '">' + b.kind + '</span> ' + inl(b.t) + '</p>');
+    });
+    if (doc.refs.length) {
+      o.push('<h2 class="refs"><span class="n"></span>References</h2><ol class="refs">' + doc.refs.map(function (k) { return '<li>' + escH(REFS[k]) + '</li>'; }).join('') + '</ol>');
+    }
+    var css = [
+      '@page{size:A4;margin:18mm 18mm 20mm 18mm;@bottom-center{content:counter(page);font:9pt KaTeX_Main,serif;color:#555}}',
+      'html{background:#fff}',
+      'body{margin:0 auto;max-width:174mm;padding:10mm 0 16mm;font-family:KaTeX_Main,"Latin Modern Roman","CMU Serif","Times New Roman",serif;font-size:10.5pt;line-height:1.42;color:#141821;background:#fff}',
+      'header{text-align:center;margin-bottom:14pt}h1{font-size:17pt;font-weight:normal;margin:0 0 8pt;line-height:1.25}',
+      '.meta{margin:2pt 0;font-size:10pt;text-align:center;color:#333}',
+      'h2{font-size:13pt;font-weight:bold;margin:16pt 0 6pt;break-after:avoid}h3{font-size:11pt;font-weight:bold;margin:11pt 0 4pt;break-after:avoid}',
+      'h2 .n,h3 .n{display:inline-block;min-width:1.9em}',
+      'p{margin:0 0 6pt;text-align:justify;hyphens:auto}',
+      '.eq{display:flex;align-items:center;gap:6pt;margin:4pt 0 7pt;break-inside:avoid}.eqb{flex:1 1 auto;min-width:0;overflow:hidden;text-align:center}.eqn{flex:none;min-width:2.2em;text-align:right}',
+      '.eq .katex-display{margin:0}.katex{font-size:1.06em}',
+      '.tw{overflow:hidden;margin:6pt 0 10pt}table{border-collapse:collapse;margin:0 auto;font-size:9.5pt;line-height:1.3}',
+      'table.small{font-size:8.6pt}table.tiny{font-size:7.6pt}',
+      'caption{caption-side:top;text-align:left;margin-bottom:4pt;font-size:9.5pt}',
+      'th,td{padding:2.2pt 6pt;text-align:left;vertical-align:top;border:0}thead th{border-top:1pt solid #222;border-bottom:.6pt solid #222;font-weight:bold}',
+      'tbody tr:last-child td{border-bottom:1pt solid #222}td.r,th.r{text-align:right;white-space:nowrap}td.c,th.c{text-align:center}',
+      'tr{break-inside:avoid}',
+      '.algo{border-top:1pt solid #222;border-bottom:1pt solid #222;margin:8pt 0;padding:3pt 0;break-inside:avoid}.algo-t{border-bottom:.6pt solid #222;padding-bottom:3pt;margin-bottom:3pt}',
+      '.algo ol{margin:0;padding-left:2.2em}.algo li{margin:1pt 0}',
+      'ul,ol{margin:2pt 0 6pt;padding-left:1.6em}li{margin:1.5pt 0}',
+      'figure{margin:8pt 0 10pt;break-inside:avoid}figcaption{font-size:9.5pt;margin-top:4pt;text-align:left}',
+      '.fg{margin:0 auto}.fgi{position:relative;height:0}.fgi svg{position:absolute;left:0;top:0;width:100%;height:100%}',
+      '.fl{position:absolute;white-space:nowrap;line-height:1}.fl-small{font-size:9pt}.fl-tiny{font-size:7pt}.fl .katex{font-size:1em}',
+      '.note{padding:2pt 0}.st{font-weight:bold;font-family:KaTeX_SansSerif,sans-serif;font-size:8.5pt;letter-spacing:.04em;margin-right:.4em}',
+      '.st-PASS{color:#' + COLORS.passc + '}.st-FAIL{color:#' + COLORS.failc + '}.st-OPEN{color:#' + COLORS.openc + '}.st-NOTE{color:#555}',
+      'ol.refs{font-size:9.5pt;padding-left:2em}ol.refs li{margin:2pt 0}',
+      '.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px;background:#F4F6FA;border-bottom:1px solid #DDE3EF;font:13px system-ui,sans-serif}',
+      '.bar button{font:inherit;padding:6px 12px;border:1px solid #9AA3B5;border-radius:4px;background:#fff;cursor:pointer}.bar span{color:#5D6B85}',
+      '@media print{.bar{display:none}body{padding:0}}'
+    ].join('\n');
+    var bar = '<div class="bar"><button type="button" onclick="window.print()">Print / Save as PDF</button>' + (opt.tex ? '<button type="button" id="dl-tex">Download LaTeX (.tex)</button>' : '') +
+      '<span>Choose “Save as PDF” as the printer. A4, default margins.</span></div>';
+    var fit = 'function rzFit(){var e=document.querySelectorAll(".eqb,.tw");for(var i=0;i<e.length;i++){var el=e[i];el.style.zoom="";var w=el.clientWidth,s=el.scrollWidth;if(s>w+1)el.style.zoom=(w/s).toFixed(4);}}';
+    var scripts = '<script>' + fit + (opt.tex ? 'var RZ_TEX=' + JSON.stringify(opt.tex).replace(/<\//g, '<\\/') + ',RZ_TEXN=' + JSON.stringify(opt.texName || 'derivation.tex') + ';' +
+      'document.getElementById("dl-tex").onclick=function(){var b=new Blob([RZ_TEX],{type:"application/x-tex"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=RZ_TEXN;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},2000);};' : '') +
+      'var rzDone=false;function rzReady(){if(rzDone)return;rzDone=true;rzFit();' + (opt.autoPrint ? 'setTimeout(function(){window.print();},350);' : '') + '}' +
+      (katex ? '' : 'function rzKatex(){var e=document.querySelectorAll(".tex");for(var i=0;i<e.length;i++){try{e[i].outerHTML=katex.renderToString(e[i].getAttribute("data-tex"),{displayMode:e[i].hasAttribute("data-d"),throwOnError:false,strict:"ignore",output:"html"});}catch(x){}}}') +
+      'window.addEventListener("load",function(){' + (katex ? '' : 'if(window.katex)rzKatex();') + 'rzFit();(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(rzReady);setTimeout(rzReady,4000);});' +
+      'window.addEventListener("beforeprint",rzFit);<\/script>';     // "<\/" keeps the literal out of an inlined copy of this bundle
+    var head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escH(opt.pageTitle || 'Derivation') + '</title>' +
+      '<style>' + (opt.css || '') + '</style><style>' + css + '</style>' +
+      (katex ? '' : '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"' + (opt.sri ? ' integrity="' + opt.sri + '" crossorigin="anonymous"' : '') + '><\/script>') +
+      '</head><body>';
+    return head + bar + o.join('\n') + scripts + '</body></html>';
+  }
+
+  /* ═════════════ LaTeX renderer ═════════════ */
+  // characters outside ASCII in running text, mapped to LaTeX
+  var UNI = { '©': '\\textcopyright{}', '\u00dc': '\\"{U}', '\u00f6': '\\"{o}', '\u00e4': '\\"{a}', '\u00e1': "\\'{a}", '\u00e9': "\\'{e}", 'ξ': '\\(\\xi\\)', 'η': '\\(\\eta\\)', 'Ω': '\\(\\Omega\\)', 'Γ': '\\(\\Gamma\\)', 'α': '\\(\\alpha\\)', 'β': '\\(\\beta\\)', 'γ': '\\(\\gamma\\)', 'λ': '\\(\\lambda\\)', 'ν': '\\(\\nu\\)',
+    'ψ': '\\(\\psi\\)', 'ω': '\\(\\omega\\)', 'σ': '\\(\\sigma\\)', 'τ': '\\(\\tau\\)', 'Δ': '\\(\\Delta\\)', '×': '\\(\\times\\)', '−': '\\(-\\)', '≤': '\\(\\le\\)', '≥': '\\(\\ge\\)', '≈': '\\(\\approx\\)', '±': '\\(\\pm\\)',
+    '→': '\\(\\to\\)', '⁻': '\\(^{-}\\)', '¹': '\\(^{1}\\)', '²': '\\(^{2}\\)', '³': '\\(^{3}\\)', '⁴': '\\(^{4}\\)', '°': '\\(^{\\circ}\\)', '·': '\\(\\cdot\\)', '…': '\\ldots{}', '–': '--', '—': '---',
+    '‘': '`', '’': "'", '“': '``', '”': "''", 'é': "\\'e", 'á': "\\'a", 'ć': "\\'c", 'ü': '\\"u', 'ö': '\\"o', ' ': '~', ' ': '\\,' };
+  function escT(s) {
+    s = String(s).replace(/[\\{}&%$#_^~]/g, function (c) { return { '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '&': '\\&', '%': '\\%', '$': '\\$', '#': '\\#', '_': '\\_', '^': '\\textasciicircum{}', '~': '\\textasciitilde{}' }[c]; });
+    s = s.replace(/[^\x00-\x7F]/g, function (c) { return UNI[c] != null ? UNI[c] : '?'; });
+    return s;
+  }
+  function inlT(s) {
+    return splitMath(s).map(function (x) {
+      if (x.m != null) return '\\(' + x.m + '\\)';
+      return escT(x.t).replace(/\[\[(PASS|FAIL|OPEN|NOTE)\]\]/g, function (m, k) { return '\\st{' + (k === 'PASS' ? 'passc' : k === 'FAIL' ? 'failc' : k === 'OPEN' ? 'openc' : 'ink') + '}{' + k + '}'; }).replace(/\*\*([^*]+)\*\*/g, '\\textbf{$1}');
+    }).join('');
+  }
+  function figTeX(fg) {
+    var o = ['\\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]'];
+    function c(v) { return (+v).toFixed(3); }
+    function P(p) { return '(' + c(p[0]) + ',' + c(p[1]) + ')'; }
+    if (fg.clip) o.push('\\clip (0,0) rectangle ' + P([fg.w, fg.h]) + ';');
+    else o.push('\\path[use as bounding box] (0,0) rectangle ' + P([fg.w, fg.h]) + ';');
+    fg.items.forEach(function (it) {
+      if (it.t === 'clip') { o.push('\\begin{scope}\\clip ' + P([it.box[0], it.box[1]]) + ' rectangle ' + P([it.box[2], it.box[3]]) + ';'); return; }
+      if (it.t === 'unclip') { o.push('\\end{scope}'); return; }
+      if (it.t === 'path') {
+        var opts = [];
+        if (it.stroke) opts.push('draw=' + it.stroke, 'line width=' + (it.lw || 0.5) + 'pt'); else opts.push('draw=none');
+        if (it.fill) { opts.push('fill=' + it.fill); if (it.op != null) opts.push('fill opacity=' + it.op); }
+        if (it.dash) opts.push('dash pattern=on 2pt off 1.5pt');
+        o.push('\\path[' + opts.join(',') + '] ' + it.pts.map(P).join(' -- ') + (it.close ? ' -- cycle' : '') + ';');
+      } else if (it.t === 'dot') o.push('\\fill[' + (it.fill || 'ink') + '] ' + P([it.x, it.y]) + ' circle (' + c(it.r) + ');');
+      else if (it.t === 'sq') o.push('\\fill[' + (it.fill || 'ink') + '] ' + P([it.x - it.r, it.y - it.r]) + ' rectangle ' + P([it.x + it.r, it.y + it.r]) + ';');
+      else if (it.t === 'cross') o.push('\\draw[' + (it.stroke || 'acc') + ',line width=' + (it.lw || 0.8) + 'pt] ' + P([it.x - it.r, it.y - it.r]) + ' -- ' + P([it.x + it.r, it.y + it.r]) + ' ' + P([it.x - it.r, it.y + it.r]) + ' -- ' + P([it.x + it.r, it.y - it.r]) + ';');
+      else if (it.t === 'arrow') o.push('\\draw[-{Stealth[length=2.2mm,width=1.6mm]},' + (it.stroke || 'ink') + ',line width=' + (it.lw || 0.7) + 'pt] ' + P(it.a) + ' -- ' + P(it.b) + ';');
+      else if (it.t === 'label') {
+        var an = { c: 'center', n: 'north', s: 'south', e: 'east', w: 'west', ne: 'north east', nw: 'north west', se: 'south east', sw: 'south west' }[it.anchor || 'c'];
+        o.push('\\node[anchor=' + an + ',inner sep=1pt,font=' + (it.size === 'tiny' ? '\\tiny' : '\\footnotesize') + '] at ' + P([it.x, it.y]) + ' {$' + it.tex + '$};');
+      }
+    });
+    o.push('\\end{tikzpicture}');
+    return o.join('\n');
+  }
+  function notesTeX(doc) {
+    var o = [];
+    o.push('% Detailed derivation generated by the 2D Formulation and Discretization Explorer (rz-tools). Compile with pdflatex (two runs).');
+    o.push('\\documentclass[11pt,a4paper]{article}');
+    o.push('\\usepackage[margin=20mm]{geometry}');
+    o.push('\\IfFileExists{lmodern.sty}{\\usepackage[T1]{fontenc}\\usepackage{lmodern}}{}');
+    o.push('\\usepackage{amsmath,amssymb}');
+    o.push('\\usepackage{array,booktabs,longtable}');
+    o.push('\\usepackage{graphicx}');
+    o.push('\\usepackage{xcolor}');
+    o.push('\\usepackage{tikz}');
+    o.push('\\usetikzlibrary{arrows.meta}');
+    o.push('\\usepackage{enumitem}');
+    o.push('\\usepackage{float}');
+    o.push('\\usepackage[font=small,labelfont=bf]{caption}');
+    Object.keys(COLORS).forEach(function (k) { o.push('\\definecolor{' + k + '}{HTML}{' + COLORS[k] + '}'); });
+    o.push('\\usepackage[colorlinks=true,linkcolor=ink,urlcolor=acc,citecolor=ink]{hyperref}');
+    o.push('\\setlength{\\parindent}{0pt}\\setlength{\\parskip}{4pt plus 1pt}');
+    o.push('\\setlength{\\LTpre}{4pt}\\setlength{\\LTpost}{6pt}');
+    o.push('% \\fitmath{...}: a display that is wider than the line is scaled down to the line width');
+    o.push('\\newsavebox{\\fitbox}');
+    o.push('\\newcommand{\\fitmath}[1]{\\sbox{\\fitbox}{$\\displaystyle #1$}\\ifdim\\wd\\fitbox>\\linewidth\\resizebox{\\linewidth}{!}{\\usebox{\\fitbox}}\\else\\usebox{\\fitbox}\\fi}');
+    o.push('\\newcommand{\\st}[2]{\\textcolor{#1}{\\textsf{\\textbf{#2}}}}');
+    o.push('\\title{' + inlT(doc.title) + '}');
+    o.push('\\author{}');
+    o.push('\\date{}');
+    o.push('\\begin{document}');
+    o.push('\\maketitle\\vspace{-8ex}');
+    o.push('\\begin{center}\\begin{minipage}{0.94\\linewidth}\\centering\\small');
+    o.push(doc.meta.map(inlT).join('\\\\[2pt]\n'));
+    o.push('\\end{minipage}\\end{center}\\medskip');
+    doc.blocks.forEach(function (b) {
+      if (b.k === 'sec') o.push('\n\\section{' + inlT(b.t) + '}');
+      else if (b.k === 'sub') o.push('\n\\subsection{' + inlT(b.t) + '}');
+      else if (b.k === 'p') o.push(inlT(b.t) + '\n');
+      else if (b.k === 'eq') o.push('\\begin{equation*}\n\\fitmath{' + b.tex + '}' + (b.n ? '\n\\tag{' + b.n + '}' : '') + '\n\\end{equation*}');
+      else if (b.k === 'table') {
+        var cols = (b.cols || []).map(function (c) { return c.a === 'p' ? '>{\\raggedright\\arraybackslash}p{' + (c.w || 0.3).toFixed(3) + '\\linewidth}' : (c.a || 'l'); });
+        if (!cols.length) cols = (b.head || b.rows[0]).map(function () { return 'l'; });
+        var size = b.size === 'tiny' ? '\\scriptsize' : b.size === 'small' ? '\\footnotesize' : '\\small';
+        o.push('{' + size + '\\setlength{\\tabcolsep}{' + (b.size === 'tiny' ? 2.6 : 4.5) + 'pt}');
+        o.push('\\begin{longtable}{@{}' + cols.join('') + '@{}}');
+        o.push('\\caption{' + inlT(b.cap || '') + '}\\\\');
+        o.push('\\toprule');
+        if (b.head) { o.push(b.head.map(inlT).join(' & ') + ' \\\\'); o.push('\\midrule'); }
+        o.push('\\endfirsthead');
+        if (b.head) { o.push('\\toprule'); o.push(b.head.map(inlT).join(' & ') + ' \\\\'); o.push('\\midrule'); }
+        o.push('\\endhead');
+        b.rows.forEach(function (r) { o.push(r.map(inlT).join(' & ') + ' \\\\'); });
+        o.push('\\bottomrule');
+        o.push('\\end{longtable}}');
+      } else if (b.k === 'algo') {
+        o.push('\\par\\medskip\\noindent\\rule{\\linewidth}{0.6pt}\\\\[-2pt]\\textbf{Algorithm ' + b.n + '.} ' + inlT(b.t) + '\\\\[-6pt]\\rule{\\linewidth}{0.4pt}');
+        o.push('\\begin{enumerate}[leftmargin=2.2em,itemsep=1pt,topsep=2pt]');
+        b.steps.forEach(function (s) { o.push('\\item ' + inlT(s)); });
+        o.push('\\end{enumerate}\\vspace{-4pt}\\noindent\\rule{\\linewidth}{0.6pt}\\par\\medskip');
+      } else if (b.k === 'list') {
+        o.push(b.ord ? '\\begin{enumerate}[itemsep=1pt,topsep=2pt]' : '\\begin{itemize}[itemsep=1pt,topsep=2pt]');
+        b.items.forEach(function (s) { o.push('\\item ' + inlT(s)); });
+        o.push(b.ord ? '\\end{enumerate}' : '\\end{itemize}');
+      } else if (b.k === 'fig') {
+        o.push('\\begin{figure}[H]\n\\centering');
+        o.push(figTeX(b.fig));
+        o.push('\\caption{' + inlT(b.cap) + '}\n\\end{figure}');
+      } else if (b.k === 'note') {
+        var col = b.kind === 'PASS' ? 'passc' : b.kind === 'FAIL' ? 'failc' : b.kind === 'OPEN' ? 'openc' : 'ink';
+        o.push('\\st{' + col + '}{' + b.kind + '} ' + inlT(b.t) + '\n');
+      }
+    });
+    if (doc.refs.length) {
+      o.push('\n\\section*{References}');
+      o.push('\\begin{enumerate}[label={[\\arabic*]},leftmargin=2.4em,itemsep=2pt]');
+      doc.refs.forEach(function (k) { o.push('\\item ' + escT(REFS[k])); });
+      o.push('\\end{enumerate}');
+    }
+    o.push('\\end{document}');
+    return o.join('\n') + '\n';
+  }
+
+  F.NotesDoc = Doc; F.notesHTML = notesHTML; F.notesTeX = notesTeX; F.notesFig = { Fig: Fig, fitFig: fitFig, COLORS: COLORS }; F.notesNum = num;
+  F._notes = { Doc: Doc, Fig: Fig, fitFig: fitFig, num: num, num0: num0, m$: m$, nm: nm, REFS: REFS, splitMath: splitMath, escT: escT };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ═══════════════════════════════════════════════════════════════
+   2D Formulation and Discretization Explorer — content of the derivation document (RZFORM.notes)
+   © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Not covered by any open-source licence.
+   Authors: A. R. Zainal Abidin (UTM), A. Y. Mohd Yassin (Heriot-Watt University Malaysia), H. Hirol (UTM),
+   M. H. Mokhtaram and M. A. A. Mohd Noor (Universiti Selangor), N. Rasin (MILA University).
+   notes(model, { cell, node, shapeName, version, date }) → a document model for
+   RZFORM.notesHTML (print to PDF) and RZFORM.notesTeX (LaTeX source).
+   Sections: 1 the four choices and the notation · 2 governing equation, from the
+   differential element · 3 integral statement · 4 geometry · 5 field · 6 discretization ·
+   7 matrix system and essential conditions · 8 worked example (the selected cell or
+   node, Gauss point by Gauss point) · 9 verification · 10 limitations · references.
+   The symbolic steps hold for the whole family; every number comes from the model.
+   ═══════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+  var F = root.RZFORM, NB = root.RZNURBS, X = F._notes;
+  var Doc = X.Doc, fitFig = X.fitFig, Fig = X.Fig, num = X.num, num0 = X.num0, m$ = X.m$, nm = X.nm;
+  var EDGE = { s0: '\\xi = 0', s1: '\\xi = 1', t0: '\\eta = 0', t1: '\\eta = 1' };
+  var SIDE = ['b', 'r', 't', 'l'], SIDEN = { b: 'bottom', r: 'right', t: 'top', l: 'left' };
+
+  /* ── small helpers ────────────────────────────────────────────── */
+  function clampI(v, n) { v = v | 0; return v < 0 ? 0 : v >= n ? n - 1 : v; }
+  function el(o) { return o === 2 ? 'Q9 (biquadratic)' : 'Q4 (bilinear)'; }
+  function knots(U) { return '\\{' + U.map(function (u) { return num(u, 4); }).join(',\\ ') + '\\}'; }
+  function distinctList(U) {
+    var dv = NB.distinct(U);
+    if (dv.length <= 12) return dv.map(function (u) { return num(u, 4); }).join(',\\ ');
+    return dv.slice(0, 5).map(function (u) { return num(u, 4); }).join(',\\ ') + ',\\ \\dots,\\ ' + num(dv[dv.length - 1], 4);
+  }
+  // the field reproduces linear functions of x, y on this map (same rule as the tests)
+  function reproducesLinear(md) {
+    var f = md.field, g = md.geo;
+    if (f.kind === 'mf') return f.space === 'phys';
+    if (f.kind === 'nurbs') return g.kind === 'nurbs';
+    return g.kind === 'fe' && f.order >= g.order;
+  }
+  // where a NURBS / B-spline field interpolates: a direction of degree 1 has hat functions (1 at their Greville point, a knot),
+  // a direction of degree 2 or more reaches 1 only at the two ends of the open knot vector
+  function nurbsInterp(S) {
+    var a = S.p === 1, b = S.q === 1;
+    return { all: a && b, xi: a, eta: b, count: (a ? S.nu : Math.min(2, S.nu)) * (b ? S.nv : Math.min(2, S.nv)) };
+  }
+  // the edges of the patch: running parameter, the edge point at Gauss point a, and the outward normal times dΓ
+  // (counter-clockwise traversal; det[J] > 0 keeps the orientation of the parameter square)
+  var EDGEP = {
+    t0: { run: '\\xi', pt: '(\\xi_a,\\ 0)', n: ['\\partial y/\\partial\\xi', '-\\partial x/\\partial\\xi'] },
+    s1: { run: '\\eta', pt: '(1,\\ \\eta_a)', n: ['\\partial y/\\partial\\eta', '-\\partial x/\\partial\\eta'] },
+    t1: { run: '\\xi', pt: '(\\xi_a,\\ 1)', n: ['-\\partial y/\\partial\\xi', '\\partial x/\\partial\\xi'] },
+    s0: { run: '\\eta', pt: '(0,\\ \\eta_a)', n: ['-\\partial y/\\partial\\eta', '\\partial x/\\partial\\eta'] }
+  };
+  function matvec(M, x) { var n = M.n, y = new Float64Array(n); for (var i = 0; i < n; i++) { var s = 0; for (var j = 0; j < n; j++) s += M.a[i * n + j] * x[j]; y[i] = s; } return y; }
+  function maxAbs(v) { var m = 0; for (var i = 0; i < v.length; i++) m = Math.max(m, Math.abs(v[i])); return m; }
+  // Cholesky factorization on a copy: true when the symmetric matrix is positive definite
+  function cholOK(M) {
+    var n = M.n, L = Float64Array.from(M.a), i, j, k, s2;
+    for (j = 0; j < n; j++) {
+      s2 = L[j * n + j]; for (k = 0; k < j; k++) s2 -= L[j * n + k] * L[j * n + k];
+      if (!(s2 > 0)) return false;
+      var dj = Math.sqrt(s2); L[j * n + j] = dj;
+      for (i = j + 1; i < n; i++) { var t2 = L[i * n + j]; for (k = 0; k < j; k++) t2 -= L[i * n + k] * L[j * n + k]; L[i * n + j] = t2 / dj; }
+    }
+    return true;
+  }
+  // LU with partial pivoting on a copy: ratio of the smallest to the largest pivot (an indicator of singularity)
+  function pivotRatio(M) {
+    var n = M.n, a = Float64Array.from(M.a), pmin = Infinity, pmax = 0, i, j, k;
+    for (k = 0; k < n; k++) {
+      var p = k, mx = Math.abs(a[k * n + k]);
+      for (i = k + 1; i < n; i++) { var v = Math.abs(a[i * n + k]); if (v > mx) { mx = v; p = i; } }
+      if (p !== k) for (j = 0; j < n; j++) { var t = a[k * n + j]; a[k * n + j] = a[p * n + j]; a[p * n + j] = t; }
+      pmin = Math.min(pmin, mx); pmax = Math.max(pmax, mx);
+      if (mx === 0) continue;
+      var piv = a[k * n + k];
+      for (i = k + 1; i < n; i++) { var f = a[i * n + k] / piv; if (f === 0) continue; for (j = k + 1; j < n; j++) a[i * n + j] -= f * a[k * n + j]; }
+    }
+    return pmax > 0 ? pmin / pmax : 0;
+  }
+
+  /* ── context shared by the sections ───────────────────────────── */
+  function ctx(model, opt) {
+    var cfg = model.cfg, md = model.md, der = F.derive(model, 'en'), geo = md.geo, fld = md.field;
+    var C = { model: model, cfg: cfg, md: md, opt: opt, d: new Doc(), heat: md.dof === 1, D: cfg.form === 'div', geo: geo, fld: fld, isP: md.space === 'param',
+      H: F.HEAT, S: F.STRESS, st: model.stats, sys: model.sys, n: fld.n, ndof: md.n, ng: md.ng, ngE: Math.max(2, md.ng), e: {},
+      der: der, mk: der.methodKey, name: der.methodName, nc: md.cells.length };
+    C.anyEss = F.EDGES.some(function (e) { return md.bc[e] === 'ess'; });
+    C.anyNat = F.EDGES.some(function (e) { return md.bc[e] === 'nat'; });
+    C.Uh = C.heat ? '\\hat T' : '\\hat u'; C.Ub = C.heat ? '\\bar T' : '\\bar u';
+    C.cell = clampI(opt.cell, md.cells.length);
+    C.node = opt.node != null && opt.node >= 0 && opt.node < fld.n ? opt.node : F.checks(model).node;
+    C.Dm = F.Dmat(C.S.E, C.S.nu);
+    C.lin = reproducesLinear(md); C.iso = F.isoparametric(md);
+    C.shapeName = opt.shapeName || cfg.shape || 'imported patch';
+    C.method = C.D ? 'collocation' : (C.sys.method || 'none');
+    C.unavail = !!C.sys.unavailable;
+    C.interp = fld.kind === 'fe' || (fld.kind === 'mf' && fld.basis === 'rpim' && fld.space === 'param') || (fld.kind === 'nurbs' && nurbsInterp(fld.S).all);
+    var bx = domainBox(md); C.size = Math.hypot(bx[1] - bx[0], bx[3] - bx[2]) || 1;     // diagonal of the bounding box
+    C.checks = F.checks(model);
+    var gb = geo.mf ? (geo.mf.basis === 'rbf' ? 'RBF' : 'MLS') : '', go = geo.mf ? (geo.mf.order === 2 ? 'quadratic' : 'linear') : '';
+    C.geoShort = geo.kind === 'nurbs' ? 'NURBS patch (exact map)' : geo.kind === 'fe' ? 'finite element mesh of ' + el(geo.order) + ' elements' : 'meshfree map (' + gb + ', ' + go + ' basis)';
+    C.fldShort = fld.kind === 'nurbs' ? (fld.rat ? 'NURBS basis of the patch' : 'B-spline basis of the refined knot vectors') : fld.kind === 'fe' ? 'Lagrange ' + el(fld.order) + ' elements'
+      : (fld.basis === 'rpim' ? 'RPIM' : 'MLS') + (C.isP ? ' built in the parameter space' : ' built in the physical space');
+    C.cellsName = geo.kind === 'nurbs' ? 'knot spans' : geo.kind === 'fe' ? 'elements' : 'cells of the node lattice';
+    return C;
+  }
+
+  /* ── figures ──────────────────────────────────────────────────── */
+  function sampleEdge(md, tag, k) {      // points of a boundary edge of the representation, in the counter-clockwise sense of the square
+    var pts = [], o = new Float64Array(6), d = (tag === 's0' || tag === 's1') ? md.geo.dv : md.geo.du;
+    function at(t) {
+      var u = tag === 's0' ? 0 : tag === 's1' ? 1 : t, v = tag === 't0' ? 0 : tag === 't1' ? 1 : t;
+      md.geo.map(u, v, o, u >= 1 ? -1 : 1, v >= 1 ? -1 : 1); pts.push([o[0], o[1]]);
+    }
+    for (var s = 0; s < d.length - 1; s++) for (var j = 0; j < k; j++) at(d[s] + (d[s + 1] - d[s]) * j / k);
+    at(1);
+    if (tag === 't1' || tag === 's0') pts.reverse();
+    return pts;
+  }
+  function rimParam(md, u0, u1, v0, v1, k) {   // image of a parameter rectangle, counter-clockwise
+    var out = [], o = new Float64Array(6), C4 = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+    for (var s = 0; s < 4; s++) {
+      var A = C4[s], B = C4[(s + 1) % 4];
+      for (var j = 0; j < k; j++) {
+        var u = A[0] + (B[0] - A[0]) * j / k, v = A[1] + (B[1] - A[1]) * j / k;
+        md.geo.map(u, v, o, u >= u1 - 1e-12 && u1 >= 1 ? -1 : 1, v >= v1 - 1e-12 && v1 >= 1 ? -1 : 1); out.push([o[0], o[1]]);
+      }
+    }
+    return out;
+  }
+  // range of det[J] at the side Gauss points where a parameter-space divergence cell computes its flux from the field
+  // (the sides on Γ_N carry a known flux); null for the other forms
+  function sideDet(C) {
+    if (!C.D) return null;
+    var lo = Infinity, hi = -Infinity, bc = C.md.bc;
+    C.model.rows.forEach(function (r) { if (r.kind === 'cell') r.pts.forEach(function (P) { if (!P.o || (P.tag && bc[P.tag] !== 'ess')) return; var dj = P.o[2] * P.o[5] - P.o[4] * P.o[3]; lo = Math.min(lo, dj); hi = Math.max(hi, dj); }); });
+    return isFinite(lo) ? [lo, hi] : null;
+  }
+  function domainBox(md) {
+    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    F.EDGES.forEach(function (e) { sampleEdge(md, e, 8).forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }); });
+    return [x0, x1, y0, y1];
+  }
+  // the domain with its cells, nodes, boundary conditions and the selected cell (Galerkin) or cell balance (divergence)
+  function figDomain(C) {
+    var md = C.md, model = C.model, bb = domainBox(md), fg = fitFig(bb[0], bb[1], bb[2], bb[3], 12, 8.6, 0.75), X = fg.X, Y = fg.Y;
+    var curved = !(md.geo.kind === 'fe' && md.geo.order === 1), ks = curved ? (C.nc > 120 ? 3 : 6) : 1;
+    function P(p) { return [X(p[0]), Y(p[1])]; }
+    // integration cells
+    if (!C.D) md.cells.forEach(function (c) { fg.add({ t: 'path', pts: rimParam(md, c.u0, c.u1, c.v0, c.v1, ks).map(P), close: true, stroke: 'soft', lw: 0.4 }); });
+    else model.dual.forEach(function (c) {
+      var pts = c.space === 'phys' ? c.pts : rimParam(md, c.pts[0][0], c.pts[1][0], c.pts[0][1], c.pts[2][1], ks);
+      fg.add({ t: 'path', pts: pts.map(P), close: true, stroke: 'grid', lw: 0.4 });
+    });
+    // selected cell
+    if (!C.D) {
+      var c = md.cells[C.cell];
+      fg.add({ t: 'path', pts: rimParam(md, c.u0, c.u1, c.v0, c.v1, Math.max(ks, 4)).map(P), close: true, stroke: 'gold', fill: 'gold', op: 0.3, lw: 1.1 });
+    } else {
+      var dc = model.dual[C.node], dp = dc.space === 'phys' ? dc.pts : rimParam(md, dc.pts[0][0], dc.pts[1][0], dc.pts[0][1], dc.pts[2][1], Math.max(ks, 4));
+      fg.add({ t: 'path', pts: dp.map(P), close: true, stroke: 'gold', fill: 'gold', op: 0.3, lw: 1.1 });
+    }
+    // boundary, with the conditions
+    F.EDGES.forEach(function (e) {
+      var pts = sampleEdge(md, e, 10).map(P), b = md.bc[e];
+      fg.add({ t: 'path', pts: pts, stroke: b === 'ess' ? 'ess' : b === 'nat' ? 'nat' : 'ink', lw: b === 'zero' ? 0.8 : 2.0 });
+      // label outside the middle of the edge
+      var um = e === 's0' ? 0 : e === 's1' ? 1 : 0.5, vm = e === 't0' ? 0 : e === 't1' ? 1 : 0.5, o = md.geo.map(um, vm, null, um >= 1 ? -1 : 1, vm >= 1 ? -1 : 1), nrm = md.geo.edgeNormal(e, um, vm, [0, 0, 0]);
+      var lx = X(o[0]) + 0.3 * nrm[0], ly = Y(o[1]) + 0.3 * nrm[1], an = Math.abs(nrm[0]) > Math.abs(nrm[1]) ? (nrm[0] > 0 ? 'w' : 'e') : (nrm[1] > 0 ? 's' : 'n');
+      fg.add({ t: 'label', x: lx, y: ly, tex: EDGE[e], anchor: an, size: 'small' });
+    });
+    // nodes of the field
+    var ess = {}; F.essentialNodes(md).forEach(function (q) { ess[q.node] = 1; });
+    var r = md.xy.length <= 50 ? 0.06 : md.xy.length <= 200 ? 0.045 : 0.035;
+    md.xy.forEach(function (p, I) { fg.add({ t: C.fld.kind === 'nurbs' ? 'sq' : 'dot', x: X(p[0]), y: Y(p[1]), r: r, fill: ess[I] ? 'ess' : 'ink' }); });
+    // Gauss points of the selected cell (×)
+    var gp = !C.D ? model.gps[C.cell] : (model.rows[C.node].kind === 'cell' ? model.rows[C.node].pts : []);
+    gp.forEach(function (q) { fg.add({ t: 'cross', x: X(q.x), y: Y(q.y), r: 0.075, stroke: 'acc', lw: 0.8 }); });
+    return fg;
+  }
+  // the parameter square: cells, nodes in (ξ, η) for parameter-space fields, the selected cell and its Gauss points
+  function figParam(C) {
+    var md = C.md, model = C.model, fg = fitFig(0, 1, 0, 1, 6.2, 6.2, 0.7), X = fg.X, Y = fg.Y;
+    function rect(u0, u1, v0, v1) { return [[X(u0), Y(v0)], [X(u1), Y(v0)], [X(u1), Y(v1)], [X(u0), Y(v1)]]; }
+    md.cells.forEach(function (c) { fg.add({ t: 'path', pts: rect(c.u0, c.u1, c.v0, c.v1), close: true, stroke: C.D ? 'soft' : 'grid', lw: 0.4 }); });
+    if (C.D && C.isP) model.dual.forEach(function (c) { fg.add({ t: 'path', pts: rect(c.pts[0][0], c.pts[1][0], c.pts[0][1], c.pts[2][1]), close: true, stroke: 'grid', lw: 0.5 }); });
+    if (!C.D) { var c = md.cells[C.cell]; fg.add({ t: 'path', pts: rect(c.u0, c.u1, c.v0, c.v1), close: true, stroke: 'gold', fill: 'gold', op: 0.3, lw: 1.1 }); }
+    else if (C.isP) { var dc = model.dual[C.node].pts; fg.add({ t: 'path', pts: rect(dc[0][0], dc[1][0], dc[0][1], dc[2][1]), close: true, stroke: 'gold', fill: 'gold', op: 0.3, lw: 1.1 }); }
+    fg.add({ t: 'path', pts: rect(0, 1, 0, 1), close: true, stroke: 'ink', lw: 0.9 });
+    if (C.isP) {
+      var ess = {}; F.essentialNodes(md).forEach(function (q) { ess[q.node] = 1; });
+      C.fld.nodesUV.forEach(function (uv, I) { fg.add({ t: C.fld.kind === 'nurbs' ? 'sq' : 'dot', x: X(uv[0]), y: Y(uv[1]), r: 0.05, fill: ess[I] ? 'ess' : 'ink' }); });
+    }
+    var gp = !C.D ? model.gps[C.cell] : (C.isP && model.rows[C.node].kind === 'cell' ? model.rows[C.node].pts : []);
+    gp.forEach(function (q) { fg.add({ t: 'cross', x: X(q.u), y: Y(q.v), r: 0.07, stroke: 'acc', lw: 0.8 }); });
+    fg.add({ t: 'label', x: X(0.5), y: Y(0) - 0.12, tex: '\\xi', anchor: 'n', size: 'small' });
+    fg.add({ t: 'label', x: X(0) - 0.12, y: Y(0.5), tex: '\\eta', anchor: 'e', size: 'small' });
+    fg.add({ t: 'label', x: X(0), y: Y(0) - 0.12, tex: '0', anchor: 'n', size: 'tiny' });
+    fg.add({ t: 'label', x: X(1), y: Y(0) - 0.12, tex: '1', anchor: 'n', size: 'tiny' });
+    fg.add({ t: 'label', x: X(0) - 0.12, y: Y(1), tex: '1', anchor: 'e', size: 'tiny' });
+    return fg;
+  }
+  // the selected Galerkin cell: left, its parent square with the Gauss points numbered; right, the cell in (x, y) with the
+  // local numbers of the nodes whose functions are non-zero in it
+  function figZoomCell(C, LG) {
+    var md = C.md, c = md.cells[C.cell], rim = rimParam(md, c.u0, c.u1, c.v0, c.v1, 8), GL = NB.GL[C.ng], fg = new Fig(15.4, 6.6);
+    var ox = 0.8, oy = 1.0, sz = 4.6, PX = function (s) { return ox + (s + 1) / 2 * sz; }, PY = function (t) { return oy + (t + 1) / 2 * sz; };
+    fg.add({ t: 'path', pts: [[PX(-1), PY(-1)], [PX(1), PY(-1)], [PX(1), PY(1)], [PX(-1), PY(1)]], close: true, stroke: 'gold', fill: 'gold', op: 0.25, lw: 1.0 });
+    LG.pts.forEach(function (q, g) {
+      var a = Math.floor(g / C.ng), b = g % C.ng, x = PX(GL.p[a]), y = PY(GL.p[b]);
+      fg.add({ t: 'cross', x: x, y: y, r: 0.11, stroke: 'acc', lw: 0.9 });
+      fg.add({ t: 'label', x: x + 0.13, y: y + 0.1, tex: String(g + 1), anchor: 'sw', size: 'tiny' });
+    });
+    fg.add({ t: 'label', x: PX(0), y: PY(-1) - 0.15, tex: '\\tilde\\xi', anchor: 'n', size: 'small' });
+    fg.add({ t: 'label', x: PX(-1) - 0.15, y: PY(0), tex: '\\tilde\\eta', anchor: 'e', size: 'small' });
+    fg.add({ t: 'label', x: PX(-1), y: PY(-1) - 0.15, tex: '-1', anchor: 'n', size: 'tiny' });
+    fg.add({ t: 'label', x: PX(1), y: PY(-1) - 0.15, tex: '1', anchor: 'n', size: 'tiny' });
+    fg.add({ t: 'label', x: PX(-1) - 0.15, y: PY(1), tex: '1', anchor: 'e', size: 'tiny' });
+    // right panel: the physical cell, zoomed
+    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    rim.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+    // the window holds the cell and the nodes of its shape functions (within four cell sizes)
+    var cs = Math.max(x1 - x0, y1 - y0), ccx = (x0 + x1) / 2, ccy = (y0 + y1) / 2;
+    LG.nodes.forEach(function (I) { var p = md.xy[I]; if (Math.abs(p[0] - ccx) < 4 * cs && Math.abs(p[1] - ccy) < 4 * cs) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } });
+    var cxm = (x0 + x1) / 2, cym = (y0 + y1) / 2, half = 0.62 * Math.max(x1 - x0, y1 - y0);
+    var bx0 = 7.0, by0 = 0.3, bw = 8.1, bh = 6.0, s = Math.min(bw, bh) / (2 * half);
+    var X = function (x) { return bx0 + bw / 2 + (x - cxm) * s; }, Y = function (y) { return by0 + bh / 2 + (y - cym) * s; };
+    function P(p) { return [X(p[0]), Y(p[1])]; }
+    var inBox = function (p) { var X0 = X(p[0]), Y0 = Y(p[1]); return X0 > bx0 && X0 < bx0 + bw && Y0 > by0 && Y0 < by0 + bh; };
+    fg.add({ t: 'clip', box: [bx0, by0, bx0 + bw, by0 + bh] });
+    md.cells.forEach(function (q) { var r = rimParam(md, q.u0, q.u1, q.v0, q.v1, 4); if (r.some(inBox)) fg.add({ t: 'path', pts: r.map(P), close: true, stroke: 'soft', lw: 0.5 }); });
+    F.EDGES.forEach(function (e) { var pts = sampleEdge(md, e, 10); if (pts.some(inBox)) fg.add({ t: 'path', pts: pts.map(P), stroke: md.bc[e] === 'ess' ? 'ess' : md.bc[e] === 'nat' ? 'nat' : 'ink', lw: md.bc[e] === 'zero' ? 0.8 : 2 }); });
+    fg.add({ t: 'path', pts: rim.map(P), close: true, stroke: 'gold', fill: 'gold', op: 0.3, lw: 1.2 });
+    LG.pts.forEach(function (q) { fg.add({ t: 'cross', x: X(q.x), y: Y(q.y), r: 0.09, stroke: 'acc', lw: 0.8 }); });
+    var loc = {}; LG.nodes.forEach(function (I, i) { loc[I] = i + 1; });
+    var lab = [];
+    md.xy.forEach(function (p, I) { if (inBox(p)) { fg.add({ t: C.fld.kind === 'nurbs' ? 'sq' : 'dot', x: X(p[0]), y: Y(p[1]), r: 0.065, fill: loc[I] ? 'ink' : 'grid' }); if (loc[I]) lab.push([p, loc[I]]); } });
+    fg.add({ t: 'unclip' });
+    // local numbers pushed away from the centre of the cell, so they do not sit on the Gauss points
+    lab.slice(0, 40).forEach(function (L) {
+      var dx = X(L[0][0]) - X(cxm), dy = Y(L[0][1]) - Y(cym), r = Math.hypot(dx, dy) || 1, lx = X(L[0][0]) + 0.2 * dx / r, ly = Y(L[0][1]) + 0.2 * dy / r;
+      if (lx > bx0 + 0.1 && lx < bx0 + bw - 0.1 && ly > by0 + 0.1 && ly < by0 + bh - 0.1) fg.add({ t: 'label', x: lx, y: ly, tex: String(L[1]), anchor: Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'w' : 'e') : (dy > 0 ? 's' : 'n'), size: 'tiny' });
+    });
+    fg.add({ t: 'path', pts: [[bx0, by0], [bx0 + bw, by0], [bx0 + bw, by0 + bh], [bx0, by0 + bh]], close: true, stroke: 'soft', lw: 0.4 });
+    return fg;
+  }
+  // sparsity pattern of the displayed system; above 60 unknowns the entries are binned (a square per non-empty block)
+  function figSparsity(C) {
+    var A = C.sys.A, N = A.n, B = Math.min(N, 60), bs = N / B, fg = fitFig(0, B, 0, B, 7.5, 7.5, 0.25), X = fg.X, Y = fg.Y, tol = 1e-13 * (C.st.max || 1), h = 0.5 * fg.s * 0.92;
+    fg.add({ t: 'path', pts: [[X(0), Y(0)], [X(B), Y(0)], [X(B), Y(B)], [X(0), Y(B)]], close: true, stroke: 'ink', lw: 0.6 });
+    var nf = C.ndof, mark = new Uint8Array(B * B);      // 1 entry, 2 multiplier block, 3 collocation row
+    for (var i = 0; i < N; i++) {
+      var coll = C.D && C.model.rows[Math.floor(i / C.md.dof)].kind === 'dirichlet';
+      for (var j = 0; j < N; j++) {
+        if (Math.abs(A.a[i * N + j]) <= tol) continue;
+        var k = Math.min(B - 1, Math.floor(i / bs)) * B + Math.min(B - 1, Math.floor(j / bs)), v = i >= nf || j >= nf ? 2 : coll ? 3 : 1;
+        if (v > mark[k]) mark[k] = v;
+      }
+    }
+    for (var q = 0; q < B * B; q++) if (mark[q]) fg.add({ t: 'sq', x: X(q % B + 0.5), y: Y(B - Math.floor(q / B) - 0.5), r: h, fill: mark[q] === 2 ? 'acc' : mark[q] === 3 ? 'ess' : 'ink' });
+    fg.binned = B < N ? bs : 0;
+    return fg;
+  }
+  // differential elements of Section 2
+  function figHeatElement() {
+    var fg = new Fig(10.5, 6.6);
+    fg.add({ t: 'path', pts: [[3.2, 1.6], [7.2, 1.6], [7.2, 4.8], [3.2, 4.8]], close: true, stroke: 'ink', fill: 'fill', lw: 0.9 });
+    fg.add({ t: 'arrow', a: [1.3, 3.2], b: [3.05, 3.2], stroke: 'acc' }); fg.add({ t: 'label', x: 2.15, y: 3.4, tex: 'q_x', anchor: 's' });
+    fg.add({ t: 'arrow', a: [7.35, 3.2], b: [9.1, 3.2], stroke: 'acc' }); fg.add({ t: 'label', x: 7.4, y: 3.45, tex: 'q_x + \\frac{\\partial q_x}{\\partial x}\\,dx', anchor: 'sw' });
+    fg.add({ t: 'arrow', a: [5.2, 0.25], b: [5.2, 1.45], stroke: 'acc' }); fg.add({ t: 'label', x: 5.4, y: 0.7, tex: 'q_y', anchor: 'w' });
+    fg.add({ t: 'arrow', a: [5.2, 4.95], b: [5.2, 6.15], stroke: 'acc' }); fg.add({ t: 'label', x: 5.4, y: 5.75, tex: 'q_y + \\frac{\\partial q_y}{\\partial y}\\,dy', anchor: 'w' });
+    fg.add({ t: 'label', x: 5.2, y: 3.2, tex: 'q_h', anchor: 'c' });
+    fg.add({ t: 'label', x: 4.1, y: 1.5, tex: 'dx', anchor: 'n' }); fg.add({ t: 'label', x: 3.1, y: 2.3, tex: 'dy', anchor: 'e' });
+    fg.add({ t: 'arrow', a: [0.4, 0.4], b: [1.3, 0.4], stroke: 'ink', lw: 0.5 }); fg.add({ t: 'label', x: 1.35, y: 0.4, tex: 'x', anchor: 'w', size: 'tiny' });
+    fg.add({ t: 'arrow', a: [0.4, 0.4], b: [0.4, 1.3], stroke: 'ink', lw: 0.5 }); fg.add({ t: 'label', x: 0.4, y: 1.35, tex: 'y', anchor: 's', size: 'tiny' });
+    return fg;
+  }
+  function figStressElement() {
+    var fg = new Fig(11.5, 7.2);
+    fg.add({ t: 'path', pts: [[3.6, 1.7], [7.6, 1.7], [7.6, 5.2], [3.6, 5.2]], close: true, stroke: 'ink', fill: 'fill', lw: 0.9 });
+    // normal stresses
+    fg.add({ t: 'arrow', a: [3.45, 3.45], b: [2.0, 3.45], stroke: 'acc' }); fg.add({ t: 'label', x: 2.6, y: 3.65, tex: '\\sigma_{xx}', anchor: 's' });
+    fg.add({ t: 'arrow', a: [7.75, 3.45], b: [9.2, 3.45], stroke: 'acc' }); fg.add({ t: 'label', x: 7.8, y: 3.65, tex: '\\sigma_{xx} + \\frac{\\partial \\sigma_{xx}}{\\partial x}\\,dx', anchor: 'sw' });
+    fg.add({ t: 'arrow', a: [6.6, 5.35], b: [6.6, 6.7], stroke: 'acc' }); fg.add({ t: 'label', x: 6.8, y: 6.35, tex: '\\sigma_{yy} + \\frac{\\partial \\sigma_{yy}}{\\partial y}\\,dy', anchor: 'w' });
+    fg.add({ t: 'arrow', a: [5.6, 1.55], b: [5.6, 0.25], stroke: 'acc' }); fg.add({ t: 'label', x: 5.8, y: 0.55, tex: '\\sigma_{yy}', anchor: 'w' });
+    // shear stresses
+    fg.add({ t: 'arrow', a: [7.9, 3.85], b: [7.9, 5.0], stroke: 'gold' }); fg.add({ t: 'label', x: 8.05, y: 4.75, tex: '\\sigma_{xy} + \\frac{\\partial \\sigma_{xy}}{\\partial x}\\,dx', anchor: 'w' });
+    fg.add({ t: 'arrow', a: [3.3, 3.05], b: [3.3, 1.9], stroke: 'gold' }); fg.add({ t: 'label', x: 3.15, y: 2.4, tex: '\\sigma_{xy}', anchor: 'e' });
+    fg.add({ t: 'arrow', a: [3.9, 5.45], b: [5.2, 5.45], stroke: 'gold' }); fg.add({ t: 'label', x: 3.6, y: 5.6, tex: '\\sigma_{yx} + \\frac{\\partial \\sigma_{yx}}{\\partial y}\\,dy', anchor: 'sw' });
+    fg.add({ t: 'arrow', a: [7.3, 1.45], b: [6.1, 1.45], stroke: 'gold' }); fg.add({ t: 'label', x: 6.9, y: 1.3, tex: '\\sigma_{yx}', anchor: 'n' });
+    // body force
+    fg.add({ t: 'arrow', a: [5.0, 3.0], b: [5.95, 3.0], stroke: 'ink', lw: 0.6 }); fg.add({ t: 'label', x: 6.0, y: 3.0, tex: 'f_x', anchor: 'w' });
+    fg.add({ t: 'arrow', a: [5.0, 3.0], b: [5.0, 3.95], stroke: 'ink', lw: 0.6 }); fg.add({ t: 'label', x: 5.0, y: 4.0, tex: 'f_y', anchor: 's' });
+    fg.add({ t: 'label', x: 4.4, y: 1.6, tex: 'dx', anchor: 'n' }); fg.add({ t: 'label', x: 3.5, y: 4.4, tex: 'dy', anchor: 'e' });
+    fg.add({ t: 'arrow', a: [0.4, 0.4], b: [1.3, 0.4], stroke: 'ink', lw: 0.5 }); fg.add({ t: 'label', x: 1.35, y: 0.4, tex: 'x', anchor: 'w', size: 'tiny' });
+    fg.add({ t: 'arrow', a: [0.4, 0.4], b: [0.4, 1.3], stroke: 'ink', lw: 0.5 }); fg.add({ t: 'label', x: 0.4, y: 1.35, tex: 'y', anchor: 's', size: 'tiny' });
+    return fg;
+  }
+
+  /* ═════════════ 0  front matter ═════════════ */
+  function front(C) {
+    var d = C.d, md = C.md;
+    d.title = 'From the governing equation to the matrix system: ' + C.name;
+    d.meta.push((C.heat ? 'Steady heat conduction' : 'Plane stress') + ', ' + (C.D ? 'divergence theorem applied cell by cell' : 'Galerkin weak form'));
+    d.meta.push('Geometry: ' + C.geoShort + '. Field: ' + C.fldShort + '.');
+    d.meta.push('Model: ' + C.shapeName + ', refinement level ' + md.level + ', ' + C.ndof + ' unknowns. Generated by the 2D Formulation and Discretization Explorer' + (C.opt.version ? ' (rz-tools ' + C.opt.version + ')' : '') + (C.opt.date ? ', ' + C.opt.date : '') + '.');
+    d.meta.push('Tool by ' + F.CREDIT.authors + '. ' + F.CREDIT.copy);
+    d.p('This document derives, step by step, the matrix system of the formulation chosen in the 2D Formulation and Discretization Explorer, in the order of the MSNM textbook ' + d.cite('book') +
+      ': the balance law of a differential element gives the governing equation (Section 2); an integral statement replaces it (Section 3); the geometry and the field are approximated (Sections 4 and 5); the integrals become sums over cells and Gauss points (Section 6); and the essential conditions complete the system (Section 7). Section 8 repeats the computation by hand, with numbers, for ' +
+      (C.D ? 'the balance of one cell' : 'one integration cell') + ' of the model, and Section 9 checks the assembled matrices against the identities that the derivation predicts. The symbolic steps hold for any model of this family; every number comes from the model shown in the tool.');
+  }
+
+  /* ═════════════ 1  the four choices and the notation ═════════════ */
+  function secChoices(C) {
+    var d = C.d, md = C.md, geo = C.geo, fld = C.fld, H = C.H, S = C.S;
+    d.sec('The formulation in four choices');
+    d.sub('What was chosen');
+    d.p('A numerical method for a partial differential equation is fixed by four decisions: the problem, the integral form, the representation of the geometry and the interpolation of the field. Table 1 lists them for this document, with what each one implies for the matrix system.');
+    var ex = md.exactArea, ratio = ex ? C.model.area / ex : null;
+    var geoLong = geo.kind === 'nurbs' ? 'NURBS patch of degrees \\(p = ' + geo.Sr.p + '\\), \\(q = ' + geo.Sr.q + '\\), ' + geo.Sr.nu + ' \\(\\times\\) ' + geo.Sr.nv + ' control points after refinement'
+      : geo.kind === 'fe' ? 'mesh of ' + geo.M.nel + ' ' + el(geo.order) + ' elements with ' + geo.M.nn + ' nodes on the exact patch'
+      : 'meshfree map through ' + geo.mf.nn + ' nodes on the exact patch, ' + (geo.mf.basis === 'rbf' ? 'RBF (multiquadric with a polynomial)' : 'MLS (Gaussian weight)') + ', ' + (geo.mf.order === 2 ? 'quadratic' : 'linear') + ' basis' + (geo.mf.auto ? ' (the optimum order)' : ' (set by hand)');
+    var geoCon = geo.kind === 'nurbs' ? 'exact: the map is the shape itself' + (weightsVary(md.S0) ? ', its conic arcs included' : '') + (ex ? '; area ratio ' + nm(ratio, 7) : '')
+      : geo.kind === 'fe' ? 'interpolates the exact geometry at the nodes; ' + (geo.order === 1 ? 'chords' : 'parabolas') + ' in between' + (ex ? '; area ratio ' + nm(ratio, 7) : '')
+      : 'approximates the node coordinates; boundary error ' + nm(geo.mf.err[geo.mf.order], 2) + ' of the diagonal' + (ex ? '; area ratio ' + nm(ratio, 7) : '');
+    var fldLong = fld.kind === 'nurbs' ? (fld.rat ? 'the NURBS basis of the patch' : 'the B-spline basis of the refined knot vectors') + ', ' + fld.S.nu + ' \\(\\times\\) ' + fld.S.nv + ' = ' + C.n + ' functions'
+      : fld.kind === 'fe' ? 'Lagrange ' + el(fld.order) + ' elements on the cell partition, ' + C.n + ' nodes'
+      : (fld.basis === 'rpim' ? 'RPIM (multiquadric with a linear polynomial)' : 'MLS (quadratic basis)') + ' built in ' + (C.isP ? 'the parameter space \\((\\xi, \\eta)\\)' : 'the physical space \\((x, y)\\)') + ', support \\(\\alpha = ' + fld.alpha + '\\), ' + C.n + ' nodes';
+    var fldCon = C.interp ? 'interpolating: the unknowns are nodal values'
+      : fld.kind === 'nurbs' ? 'not interpolating in general (Section 5.2): the unknowns are control variables'
+      : 'not interpolating: the unknowns are coefficients (nodal parameters), not values of the field at the nodes';
+    var ebc = !C.anyEss ? 'none (no essential edge)' : C.D ? 'collocation rows at the nodes on \\(\\Gamma_D\\)' : C.unavail ? 'direct partition, not available for this field (system shown without it)' : { direct: 'direct partition (row-column condensation)', penalty: 'penalty', nitsche: 'Nitsche\'s method (symmetric)', lagrange: 'Lagrange multipliers' }[C.method];
+    var rows = [
+      ['Problem', C.heat ? 'Steady heat conduction: the temperature \\(T(x,y)\\), one unknown per node' : 'Plane stress: the displacements \\(u(x,y)\\), \\(v(x,y)\\), two unknowns per node',
+        C.heat ? '\\(k = ' + H.k + '\\), \\(\\bar T = ' + H.Tbar + '\\), inflow \\(q_b = ' + H.qbar + '\\), \\(q_h = ' + (md.src ? H.s : 0) + '\\)' : '\\(E = ' + S.E + '\\), \\(\\nu = ' + S.nu + '\\), thickness \\(t = ' + S.t + '\\), normal pull \\(\\bar\\sigma_n = ' + S.tbar + '\\), body force ' + (md.src ? '\\(\\{0\\ \\ -1\\}^T\\)' : 'none')],
+      ['Integral form', C.D ? 'Divergence theorem on one cell per unknown' : 'Galerkin weak form (Bubnov-Galerkin, \\(w_I = N_I\\))',
+        C.D ? 'one balance per cell; \\([K]\\) not symmetric; nodes on \\(\\Gamma_D\\) get collocation rows' : 'symmetric \\([K]\\); the natural conditions enter through integration by parts'],
+      ['Geometry', geoLong, geoCon],
+      ['Field', fldLong, fldCon],
+      ['Integration', C.D ? C.ngE + ' Gauss points on every piece of a cell side' : C.ng + ' \\(\\times\\) ' + C.ng + ' Gauss points in each of the ' + C.nc + ' cells (' + C.cellsName + ')',
+        C.D ? 'side pieces split at the knot lines' : 'loaded edges: ' + C.ngE + ' points per piece'],
+      ['Essential conditions', ebc, C.anyEss ? (C.D ? 'square system, ' + C.ndof + ' \\(\\times\\) ' + C.ndof : 'displayed system ' + C.sys.size + ' \\(\\times\\) ' + C.sys.size) : 'the system stays singular'],
+      ['Name of the pairing', C.name, C.der.method]
+    ];
+    d.table({ cols: [{ a: 'p', w: 0.17 }, { a: 'p', w: 0.37 }, { a: 'p', w: 0.42 }], head: ['Choice', 'In this document', 'What follows'], rows: rows, cap: 'The four choices (and their details) behind this document.', size: 'small' });
+
+    d.sub('Three coordinate systems');
+    d.p('Three coordinate systems are kept apart throughout. The **physical** coordinates \\((x, y)\\) describe the domain \\(\\Omega\\) and its boundary \\(\\Gamma\\). The **parameter** coordinates \\((\\xi, \\eta)\\) range over the unit square \\(\\widehat\\Omega = [0,1]^2\\); every geometry representation in this document is a map from this square onto \\(\\Omega\\) (Section 4). The **parent** coordinates \\((\\tilde\\xi, \\tilde\\eta) \\in [-1,1]^2\\) belong to one integration cell and carry its Gauss points. A Gauss point is therefore mapped twice:');
+    C.e.two = d.eq('(\\tilde\\xi,\\tilde\\eta)\\in[-1,1]^2\\ \\xrightarrow{\\ \\text{affine}\\ }\\ (\\xi,\\eta)\\in\\widehat\\Omega_e\\ \\xrightarrow{\\ \\text{geometry map}\\ }\\ (x,y)\\in\\Omega_e, \\qquad \\xi = \\xi_e + \\frac{1+\\tilde\\xi}{2}\\,\\Delta\\xi_e, \\quad \\eta = \\eta_e + \\frac{1+\\tilde\\eta}{2}\\,\\Delta\\eta_e');
+    d.p('where \\(\\widehat\\Omega_e = [\\xi_e, \\xi_e + \\Delta\\xi_e] \\times [\\eta_e, \\eta_e + \\Delta\\eta_e]\\) is the parameter rectangle of cell \\(e\\) and \\(\\Omega_e\\) its image.' +
+      (C.isP ? ' The shape functions of this pairing are built in the parameter square and carried to \\((x, y)\\) by the geometry map.' : ' The shape functions of this pairing are built directly in \\((x, y)\\); the parameter square only places the integration points.'));
+
+    d.sub('Symbols');
+    d.p('Table 2 lists the symbols. They are the same for every pairing in the tool, so that FEM, IGA, EFG, N-RPIM and NDM can be read side by side; where a paper uses another symbol, the table says so.');
+    d.table({ cols: [{ a: 'p', w: 0.27 }, { a: 'p', w: 0.71 }], head: ['Symbol', 'Meaning'], rows: F.SYMBOLS.map(function (r) { return [m$(r[0]), r[1]]; }), cap: 'Symbols used in this document (and in every pairing of the tool).', size: 'small' });
+
+    d.sub('Conventions');
+    d.list([
+      'Matrices are written in square brackets, \\([K]\\), and column vectors in braces, \\(\\{' + C.Uh + '\\}\\); \\(\\{N\\}\\) is the row of shape functions, as in the textbook ' + d.cite('book') + '. A superscript \\(T\\) transposes.',
+      'Derivatives are written as fractions, \\(\\partial T/\\partial x\\), never with commas or primes.',
+      'Global indices \\(I, J = 1, \\dots, n\\) number the unknowns and the rows and columns of \\([K]\\); local indices \\(i, j\\) number the shape functions that are non-zero in one cell; \\(e\\) numbers the cells. Every index starts at 1, as in the tool.',
+      'Sums are written explicitly; a repeated index does not imply a sum.',
+      C.heat ? 'The domain has unit thickness, so \\(d\\Omega = dx\\,dy\\) is an area and \\(d\\Gamma\\) a length.' : 'The plate has thickness \\(t\\); volume integrals carry \\(t\\,d\\Omega\\) and boundary integrals \\(t\\,d\\Gamma\\).'
+    ]);
+  }
+
+  /* ═════════════ 2  governing equation ═════════════ */
+  function secGoverning(C) {
+    var d = C.d, md = C.md, H = C.H, S = C.S, e = C.e;
+    d.sec('Governing equation and boundary conditions');
+    if (C.heat) {
+      d.sub('Energy balance of a differential element');
+      d.p('Consider a differential element of size \\(dx \\times dy\\) and unit thickness inside the body (Figure ' + (d.nfig + 1) + '). Heat is conducted through its four faces with the heat fluxes \\(q_x\\) and \\(q_y\\) (heat per unit time and unit area of face), and heat is generated inside it at the rate \\(q_h\\) per unit volume. Across the element each flux changes by the first term of its Taylor series: the flux through the face at \\(x + dx\\) is \\(q_x + (\\partial q_x/\\partial x)\\,dx\\).');
+      d.fig(figHeatElement(), 'Differential element for heat conduction: heat fluxes on the four faces and heat generation \\(q_h\\) inside, as in the textbook ' + d.cite('book') + '.');
+      d.p('Conservation of energy requires the rate of increase of internal energy of the element to equal the net heat conducted into it plus the heat generated inside it. With density \\(\\rho\\) and specific heat \\(C\\), the rate of increase of internal energy is');
+      var e1 = d.eq('Q_E = \\rho C\\,\\frac{\\partial T}{\\partial t}\\,dx\\,dy');
+      d.p('Balancing the heat entering through the face at \\(x\\) against the heat leaving through the face at \\(x + dx\\) gives the net inflow in the \\(x\\) direction,');
+      var e2 = d.eq('Q_x = q_x\\,dy - \\left(q_x + \\frac{\\partial q_x}{\\partial x}\\,dx\\right)dy = -\\frac{\\partial q_x}{\\partial x}\\,dx\\,dy');
+      d.p('and, in the same way, in the \\(y\\) direction,');
+      var e3 = d.eq('Q_y = q_y\\,dx - \\left(q_y + \\frac{\\partial q_y}{\\partial y}\\,dy\\right)dx = -\\frac{\\partial q_y}{\\partial y}\\,dx\\,dy');
+      d.p('The heat generated inside the element is \\(Q_h = q_h\\,dx\\,dy\\). The balance \\(Q_E = Q_x + Q_y + Q_h\\), with (' + e1 + ')-(' + e3 + ') and divided by \\(dx\\,dy\\), gives');
+      var e4 = d.eq('\\rho C\\,\\frac{\\partial T}{\\partial t} = -\\frac{\\partial q_x}{\\partial x} - \\frac{\\partial q_y}{\\partial y} + q_h');
+      d.p('Equation (' + e4 + ') has three unknown functions, \\(T\\), \\(q_x\\) and \\(q_y\\). Fourier\'s law of conduction relates the fluxes to the temperature gradient,');
+      var e5 = d.eq('q_x = -k_x\\,\\frac{\\partial T}{\\partial x}, \\qquad q_y = -k_y\\,\\frac{\\partial T}{\\partial y}');
+      d.p('where \\(k_x\\) and \\(k_y\\) are the thermal conductivities; the minus sign makes heat flow from hot to cold. Differentiating (' + e5 + ') once and inserting it into (' + e4 + '),');
+      d.eq('\\rho C\\,\\frac{\\partial T}{\\partial t} = \\frac{\\partial}{\\partial x}\\!\\left(k_x\\frac{\\partial T}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\!\\left(k_y\\frac{\\partial T}{\\partial y}\\right) + q_h');
+      d.p('In a steady state the temperature no longer changes with time, the left-hand side vanishes, and the governing equation is');
+      e.pde = d.eq('\\frac{\\partial}{\\partial x}\\!\\left(k_x\\frac{\\partial T}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\!\\left(k_y\\frac{\\partial T}{\\partial y}\\right) = -q_h \\qquad \\text{in } \\Omega');
+      d.p('For the discretization it is convenient to write (' + e.pde + ') with the operator vector \\(\\{\\partial\\}\\) and the conductivity matrix \\([E]\\):');
+      e.op = d.eq('\\{\\partial\\}[E]\\{\\partial\\}^T T = -q_h, \\qquad \\{\\partial\\} = \\begin{Bmatrix}\\dfrac{\\partial}{\\partial x} & \\dfrac{\\partial}{\\partial y}\\end{Bmatrix}, \\qquad [E] = \\begin{bmatrix}k_x & 0\\\\ 0 & k_y\\end{bmatrix}');
+      d.p('Read from right to left, \\(\\{\\partial\\}^T T\\) is the temperature gradient, \\([E]\\{\\partial\\}^T T = -\\{q_x\\ \\ q_y\\}^T\\) is minus the heat flux vector, and \\(\\{\\partial\\}\\) takes its divergence. In this model the material is isotropic, \\(k_x = k_y = k = ' + H.k + '\\), and the heat generation is \\(q_h = ' + (md.src ? H.s : 0) + '\\).');
+      d.sub('Boundary conditions');
+      d.p('Equation (' + e.pde + ') is of second order and needs one condition at every point of the boundary \\(\\Gamma\\). On the part \\(\\Gamma_N\\) the heat flux through the boundary is prescribed (natural, or Neumann, condition); on the part \\(\\Gamma_D\\) the temperature is prescribed (essential, or Dirichlet, condition):');
+      e.bc = d.eq('\\left(k_x\\frac{\\partial T}{\\partial x}\\right)\\!\\Big|_b\\, n_x + \\left(k_y\\frac{\\partial T}{\\partial y}\\right)\\!\\Big|_b\\, n_y = q_b \\quad \\text{on } \\Gamma_N, \\qquad T\\big|_b = \\bar T \\quad \\text{on } \\Gamma_D');
+      d.p('Here \\(n_x\\) and \\(n_y\\) are the components of the outward unit normal and \\(|_b\\) means evaluated on the boundary. By Fourier\'s law the left-hand side of the natural condition is \\(-(q_x n_x + q_y n_y)\\), the heat flowing into the domain per unit length of boundary, so \\(q_b > 0\\) is an inflow and \\(q_b = 0\\) an insulated edge. The same combination of derivatives and normal components appears when the weighted equation is integrated by parts (Section 3); this is why the condition is called natural: the integral form contains it by itself, whereas the essential condition has to be imposed on the unknowns (Section 7).');
+    } else {
+      d.sub('Equilibrium of a differential element');
+      d.p('Consider a differential element \\(dx \\times dy\\) of a thin plate of thickness \\(t\\), loaded in its own plane (Figure ' + (d.nfig + 1) + '). The normal stresses \\(\\sigma_{xx}\\), \\(\\sigma_{yy}\\) and the shear stresses \\(\\sigma_{xy}\\), \\(\\sigma_{yx}\\) act on its faces and change across the element by the first terms of their Taylor series; \\(f_x\\) and \\(f_y\\) are the body forces per unit volume. For a body at rest the forces in each direction sum to zero. In the \\(x\\) direction, with the thickness common to every term and cancelled,');
+      d.fig(figStressElement(), 'Differential element for plane stress: normal stresses (blue), shear stresses (gold) and body forces, as in the textbook ' + d.cite('book') + '.');
+      var s1 = d.eq('\\sum F_x = \\left(\\sigma_{xx} + \\frac{\\partial\\sigma_{xx}}{\\partial x}\\,dx - \\sigma_{xx}\\right)dy + \\left(\\sigma_{yx} + \\frac{\\partial\\sigma_{yx}}{\\partial y}\\,dy - \\sigma_{yx}\\right)dx + f_x\\,dx\\,dy = 0');
+      d.p('which, after cancelling and dividing by \\(dx\\,dy\\), gives the first equation; the \\(y\\) direction gives the second in the same way:');
+      var s2 = d.eq('\\frac{\\partial\\sigma_{xx}}{\\partial x} + \\frac{\\partial\\sigma_{yx}}{\\partial y} + f_x = 0, \\qquad \\frac{\\partial\\sigma_{xy}}{\\partial x} + \\frac{\\partial\\sigma_{yy}}{\\partial y} + f_y = 0');
+      d.p('The balance of moments about the centre of the element gives \\(\\sigma_{xy} = \\sigma_{yx}\\), so three stress components remain. Collecting them in \\(\\{\\sigma\\} = \\{\\sigma_{xx}\\ \\ \\sigma_{yy}\\ \\ \\sigma_{xy}\\}^T\\), equations (' + s2 + ') read');
+      e.eqs = d.eq('[\\partial]\\{\\sigma\\} = -\\{f\\}, \\qquad [\\partial] = \\begin{bmatrix}\\dfrac{\\partial}{\\partial x} & 0 & \\dfrac{\\partial}{\\partial y}\\\\[6pt] 0 & \\dfrac{\\partial}{\\partial y} & \\dfrac{\\partial}{\\partial x}\\end{bmatrix}, \\qquad \\{f\\} = \\begin{Bmatrix}f_x\\\\ f_y\\end{Bmatrix}');
+      d.p('with the differential operator matrix \\([\\partial]\\). Equation (' + e.eqs + ') has three unknown stresses but two equations; it is closed by the kinematic and the constitutive relations. With \\(u\\) and \\(v\\) the displacements in \\(x\\) and \\(y\\), the strains are');
+      var s4 = e.kin = d.eq('\\varepsilon_{xx} = \\frac{\\partial u}{\\partial x}, \\quad \\varepsilon_{yy} = \\frac{\\partial v}{\\partial y}, \\quad \\gamma_{xy} = \\frac{\\partial u}{\\partial y} + \\frac{\\partial v}{\\partial x} \\qquad\\Longleftrightarrow\\qquad \\{\\varepsilon\\} = \\begin{Bmatrix}\\varepsilon_{xx}\\\\ \\varepsilon_{yy}\\\\ \\gamma_{xy}\\end{Bmatrix} = [\\partial]^T\\{u\\}, \\quad \\{u\\} = \\begin{Bmatrix}u\\\\ v\\end{Bmatrix}');
+      d.p('where \\(\\gamma_{xy}\\) is the engineering shear strain, twice the tensor component \\(\\varepsilon_{xy}\\). The operator in (' + s4 + ') is the transpose of the one in (' + e.eqs + '). In plane stress the stresses through the thickness vanish, \\(\\sigma_{zz} = \\sigma_{xz} = \\sigma_{yz} = 0\\), and Hooke\'s law for an isotropic material with Young\'s modulus \\(E\\) and Poisson\'s ratio \\(\\nu\\) gives');
+      var s5 = e.Emat = d.eq('\\{\\sigma\\} = [E]\\{\\varepsilon\\}, \\qquad [E] = \\frac{E}{1-\\nu^2}\\begin{bmatrix}1 & \\nu & 0\\\\ \\nu & 1 & 0\\\\ 0 & 0 & \\dfrac{1-\\nu}{2}\\end{bmatrix} = \\begin{bmatrix}E_{11} & E_{12} & 0\\\\ E_{12} & E_{22} & 0\\\\ 0 & 0 & E_{33}\\end{bmatrix}');
+      d.p('where \\(E_{33} = E/(2(1+\\nu))\\) is the shear modulus. Inserting (' + s4 + ') into (' + s5 + ') and the result into (' + e.eqs + ') gives the equilibrium equations in terms of the displacements:');
+      e.pde = d.eq('[\\partial][E][\\partial]^T\\{u\\} = -\\{f\\} \\qquad \\text{in } \\Omega');
+      d.p('In this model \\(E = ' + S.E + '\\), \\(\\nu = ' + S.nu + '\\), \\(t = ' + S.t + '\\), so \\(E_{11} = E_{22} = ' + num(C.Dm[0], 5) + '\\), \\(E_{12} = ' + num(C.Dm[1], 5) + '\\), \\(E_{33} = ' + num(C.Dm[8], 5) + '\\); the body force is ' + (md.src ? '\\(\\{f\\} = \\{0\\ \\ -1\\}^T\\)' : 'zero') + '.');
+      d.sub('Boundary conditions');
+      d.p('On the part \\(\\Gamma_N\\) of the boundary the traction (force per unit area of the boundary surface) is prescribed; on the part \\(\\Gamma_D\\) the displacements are:');
+      e.bc = d.eq('\\begin{Bmatrix}\\sigma_{xx}n_x + \\sigma_{yx}n_y\\\\ \\sigma_{xy}n_x + \\sigma_{yy}n_y\\end{Bmatrix}\\!\\Bigg|_b = [n]\\{\\sigma\\}\\big|_b = \\{\\bar b\\} \\ \\ \\text{on } \\Gamma_N, \\qquad u\\big|_b = \\bar u,\\ \\ v\\big|_b = \\bar v \\ \\ \\text{on } \\Gamma_D, \\qquad [n] = \\begin{bmatrix}n_x & 0 & n_y\\\\ 0 & n_y & n_x\\end{bmatrix}');
+      d.p('The normal matrix \\([n]\\) has the pattern of \\([\\partial]\\), with each derivative replaced by the corresponding component of the outward unit normal; it is what the divergence theorem makes of \\([\\partial]\\) (Section 3). On a loaded edge of this model the traction is a normal pull, \\(\\{\\bar b\\} = \\bar\\sigma_n\\,\\{n_x\\ \\ n_y\\}^T\\) with \\(\\bar\\sigma_n = ' + S.tbar + '\\); the essential edges are fixed, \\(\\bar u = \\bar v = 0\\). The textbook ' + d.cite('book') + ' writes \\(\\{b\\}\\) both for the traction and for the boundary vector of an element; here the prescribed traction is \\(\\{\\bar b\\}\\), and \\(\\{b\\}\\) is kept for the boundary vector of a cell (Section 6).');
+    }
+    d.sub('The boundary of this model');
+    d.p('The four edges of the domain are named by the parameter coordinate that is constant along them (Section 4). Table ' + (d.ntab + 1) + ' lists their conditions.');
+    var rows = F.EDGES.map(function (e2) {
+      var b = md.bc[e2], kind = b === 'ess' ? 'essential (Dirichlet)' : b === 'nat' ? 'natural, loaded' : 'natural, zero';
+      var val = C.heat ? (b === 'ess' ? '\\(T = \\bar T = ' + H.Tbar + '\\)' : b === 'nat' ? '\\(q_b = ' + H.qbar + '\\) (inflow)' : '\\(q_b = 0\\) (insulated)')
+        : (b === 'ess' ? '\\(u = v = 0\\) (fixed)' : b === 'nat' ? '\\(\\{\\bar b\\} = \\bar\\sigma_n\\,\\{n_x\\ \\ n_y\\}^T\\) (normal pull)' : '\\(\\{\\bar b\\} = \\{0\\}\\) (free)');
+      return [m$(EDGE[e2]), m$(b === 'ess' ? '\\Gamma_D' : '\\Gamma_N'), kind, val];
+    });
+    d.table({ cols: [{ a: 'l' }, { a: 'l' }, { a: 'l' }, { a: 'l' }], head: ['Edge', 'Part', 'Condition', 'Prescribed'], rows: rows, cap: 'Boundary conditions of the model.' });
+  }
+
+  /* ═════════════ 3  integral statement ═════════════ */
+  function secIntegral(C) {
+    var d = C.d, e = C.e;
+    d.sec(C.D ? 'From the governing equation to cell balances' : 'From the governing equation to the weak form');
+    if (!C.D) {
+      d.sub('Approximation and residual');
+      if (C.heat) {
+        d.p('The temperature is approximated by \\(n\\) shape functions with unknown coefficients; how the shape functions are built is the subject of Sections 4 and 5:');
+        e.approx = d.eq('T(x,y) \\approx T^h(x,y) = \\sum_{J=1}^{n} N_J(x,y)\\,\\hat T_J = \\{N\\}\\{\\hat T\\}');
+        d.p('Inserted into (' + e.op + '), the approximation leaves a residual, because a finite combination of shape functions cannot satisfy the differential equation at every point:');
+        e.res = d.eq('\\mathcal{R}(x,y) = \\{\\partial\\}[E]\\{\\partial\\}^T T^h + q_h \\neq 0');
+        d.p('There are \\(n\\) unknowns but one equation. The method of weighted residuals obtains \\(n\\) equations by requiring the residual to vanish in a weighted average, for \\(n\\) independent weight functions \\(w_I\\):');
+        e.wr = d.eq('\\int_\\Omega w_I\\,\\mathcal{R}\\,d\\Omega = \\int_\\Omega w_I\\left[\\frac{\\partial}{\\partial x}\\!\\left(k\\frac{\\partial T^h}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\!\\left(k\\frac{\\partial T^h}{\\partial y}\\right) + q_h\\right]d\\Omega = 0, \\qquad I = 1,\\dots,n');
+        d.p('In the Bubnov-Galerkin method the weight functions are the shape functions themselves, \\(w_I = N_I\\). The residual is not zero at the points of the domain; it is orthogonal to every shape function.');
+      } else {
+        d.p('The displacements are approximated by \\(n\\) shape functions per component, \\(\\{u^h\\} = [N]\\{\\hat u\\}\\) (Section 5). Inserted into (' + e.pde + '), the approximation leaves a vector residual,');
+        e.res = d.eq('\\{\\mathcal{R}\\} = [\\partial][E][\\partial]^T\\{u^h\\} + \\{f\\} \\neq \\{0\\}');
+        d.p('and the Galerkin method weights it with the transposed shape-function matrix and integrates over the volume of the plate, which gives \\(2n\\) equations:');
+        e.wr = d.eq('\\int_\\Omega [N]^T\\Big([\\partial][E][\\partial]^T\\{u^h\\} + \\{f\\}\\Big)\\,t\\,d\\Omega = \\{0\\}');
+        d.p('Each column of \\([N]^T\\) is a weight vector \\(\\{w\\} = \\{w_u\\ \\ w_v\\}^T\\); for node \\(I\\) the two columns are \\(\\{N_I\\ \\ 0\\}^T\\) and \\(\\{0\\ \\ N_I\\}^T\\).');
+      }
+      d.sub('Integration by parts in two dimensions');
+      if (C.heat) {
+        d.p('Equation (' + e.wr + ') contains second derivatives of \\(T^h\\), so the shape functions would have to be continuous with continuous first derivatives across the cells. Integration by parts moves one derivative onto the weight function. The product rule gives, for each direction,');
+        var p1 = d.eq('w_I\\,\\frac{\\partial}{\\partial x}\\!\\left(k\\frac{\\partial T^h}{\\partial x}\\right) = \\frac{\\partial}{\\partial x}\\!\\left(w_I\\,k\\frac{\\partial T^h}{\\partial x}\\right) - k\\frac{\\partial w_I}{\\partial x}\\frac{\\partial T^h}{\\partial x}, \\qquad w_I\\,\\frac{\\partial}{\\partial y}\\!\\left(k\\frac{\\partial T^h}{\\partial y}\\right) = \\frac{\\partial}{\\partial y}\\!\\left(w_I\\,k\\frac{\\partial T^h}{\\partial y}\\right) - k\\frac{\\partial w_I}{\\partial y}\\frac{\\partial T^h}{\\partial y}');
+        d.p('The divergence theorem (Gauss\'s theorem in the plane) turns the integral of the first terms into a boundary integral: for any differentiable vector field \\((F_x, F_y)\\),');
+        e.gauss = d.eq('\\int_\\Omega\\left(\\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y}\\right)d\\Omega = \\oint_\\Gamma\\left(F_x\\,n_x + F_y\\,n_y\\right)d\\Gamma');
+        d.p('With \\(F_x = w_I\\,k\\,\\partial T^h/\\partial x\\) and \\(F_y = w_I\\,k\\,\\partial T^h/\\partial y\\), equations (' + p1 + ') and (' + e.gauss + ') turn (' + e.wr + ') into');
+        e.ibp = d.eq('-\\int_\\Omega\\left(k\\frac{\\partial w_I}{\\partial x}\\frac{\\partial T^h}{\\partial x} + k\\frac{\\partial w_I}{\\partial y}\\frac{\\partial T^h}{\\partial y}\\right)d\\Omega + \\oint_\\Gamma w_I\\left(k\\frac{\\partial T^h}{\\partial x}\\,n_x + k\\frac{\\partial T^h}{\\partial y}\\,n_y\\right)d\\Gamma + \\int_\\Omega w_I\\,q_h\\,d\\Omega = 0');
+        d.p('The bracket in the boundary integral is the left-hand side of the natural condition (' + e.bc + '): the heat flowing into the domain. On \\(\\Gamma_N\\) it is replaced by the prescribed \\(q_b\\). ' + gammaD(C));
+        d.sub('The weak form');
+        var rD = C.anyEss ? ' + \\int_{\\Gamma_D} N_I\\,\\lambda\\,d\\Gamma' : '';
+        d.p('With \\(w_I = N_I\\) and the boundary term split as above, the weak form reads');
+        e.weak = d.eq('\\int_\\Omega\\left(k\\frac{\\partial N_I}{\\partial x}\\frac{\\partial T^h}{\\partial x} + k\\frac{\\partial N_I}{\\partial y}\\frac{\\partial T^h}{\\partial y}\\right)d\\Omega = \\int_\\Omega N_I\\,q_h\\,d\\Omega + \\int_{\\Gamma_N} N_I\\,q_b\\,d\\Gamma' + rD + ', \\qquad I = 1,\\dots,n');
+        d.p('or, in the operator notation of (' + e.op + '), with the order of multiplication kept from left to right as in the textbook ' + d.cite('book') + ',');
+        d.eq('\\int_\\Omega \\big(\\{\\partial\\}^T N_I\\big)^T [E]\\,\\{\\partial\\}^T T^h\\,d\\Omega = \\int_\\Omega N_I\\,q_h\\,d\\Omega + \\int_{\\Gamma_N} N_I\\,q_b\\,d\\Gamma' + rD);
+      } else {
+        d.p('Equation (' + e.wr + ') contains second derivatives of the displacements. Write \\(\\{\\sigma^h\\} = [E][\\partial]^T\\{u^h\\}\\) for the stress of the approximation. For one weight vector \\(\\{w\\}\\), the product rule gives for the first component');
+        var q1 = d.eq('w_u\\left(\\frac{\\partial\\sigma^h_{xx}}{\\partial x} + \\frac{\\partial\\sigma^h_{yx}}{\\partial y}\\right) = \\frac{\\partial}{\\partial x}\\big(w_u\\,\\sigma^h_{xx}\\big) + \\frac{\\partial}{\\partial y}\\big(w_u\\,\\sigma^h_{yx}\\big) - \\left(\\frac{\\partial w_u}{\\partial x}\\,\\sigma^h_{xx} + \\frac{\\partial w_u}{\\partial y}\\,\\sigma^h_{yx}\\right)');
+        d.p('and the same with \\(w_v\\), \\(\\sigma^h_{xy}\\) and \\(\\sigma^h_{yy}\\) for the second. The divergence theorem (Gauss\'s theorem in the plane), for any differentiable vector field \\((F_x, F_y)\\),');
+        e.gauss = d.eq('\\int_\\Omega\\left(\\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y}\\right)d\\Omega = \\oint_\\Gamma\\left(F_x\\,n_x + F_y\\,n_y\\right)d\\Gamma');
+        d.p('applied to \\((w_u\\sigma^h_{xx}, w_u\\sigma^h_{yx})\\) and \\((w_v\\sigma^h_{xy}, w_v\\sigma^h_{yy})\\), and the derivatives of the weight collected in the virtual strain \\([\\partial]^T\\{w\\}\\), turn (' + q1 + ') and its companion into');
+        e.ibp = d.eq('\\int_\\Omega \\{w\\}^T[\\partial]\\{\\sigma^h\\}\\,t\\,d\\Omega = \\oint_\\Gamma \\{w\\}^T[n]\\{\\sigma^h\\}\\,t\\,d\\Gamma - \\int_\\Omega \\big([\\partial]^T\\{w\\}\\big)^T\\{\\sigma^h\\}\\,t\\,d\\Omega');
+        d.p('The boundary integrand contains the traction \\([n]\\{\\sigma^h\\}\\) of (' + e.bc + '). On \\(\\Gamma_N\\) it is replaced by the prescribed \\(\\{\\bar b\\}\\). ' + gammaD(C));
+        d.sub('The weak form');
+        d.p('With the weight vectors taken from \\([N]^T\\), the weak form reads');
+        e.weak = d.eq('\\int_\\Omega \\big([\\partial]^T[N]\\big)^T[E]\\,[\\partial]^T\\{u^h\\}\\,t\\,d\\Omega = \\int_\\Omega [N]^T\\{f\\}\\,t\\,d\\Omega + \\int_{\\Gamma_N}[N]^T\\{\\bar b\\}\\,t\\,d\\Gamma' + (C.anyEss ? ' + \\int_{\\Gamma_D}[N]^T\\{\\lambda\\}\\,t\\,d\\Gamma' : ''));
+        d.p('This is the principle of virtual work: the internal virtual work of the stresses equals the external virtual work of the body forces and the tractions' + (C.anyEss ? ', the reactions included' : '') + '.');
+      }
+      d.p('The weak form needs only first derivatives, so shape functions that are merely continuous across the cells (\\(C^0\\)) are admissible; the natural condition has entered by itself; and the left-hand side is symmetric in the weight function and the unknown field, which will make \\([K]\\) symmetric.');
+    } else {
+      d.sub('One cell per unknown');
+      var lay = C.isP ? (C.cfg.cellMode === 'grid'
+        ? 'In this model the cells are the images of an ' + gridDims(C) + ' regular grid of rectangles laid over the node indices and mapped to the parameter square through the node coordinates: with evenly spaced nodes this is the regular grid of the parameter square of NDM ' + d.cite('ndm') + '. Cell \\(\\Omega_I\\) is paired with node \\(I\\) by index and contains it, without being centred on it; following the node spacing keeps that true when the knot spans are unequal, where a grid ignoring the nodes leaves nodes outside their cells and the system can become singular.'
+        : 'In this model each cell is the image of the rectangle of the parameter square around the parameter coordinates of node \\(I\\), extending half-way to its neighbours (a vertex-centred finite-volume layout).')
+        + (Math.abs((+C.cfg.gamma || 1) - 1) > 1e-9 ? ' The cells are scaled by \\(\\gamma = ' + (+C.cfg.gamma).toFixed(1) + '\\) about their centres (' + (C.cfg.gamma < 1 ? 'gaps between cells' : 'overlapping cells') + ').' : '')
+        : 'In this model the cell of node \\(I\\) is its dual cell in \\((x, y)\\): the polygon through the mid-points of the lattice edges and the centroids of the lattice cells around the node.';
+      d.p('The divergence form does not use weight functions. The domain is covered by \\(n\\) integration cells \\(\\Omega_I\\), one per unknown, and the governing equation is integrated over each of them. ' + lay);
+      d.sub('Integration over a cell and the divergence theorem');
+      if (C.heat) {
+        d.p('Integrating (' + e.pde + ') over the cell \\(\\Omega_I\\) gives');
+        e.cellint = d.eq('\\int_{\\Omega_I}\\left[\\frac{\\partial}{\\partial x}\\!\\left(k\\frac{\\partial T}{\\partial x}\\right) + \\frac{\\partial}{\\partial y}\\!\\left(k\\frac{\\partial T}{\\partial y}\\right)\\right]d\\Omega + \\int_{\\Omega_I} q_h\\,d\\Omega = 0, \\qquad I = 1,\\dots,n');
+        d.p('which is the weighted-residual statement with \\(w_I = 1\\) inside \\(\\Omega_I\\) and \\(0\\) outside (the subdomain method). The divergence theorem, for any differentiable vector field \\((F_x, F_y)\\),');
+        e.gauss = d.eq('\\int_{\\Omega_I}\\left(\\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y}\\right)d\\Omega = \\oint_{\\partial\\Omega_I}\\left(F_x\\,n_x + F_y\\,n_y\\right)d\\Gamma');
+        d.p('with \\(F_x = k\\,\\partial T/\\partial x\\) and \\(F_y = k\\,\\partial T/\\partial y\\), turns the first integral into the flux through the boundary \\(\\partial\\Omega_I\\) of the cell:');
+        e.bal = d.eq('\\oint_{\\partial\\Omega_I}\\left(k\\frac{\\partial T}{\\partial x}\\,n_x + k\\frac{\\partial T}{\\partial y}\\,n_y\\right)d\\Gamma + \\int_{\\Omega_I} q_h\\,d\\Omega = 0');
+        d.p('This is the energy balance of Section 2 for a finite cell instead of a differential element: in a steady state, the heat conducted in through the boundary of the cell plus the heat generated inside it is zero. No derivative has been moved onto a weight function; the flux needs the full first derivatives of the field on the cell boundary.');
+        d.sub('Known and unknown parts of the cell boundary');
+        d.p('Parts of \\(\\partial\\Omega_I\\) may lie on the boundary of the domain. On \\(\\Gamma_N\\) the flux is known from (' + e.bc + '), \\(k\\,\\partial T/\\partial n = q_b\\), and moves to the right-hand side; on the interior sides (and on sides that reach \\(\\Gamma_D\\) while the node itself does not lie on it) the flux is computed from the field:');
+        e.bal2 = d.eq('\\oint_{\\partial\\Omega_I\\setminus\\Gamma_N}\\left(k\\frac{\\partial T}{\\partial x}\\,n_x + k\\frac{\\partial T}{\\partial y}\\,n_y\\right)d\\Gamma = -\\int_{\\Omega_I} q_h\\,d\\Omega - \\int_{\\partial\\Omega_I\\cap\\Gamma_N} q_b\\,d\\Gamma');
+      } else {
+        d.p('Integrating (' + e.eqs + ') over the cell \\(\\Omega_I\\) through the thickness \\(t\\) gives');
+        e.cellint = d.eq('\\int_{\\Omega_I}\\big([\\partial]\\{\\sigma\\} + \\{f\\}\\big)\\,t\\,d\\Omega = \\{0\\}, \\qquad I = 1,\\dots,n');
+        d.p('Each row of \\([\\partial]\\{\\sigma\\}\\) is the divergence of a vector field: the first of \\((\\sigma_{xx}, \\sigma_{yx})\\), the second of \\((\\sigma_{xy}, \\sigma_{yy})\\). The divergence theorem,');
+        e.gauss = d.eq('\\int_{\\Omega_I}\\left(\\frac{\\partial F_x}{\\partial x} + \\frac{\\partial F_y}{\\partial y}\\right)d\\Omega = \\oint_{\\partial\\Omega_I}\\left(F_x\\,n_x + F_y\\,n_y\\right)d\\Gamma');
+        d.p('applied to both rows replaces \\([\\partial]\\) by the normal matrix \\([n]\\) of (' + e.bc + '):');
+        e.bal = d.eq('\\oint_{\\partial\\Omega_I}[n]\\{\\sigma\\}\\,t\\,d\\Gamma + \\int_{\\Omega_I}\\{f\\}\\,t\\,d\\Omega = \\{0\\}');
+        d.p('This is the equilibrium of the forces on the cell: the tractions on its boundary and the body force inside it. On \\(\\Gamma_N\\) the traction is known and moves to the right-hand side:');
+        e.bal2 = d.eq('\\oint_{\\partial\\Omega_I\\setminus\\Gamma_N}[n]\\{\\sigma\\}\\,t\\,d\\Gamma = -\\int_{\\Omega_I}\\{f\\}\\,t\\,d\\Omega - \\int_{\\partial\\Omega_I\\cap\\Gamma_N}\\{\\bar b\\}\\,t\\,d\\Gamma');
+      }
+      d.p('A node on \\(\\Gamma_D\\) does not get a balance equation: its row is replaced by the essential condition at the node (Section 6). The cells need not tile the domain exactly' + (C.isP ? ' (gaps or overlaps are allowed with \\(\\gamma \\ne 1\\))' : '') + '; each one only has to supply one independent equation.');
+    }
+  }
+  function gridDims(C) { var f = C.fld, fl = f.kind === 'nurbs' ? [f.S.nu, f.S.nv] : f.kind === 'fe' ? [f.I, f.J] : [f.lat.I, f.lat.J]; return fl[0] + ' \\(\\times\\) ' + fl[1]; }
+  // what happens to the boundary term on Γ_D, for the essential-condition method of this document
+  function gammaD(C) {
+    if (!C.anyEss) return 'This model has no essential edge, so \\(\\Gamma = \\Gamma_N\\).';
+    var s = C.heat ? 'On \\(\\Gamma_D\\) it is not prescribed: it is the reaction \\(\\lambda = k(\\partial T^h/\\partial x\\,n_x + \\partial T^h/\\partial y\\,n_y)\\), the heat that has to flow in through \\(\\Gamma_D\\) to hold the prescribed temperature, and it stays in the weak form as an unknown term. '
+      : 'On \\(\\Gamma_D\\) it is not prescribed: it is the reaction \\(\\{\\lambda\\} = [n]\\{\\sigma^h\\}\\), the traction that the supports exert on the plate to hold the prescribed displacements, and it stays in the weak form as an unknown term. ';
+    if (C.unavail) return s + 'The direct method that would remove it is not available for this field (Section 7), and the system is shown without the essential condition.';
+    if (C.method === 'direct') return s + 'With the direct method it drops out of the equations of the free unknowns, whose weight functions vanish on \\(\\Gamma_D\\); the equations set aside give it afterwards (Section 7).';
+    if (C.method === 'penalty') return s + 'The penalty method replaces it by a term proportional to the violation of the essential condition (Section 7).';
+    if (C.method === 'nitsche') return s + 'Nitsche\'s method writes it with the field itself, ' + (C.heat ? '\\(k\\,\\partial T^h/\\partial n\\)' : '\\([n]\\{\\sigma^h\\}\\)') + ', and adds a symmetric term and a penalty term (Section 7).';
+    return s + 'The Lagrange multiplier method interpolates it on \\(\\Gamma_D\\) and makes its values new unknowns (Section 7).';
+  }
+
+  /* ═════════════ 4  geometry ═════════════ */
+  function secGeometry(C) {
+    var d = C.d, md = C.md, geo = C.geo, e = C.e, model = C.model;
+    d.sec('Geometry: the map from the parameter square');
+    d.sub('The map, its Jacobian and the transformation of derivatives');
+    d.p('Every representation in this tool is a map from the unit square of the parameters onto the domain,');
+    e.map = d.eq('x = x(\\xi,\\eta), \\qquad y = y(\\xi,\\eta), \\qquad (\\xi,\\eta)\\in\\widehat\\Omega = [0,1]^2');
+    d.p('and the integrals of Sections 3 and 6 are evaluated through it. The chain rule relates the derivatives in both coordinate systems: for any function \\(g\\),');
+    var ch = d.eq('\\frac{\\partial g}{\\partial\\xi} = \\frac{\\partial g}{\\partial x}\\frac{\\partial x}{\\partial\\xi} + \\frac{\\partial g}{\\partial y}\\frac{\\partial y}{\\partial\\xi}, \\qquad \\frac{\\partial g}{\\partial\\eta} = \\frac{\\partial g}{\\partial x}\\frac{\\partial x}{\\partial\\eta} + \\frac{\\partial g}{\\partial y}\\frac{\\partial y}{\\partial\\eta}');
+    d.p('or, with the Jacobian matrix arranged by rows of parameter derivatives (as in NDM ' + d.cite('ndm') + '),');
+    e.jac = d.eq('\\begin{Bmatrix}\\dfrac{\\partial g}{\\partial\\xi}\\\\[6pt] \\dfrac{\\partial g}{\\partial\\eta}\\end{Bmatrix} = [J]\\begin{Bmatrix}\\dfrac{\\partial g}{\\partial x}\\\\[6pt] \\dfrac{\\partial g}{\\partial y}\\end{Bmatrix}, \\qquad [J] = \\begin{bmatrix}\\dfrac{\\partial x}{\\partial\\xi} & \\dfrac{\\partial y}{\\partial\\xi}\\\\[6pt] \\dfrac{\\partial x}{\\partial\\eta} & \\dfrac{\\partial y}{\\partial\\eta}\\end{bmatrix}');
+    d.p('Inverting the \\(2 \\times 2\\) matrix gives the physical derivatives that the integral forms need:');
+    e.inv = d.eq('\\begin{Bmatrix}\\dfrac{\\partial g}{\\partial x}\\\\[6pt] \\dfrac{\\partial g}{\\partial y}\\end{Bmatrix} = [J]^{-1}\\begin{Bmatrix}\\dfrac{\\partial g}{\\partial\\xi}\\\\[6pt] \\dfrac{\\partial g}{\\partial\\eta}\\end{Bmatrix}, \\qquad [J]^{-1} = \\frac{1}{\\det[J]}\\begin{bmatrix}\\dfrac{\\partial y}{\\partial\\eta} & -\\dfrac{\\partial y}{\\partial\\xi}\\\\[6pt] -\\dfrac{\\partial x}{\\partial\\eta} & \\dfrac{\\partial x}{\\partial\\xi}\\end{bmatrix}, \\qquad \\det[J] = \\frac{\\partial x}{\\partial\\xi}\\frac{\\partial y}{\\partial\\eta} - \\frac{\\partial x}{\\partial\\eta}\\frac{\\partial y}{\\partial\\xi}');
+    d.p('A parameter rectangle \\(d\\xi \\times d\\eta\\) is carried by the map onto a parallelogram spanned by \\((\\partial x/\\partial\\xi,\\ \\partial y/\\partial\\xi)\\,d\\xi\\) and \\((\\partial x/\\partial\\eta,\\ \\partial y/\\partial\\eta)\\,d\\eta\\); its area is the cross product of the two sides, and a line element along an edge on which \\(\\eta\\) is constant is the length of the first side:');
+    e.area = d.eq('d\\Omega = \\big|\\det[J]\\big|\\,d\\xi\\,d\\eta, \\qquad d\\Gamma = \\sqrt{\\left(\\frac{\\partial x}{\\partial\\xi}\\right)^{2} + \\left(\\frac{\\partial y}{\\partial\\xi}\\right)^{2}}\\;d\\xi \\quad (\\eta \\text{ constant})');
+    var sd = sideDet(C);
+    d.p('with \\(\\xi\\) and \\(\\eta\\) exchanged on the edges \\(\\xi = 0, 1\\). The map must be one-to-one, \\(\\det[J] > 0\\) everywhere; in this model \\(\\det[J]\\) ranges from ' +
+      (!C.D ? nm(model.jmin, 4) + ' to ' + nm(model.jmax, 4) + ' at the Gauss points.'
+        : sd ? nm(sd[0], 4) + ' to ' + nm(sd[1], 4) + ' at the Gauss points of the cell sides, where the fluxes are evaluated (and from ' + nm(model.jmin, 4) + ' to ' + nm(model.jmax, 4) + ' at the ' + C.ng + ' \\(\\times\\) ' + C.ng + ' Gauss points of the ' + C.cellsName + ', which give the area in Section 4.3).'
+        : nm(model.jmin, 4) + ' to ' + nm(model.jmax, 4) + ' at the ' + C.ng + ' \\(\\times\\) ' + C.ng + ' Gauss points of the ' + C.cellsName + '. The cells of this divergence form are polygons in \\((x, y)\\), so \\([J]\\) only serves the area of the representation (Section 4.3).'));
+
+    d.sub(geo.kind === 'nurbs' ? 'The NURBS patch' : geo.kind === 'fe' ? 'The finite element mesh' : 'The meshfree map');
+    if (geo.kind === 'nurbs') {
+      d.p('The geometry is the NURBS patch of the shape ' + d.cite('piegl') + ', ' + d.cite('iga') + ': a rational combination of control points \\(\\{x_{k,l}\\ \\ y_{k,l}\\}\\) with weights \\(w_{k,l}\\),');
+      e.nurbs = d.eq('\\begin{Bmatrix}x\\\\ y\\end{Bmatrix} = \\sum_{k=1}^{n_\\xi}\\sum_{l=1}^{n_\\eta} R^{p,q}_{k,l}(\\xi,\\eta)\\begin{Bmatrix}x_{k,l}\\\\ y_{k,l}\\end{Bmatrix}, \\qquad R^{p,q}_{k,l} = \\frac{N_{k,p}(\\xi)\\,M_{l,q}(\\eta)\\,w_{k,l}}{W(\\xi,\\eta)}, \\qquad W = \\sum_{a=1}^{n_\\xi}\\sum_{b=1}^{n_\\eta} N_{a,p}(\\xi)\\,M_{b,q}(\\eta)\\,w_{a,b}');
+      coxDeBoor(C);
+      d.p('The derivatives of the rational functions follow from the quotient rule:');
+      e.ratd = d.eq('\\frac{\\partial R^{p,q}_{k,l}}{\\partial\\xi} = \\frac{1}{W}\\left(\\frac{dN_{k,p}}{d\\xi}\\,M_{l,q}\\,w_{k,l} - R^{p,q}_{k,l}\\,\\frac{\\partial W}{\\partial\\xi}\\right), \\qquad \\frac{\\partial W}{\\partial\\xi} = \\sum_{a}\\sum_{b}\\frac{dN_{a,p}}{d\\xi}\\,M_{b,q}\\,w_{a,b}');
+      d.p('and the same in \\(\\eta\\); the derivatives of \\(x\\) and \\(y\\) that fill \\([J]\\) are sums of these with the control points. A weight different from 1 is what lets the patch reproduce circular arcs exactly.');
+      var S0 = md.S0;
+      d.p('The patch of this model has degrees \\(p = ' + S0.p + '\\) in \\(\\xi\\) and \\(q = ' + S0.q + '\\) in \\(\\eta\\), ' + S0.nu * S0.nv + ' control points' + (S0.nu * S0.nv <= 40 ? ' (Table ' + (d.ntab + 1) + ')' : '') + ' and the knot vectors');
+      d.eqx('\\Xi = ' + knots(S0.U) + ', \\qquad \\mathcal{H} = ' + knots(S0.V));
+      if (S0.nu * S0.nv <= 40) {
+        var bb = domainBox(md), sc = Math.max(bb[1] - bb[0], bb[3] - bb[2]);
+        var rows = []; for (var k = 0; k < S0.nu; k++) for (var l = 0; l < S0.nv; l++) { var P = S0.P[k * S0.nv + l]; rows.push([m$('(' + (k + 1) + ',\\ ' + (l + 1) + ')'), m$(num0(P[0], sc, 5)), m$(num0(P[1], sc, 5)), nm(P[2], 5)]); }
+        d.table({ cols: [{ a: 'l' }, { a: 'r' }, { a: 'r' }, { a: 'r' }], head: ['\\((k, l)\\)', '\\(x_{k,l}\\)', '\\(y_{k,l}\\)', '\\(w_{k,l}\\)'], rows: rows, cap: 'Control points and weights of the patch before refinement.', size: 'small' });
+      }
+      d.p('Refinement level ' + md.level + ' inserts knots so that every knot span is split into ' + (1 << md.level) + ' equal parts in each direction. Knot insertion adds control points without changing the map, so the geometry stays exactly the same; the refined patch has ' + geo.Sr.nu + ' \\(\\times\\) ' + geo.Sr.nv + ' control points and the distinct knot values');
+      d.eqx('\\xi:\\ \\ ' + distinctList(geo.Sr.U) + ', \\qquad \\eta:\\ \\ ' + distinctList(geo.Sr.V));
+      d.p('The ' + C.nc + ' knot spans of the refined patch are the integration cells.');
+    } else if (geo.kind === 'fe') {
+      var o = geo.order;
+      d.p('The geometry is a mesh of ' + geo.M.nel + ' ' + el(o) + ' Lagrange elements whose ' + geo.M.nn + ' nodes are points of the exact patch, placed at the parameter values of the cell partition' + (o === 2 ? ' and at their mid-points' : '') + '. Within element \\(e\\), with the parent coordinates of (' + C.e.two + '),');
+      e.femap = d.eq(('x(\\tilde\\xi,\\tilde\\eta) = \\sum_{a=1}^{' + (o === 2 ? 9 : 4) + '} N^{\\mathrm{geo}}_a(\\tilde\\xi,\\tilde\\eta)\\,x_a, \\qquad y(\\tilde\\xi,\\tilde\\eta) = \\sum_{a=1}^{' + (o === 2 ? 9 : 4) + '} N^{\\mathrm{geo}}_a(\\tilde\\xi,\\tilde\\eta)\\,y_a'));
+      lagrange1D(C, o, 'geo');
+      d.p('Through the affine part of (' + C.e.two + '), \\(\\partial x/\\partial\\xi = (2/\\Delta\\xi_e)\\,\\partial x/\\partial\\tilde\\xi\\), and similarly for the other entries of \\([J]\\). The mesh interpolates the exact geometry at its nodes; between them a curved boundary is replaced by ' + (o === 1 ? 'chords' : 'parabolas') + ', so the area of the representation differs from the exact one (Section 4.3).');
+    } else {
+      var mf = geo.mf;
+      d.p('The geometry is a meshfree map. Its ' + mf.nn + ' nodes \\((x_K, y_K)\\) are points of the exact patch at the nodes \\((\\xi_K, \\eta_K)\\) of a lattice in the parameter square; the map interpolates or approximates these coordinates with meshfree functions:');
+      e.mfmap = d.eq('x(\\xi,\\eta) = \\sum_{K\\in S(\\xi,\\eta)} N^{\\mathrm{geo}}_K(\\xi,\\eta)\\,x_K, \\qquad y(\\xi,\\eta) = \\sum_{K\\in S(\\xi,\\eta)} N^{\\mathrm{geo}}_K(\\xi,\\eta)\\,y_K');
+      d.p('where \\(S(\\xi, \\eta)\\) is the set of nodes whose support contains the point. ' + indexSpace(C));
+      if (mf.basis === 'rbf') deriveRBF(C, { what: 'geometry', m: mf.order === 2 ? 6 : 3, d: mf.d });
+      else deriveMLS(C, { what: 'geometry', space: 'param', m: mf.order === 2 ? 6 : 3, d: mf.d, c: 0.3 });
+      C.e.mfgeoDone = mf.basis;
+      d.p('**Order of the map.** A linear basis reproduces affine maps exactly, a quadratic one bilinear maps and approximates curved edges better. The tool measures the largest distance between the represented and the exact boundary at equal \\((\\xi, \\eta)\\), relative to the diagonal of the bounding box: ' + nm(mf.err[1], 3) + ' with the linear basis and ' + nm(mf.err[2], 3) + ' with the quadratic one. The optimum is the lowest order whose error the next order does not at least halve' +
+        (mf.auto ? '; here it is the ' + (mf.order === 2 ? 'quadratic' : 'linear') + ' basis.' : '; it would be the ' + (mf.autoOrder === 2 ? 'quadratic' : 'linear') + ' basis, but the ' + (mf.order === 2 ? 'quadratic' : 'linear') + ' one was set by hand.'));
+    }
+    d.sub('What the representation gives for this model');
+    var ex = md.exactArea;
+    d.p('The area of the representation, from the Gauss points of the integration cells, is ' + nm(model.area, 7) + (ex ? '; the exact area is ' + nm(ex, 7) + ', a ratio of ' + nm(model.area / ex, 7) + '.' : '; the exact area of an imported patch is not known.') +
+      (geo.kind === 'nurbs' ? ' The NURBS map is exact, so the ratio differs from 1 only by the quadrature error of \\(\\det[J]\\)' + (weightsVary(md.S0) ? ', a rational function here.' : ', a polynomial here (no error when the rule is exact for its degree).') : '') +
+      ' Figure ' + (d.nfig + 1) + ' shows the domain as the representation knows it, with the ' + (C.D ? 'cells of the divergence form' : 'integration cells') + ', the nodes of the field and the boundary conditions; Figure ' + (d.nfig + 2) + ' shows the parameter square.');
+    d.fig(figDomain(C), 'The model in \\((x, y)\\): ' + (C.D ? 'cells of the divergence form (grey), the cell of node ' + (C.node + 1) + ' (gold) and the Gauss points on its sides (blue crosses)' : 'integration cells (light grey), cell ' + (C.cell + 1) + ' (gold) and its Gauss points (blue crosses)') +
+      '; nodes of the field (' + (C.fld.kind === 'nurbs' ? 'squares: control variables at the images of the Greville points' : 'dots') + ', red on \\(\\Gamma_D\\)); essential edges red, loaded edges green, edges with a zero natural condition black.');
+    d.fig(figParam(C), 'The parameter square: ' + (C.D ? (C.isP ? 'the cells of the divergence form, the selected cell (gold) and its side Gauss points' : 'the integration cells; the cells of this divergence form live in \\((x, y)\\)') : 'the integration cells, cell ' + (C.cell + 1) + ' (gold) and its Gauss points') + (C.isP ? ', and the nodes of the field at their parameter coordinates.' : '; the field of this pairing has no nodes here.'));
+  }
+  // Cox–de Boor recursion and the derivative of a B-spline function
+  function coxDeBoor(C) {
+    var d = C.d;
+    if (C.e.cdb) { d.p('The univariate B-spline functions \\(N_{k,p}(\\xi)\\) and \\(M_{l,q}(\\eta)\\) and their derivatives are those of (' + C.e.cdb + ') and (' + C.e.cdbd + ').'); return; }
+    d.p('The univariate B-spline functions are defined on a knot vector \\(\\Xi = \\{\\xi_1, \\xi_2, \\dots, \\xi_{n+p+1}\\}\\) by the Cox-de Boor recursion ' + d.cite('piegl') + ', starting from piecewise constants (with \\(0/0 = 0\\)):');
+    C.e.cdb = d.eq('N_{k,0}(\\xi) = \\begin{cases}1, & \\xi_k \\le \\xi < \\xi_{k+1}\\\\ 0, & \\text{otherwise}\\end{cases}, \\qquad N_{k,p}(\\xi) = \\frac{\\xi - \\xi_k}{\\xi_{k+p} - \\xi_k}\\,N_{k,p-1}(\\xi) + \\frac{\\xi_{k+p+1} - \\xi}{\\xi_{k+p+1} - \\xi_{k+1}}\\,N_{k+1,p-1}(\\xi)');
+    d.p('Their derivatives follow from the same recursion,');
+    C.e.cdbd = d.eq('\\frac{dN_{k,p}}{d\\xi} = \\frac{p}{\\xi_{k+p} - \\xi_k}\\,N_{k,p-1}(\\xi) - \\frac{p}{\\xi_{k+p+1} - \\xi_{k+1}}\\,N_{k+1,p-1}(\\xi)');
+    d.p('and \\(M_{l,q}(\\eta)\\) is built in the same way on the knot vector \\(\\mathcal{H}\\) of \\(\\eta\\). With the half-open intervals of (' + C.e.cdb + ') every function would vanish at \\(\\xi = 1\\); as usual, the last non-empty knot span is taken closed, \\(\\xi_k \\le \\xi \\le \\xi_{k+1}\\). For any knot vector the functions are non-negative, only \\(p + 1\\) of them are non-zero in a knot span, and they sum to 1 between \\(\\xi_{p+1}\\) and \\(\\xi_{n+1}\\). An open knot vector (the first and last values repeated \\(p + 1\\) times) adds interpolation at the ends: \\(N_{1,p}(0) = N_{n,p}(1) = 1\\), so the patch passes through its corner control points and only the functions of a boundary row of control points are non-zero on the edge of that row.');
+  }
+  // one-dimensional Lagrange polynomials and their tensor products (geometry or field)
+  function lagrange1D(C, o, what) {
+    var d = C.d;
+    if (C.e['lag' + o]) { d.p('The functions are the tensor products of (' + C.e['lag' + o] + ').'); return; }
+    d.p('The element functions are tensor products of one-dimensional Lagrange polynomials, each equal to 1 at its own node and 0 at the others: \\(\\ell_a(\\tilde\\xi) = \\prod_{b \\ne a}(\\tilde\\xi - \\tilde\\xi_b)/(\\tilde\\xi_a - \\tilde\\xi_b)\\). With the nodes at ' + (o === 2 ? '\\(\\tilde\\xi = -1, 0, 1\\)' : '\\(\\tilde\\xi = \\pm 1\\)') + ',');
+    C.e['lag' + o] = d.eq(o === 2
+      ? '\\ell_1 = \\frac{\\tilde\\xi(\\tilde\\xi - 1)}{2},\\quad \\ell_2 = 1 - \\tilde\\xi^2,\\quad \\ell_3 = \\frac{\\tilde\\xi(\\tilde\\xi + 1)}{2}, \\qquad N_a(\\tilde\\xi,\\tilde\\eta) = \\ell_i(\\tilde\\xi)\\,\\ell_j(\\tilde\\eta), \\quad a \\leftrightarrow (i, j),\\ \\ i, j = 1, 2, 3'
+      : '\\ell_1 = \\frac{1 - \\tilde\\xi}{2},\\quad \\ell_2 = \\frac{1 + \\tilde\\xi}{2}, \\qquad N_a(\\tilde\\xi,\\tilde\\eta) = \\ell_i(\\tilde\\xi)\\,\\ell_j(\\tilde\\eta) = \\frac{1}{4}(1 + \\tilde\\xi_a\\tilde\\xi)(1 + \\tilde\\eta_a\\tilde\\eta), \\quad a \\leftrightarrow (i, j)');
+    d.p('The same functions follow from the procedure of the textbook ' + d.cite('book') + ' (a polynomial with as many terms as nodes, evaluated at the nodes and inverted); the tensor-product form gives them directly. They interpolate, \\(N_a(\\tilde\\xi_b, \\tilde\\eta_b) = \\delta_{ab}\\), and sum to 1; their derivatives are \\(\\partial N_a/\\partial\\tilde\\xi = (d\\ell_i/d\\tilde\\xi)\\,\\ell_j(\\tilde\\eta)\\).');
+  }
+  // the index space of the node lattice (meshfree map and meshfree field in the parameter space)
+  function indexSpace(C) {
+    return 'The functions are built in the index space of the node lattice, as in N-RPIM ' + C.d.cite('nrpim') + ' and NDM ' + C.d.cite('ndm') + ': a coordinate \\(a\\) along \\(\\xi\\) (and \\(b\\) along \\(\\eta\\)) in which the nodes sit at the integers, related to the parameter linearly within each knot span of the unrefined patch, \\(a = a_s + m_s(\\xi - \\xi_s)/(\\xi_{s+1} - \\xi_s)\\) with \\(m_s\\) node intervals in span \\(s\\). A support of radius \\(d\\) is therefore a circle of \\(d\\) node spacings, and derivatives transform as \\(\\partial/\\partial\\xi = (m_s/\\Delta\\xi_s)\\,\\partial/\\partial a\\). A support is cut only at the \\(C^0\\) knot lines of the unrefined patch (' + (function (L) { return L.length ? 'here \\(' + L.join('\\), \\(') + '\\)' : 'this patch has none'; })(c0Lines(C.md.S0)) + '), where the map can have a kink; the knots inserted by refinement do not cut supports.';
+  }
+  // interior knot lines of the unrefined patch with continuity C⁰ or lower (multiplicity ≥ degree)
+  function c0Lines(S0) {
+    var out = [];
+    [[S0.U, S0.p, '\\xi'], [S0.V, S0.q, '\\eta']].forEach(function (A) {
+      var U = A[0], p = A[1], i = 0, a = U[0], b = U[U.length - 1];
+      while (i < U.length) { var v = U[i], m = 0; while (i < U.length && U[i] === v) { m++; i++; } if (v > a && v < b && m >= p) out.push(A[2] + ' = ' + num(v, 4)); }
+    });
+    return out;
+  }
+  // MLS construction (field or geometry)
+  function deriveMLS(C, o) {
+    var d = C.d, P = o.space === 'phys', z1 = P ? 'x' : 'a', z2 = P ? 'y' : 'b', geo = o.what === 'geometry', f = geo ? 'x' : (C.heat ? 'T' : 'u'), fv = geo ? 'x_K' : (C.heat ? '\\hat T_K' : '\\hat u_K');
+    var pv = o.m === 6 ? ('\\{1\\ \\ \\Delta ' + (z1) + '\\ \\ \\Delta ' + (z2) + '\\ \\ \\Delta ' + (z1) + '^2\\ \\ \\Delta ' + (z1) + '\\,\\Delta ' + (z2) + '\\ \\ \\Delta ' + (z2) + '^2\\}^T') : ('\\{1\\ \\ \\Delta ' + (z1) + '\\ \\ \\Delta ' + (z2) + '\\}^T');
+    d.p('**Moving least squares** ' + d.cite('mls') + (P ? ', as in the element-free Galerkin method ' + d.cite('efg') : '') + '. Around every evaluation point \\(\\bar{\\mathbf z}\\) (a point \\((' + (P ? 'x, y' : 'a, b') + ')\\) of the space in which the functions are built) the ' + (geo ? 'coordinates are' : 'field is') + ' fitted by a polynomial whose coefficients move with the point:');
+    var a1 = d.eq(((f) + '^h(\\mathbf z) = \\sum_{m=1}^{M} p_m(\\mathbf z - \\bar{\\mathbf z})\\,c_m(\\bar{\\mathbf z}) = \\{p(\\mathbf z - \\bar{\\mathbf z})\\}^T\\{c(\\bar{\\mathbf z})\\}, \\qquad \\{p\\} = ') + pv + (', \\quad M = ' + (o.m)));
+    d.p('The basis is centred at the evaluation point (\\(\\Delta ' + z1 + ' = ' + z1 + ' - \\bar ' + z1 + '\\)' + (P ? ', scaled by the mean node spacing' : '') + '); this does not change the functions but keeps the moment matrix well conditioned. The coefficients minimise the weighted squared misfit at the nodes of the support \\(S(\\bar{\\mathbf z})\\):');
+    d.eq('\\mathcal{J}\\big(\\{c\\}\\big) = \\sum_{K\\in S}\\omega_K(\\bar{\\mathbf z})\\Big(\\{p_K\\}^T\\{c\\} - ' + fv + '\\Big)^2, \\qquad \\{p_K\\} = \\{p(\\mathbf z_K - \\bar{\\mathbf z})\\}');
+    d.p('Setting \\(\\partial\\mathcal{J}/\\partial\\{c\\} = \\{0\\}\\) gives the normal equations');
+    var a3 = d.eq('\\sum_{K\\in S}\\omega_K\\{p_K\\}\\Big(\\{p_K\\}^T\\{c\\} - ' + fv + '\\Big) = \\{0\\} \\quad\\Longrightarrow\\quad [A]\\{c\\} = \\sum_{K\\in S}\\omega_K\\{p_K\\}\\,' + fv + ', \\qquad [A] = \\sum_{K\\in S}\\omega_K\\,\\{p_K\\}\\{p_K\\}^T \\quad (M\\times M)');
+    d.p('Solving for \\(\\{c\\}\\) and evaluating the fit at \\(\\mathbf z = \\bar{\\mathbf z}\\), where \\(\\{p(\\mathbf 0)\\} = \\{1\\ \\ 0\\ \\cdots\\ 0\\}^T = \\{e_1\\}\\), gives the shape functions:');
+    var a4 = d.eq(((f) + '^h(\\bar{\\mathbf z}) = \\sum_{K\\in S}N_K(\\bar{\\mathbf z})\\,') + fv + ', \\qquad N_K(\\bar{\\mathbf z}) = \\omega_K(\\bar{\\mathbf z})\\,\\{p_K\\}^T\\{\\mu\\}, \\qquad [A]\\{\\mu\\} = \\{e_1\\}');
+    d.p('The functions do not depend on where the basis is centred. To differentiate them, hold the centre at a fixed point \\(\\mathbf c\\): then \\(\\{p_K\\} = \\{p(\\mathbf z_K - \\mathbf c)\\}\\) are constants, \\([A]\\) depends on \\(\\bar{\\mathbf z}\\) only through the weights, and \\(N_K = \\omega_K\\{p_K\\}^T\\{\\mu\\}\\) with \\([A]\\{\\mu\\} = \\{p(\\bar{\\mathbf z} - \\mathbf c)\\}\\), whose right-hand side depends on \\(\\bar{\\mathbf z}\\) as well. Differentiating, and then setting \\(\\mathbf c = \\bar{\\mathbf z}\\), gives');
+    d.eq(('\\frac{\\partial N_K}{\\partial ' + (z1) + '} = \\frac{\\partial\\omega_K}{\\partial ' + (z1) + '}\\{p_K\\}^T\\{\\mu\\} + \\omega_K\\{p_K\\}^T\\frac{\\partial\\{\\mu\\}}{\\partial ' + (z1) + '}, \\qquad [A]\\frac{\\partial\\{\\mu\\}}{\\partial ' + (z1) + '} = \\frac{\\partial\\{p\\}}{\\partial ' + (z1) + '}\\bigg|_{\\bar{\\mathbf z}} - \\frac{\\partial[A]}{\\partial ' + (z1) + '}\\{\\mu\\}, \\qquad \\frac{\\partial[A]}{\\partial ' + (z1) + '} = \\sum_{K\\in S}\\frac{\\partial\\omega_K}{\\partial ' + (z1) + '}\\{p_K\\}\\{p_K\\}^T'));
+    var jump = Math.exp(-1 / (o.c * o.c));
+    d.p('with \\(\\partial\\{p\\}/\\partial ' + z1 + ' = \\{0\\ \\ 1\\ \\ 0\\ \\cdots\\}^T\\) at \\(\\mathbf c = \\bar{\\mathbf z}\\)' + (P ? ' (divided by the scaling length)' : '') + ', and the same in \\(' + z2 + '\\). ' +
+      (P ? 'The weight is the quartic spline \\(\\omega_K = 1 - 6s^2 + 8s^3 - 3s^4\\) for \\(s = r_K/d_K \\le 1\\) and \\(0\\) beyond, with \\(r_K\\) the distance from \\(\\bar{\\mathbf z}\\) to node \\(K\\) and the support radius \\(d_K = \\alpha h_K\\) (\\(h_K\\) the largest distance from node \\(K\\) to its lattice neighbours, \\(\\alpha = ' + C.fld.alpha + '\\)). A node belongs to the support of a point only if the straight line between them stays inside the domain (visibility criterion), so that a support does not reach across a hole or a re-entrant corner.'
+        : 'The weight is a truncated Gaussian, \\(\\omega_K = \\exp\\!\\big(-(r_K/(' + o.c + '\\,d))^2\\big)\\) for \\(r_K < d\\) and \\(0\\) beyond, with \\(r_K\\) the distance in index units and \\(d = ' + o.d + '\\) node spacings. At \\(r_K = d\\) it drops from \\(e^{-(1/' + o.c + ')^2} \\approx ' + num(jump, 2) + '\\) to 0, so the functions jump by about that fraction of their size where a node leaves a support; subtracting this value and rescaling the Gaussian would remove the jump, which this tool does not do.') +
+      ' The functions reproduce every polynomial of the basis exactly and sum to 1; they are ' + (P ? 'as smooth as the weight (\\(C^2\\) for the quartic spline) away from the lines where the visibility criterion cuts a support' : 'smooth apart from the small jumps just described') + '. They do not interpolate, \\(N_J(\\mathbf z_J) \\ne 1\\), so ' + (geo ? 'the map does not pass exactly through the nodes' : '\\(' + fv.replace('K', 'J') + '\\) is a coefficient, not the value at node \\(J\\)') + '. The moment matrix is invertible only if at least \\(M\\) nodes of the support do not lie on one ' + (o.m === 6 ? 'conic' : 'straight line') + '.');
+    return { a1: a1, a3: a3, a4: a4 };
+  }
+  // radial point interpolation (field) or RBF interpolation of the coordinates (geometry)
+  function deriveRBF(C, o) {
+    var d = C.d, geo = o.what === 'geometry', f = geo ? 'x' : (C.heat ? 'T' : 'u'), fv = geo ? 'x' : (C.heat ? '\\hat T' : '\\hat u');
+    var pv = o.m === 6 ? '\\{1\\ \\ \\Delta a\\ \\ \\Delta b\\ \\ \\Delta a^2\\ \\ \\Delta a\\Delta b\\ \\ \\Delta b^2\\}^T' : '\\{1\\ \\ \\Delta a\\ \\ \\Delta b\\}^T';
+    d.p('**Radial point interpolation** ' + d.cite('liu') + (geo ? '' : ', as in N-RPIM ' + d.cite('nrpim')) + '. In the support \\(S\\) of an evaluation point \\(\\bar{\\mathbf z} = (\\bar a, \\bar b)\\), with \\(m\\) nodes, the ' + (geo ? 'coordinates are' : 'field is') + ' written as radial basis functions centred at the nodes plus a polynomial with \\(M = ' + o.m + '\\) terms:');
+    d.eq(((f) + '^h(\\mathbf z) = \\sum_{K\\in S}R_K(r_K)\\,c_K + \\sum_{j=1}^{M}p_j(\\mathbf z)\\,g_j, \\qquad r_K = \\lvert\\mathbf z - \\mathbf z_K\\rvert, \\qquad \\{p\\} = ') + pv);
+    d.p('Requiring the approximation to pass through the ' + (geo ? 'coordinates' : 'nodal values') + ' at the \\(m\\) nodes of the support gives \\(m\\) equations; requiring the radial part to be orthogonal to the polynomial, so that the polynomial is reproduced exactly, gives \\(M\\) more:');
+    d.eq(('[R_0]\\{c\\} + [P_0]\\{g\\} = \\{' + (fv) + '_S\\}, \\qquad [P_0]^T\\{c\\} = \\{0\\}, \\qquad R_{0,LK} = R_K(r_{LK}), \\quad P_{0,Lj} = p_j(\\mathbf z_L)'));
+    d.p('Together, with the symmetric augmented moment matrix \\([A]\\) (written \\([G]\\) in the N-RPIM paper):');
+    d.eq(('[A]\\begin{Bmatrix}\\{c\\}\\\\ \\{g\\}\\end{Bmatrix} = \\begin{Bmatrix}\\{' + (fv) + '_S\\}\\\\ \\{0\\}\\end{Bmatrix}, \\qquad [A] = \\begin{bmatrix}[R_0] & [P_0]\\\\ [P_0]^T & [0]\\end{bmatrix}\\quad\\big((m+M)\\times(m+M)\\big)'));
+    d.p('Solving and substituting back expresses the ' + (geo ? 'map' : 'field') + ' through the values at the nodes; the shape functions are the first \\(m\\) entries of a row:');
+    d.eq(((f) + '^h(\\bar{\\mathbf z}) = \\big\\{\\{R(\\bar{\\mathbf z})\\}^T\\ \\ \\{p(\\bar{\\mathbf z})\\}^T\\big\\}[A]^{-1}\\begin{Bmatrix}\\{' + (fv) + '_S\\}\\\\ \\{0\\}\\end{Bmatrix} = \\sum_{K\\in S}N_K(\\bar{\\mathbf z})\\,' + (fv) + '_K, \\qquad \\frac{\\partial N_K}{\\partial a} = \\Big(\\big\\{\\{\\tfrac{\\partial R}{\\partial a}\\}^T\\ \\ \\{\\tfrac{\\partial p}{\\partial a}\\}^T\\big\\}[A]^{-1}\\Big)_K'));
+    d.p('At a node \\(\\mathbf z_L\\) the row \\(\\{R^T\\ \\ p^T\\}\\) is row \\(L\\) of \\([A]\\), so \\(N_K(\\mathbf z_L) = \\delta_{KL}\\): the functions interpolate. The radial functions are multiquadrics, \\(R_K(r) = (r^2 + (\\alpha_c d_c)^2)^{q}\\) with \\(q = 2.1\\), \\(\\alpha_c = 0.1\\), \\(d_c = 1\\) (index units), and the support has a radius of \\(' + o.d + '\\) node spacings. ' + indexSpaceShort() +
+      ' Because the support set changes from point to point, the functions change slightly where a node enters or leaves a support.');
+  }
+  function indexSpaceShort() { return 'The polynomial is centred at the evaluation point, which keeps \\([A]\\) well conditioned without changing the functions.'; }
+
+  /* ═════════════ 5  field ═════════════ */
+  function secField(C) {
+    var d = C.d, md = C.md, fld = C.fld, e = C.e, chk = C.checks;
+    d.sec('Field interpolation: shape functions and unknowns');
+    d.sub('The unknowns');
+    if (C.heat) {
+      d.p('The temperature is interpolated by \\(n = ' + C.n + '\\) shape functions,');
+      e.Tdisc = d.eq('T^h = N_1\\hat T_1 + N_2\\hat T_2 + \\cdots + N_n\\hat T_n = \\sum_{J=1}^{n}N_J\\,\\hat T_J = \\{N\\}\\{\\hat T\\}, \\qquad \\{N\\} = \\{N_1\\ \\ N_2\\ \\cdots\\ N_n\\}, \\quad \\{\\hat T\\} = \\begin{Bmatrix}\\hat T_1\\\\ \\vdots\\\\ \\hat T_n\\end{Bmatrix}');
+    } else {
+      d.p('Each displacement component is interpolated by the same \\(n = ' + C.n + '\\) shape functions, and the \\(2n = ' + C.ndof + '\\) unknowns are ordered node by node:');
+      e.Tdisc = d.eq('\\begin{aligned} u^h &= \\sum_{J=1}^{n}N_J\\,\\hat u_J, \\quad v^h = \\sum_{J=1}^{n}N_J\\,\\hat v_J \\quad\\Longleftrightarrow\\quad \\{u^h\\} = [N]\\{\\hat u\\}, \\\\ {}[N] &= \\begin{bmatrix}N_1 & 0 & N_2 & 0 & \\cdots & N_n & 0\\\\ 0 & N_1 & 0 & N_2 & \\cdots & 0 & N_n\\end{bmatrix}, \\quad \\{\\hat u\\} = \\{\\hat u_1\\ \\ \\hat v_1\\ \\ \\hat u_2\\ \\ \\hat v_2\\ \\cdots\\}^T \\end{aligned}');
+      d.p('so the unknowns of node \\(J\\) are the entries \\(2J - 1\\) (\\(x\\)) and \\(2J\\) (\\(y\\)) of \\(\\{\\hat u\\}\\).');
+    }
+    d.p('Whether \\(' + C.Uh + '_J\\) is the value of the field at node \\(J\\) depends on the shape functions: only interpolating functions, \\(N_J(\\mathbf x_I) = \\delta_{IJ}\\), make it a nodal value.');
+    d.sub(fld.kind === 'nurbs' ? (fld.rat ? 'NURBS shape functions' : 'B-spline shape functions') : fld.kind === 'fe' ? 'Lagrange shape functions' : fld.basis === 'rpim' ? 'RPIM shape functions' : 'MLS shape functions');
+    if (fld.kind === 'nurbs') {
+      if (fld.rat) d.p('The field uses the NURBS basis of the geometry itself, \\(N_J = R^{p,q}_{k,l}\\) with \\(J = (k - 1)\\,n_\\eta + l\\): the same functions as (' + e.nurbs + '), with the derivatives (' + (e.ratd || '') + '). This is the isoparametric idea of isogeometric analysis ' + d.cite('iga') + ': the basis that describes the exact geometry also approximates the field.');
+      else { d.p('The field uses the B-spline basis of the refined knot vectors, \\(N_J(\\xi, \\eta) = N_{k,p}(\\xi)\\,M_{l,q}(\\eta)\\) with \\(J = (k - 1)\\,n_\\eta + l\\) (all weights 1), while the geometry is ' + (C.geo.kind === 'fe' ? 'the finite element mesh' : 'the meshfree map') + '.'); coxDeBoor(C); }
+      var NI = nurbsInterp(fld.S), Sf = fld.S;
+      d.p('There are ' + Sf.nu + ' \\(\\times\\) ' + Sf.nv + ' = ' + C.n + ' functions of degrees ' + Sf.p + ' and ' + Sf.q + '; in each knot span ' + (Sf.p + 1) * (Sf.q + 1) + ' of them are non-zero. Their nodes are placed at the images of the Greville abscissae \\(\\xi^*_k = (\\xi_{k+1} + \\cdots + \\xi_{k+p})/p\\) (and likewise in \\(\\eta\\)). The functions are non-negative and sum to 1. Whether they interpolate at a node depends on the degree in each direction: a function of degree 1 is a hat function that equals 1 at its Greville point (a knot), whereas a function of degree 2 or more reaches 1 only at an end of the open knot vector. ' +
+        (NI.all ? 'Here \\(p = q = 1\\): the functions are bilinear and interpolate at every node, \\(N_J(\\mathbf x_I) = \\delta_{IJ}\\), and the unknowns are the ' + (C.heat ? 'temperatures' : 'displacements') + ' at the nodes.'
+          : (NI.xi ? 'Here \\(p = 1\\) in \\(\\xi\\), so the functions interpolate at every node of the edges \\(\\eta = 0\\) and \\(\\eta = 1\\) (' + NI.count + ' of the ' + C.n + ' nodes); on the edges \\(\\xi = 0\\) and \\(\\xi = 1\\) they interpolate only at the corners.'
+            : NI.eta ? 'Here \\(q = 1\\) in \\(\\eta\\), so the functions interpolate at every node of the edges \\(\\xi = 0\\) and \\(\\xi = 1\\) (' + NI.count + ' of the ' + C.n + ' nodes); on the edges \\(\\eta = 0\\) and \\(\\eta = 1\\) they interpolate only at the corners.'
+            : 'Here both degrees are 2 or more, so the functions interpolate only at the four corners of the patch.') +
+            ' Elsewhere the unknowns are control variables, not ' + (C.heat ? 'temperatures' : 'displacements') + ' at points: at an interior node the own function is ' + nm(chk.own, 4) + '.'));
+    } else if (fld.kind === 'fe') {
+      var same = C.geo.kind === 'fe' && C.geo.order === fld.order;
+      d.p('The field uses Lagrange ' + el(fld.order) + ' elements on the cell partition of the parameter square: ' + fld.I + ' \\(\\times\\) ' + fld.J + ' = ' + C.n + ' nodes at the cell corners' + (fld.order === 2 ? ', edge mid-points and centres' : '') + '.' + (same ? ' The geometry uses the same functions (isoparametric elements).' : ''));
+      lagrange1D(C, fld.order, 'field');
+      d.p('Within cell \\(e\\) the ' + (fld.order === 2 ? 9 : 4) + ' functions of its nodes are non-zero, and their parameter derivatives carry the factor of the affine map, \\(\\partial N_a/\\partial\\xi = (2/\\Delta\\xi_e)\\,\\partial N_a/\\partial\\tilde\\xi\\). The unknowns are nodal values; the own function at an interior node is ' + nm(chk.own, 4) + '.');
+    } else if (fld.basis === 'rpim') {
+      d.p('The field is meshfree, built on the nodes of the lattice in the parameter square. ' + indexSpace(C));
+      if (C.e.mfgeoDone === 'rbf') d.p('The construction is that of the geometry map in Section 4.2, now with a linear polynomial (\\(M = 3\\)) and a support of radius \\(\\alpha = ' + fld.alpha + '\\) node spacings.');
+      else deriveRBF(C, { what: 'field', m: 3, d: fld.alpha });
+      d.p('At an interior node the own function is ' + nm(chk.own, 4) + '.');
+    } else {
+      if (C.isP) d.p('The field is meshfree, built on the nodes of the lattice in the parameter square. ' + indexSpace(C));
+      else d.p('The field is meshfree, built directly in \\((x, y)\\) on ' + C.n + ' nodes: the nodes of the ' + (C.geo.kind === 'mf' ? 'meshfree map' : 'finite element lattice') + ', at points of the exact patch.');
+      if (C.isP && C.e.mfgeoDone === 'mls') d.p('The construction is that of the geometry map in Section 4.2, now with the quadratic basis (\\(M = 6\\)) and a support of radius \\(\\alpha = ' + fld.alpha + '\\) node spacings.');
+      else deriveMLS(C, { what: 'field', space: C.isP ? 'param' : 'phys', m: 6, d: fld.alpha, c: 0.3 });
+      d.p('At an interior node the own function is ' + nm(chk.own, 4) + '.');
+    }
+    d.sub('Physical derivatives');
+    if (C.isP) {
+      d.p('The functions are built in the parameter square, but ' + (C.D ? 'the cell fluxes need' : 'the weak form needs') + ' their derivatives in \\(x\\) and \\(y\\). They follow from (' + e.inv + ') at every point where they are evaluated:');
+      e.dNx = d.eq('\\begin{Bmatrix}\\dfrac{\\partial N_J}{\\partial x}\\\\[6pt] \\dfrac{\\partial N_J}{\\partial y}\\end{Bmatrix} = \\frac{1}{\\det[J]}\\begin{bmatrix}\\dfrac{\\partial y}{\\partial\\eta} & -\\dfrac{\\partial y}{\\partial\\xi}\\\\[6pt] -\\dfrac{\\partial x}{\\partial\\eta} & \\dfrac{\\partial x}{\\partial\\xi}\\end{bmatrix}\\begin{Bmatrix}\\dfrac{\\partial N_J}{\\partial\\xi}\\\\[6pt] \\dfrac{\\partial N_J}{\\partial\\eta}\\end{Bmatrix}');
+      var conseq = !C.D && !C.heat ? '; the rigid rotation check of Section 9 shows the consequence' : C.D && C.heat ? '; the closed-cell check of Section 9 shows the consequence' : '';
+      d.p(C.iso ? 'Here the geometry and the field share their functions (isoparametric), so every linear function of \\(x\\) and \\(y\\) is reproduced exactly.' : C.lin ? 'The field reproduces the linear functions of \\(x\\) and \\(y\\) on this map, although geometry and field do not share their functions.' : 'Geometry and field do not share their functions, and a linear function of \\(x\\) and \\(y\\) is in general not reproduced exactly by this field on this map' + conseq + '.');
+    } else d.p('The functions are built in \\((x, y)\\), so their derivatives are physical from the start; the geometry map only places the Gauss points and supplies \\(\\det[J]\\). The quadratic basis reproduces every linear function of \\(x\\) and \\(y\\) exactly.');
+    var sp = supportAtExample(C);
+    d.p('At an interior node of this model the shape functions sum to ' + nm(chk.pu, 8) + ' (partition of unity), and ' + sp.m + ' of them are non-zero ' + sp.where + '.');
+  }
+  // number of shape functions that are non-zero at the first point of the worked example (Section 8)
+  function supportAtExample(C) {
+    var md = C.md, model = C.model, fld = C.fld, m, where;
+    function count(n) { var c = 0; for (var k = 0; k < n; k++) if (Math.abs(fld.phi[k]) > 1e-14 || Math.abs(fld.d1[k]) > 1e-14 || Math.abs(fld.d2[k]) > 1e-14) c++; return c; }
+    if (!C.D) {
+      var P = model.gps[C.cell][0];
+      m = F.shapeAt(md, P.u, P.v, 1, 1); where = 'at the first Gauss point of cell ' + (C.cell + 1) + ' (the cell of Section 8)';
+    } else {
+      var row = model.rows[C.node];
+      if (row.kind === 'cell' && row.pts.length) {
+        var Q = row.pts[0];
+        m = Q.o ? F.shapeAt(md, Q.u, Q.v, Q.su, Q.sv, Q.o) : fld.at(Q.x, Q.y); where = 'at the first Gauss point on the sides of the cell of node ' + (C.node + 1) + ' (Section 8)';
+      } else {
+        if (fld.space === 'param') { var uv = fld.nodesUV[C.node]; m = fld.at(uv[0], uv[1], uv[0] >= 1 ? -1 : 1, uv[1] >= 1 ? -1 : 1); } else m = fld.at(fld.nodesXY[C.node][0], fld.nodesXY[C.node][1]);
+        where = 'at node ' + (C.node + 1) + ' itself (its collocation row, Section 8)';
+      }
+    }
+    return { m: m > 0 ? count(m) : 0, where: where };
+  }
+
+  /* ═════════════ 6  discretization ═════════════ */
+  function secDiscrete(C) {
+    var d = C.d, e = C.e, md = C.md, ng = C.ng, GL = NB.GL[ng];
+    d.sec('Discretization: the component equations');
+    if (!C.D) {
+      d.sub('Inserting the approximation');
+      if (C.heat) {
+        d.p('Inserting \\(T^h = \\sum_J N_J\\hat T_J\\) from (' + e.Tdisc + ') into the weak form (' + e.weak + ') and taking the constants \\(\\hat T_J\\) out of the integrals gives equation \\(I\\):');
+        var rDh = C.anyEss ? ' + \\int_{\\Gamma_D}N_I\\,\\lambda\\,d\\Gamma' : '';
+        e.comp = d.eq('\\sum_{J=1}^{n}\\left[\\int_\\Omega\\left(k\\frac{\\partial N_I}{\\partial x}\\frac{\\partial N_J}{\\partial x} + k\\frac{\\partial N_I}{\\partial y}\\frac{\\partial N_J}{\\partial y}\\right)d\\Omega\\right]\\hat T_J = \\int_\\Omega N_I\\,q_h\\,d\\Omega + \\int_{\\Gamma_N}N_I\\,q_b\\,d\\Gamma' + rDh + ', \\qquad I = 1,\\dots,n');
+        d.p('Now let us define the conductance matrix' + (C.anyEss ? ', the two load vectors and the reaction vector,' : ' and the two load vectors,'));
+        e.defs = d.eq(C.anyEss ? '\\begin{aligned} &K_{IJ} = \\int_\\Omega\\left(k\\frac{\\partial N_I}{\\partial x}\\frac{\\partial N_J}{\\partial x} + k\\frac{\\partial N_I}{\\partial y}\\frac{\\partial N_J}{\\partial y}\\right)d\\Omega, \\\\ &Q_I = \\int_\\Omega N_I\\,q_h\\,d\\Omega, \\qquad B_I = \\int_{\\Gamma_N}N_I\\,q_b\\,d\\Gamma, \\qquad B^D_I = \\int_{\\Gamma_D}N_I\\,\\lambda\\,d\\Gamma \\end{aligned}'
+          : 'K_{IJ} = \\int_\\Omega\\left(k\\frac{\\partial N_I}{\\partial x}\\frac{\\partial N_J}{\\partial x} + k\\frac{\\partial N_I}{\\partial y}\\frac{\\partial N_J}{\\partial y}\\right)d\\Omega, \\qquad Q_I = \\int_\\Omega N_I\\,q_h\\,d\\Omega, \\qquad B_I = \\int_{\\Gamma_N}N_I\\,q_b\\,d\\Gamma');
+        d.p('so that the \\(n\\) equations read');
+        e.sys = d.eq(C.anyEss ? '\\begin{aligned} \\sum_{J=1}^{n}K_{IJ}\\,\\hat T_J &= R_I + B^D_I, \\quad R_I = Q_I + B_I, \\quad I = 1,\\dots,n \\\\ \\Longleftrightarrow\\qquad [K]\\{\\hat T\\} &= \\{R\\} + \\{B^D\\}, \\quad \\{R\\} = \\{Q\\} + \\{B\\} \\end{aligned}'
+          : '\\sum_{J=1}^{n}K_{IJ}\\,\\hat T_J = Q_I + B_I = R_I, \\quad I = 1,\\dots,n \\qquad\\Longleftrightarrow\\qquad [K]\\{\\hat T\\} = \\{Q\\} + \\{B\\} = \\{R\\}');
+        if (C.anyEss) d.p('\\(\\{R\\}\\) collects the known loads. \\(\\{B^D\\}\\) is unknown: it has non-zero entries only in the rows of the functions that do not vanish on \\(\\Gamma_D\\), and Section 7 shows how the essential condition deals with it.');
+        d.sub('A typical entry, step by step');
+        d.p('As in the textbook ' + d.cite('book') + ', the product \\((\\{\\partial\\}^T N_I)^T[E]\\{\\partial\\}^T N_J\\) is carried out from left to right. Step 1 forms the gradient of the weight function, step 2 multiplies it by the conductivity, step 3 by the gradient of \\(N_J\\), and step 4 integrates:');
+        d.eqx('\\begin{aligned} &\\text{Step 1:}\\quad \\{\\partial\\}^T N_I = \\begin{Bmatrix}\\dfrac{\\partial N_I}{\\partial x}\\\\[6pt] \\dfrac{\\partial N_I}{\\partial y}\\end{Bmatrix} \\qquad \\text{Step 2:}\\quad \\big(\\{\\partial\\}^T N_I\\big)^T[E] = \\begin{Bmatrix}\\dfrac{\\partial N_I}{\\partial x} & \\dfrac{\\partial N_I}{\\partial y}\\end{Bmatrix}\\begin{bmatrix}k_x & 0\\\\ 0 & k_y\\end{bmatrix} = \\begin{Bmatrix}k_x\\dfrac{\\partial N_I}{\\partial x} & k_y\\dfrac{\\partial N_I}{\\partial y}\\end{Bmatrix}\\\\[10pt] &\\text{Step 3:}\\quad \\begin{Bmatrix}k_x\\dfrac{\\partial N_I}{\\partial x} & k_y\\dfrac{\\partial N_I}{\\partial y}\\end{Bmatrix}\\begin{Bmatrix}\\dfrac{\\partial N_J}{\\partial x}\\\\[6pt] \\dfrac{\\partial N_J}{\\partial y}\\end{Bmatrix} = k_x\\frac{\\partial N_I}{\\partial x}\\frac{\\partial N_J}{\\partial x} + k_y\\frac{\\partial N_I}{\\partial y}\\frac{\\partial N_J}{\\partial y} \\qquad \\text{Step 4:}\\quad K_{IJ} = \\int_\\Omega\\left(k_x\\frac{\\partial N_I}{\\partial x}\\frac{\\partial N_J}{\\partial x} + k_y\\frac{\\partial N_I}{\\partial y}\\frac{\\partial N_J}{\\partial y}\\right)d\\Omega \\end{aligned}');
+        d.p('Two properties are visible already: \\(K_{IJ} = K_{JI}\\), because the integrand is symmetric in \\(I\\) and \\(J\\); and \\(K_{IJ} = 0\\) unless the supports of \\(N_I\\) and \\(N_J\\) overlap, so \\([K]\\) is sparse. Section 8 evaluates one such entry with numbers.');
+      } else {
+        d.p('Inserting \\(\\{u^h\\} = [N]\\{\\hat u\\}\\) from (' + e.Tdisc + ') into the weak form (' + e.weak + ') gives the \\(2n\\) equations');
+        e.comp = d.eq('\\begin{aligned} \\left[\\int_\\Omega [B]^T[E][B]\\,t\\,d\\Omega\\right]\\{\\hat u\\} &= \\int_\\Omega [N]^T\\{f\\}\\,t\\,d\\Omega + \\int_{\\Gamma_N}[N]^T\\{\\bar b\\}\\,t\\,d\\Gamma' + (C.anyEss ? ' + \\int_{\\Gamma_D}[N]^T\\{\\lambda\\}\\,t\\,d\\Gamma' : '') + ', \\\\ {}[B] &= [\\partial]^T[N] = \\big[\\,[B_1]\\ \\ [B_2]\\ \\cdots\\ [B_n]\\,\\big] \\end{aligned}');
+        d.p('where the strain-displacement matrix of node \\(J\\) is \\([\\partial]^T\\), the operator of (' + C.e.kin + '), applied to its two columns of \\([N]\\):');
+        e.BJ = d.eq('[B_J] = [\\partial]^T\\begin{bmatrix}N_J & 0\\\\ 0 & N_J\\end{bmatrix} = \\begin{bmatrix}\\dfrac{\\partial N_J}{\\partial x} & 0\\\\[6pt] 0 & \\dfrac{\\partial N_J}{\\partial y}\\\\[6pt] \\dfrac{\\partial N_J}{\\partial y} & \\dfrac{\\partial N_J}{\\partial x}\\end{bmatrix}, \\qquad \\{\\varepsilon^h\\} = \\sum_{J=1}^{n}[B_J]\\begin{Bmatrix}\\hat u_J\\\\ \\hat v_J\\end{Bmatrix}');
+        d.p('Now let us define, block by block, the stiffness matrix' + (C.anyEss ? ', the load vectors and the reaction vector:' : ' and the load vectors:'));
+        e.defs = d.eq(C.anyEss ? '\\begin{aligned} &[K_{IJ}] = \\int_\\Omega [B_I]^T[E][B_J]\\,t\\,d\\Omega\\ \\ (2\\times2), \\qquad \\{Q_I\\} = \\int_\\Omega N_I\\{f\\}\\,t\\,d\\Omega, \\\\ &\\{B_I\\} = \\int_{\\Gamma_N}N_I\\{\\bar b\\}\\,t\\,d\\Gamma, \\qquad \\{B^D_I\\} = \\int_{\\Gamma_D}N_I\\{\\lambda\\}\\,t\\,d\\Gamma \\end{aligned}'
+          : '[K_{IJ}] = \\int_\\Omega [B_I]^T[E][B_J]\\,t\\,d\\Omega\\ \\ (2\\times2), \\qquad \\{Q_I\\} = \\int_\\Omega N_I\\{f\\}\\,t\\,d\\Omega, \\qquad \\{B_I\\} = \\int_{\\Gamma_N}N_I\\{\\bar b\\}\\,t\\,d\\Gamma');
+        d.p('The braces matter: \\(\\{B_I\\}\\) is the boundary load of node \\(I\\), a vector, while \\([B_I]\\) is its strain matrix. Block \\([K_{IJ}]\\) occupies rows \\(2I-1, 2I\\) and columns \\(2J-1, 2J\\) of \\([K]\\), and the system is');
+        e.sys = d.eq(C.anyEss ? '\\begin{aligned} \\sum_{J=1}^{n}[K_{IJ}]\\begin{Bmatrix}\\hat u_J\\\\ \\hat v_J\\end{Bmatrix} &= \\{R_I\\} + \\{B^D_I\\}, \\quad \\{R_I\\} = \\{Q_I\\} + \\{B_I\\}, \\quad I = 1,\\dots,n \\\\ \\Longleftrightarrow\\qquad [K]\\{\\hat u\\} &= \\{R\\} + \\{B^D\\} \\end{aligned}'
+          : '\\sum_{J=1}^{n}[K_{IJ}]\\begin{Bmatrix}\\hat u_J\\\\ \\hat v_J\\end{Bmatrix} = \\{Q_I\\} + \\{B_I\\} = \\{R_I\\}, \\quad I = 1,\\dots,n \\qquad\\Longleftrightarrow\\qquad [K]\\{\\hat u\\} = \\{R\\}');
+        if (C.anyEss) d.p('\\(\\{R\\}\\) collects the known loads. \\(\\{B^D\\}\\) is unknown: it has non-zero entries only in the rows of the functions that do not vanish on \\(\\Gamma_D\\), and Section 7 shows how the essential condition deals with it.');
+        d.sub('A typical block, step by step');
+        d.p('Carrying out \\([B_I]^T[E][B_J]\\) from left to right, with \\([E]\\) written by its entries as in (' + e.Emat + '):');
+        d.eqx('\\begin{aligned} {}[B_I]^T[E] &= \\begin{bmatrix}\\dfrac{\\partial N_I}{\\partial x} & 0 & \\dfrac{\\partial N_I}{\\partial y}\\\\[6pt] 0 & \\dfrac{\\partial N_I}{\\partial y} & \\dfrac{\\partial N_I}{\\partial x}\\end{bmatrix}\\begin{bmatrix}E_{11} & E_{12} & 0\\\\ E_{12} & E_{22} & 0\\\\ 0 & 0 & E_{33}\\end{bmatrix} = \\begin{bmatrix}E_{11}\\dfrac{\\partial N_I}{\\partial x} & E_{12}\\dfrac{\\partial N_I}{\\partial x} & E_{33}\\dfrac{\\partial N_I}{\\partial y}\\\\[6pt] E_{12}\\dfrac{\\partial N_I}{\\partial y} & E_{22}\\dfrac{\\partial N_I}{\\partial y} & E_{33}\\dfrac{\\partial N_I}{\\partial x}\\end{bmatrix}\\\\[10pt] [B_I]^T[E][B_J] &= \\begin{bmatrix}E_{11}\\dfrac{\\partial N_I}{\\partial x}\\dfrac{\\partial N_J}{\\partial x} + E_{33}\\dfrac{\\partial N_I}{\\partial y}\\dfrac{\\partial N_J}{\\partial y} & E_{12}\\dfrac{\\partial N_I}{\\partial x}\\dfrac{\\partial N_J}{\\partial y} + E_{33}\\dfrac{\\partial N_I}{\\partial y}\\dfrac{\\partial N_J}{\\partial x}\\\\[8pt] E_{12}\\dfrac{\\partial N_I}{\\partial y}\\dfrac{\\partial N_J}{\\partial x} + E_{33}\\dfrac{\\partial N_I}{\\partial x}\\dfrac{\\partial N_J}{\\partial y} & E_{22}\\dfrac{\\partial N_I}{\\partial y}\\dfrac{\\partial N_J}{\\partial y} + E_{33}\\dfrac{\\partial N_I}{\\partial x}\\dfrac{\\partial N_J}{\\partial x}\\end{bmatrix} \\end{aligned}');
+        d.p('Integrated over \\(\\Omega\\) with the thickness \\(t\\), these four entries form \\([K_{IJ}]\\). Since \\([E]\\) is symmetric, \\([K_{JI}] = [K_{IJ}]^T\\) and \\([K]\\) is symmetric; and \\([K_{IJ}] = [0]\\) unless the supports of \\(N_I\\) and \\(N_J\\) overlap. Section 8 evaluates one block with numbers.');
+      }
+      d.sub('From the domain to the integration cells');
+      d.p('The domain is the union of the ' + C.nc + ' integration cells, the images of the ' + C.cellsName + ' of the parameter square, so every integral is a sum over cells. In cell \\(e\\) only the functions whose support covers it are non-zero; numbering them locally, \\(i = 1, 2, \\dots\\), with the local-to-global map \\(I = I(e, i)\\), the cell contributes the local matrix and vector');
+      e.loc = d.eq(C.heat ? 'k^e_{ij} = \\int_{\\Omega_e}\\left(k\\frac{\\partial N_i}{\\partial x}\\frac{\\partial N_j}{\\partial x} + k\\frac{\\partial N_i}{\\partial y}\\frac{\\partial N_j}{\\partial y}\\right)d\\Omega, \\qquad q^e_i = \\int_{\\Omega_e}N_i\\,q_h\\,d\\Omega, \\qquad K_{IJ} = \\sum_{e}\\ k^e_{ij}\\Big|_{I = I(e,i),\\ J = I(e,j)}'
+        : '[k^e_{ij}] = \\int_{\\Omega_e}[B_i]^T[E][B_j]\\,t\\,d\\Omega, \\qquad \\{q^e_i\\} = \\int_{\\Omega_e}N_i\\{f\\}\\,t\\,d\\Omega, \\qquad [K_{IJ}] = \\sum_{e}\\ [k^e_{ij}]\\Big|_{I = I(e,i),\\ J = I(e,j)}');
+      d.p('so that each cell gives, as in the textbook, the cell equation \\([k]\\{' + C.Uh + '_e\\} = \\{q\\} + \\{b\\} = \\{r\\}\\), where \\(\\{b\\}\\) holds the boundary terms of the cell: on the boundaries shared by two cells they cancel in the assembly, and only those on \\(\\Gamma_N\\) remain, in \\(\\{B\\}\\)' + (C.anyEss ? ' (and those on \\(\\Gamma_D\\), in \\(\\{B^D\\}\\))' : '') + '. ' + (C.fld.kind === 'mf' ? 'For meshfree functions the set of non-zero functions changes from one Gauss point to the next; the local numbering then runs over their union in the cell.' : 'Here ' + (C.fld.kind === 'nurbs' ? (C.fld.S.p + 1) * (C.fld.S.q + 1) : (C.fld.order === 2 ? 9 : 4)) + ' functions are non-zero in every cell.'));
+      d.sub('The parent square and Gauss quadrature');
+      d.p('Cell \\(e\\) is the image of the parameter rectangle \\(\\widehat\\Omega_e\\); with the affine map of (' + e.two + '), \\(d\\xi\\,d\\eta = (\\Delta\\xi_e\\,\\Delta\\eta_e/4)\\,d\\tilde\\xi\\,d\\tilde\\eta\\), and with (' + e.area + ') the local entry becomes an integral over the parent square:');
+      e.parent = d.eq(C.heat ? 'k^e_{ij} = \\int_{-1}^{1}\\!\\!\\int_{-1}^{1}\\left(k\\frac{\\partial N_i}{\\partial x}\\frac{\\partial N_j}{\\partial x} + k\\frac{\\partial N_i}{\\partial y}\\frac{\\partial N_j}{\\partial y}\\right)\\big|\\det[J]\\big|\\,\\frac{\\Delta\\xi_e\\,\\Delta\\eta_e}{4}\\,d\\tilde\\xi\\,d\\tilde\\eta'
+        : '[k^e_{ij}] = \\int_{-1}^{1}\\!\\!\\int_{-1}^{1}[B_i]^T[E][B_j]\\,t\\,\\big|\\det[J]\\big|\\,\\frac{\\Delta\\xi_e\\,\\Delta\\eta_e}{4}\\,d\\tilde\\xi\\,d\\tilde\\eta');
+      d.p(C.isP ? 'The physical derivatives inside come from the parameter derivatives through (' + e.dNx + ').' : 'The shape functions inside are evaluated at the physical point \\((x, y)\\) of each Gauss point.');
+      d.p('The integral is evaluated with the tensor product of \\(n_g\\)-point Gauss-Legendre rules, exact for polynomials up to degree \\(2n_g - 1\\) in each direction ' + d.cite('zienk') + ':');
+      e.gq = d.eq('\\int_{-1}^{1}\\!\\!\\int_{-1}^{1}g(\\tilde\\xi,\\tilde\\eta)\\,d\\tilde\\xi\\,d\\tilde\\eta \\approx \\sum_{a=1}^{n_g}\\sum_{b=1}^{n_g}W_a\\,W_b\\,g(\\tilde\\xi_a,\\tilde\\eta_b)');
+      C.glTab = d.ntab + 1;
+      d.table({ cols: [{ a: 'c' }, { a: 'r' }, { a: 'r' }, { a: 'l' }], head: ['\\(a\\)', '\\(\\tilde\\xi_a\\)', '\\(W_a\\)', 'exact value'], rows: GL.p.map(function (p, a) { return [String(a + 1), nm(p, 10), nm(GL.w[a], 10), exactGL(ng, a)]; }), cap: 'Gauss-Legendre points and weights for \\(n_g = ' + ng + '\\).', size: 'small' });
+      d.p('With \\(W_g = W_a W_b\\) for the Gauss point \\(g = (a, b)\\) of the cell, the local entry is a weighted sum over \\(n_g^2 = ' + ng * ng + '\\) points:');
+      e.gsum = d.eq(C.heat ? ('k^e_{ij} \\approx \\sum_{g=1}^{' + (ng * ng) + '}\\left(k\\frac{\\partial N_i}{\\partial x}\\frac{\\partial N_j}{\\partial x} + k\\frac{\\partial N_i}{\\partial y}\\frac{\\partial N_j}{\\partial y}\\right)_{\\!g}\\,\\underbrace{\\big|\\det[J]\\big|_g\\,\\frac{\\Delta\\xi_e\\,\\Delta\\eta_e}{4}\\,W_g}_{w_g}')
+        : ('[k^e_{ij}] \\approx \\sum_{g=1}^{' + (ng * ng) + '}\\Big([B_i]^T[E][B_j]\\Big)_{\\!g}\\,t\\,\\underbrace{\\big|\\det[J]\\big|_g\\,\\frac{\\Delta\\xi_e\\,\\Delta\\eta_e}{4}\\,W_g}_{w_g}'));
+      d.p(quadNote(C));
+      if (C.anyNat || md.src) {
+        d.sub(C.anyNat && md.src ? 'Boundary and source terms' : C.anyNat ? 'Boundary terms' : 'Source term');
+        if (md.src) d.p('The source term ' + (C.heat ? '\\(Q_I\\)' : '\\(\\{Q_I\\}\\)') + ' is integrated cell by cell with the same Gauss points as the matrix.');
+        if (C.anyNat) edgeTerm(C);
+      }
+      d.sub('Assembly');
+      d.algo('Assembly of the Galerkin system', [
+        'Set \\([K] = [0]\\) (' + C.ndof + ' \\(\\times\\) ' + C.ndof + ') and \\(\\{R\\} = \\{0\\}\\).',
+        'For every cell \\(e = 1, \\dots, ' + C.nc + '\\) and every Gauss point \\(g\\) of the cell: map \\((\\tilde\\xi_g, \\tilde\\eta_g) \\to (\\xi_g, \\eta_g) \\to (x_g, y_g)\\) by (' + e.two + ') and evaluate \\([J]\\) and \\(\\det[J]\\).',
+        'Evaluate the shape functions that are non-zero at the point and their derivatives' + (C.isP ? '; convert them to \\(\\partial/\\partial x\\), \\(\\partial/\\partial y\\) by (' + e.dNx + ').' : ' in \\(x\\), \\(y\\).'),
+        'For every pair \\((i, j)\\): add the integrand of (' + e.gsum + ') times \\(w_g\\) to \\(K_{I(e,i)\\,I(e,j)}\\)' + (C.heat ? '' : ' (a 2 by 2 block)') + '; add \\(N_i\\,' + (C.heat ? 'q_h' : '\\{f\\}\\,t') + '\\,w_g\\) to \\(R_{I(e,i)}\\).',
+        'For every loaded edge, every piece along it and every Gauss point: add the integrand of the boundary term to \\(R_I\\).',
+        'Impose the essential conditions (Section 7).'
+      ]);
+    } else {
+      d.sub('Inserting the approximation into the cell balance');
+      if (C.heat) {
+        d.p('Inserting \\(T^h = \\sum_J N_J\\hat T_J\\) into the cell balance (' + e.bal2 + ') gives row \\(I\\) of the system:');
+        e.comp = d.eq('\\sum_{J=1}^{n}\\underbrace{\\left[\\oint_{\\partial\\Omega_I\\setminus\\Gamma_N}k\\left(\\frac{\\partial N_J}{\\partial x}\\,n_x + \\frac{\\partial N_J}{\\partial y}\\,n_y\\right)d\\Gamma\\right]}_{K_{IJ}}\\hat T_J = \\underbrace{-\\int_{\\Omega_I}q_h\\,d\\Omega - \\int_{\\partial\\Omega_I\\cap\\Gamma_N}q_b\\,d\\Gamma}_{R_I}');
+        d.p('\\(K_{IJ}\\) is the heat that flows into cell \\(I\\) when \\(\\hat T_J = 1\\) and every other unknown is zero. Unlike the Galerkin matrix, \\(K_{IJ} \\ne K_{JI}\\) in general. Inflow is positive, so the diagonal entries are negative: raising \\(\\hat T_I\\) drives heat out of cell \\(I\\).');
+      } else {
+        d.p('Inserting \\(\\{u^h\\} = [N]\\{\\hat u\\}\\) into the cell balance (' + e.bal2 + ') gives the two rows of node \\(I\\):');
+        e.comp = d.eq('\\sum_{J=1}^{n}\\underbrace{\\left[\\oint_{\\partial\\Omega_I\\setminus\\Gamma_N}[n][E][B_J]\\,t\\,d\\Gamma\\right]}_{[K_{IJ}]\\ (2\\times2)}\\begin{Bmatrix}\\hat u_J\\\\ \\hat v_J\\end{Bmatrix} = \\underbrace{-\\int_{\\Omega_I}\\{f\\}\\,t\\,d\\Omega - \\int_{\\partial\\Omega_I\\cap\\Gamma_N}\\{\\bar b\\}\\,t\\,d\\Gamma}_{\\{R_I\\}}');
+        d.p('Block \\([K_{IJ}]\\) is the force on cell \\(I\\) produced by a unit displacement of node \\(J\\) in \\(x\\) or \\(y\\). Multiplying out, with the entries of \\([E]\\) from Section 2:');
+        e.nEB = d.eq('[n][E][B_J] = \\begin{bmatrix}n_xE_{11}\\dfrac{\\partial N_J}{\\partial x} + n_yE_{33}\\dfrac{\\partial N_J}{\\partial y} & n_xE_{12}\\dfrac{\\partial N_J}{\\partial y} + n_yE_{33}\\dfrac{\\partial N_J}{\\partial x}\\\\[8pt] n_yE_{12}\\dfrac{\\partial N_J}{\\partial x} + n_xE_{33}\\dfrac{\\partial N_J}{\\partial y} & n_yE_{22}\\dfrac{\\partial N_J}{\\partial y} + n_xE_{33}\\dfrac{\\partial N_J}{\\partial x}\\end{bmatrix}');
+      }
+      if (C.isP) {
+        d.sub('The cell boundary in the parameter square');
+        d.p('Cell \\(I\\) is the image of a rectangle \\([\\xi_0, \\xi_1] \\times [\\eta_0, \\eta_1]\\) of the parameter square, so its boundary consists of four mapped sides: bottom (b, \\(\\eta = \\eta_0\\)), right (r, \\(\\xi = \\xi_1\\)), top (t, \\(\\eta = \\eta_1\\)) and left (l, \\(\\xi = \\xi_0\\)), traversed counter-clockwise. On the bottom side the tangent is \\((\\partial x/\\partial\\xi,\\ \\partial y/\\partial\\xi)\\,d\\xi\\); turned clockwise by a right angle it gives the outward normal times the length element:');
+        e.ndg = d.eq('n_x\\,d\\Gamma = \\frac{\\partial y}{\\partial\\xi}\\,d\\xi, \\qquad n_y\\,d\\Gamma = -\\frac{\\partial x}{\\partial\\xi}\\,d\\xi \\qquad (\\text{side b},\\ \\det[J] > 0)');
+        if (C.heat) {
+          d.p('so the flux through the bottom side is \\(k(\\partial T/\\partial x\\ \\partial y/\\partial\\xi - \\partial T/\\partial y\\ \\partial x/\\partial\\xi)\\,d\\xi\\). Writing the physical gradient through (' + e.inv + ') collects the geometry in one matrix:');
+          e.H = d.eq('\\{H\\} = \\begin{Bmatrix}H_\\xi\\\\ H_\\eta\\end{Bmatrix} = k\\,[G]\\begin{Bmatrix}\\dfrac{\\partial T}{\\partial\\xi}\\\\[6pt] \\dfrac{\\partial T}{\\partial\\eta}\\end{Bmatrix}, \\qquad [G] = \\big|\\det[J]\\big|\\,[J]^{-T}[J]^{-1} = \\frac{1}{\\lvert\\det[J]\\rvert}\\begin{bmatrix}\\left(\\dfrac{\\partial x}{\\partial\\eta}\\right)^{\\!2} + \\left(\\dfrac{\\partial y}{\\partial\\eta}\\right)^{\\!2} & -\\left(\\dfrac{\\partial x}{\\partial\\xi}\\dfrac{\\partial x}{\\partial\\eta} + \\dfrac{\\partial y}{\\partial\\xi}\\dfrac{\\partial y}{\\partial\\eta}\\right)\\\\[10pt] -\\left(\\dfrac{\\partial x}{\\partial\\xi}\\dfrac{\\partial x}{\\partial\\eta} + \\dfrac{\\partial y}{\\partial\\xi}\\dfrac{\\partial y}{\\partial\\eta}\\right) & \\left(\\dfrac{\\partial x}{\\partial\\xi}\\right)^{\\!2} + \\left(\\dfrac{\\partial y}{\\partial\\xi}\\right)^{\\!2}\\end{bmatrix}');
+          d.p('Indeed, \\(\\{H\\} = k\\,|\\det[J]|\\,[J]^{-T}\\{\\partial T/\\partial x\\ \\ \\partial T/\\partial y\\}^T\\), and with \\([J]^{-T}\\) from (' + e.inv + ') its two components are');
+          d.eq('H_\\xi = k\\left(\\frac{\\partial y}{\\partial\\eta}\\frac{\\partial T}{\\partial x} - \\frac{\\partial x}{\\partial\\eta}\\frac{\\partial T}{\\partial y}\\right), \\qquad H_\\eta = k\\left(\\frac{\\partial x}{\\partial\\xi}\\frac{\\partial T}{\\partial y} - \\frac{\\partial y}{\\partial\\xi}\\frac{\\partial T}{\\partial x}\\right) \\qquad (\\det[J] > 0)');
+          d.p('so the flux through the bottom side is \\(-H_\\eta\\,d\\xi\\). The right side has the tangent \\((\\partial x/\\partial\\eta,\\ \\partial y/\\partial\\eta)\\,d\\eta\\) and gives \\(+H_\\xi\\,d\\eta\\); the top and left sides are traversed backwards and give \\(+H_\\eta\\,d\\xi\\) and \\(-H_\\xi\\,d\\eta\\). Let \\(\\mathcal S_I\\) be the sides of cell \\(I\\) that do not lie on \\(\\Gamma_N\\) (the flux through the others is known and stays on the right-hand side). With every side integral taken in the direction of increasing parameter, the cell balance (' + e.bal2 + ') becomes');
+          e.ndm = d.eq('\\sum_{s\\in\\mathcal S_I}\\sigma_s\\int_s H_{(s)}\\,d\\tau_s = -\\int_{\\widehat\\Omega_I}q_h\\,\\big|\\det[J]\\big|\\,d\\xi\\,d\\eta - \\int_{\\partial\\Omega_I\\cap\\Gamma_N}q_b\\,d\\Gamma');
+          d.p('with the signs \\(\\sigma_{\\mathrm b} = \\sigma_{\\mathrm l} = -1\\) and \\(\\sigma_{\\mathrm r} = \\sigma_{\\mathrm t} = +1\\) found above, and \\(H_{(s)}\\,d\\tau_s = H_\\eta\\,d\\xi\\) on the sides b and t, \\(H_\\xi\\,d\\eta\\) on the sides r and l. On a rectangle of the parameter square every side has the normal \\((0, \\pm1)\\) or \\((\\pm1, 0)\\): the whole geometry of the curved cell is carried by \\([G]\\). This is the construction of NDM ' + d.cite('ndm') + '. Inserting the approximation, \\(\\partial T^h/\\partial\\xi = \\sum_J (\\partial N_J/\\partial\\xi)\\hat T_J\\), the entry of row \\(I\\) is a sum of side contributions, \\(K_{IJ} = \\sum_{s\\in\\mathcal S_I}K^{(s)}_{IJ}\\), with');
+          e.ndmK = d.eq('\\begin{aligned} K^{(\\mathrm b)}_{IJ} &= -\\int_{\\mathrm b}k\\left(G_{21}\\frac{\\partial N_J}{\\partial\\xi} + G_{22}\\frac{\\partial N_J}{\\partial\\eta}\\right)d\\xi, & \\qquad K^{(\\mathrm t)}_{IJ} &= \\int_{\\mathrm t}k\\left(G_{21}\\frac{\\partial N_J}{\\partial\\xi} + G_{22}\\frac{\\partial N_J}{\\partial\\eta}\\right)d\\xi, \\\\ K^{(\\mathrm r)}_{IJ} &= \\int_{\\mathrm r}k\\left(G_{11}\\frac{\\partial N_J}{\\partial\\xi} + G_{12}\\frac{\\partial N_J}{\\partial\\eta}\\right)d\\eta, & \\qquad K^{(\\mathrm l)}_{IJ} &= -\\int_{\\mathrm l}k\\left(G_{11}\\frac{\\partial N_J}{\\partial\\xi} + G_{12}\\frac{\\partial N_J}{\\partial\\eta}\\right)d\\eta \\end{aligned}');
+          d.p('A side on \\(\\Gamma_N\\) contributes nothing to \\(K_{IJ}\\): its flux is known and sits in \\(R_I\\). In the code the normal of (' + e.ndg + ') and its counterparts are used directly at every Gauss point; the \\(\\{H\\}\\) form above shows where the metric enters, and Section 8 checks that both give the same number.');
+        } else {
+          d.p('and on every side, traversed counter-clockwise with running parameter \\(\\tau\\), \\(n_x\\,d\\Gamma = (\\partial y/\\partial\\tau)\\,d\\tau\\) and \\(n_y\\,d\\Gamma = -(\\partial x/\\partial\\tau)\\,d\\tau\\). The traction integral of (' + e.comp + ') is thus taken side by side along the parameter, with the normal matrix built from the mapped tangent:');
+          d.eq('[n]\\,d\\Gamma = [n_\\tau]\\,d\\tau, \\qquad [n_\\tau] = \\begin{bmatrix}\\dfrac{\\partial y}{\\partial\\tau} & 0 & -\\dfrac{\\partial x}{\\partial\\tau}\\\\[6pt] 0 & -\\dfrac{\\partial x}{\\partial\\tau} & \\dfrac{\\partial y}{\\partial\\tau}\\end{bmatrix}, \\qquad [K_{IJ}] = \\sum_{s\\in\\mathcal S_I}\\int_s[n_\\tau][E][B_J]\\,t\\,d\\tau');
+          d.p('where \\(\\mathcal S_I\\) are the sides of cell \\(I\\) that do not lie on \\(\\Gamma_N\\); the traction on the others is known and sits in \\(\\{R_I\\}\\).');
+        }
+      } else {
+        d.sub('The cell boundary in the physical plane');
+        d.p('Cell \\(I\\) is a polygon in \\((x, y)\\). On a straight side from vertex \\(A\\) to vertex \\(B\\), traversed counter-clockwise with \\(\\tau \\in [0, 1]\\), the outward normal times the length element is');
+        e.ndg = d.eq('n_x\\,d\\Gamma = (y_B - y_A)\\,d\\tau, \\qquad n_y\\,d\\Gamma = -(x_B - x_A)\\,d\\tau');
+        d.p('and the shape functions and their derivatives are evaluated directly at the physical Gauss points of the sides.');
+      }
+      d.sub('Gauss quadrature on the sides and the source term');
+      d.p('Every side is split at the knot lines it crosses (the map may have a kink there) and integrated with \\(n_g\' = ' + C.ngE + '\\) Gauss points per piece, \\(\\int_{\\tau_0}^{\\tau_1}g\\,d\\tau \\approx \\sum_{a} g(\\tau_a)\\,(\\Delta\\tau/2)\\,W_a\\) with \\(\\tau_a = \\tau_0 + (1 + \\tilde\\tau_a)\\,\\Delta\\tau/2\\), where \\(\\tilde\\tau_a\\) and \\(W_a\\) are the points and weights of the one-dimensional Gauss-Legendre rule on \\([-1, 1]\\). The source integral over the cell is computed by splitting the cell into triangles from its centroid' + (C.isP ? ' in the parameter square' : '') + ', with a three-point rule on each triangle' + (C.isP ? ' and \\(|\\det[J]|\\) at each point' : '') + '.');
+      d.sub('Rows of the nodes on \\(\\Gamma_D\\)');
+      d.p('A node on an essential edge has no balance equation; its row states the essential condition at the node, by collocation:');
+      e.coll = d.eq(C.heat ? '\\sum_{J=1}^{n}N_J(\\mathbf x_I)\\,\\hat T_J = \\bar T' : '\\sum_{J=1}^{n}N_J(\\mathbf x_I)\\begin{Bmatrix}\\hat u_J\\\\ \\hat v_J\\end{Bmatrix} = \\begin{Bmatrix}\\bar u\\\\ \\bar v\\end{Bmatrix}');
+      d.p(C.interp ? 'For this interpolating field the row reduces to \\(' + C.Uh + '_I = ' + C.Ub + '\\).'
+        : C.fld.kind === 'nurbs' ? 'For the NURBS field the row contains only functions of the edge row of control points (the others vanish on the edge): one entry where the functions interpolate, several elsewhere. Together, the collocation rows of an edge determine its control variables, and for a constant prescribed value they give \\(' + (C.heat ? 'T^h = \\bar T' : 'u^h = \\bar u') + '\\) along the whole edge.'
+        : 'For this non-interpolating field the row has several entries, interior nodes among them, and the condition holds only at the node, not along the whole edge.');
+      d.sub('Assembly');
+      d.algo('Assembly of the divergence system, row by row', [
+        'Set \\([K] = [0]\\) (' + C.ndof + ' \\(\\times\\) ' + C.ndof + ') and \\(\\{R\\} = \\{0\\}\\).',
+        'For every node \\(I\\) on \\(\\Gamma_D\\): write the collocation row (' + e.coll + ').',
+        'For every other node \\(I\\): for every side of its cell and every Gauss point on it: if the side lies on \\(\\Gamma_N\\), subtract the known ' + (C.heat ? 'flux' : 'traction') + ' times \\(d\\Gamma\\) from \\(R_I\\); otherwise evaluate the shape functions and their derivatives at the point and add ' + (C.heat ? '\\(k(\\partial N_J/\\partial x\\,n_x + \\partial N_J/\\partial y\\,n_y)\\,d\\Gamma\\) to \\(K_{IJ}\\)' : '\\([n][E][B_J]\\,t\\,d\\Gamma\\) to the block \\([K_{IJ}]\\)') + ' for every non-zero \\(N_J\\).',
+        'Subtract the source integral over the cell from \\(R_I\\).'
+      ]);
+    }
+  }
+  // the boundary vector of the loaded edge(s), with the edge parameter and, for plane stress, the outward normals of all four edges
+  function edgeTerm(C) {
+    var d = C.d, md = C.md, e = C.e, le = F.EDGES.filter(function (g) { return md.bc[g] === 'nat'; }), E0 = le[0], P = EDGEP[E0], r = P.run;
+    var rule = C.ngE === C.ng && C.glTab ? 'the one-dimensional points \\(\\tilde\\xi_a\\) and weights \\(W_a\\) of Table ' + C.glTab + ', used along the edge' : 'the ' + C.ngE + '-point Gauss-Legendre rule, points \\(\\tilde\\xi_a\\) and weights \\(W_a\\)';
+    var list = le.map(function (g) { return '\\(' + EDGE[g] + '\\)'; }).join(' and ');
+    var piece = 'for a piece \\([' + r + '_0,\\ ' + r + '_0 + \\Delta ' + r + ']\\) with \\(' + r + '_a = ' + r + '_0 + (1 + \\tilde\\xi_a)\\,\\Delta ' + r + '/2\\)';
+    d.p('The boundary integral runs along the loaded edge' + (le.length > 1 ? 's' : '') + ', ' + list + ', piece by piece over the cells along ' + (le.length > 1 ? 'each edge' : 'the edge') + ', in the edge parameter, with \\(n_g\' = ' + C.ngE + '\\) Gauss points per piece (' + rule + ').' +
+      (C.heat ? ' On \\(' + EDGE[E0] + '\\) the running parameter is \\(' + r + '\\), \\(d\\Gamma\\) comes from (' + e.area + '), and, ' + piece + ','
+        : ' A normal pull needs the outward normal. Along an edge traversed counter-clockwise, the tangent turned clockwise by a right angle gives the outward normal times the length element; the map keeps the orientation of the parameter square (\\(\\det[J] > 0\\)), and on the edges \\(\\eta = 1\\) and \\(\\xi = 0\\) the counter-clockwise direction is that of decreasing parameter, which changes the signs. With every edge integral taken in the direction of increasing parameter,'));
+    if (C.heat) {
+      e.edge = d.eq('B_I = \\int_{\\Gamma_N}N_I\\,q_b\\,d\\Gamma \\approx \\sum_{\\text{pieces}}\\ \\sum_{a=1}^{' + C.ngE + '}N_I' + P.pt + '\\,q_b\\,\\sqrt{\\left(\\frac{\\partial x}{\\partial ' + r + '}\\right)^{2} + \\left(\\frac{\\partial y}{\\partial ' + r + '}\\right)^{2}}\\,\\bigg|_{a}\\frac{\\Delta ' + r + '}{2}\\,W_a');
+      if (le.length > 1) d.p('The other loaded edge is treated in the same way, with its own running parameter.');
+      return;
+    }
+    e.nedge = d.eq('\\begin{aligned} \\begin{Bmatrix}n_x\\\\ n_y\\end{Bmatrix}d\\Gamma = {} & \\begin{Bmatrix}\\partial y/\\partial\\xi\\\\ -\\partial x/\\partial\\xi\\end{Bmatrix}d\\xi\\ \\ \\text{on } \\eta = 0, \\qquad \\begin{Bmatrix}\\partial y/\\partial\\eta\\\\ -\\partial x/\\partial\\eta\\end{Bmatrix}d\\eta\\ \\ \\text{on } \\xi = 1, \\\\[4pt] & \\begin{Bmatrix}-\\partial y/\\partial\\xi\\\\ \\partial x/\\partial\\xi\\end{Bmatrix}d\\xi\\ \\ \\text{on } \\eta = 1, \\qquad \\begin{Bmatrix}-\\partial y/\\partial\\eta\\\\ \\partial x/\\partial\\eta\\end{Bmatrix}d\\eta\\ \\ \\text{on } \\xi = 0 \\end{aligned}');
+    d.p('On \\(' + EDGE[E0] + '\\) the running parameter is \\(' + r + '\\) and, ' + piece + ', the boundary vector of the pull \\(\\{\\bar b\\} = \\bar\\sigma_n\\{n_x\\ \\ n_y\\}^T\\) is' + (le.length > 1 ? ' (the other loaded edge in the same way)' : ''));
+    e.edge = d.eq('\\{B_I\\} = \\int_{\\Gamma_N}N_I\\{\\bar b\\}\\,t\\,d\\Gamma \\approx \\sum_{\\text{pieces}}\\ \\sum_{a=1}^{' + C.ngE + '}N_I' + P.pt + '\\,\\bar\\sigma_n\\begin{Bmatrix}' + P.n[0] + '\\\\ ' + P.n[1] + '\\end{Bmatrix}_{\\!a}t\\,\\frac{\\Delta ' + r + '}{2}\\,W_a');
+  }
+  // which integration cells are parallelograms: [J] the same at four interior points
+  function affineCells(C) {
+    var md = C.md, o = new Float64Array(6), cnt = 0;
+    md.cells.forEach(function (c) {
+      var J0 = null, ok = true;
+      [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.6, 0.7]].forEach(function (r) {
+        md.geo.map(c.u0 + r[0] * (c.u1 - c.u0), c.v0 + r[1] * (c.v1 - c.v0), o, 1, 1);
+        var J = [o[2], o[3], o[4], o[5]], s = Math.max(Math.abs(J[0]), Math.abs(J[1]), Math.abs(J[2]), Math.abs(J[3])) || 1;
+        if (!J0) J0 = J; else for (var k = 0; k < 4; k++) if (Math.abs(J[k] - J0[k]) > 1e-9 * s) ok = false;
+      });
+      if (ok) cnt++;
+    });
+    return cnt;
+  }
+  function weightsVary(S) { var w0 = S.P[0][2]; return S.P.some(function (P) { return Math.abs(P[2] - w0) > 1e-12 * Math.abs(w0); }); }
+  // whether the n_g × n_g rule integrates [K] exactly for this pairing, and why not
+  function quadNote(C) {
+    var f = C.fld, ng = C.ng, nc = C.nc, ex = 2 * ng - 1, rule = ng + ' \\(\\times\\) ' + ng, s = 'An \\(n_g\\)-point rule integrates polynomials up to degree \\(2n_g - 1 = ' + ex + '\\) exactly. ';
+    if (f.kind === 'mf') return s + 'Meshfree functions are not polynomials, and their supports do not follow the cells, so no Gauss rule integrates them exactly; the quadrature error decreases as \\(n_g\\) grows, but it is not estimated here.';
+    var aff = affineCells(C), dx, dy, what, under = [], tail;
+    if (f.kind === 'nurbs') {
+      dx = 2 * f.S.p; dy = 2 * f.S.q;
+      what = 'Within a knot span the B-spline functions are polynomials of degree \\(p = ' + f.S.p + '\\) in \\(\\xi\\) and \\(q = ' + f.S.q + '\\) in \\(\\eta\\). On a parallelogram the integrand of \\(K_{IJ}\\) is then a polynomial of degree \\(2p = ' + dx + '\\) in \\(\\xi\\) and \\(2q = ' + dy + '\\) in \\(\\eta\\), integrated exactly by \\((p + 1) \\times (q + 1)\\) points, the usual rule of isogeometric analysis. ';
+    } else {
+      dx = dy = 2 * f.order;
+      what = 'On a parallelogram the integrand of \\(K_{IJ}\\) for ' + el(f.order) + ' elements is a polynomial of degree ' + dx + ' in each direction, integrated exactly by ' + (f.order + 1) + ' \\(\\times\\) ' + (f.order + 1) + ' points. ';
+    }
+    if (dx > ex) under.push('\\(\\xi\\)');
+    if (dy > ex) under.push('\\(\\eta\\)');
+    var verdict = under.length ? 'The ' + rule + ' rule of this model under-integrates it in ' + under.join(' and ') + '. ' : 'The ' + rule + ' rule of this model would therefore be exact on parallelograms. ';
+    var bad = ', the integrand, which contains the inverse of \\([J]\\), is not a polynomial, and no Gauss rule is exact', grow = ' (the error decreases as \\(n_g\\) grows).';
+    if (f.kind === 'nurbs' && f.rat && weightsVary(C.md.S0)) tail = (under.length ? 'Moreover, the' : 'The') + ' NURBS functions of this model are rational' + (under.length ? '' : ', however') + ', so the integrand is not a polynomial and every Gauss rule leaves a quadrature error, which decreases as \\(n_g\\) grows.';
+    else if (aff === nc) tail = 'All ' + nc + ' cells of this model are parallelograms (affine images of their parameter rectangles), so ' + (under.length ? 'the quadrature error comes from the under-integration alone.' : 'the integrals of \\([K]\\) are exact up to rounding.');
+    else if (aff === 0) tail = 'No cell of this model is a parallelogram: \\([J]\\) varies within every cell' + bad + grow;
+    else tail = aff + ' of the ' + nc + ' cells of this model are parallelograms; in the others \\([J]\\) varies' + bad + ' there' + grow;
+    return s + what + verdict + tail;
+  }
+  function exactGL(ng, a) {
+    var T = { 1: ['\\(0,\\ 2\\)'], 2: ['\\(-1/\\sqrt3,\\ 1\\)', '\\(1/\\sqrt3,\\ 1\\)'], 3: ['\\(-\\sqrt{3/5},\\ 5/9\\)', '\\(0,\\ 8/9\\)', '\\(\\sqrt{3/5},\\ 5/9\\)'] };
+    return T[ng] ? T[ng][a] : '';
+  }
+
+  /* ═════════════ 7  the matrix system and the essential conditions ═════════════ */
+  function secSystem(C) {
+    var d = C.d, e = C.e, st = C.st, sys = C.sys, md = C.md, model = C.model;
+    d.sec('The matrix system and the essential conditions');
+    d.sub('Size, sparsity and symmetry');
+    var dens = (100 * st.density).toFixed(1);
+    d.p('The assembled matrix has ' + C.ndof + ' rows and columns' + (sys.size !== C.ndof ? ' (the displayed system, after the essential conditions, ' + sys.size + ')' : '') + '. The displayed matrix has ' + st.nnz + ' non-zero entries (' + dens + ' %) and a half-bandwidth of ' + st.bandwidth + '; it is ' + (st.symmetric ? 'symmetric' : 'not symmetric') + '. ' +
+      'The bandwidth depends on the numbering of the unknowns: here the nodes are numbered with \\(' + (C.fld.kind === 'mf' && C.fld.lat && C.fld.lat.J > C.fld.lat.I ? '\\xi' : '\\eta') + '\\) running fastest' + (C.heat ? '' : ', and the two unknowns of a node are adjacent') + '.');
+    var spf = figSparsity(C);
+    d.fig(spf, 'Sparsity pattern of the displayed system (' + sys.size + ' \\(\\times\\) ' + sys.size + ')' + (spf.binned ? ', in blocks of ' + num(spf.binned, 3) + ' \\(\\times\\) ' + num(spf.binned, 3) + ' entries' : '') + (C.method === 'lagrange' && C.anyEss ? '; the multiplier rows and columns in blue' : '') + (C.D && C.anyEss ? '; collocation rows in red' : '') + '.');
+    d.sub('Why the matrix is singular before the essential conditions');
+    if (!C.D && C.heat) {
+      d.p('The shape functions sum to 1 everywhere (partition of unity), so the constant field \\(T^h = c\\) is produced by \\(\\hat T_J = c\\) for every \\(J\\). Its gradient vanishes, and therefore every row of \\([K]\\) sums to zero:');
+      e.null = d.eq('\\sum_{J=1}^{n}K_{IJ} = \\int_\\Omega k\\left(\\frac{\\partial N_I}{\\partial x}\\frac{\\partial}{\\partial x}\\sum_{J}N_J + \\frac{\\partial N_I}{\\partial y}\\frac{\\partial}{\\partial y}\\sum_{J}N_J\\right)d\\Omega = 0 \\qquad\\Longleftrightarrow\\qquad [K]\\{1\\} = \\{0\\}');
+      d.p('Physically, a uniform temperature produces no heat flow. The essential condition removes this null mode; a model with insulated or loaded edges only has no unique solution.');
+    } else if (!C.D) {
+      d.p('A rigid translation, \\(\\hat u_J = c_x\\) and \\(\\hat v_J = c_y\\) for every \\(J\\), produces \\(\\{u^h\\} = \\{c_x\\ \\ c_y\\}^T\\) by the partition of unity, hence zero strain and zero force: \\([K]\\) has the two translations as null vectors. A rigid rotation \\(u = -\\theta y\\), \\(v = \\theta x\\) also has zero strain; it is a third null vector only if the field reproduces linear functions of \\(x\\) and \\(y\\)' + (C.lin ? ', which it does here' : ', which it does not exactly on this pairing') + '. The essential conditions remove these modes.');
+    } else {
+      d.p('The shape functions sum to 1 at every point, so their derivatives sum to zero at every Gauss point of every side:');
+      d.eqx('\\sum_{J=1}^{n}N_J = 1 \\quad\\Longrightarrow\\quad \\sum_{J=1}^{n}\\frac{\\partial N_J}{\\partial x} = \\sum_{J=1}^{n}\\frac{\\partial N_J}{\\partial y} = 0');
+      d.p((C.heat ? 'A constant field' : 'A rigid translation') + ' therefore has no ' + (C.heat ? 'flux' : 'strain, and no traction,') + ' on any side, whether the sides of the cell form a closed curve or not (a cell with a side on \\(\\Gamma_N\\) leaves that side out), and every balance row sums to zero, \\(\\sum_J K_{IJ} = 0\\)' + (C.heat ? '' : ' over the \\(x\\) columns and over the \\(y\\) columns') + '. Only the collocation rows of the nodes on \\(\\Gamma_D\\) do not have this property; without them the system is singular.');
+    }
+    d.sub(C.D ? 'Essential conditions: collocation rows' : 'Imposing the essential conditions');
+    if (C.D) {
+      var nd = model.rows.filter(function (r) { return r.kind === 'dirichlet'; }).length;
+      d.p(C.anyEss ? 'The ' + nd + ' nodes on \\(\\Gamma_D\\) carry the collocation rows (' + e.coll + '). The system stays square, ' + C.ndof + ' \\(\\times\\) ' + C.ndof + ', and non-symmetric; no partition is applied. A non-symmetric solver (LU with pivoting, GMRES) is needed.' : 'This model has no essential edge: every row is a balance row and the system is singular.');
+      return;
+    }
+    if (!C.anyEss) { d.p('This model has no essential edge: the singular system is displayed as it is.'); return; }
+    if (C.unavail) {
+      d.p('The direct partition needs unknowns that fix the trace of the field on \\(\\Gamma_D\\) by themselves: nodal values (Lagrange) or the boundary control variables (NURBS, whose trace on an edge is the NURBS curve of these variables). The meshfree trace on \\(\\Gamma_D\\) also depends on interior nodes, so the tool does not apply the direct method to it and the system is displayed without the essential condition. The penalty and Lagrange multiplier methods below apply to any field.');
+      return;
+    }
+    if (C.method === 'direct') {
+      d.p('The unknowns are split into the free ones (f) and the prescribed ones (c), those of the ' + sys.npres / md.dof + ' nodes on \\(\\Gamma_D\\)' + (C.fld.kind === 'nurbs' ? '. For the NURBS field these are the control variables of the boundary rows of control points; the trace of the field on an edge is the NURBS (or B-spline) curve of these variables, whose functions sum to 1, so setting all of them to \\(' + C.Ub + '\\) gives \\(' + (C.heat ? 'T^h = \\bar T' : 'u^h = \\bar u') + '\\) along the whole edge (for a constant prescribed value)' : '') + '. Partitioning the system,');
+      e.part = d.eq(('\\begin{bmatrix}[K_{ff}] & [K_{fc}]\\\\ [K_{cf}] & [K_{cc}]\\end{bmatrix}\\begin{Bmatrix}\\{' + (C.Uh) + '_f\\}\\\\ \\{' + (C.Ub) + '_c\\}\\end{Bmatrix} = \\begin{Bmatrix}\\{R_f\\}\\\\ \\{R_c\\} + \\{B^D_c\\}\\end{Bmatrix}'));
+      d.p('where \\(\\{B^D_c\\}\\) are the entries of the reaction vector \\(\\{B^D\\}\\) of (' + e.sys + ') in the prescribed rows; in the free rows \\(\\{B^D\\}\\) vanishes, because the free functions vanish on \\(\\Gamma_D\\). The first row gives the system that is solved, of size ' + sys.size + ' \\(\\times\\) ' + sys.size + ', and the second row then gives the reactions:');
+      d.eq(('[K_{ff}]\\{' + (C.Uh) + '_f\\} = \\{R_f\\} - [K_{fc}]\\{' + (C.Ub) + '_c\\}, \\qquad \\{B^D_c\\} = [K_{cf}]\\{' + (C.Uh) + '_f\\} + [K_{cc}]\\{' + (C.Ub) + '_c\\} - \\{R_c\\}'));
+      d.p('Deleting the prescribed columns without moving \\([K_{fc}]\\{' + C.Ub + '_c\\}\\) to the right-hand side would be wrong whenever the prescribed value is not zero' + (C.heat ? ', as here (\\(\\bar T = ' + C.H.Tbar + '\\))' : '') + '. Row-column condensation keeps \\([K_{ff}]\\) symmetric.');
+    } else if (C.method === 'penalty') {
+      d.p('The penalty method adds to the total potential a term that grows with the squared violation of the condition on \\(\\Gamma_D\\):');
+      e.pen = d.eq(C.heat ? '\\Pi_\\beta = \\frac12\\int_\\Omega k\\left[\\left(\\frac{\\partial T^h}{\\partial x}\\right)^{2} + \\left(\\frac{\\partial T^h}{\\partial y}\\right)^{2}\\right]d\\Omega - \\int_\\Omega T^h q_h\\,d\\Omega - \\int_{\\Gamma_N}T^h q_b\\,d\\Gamma + \\frac{\\beta}{2}\\int_{\\Gamma_D}\\big(T^h - \\bar T\\big)^2\\,d\\Gamma'
+        : '\\Pi_\\beta = \\frac12\\int_\\Omega\\{\\varepsilon^h\\}^T[E]\\{\\varepsilon^h\\}\\,t\\,d\\Omega - \\int_\\Omega\\{u^h\\}^T\\{f\\}\\,t\\,d\\Omega - \\int_{\\Gamma_N}\\{u^h\\}^T\\{\\bar b\\}\\,t\\,d\\Gamma + \\frac{\\beta}{2}\\int_{\\Gamma_D}\\big(\\{u^h\\} - \\{\\bar u\\}\\big)^T\\big(\\{u^h\\} - \\{\\bar u\\}\\big)\\,d\\Gamma');
+      d.p('Setting \\(\\partial\\Pi_\\beta/\\partial' + C.Uh + '_I = 0\\) for every \\(I\\) gives');
+      d.eq(('\\big([K] + \\beta\\,[M_\\Gamma]\\big)\\{' + (C.Uh) + '\\} = \\{R\\} + \\beta\\,\\{g_\\Gamma\\}, \\qquad M_{\\Gamma,IJ} = \\int_{\\Gamma_D}N_I\\,N_J\\,d\\Gamma, \\qquad g_{\\Gamma,I} = \\int_{\\Gamma_D}N_I\\,' + (C.Ub) + '\\,d\\Gamma'));
+      d.p('with \\(\\beta = 10^4 \\times \\max_I K_{II} / \\bar h = ' + num(sys.beta, 4) + '\\) (\\(\\bar h\\) the mean node spacing). Compared with (' + e.sys + '), the term \\(\\beta(\\{g_\\Gamma\\} - [M_\\Gamma]\\{' + C.Uh + '\\})\\) takes the place of the unknown reaction \\(\\{B^D\\}\\): the method sets ' + (C.heat ? '\\(\\lambda \\approx \\beta(\\bar T - T^h)\\)' : '\\(\\{\\lambda\\}\\,t \\approx \\beta(\\{\\bar u\\} - \\{u^h\\})\\)') + ' on \\(\\Gamma_D\\), so the condition is violated by an amount proportional to the reaction divided by \\(\\beta\\). The size and the symmetry of \\([K]\\) are kept, and the condition holds only approximately, with an error that decreases like \\(1/\\beta\\), while a very large \\(\\beta\\) worsens the conditioning. The exact solution makes the penalty term vanish but not the reaction, so the method is not variationally consistent; Nitsche\'s method, which keeps the reaction term, is the consistent alternative (choose it in the tool).');
+    } else if (C.method === 'nitsche') {
+      d.p('Nitsche\'s method ' + d.cite('nitsche') + ' keeps the reaction of the weak form (' + e.weak + ') but writes it with the field itself, ' + (C.heat ? '\\(\\lambda = k\\,\\partial T^h/\\partial n\\)' : '\\(\\{\\lambda\\} = [n][E]\\{\\varepsilon^h\\}\\)') + ', which is exact for the exact solution. That term alone makes the matrix non-symmetric, so its transpose is added, multiplied by the violation of the essential condition (zero for the exact solution), and a penalty term makes the form positive definite. For every weight function \\(w\\) built from the shape functions:');
+      e.nit = d.eq(C.heat
+        ? '\\begin{aligned} &\\int_\\Omega k\\left(\\frac{\\partial w}{\\partial x}\\frac{\\partial T^h}{\\partial x} + \\frac{\\partial w}{\\partial y}\\frac{\\partial T^h}{\\partial y}\\right)d\\Omega - \\int_{\\Gamma_D} w\\,k\\frac{\\partial T^h}{\\partial n}\\,d\\Gamma - \\int_{\\Gamma_D} k\\frac{\\partial w}{\\partial n}\\big(T^h - \\bar T\\big)\\,d\\Gamma + \\beta_N\\int_{\\Gamma_D} w\\big(T^h - \\bar T\\big)\\,d\\Gamma \\\\ &\\qquad = \\int_\\Omega w\\,q_h\\,d\\Omega + \\int_{\\Gamma_N} w\\,q_b\\,d\\Gamma, \\qquad \\frac{\\partial T^h}{\\partial n} = \\frac{\\partial T^h}{\\partial x}n_x + \\frac{\\partial T^h}{\\partial y}n_y \\end{aligned}'
+        : '\\begin{aligned} &\\int_\\Omega\\{\\varepsilon(w)\\}^T[E]\\{\\varepsilon^h\\}\\,t\\,d\\Omega - \\int_{\\Gamma_D}\\{w\\}^T[n][E]\\{\\varepsilon^h\\}\\,t\\,d\\Gamma - \\int_{\\Gamma_D}\\big([n][E]\\{\\varepsilon(w)\\}\\big)^T\\big(\\{u^h\\} - \\{\\bar u\\}\\big)\\,t\\,d\\Gamma + \\beta_N\\int_{\\Gamma_D}\\{w\\}^T\\big(\\{u^h\\} - \\{\\bar u\\}\\big)\\,t\\,d\\Gamma \\\\ &\\qquad = \\int_\\Omega\\{w\\}^T\\{f\\}\\,t\\,d\\Omega + \\int_{\\Gamma_N}\\{w\\}^T\\{\\bar b\\}\\,t\\,d\\Gamma \\end{aligned}');
+      d.p('With \\(w = N_I\\) and \\(' + (C.heat ? 'T^h' : '\\{u^h\\}') + ' = \\sum_J N_J\\,' + C.Uh + '_J\\) this is');
+      d.eq('\\big([K] - [N_\\Gamma] - [N_\\Gamma]^T + \\beta_N[M_\\Gamma]\\big)\\{' + C.Uh + '\\} = \\{R\\} - \\{n_\\Gamma\\} + \\beta_N\\{g_\\Gamma\\}');
+      d.eq(C.heat
+        ? 'N_{\\Gamma,IJ} = \\int_{\\Gamma_D} N_I\\,k\\frac{\\partial N_J}{\\partial n}\\,d\\Gamma, \\qquad n_{\\Gamma,I} = \\int_{\\Gamma_D} k\\frac{\\partial N_I}{\\partial n}\\,\\bar T\\,d\\Gamma, \\qquad M_{\\Gamma,IJ} = \\int_{\\Gamma_D}N_I\\,N_J\\,d\\Gamma, \\qquad g_{\\Gamma,I} = \\int_{\\Gamma_D}N_I\\,\\bar T\\,d\\Gamma'
+        : '\\begin{aligned} [N_{\\Gamma,IJ}] &= \\int_{\\Gamma_D} N_I\\,[n][E][B_J]\\,t\\,d\\Gamma, & \\{n_{\\Gamma,I}\\} &= \\int_{\\Gamma_D}\\big([n][E][B_I]\\big)^T\\{\\bar u\\}\\,t\\,d\\Gamma, \\\\ [M_{\\Gamma,IJ}] &= \\int_{\\Gamma_D}N_I N_J\\,t\\,d\\Gamma\\,[I_2], & \\{g_{\\Gamma,I}\\} &= \\int_{\\Gamma_D}N_I\\{\\bar u\\}\\,t\\,d\\Gamma \\end{aligned}');
+      d.p('where ' + (C.heat ? '\\([N_\\Gamma]\\) holds the heat flux of each shape function through \\(\\Gamma_D\\)' : '\\([n][E][B_J]\\) is the traction on \\(\\Gamma_D\\) of the two unknowns of node \\(J\\), with \\([n] = \\begin{bmatrix} n_x & 0 & n_y\\\\ 0 & n_y & n_x\\end{bmatrix}\\)') + '. The parameter is \\(\\beta_N = \\alpha_N ' + (C.heat ? 'k' : 'E') + '/h\\) with \\(\\alpha_N = ' + num(sys.alphaN, 3) + '\\), where \\(h = |\\det[J]|\\,\\Delta/|d\\Gamma/dt|\\) is the width of the integration cell next to \\(\\Gamma_D\\) at each boundary Gauss point (\\(\\Delta\\) the parameter width of that cell across the edge; ' + (num(sys.hmin, 3) === num(sys.hmax, 3) ? 'here \\(h = ' + num(sys.hmin, 3) + '\\) and \\(\\beta_N = ' + num(sys.betaMin, 3) + '\\)' : 'here \\(h\\) runs from ' + num(sys.hmin, 3) + ' to ' + num(sys.hmax, 3) + ' and \\(\\beta_N\\) from ' + num(sys.betaMin, 3) + ' to ' + num(sys.betaMax, 3)) + '). A local width matters: a mean node spacing would be far too large for thin or tapered cells along \\(\\Gamma_D\\), and the matrix would lose positive definiteness. \\(\\beta_N\\) is much smaller than the penalty factor, because the consistency terms, not \\(\\beta_N\\), enforce the condition. The system keeps its size, ' + C.ndof + ' \\(\\times\\) ' + C.ndof + ', and its symmetry; it is positive definite when \\(\\alpha_N\\) exceeds a constant of the inverse estimate \\(\\|\\partial N/\\partial n\\|^2_{\\Gamma_D} \\le C\\,\\bar h^{-1}\\|\\nabla N\\|^2_{\\Omega}\\), which grows with the order and the support of the shape functions; the tool does not compute that constant but checks the matrix itself (Section 9). For meshfree shape functions the method and the choice of the parameter are discussed by Fern\u00e1ndez-M\u00e9ndez and Huerta ' + d.cite('fmhuerta') + '.');
+    } else {
+      var nmul = sys.nlambda / md.dof;
+      if (C.heat) {
+        d.p('The Lagrange multiplier method keeps the reaction \\(\\lambda\\) of the weak form (' + e.weak + ') as an unknown field on \\(\\Gamma_D\\), interpolated linearly between ' + nmul + ' multiplier nodes along the pieces of the essential edges, \\(\\lambda^h = \\sum_l\\psi_l\\,\\lambda_l\\), and imposes the essential condition in the weighted form \\(\\int_{\\Gamma_D}\\psi_l\\,(T^h - \\bar T)\\,d\\Gamma = 0\\) for every \\(l\\). The reaction vector of (' + e.sys + ') becomes \\(\\{B^D\\} = -[C]\\{\\lambda\\}\\), and the two sets of equations form the saddle-point system of size ' + sys.size + ' \\(\\times\\) ' + sys.size + ':');
+        d.eq('\\begin{bmatrix}[K] & [C]\\\\ [C]^T & [0]\\end{bmatrix}\\begin{Bmatrix}\\{\\hat T\\}\\\\ \\{\\lambda\\}\\end{Bmatrix} = \\begin{Bmatrix}\\{R\\}\\\\ \\{g\\}\\end{Bmatrix}, \\qquad C_{Il} = -\\int_{\\Gamma_D}N_I\\,\\psi_l\\,d\\Gamma, \\qquad g_l = -\\int_{\\Gamma_D}\\psi_l\\,\\bar T\\,d\\Gamma');
+        d.p('The same system makes stationary, with respect to both \\(\\{\\hat T\\}\\) and \\(\\{\\lambda\\}\\), the functional');
+        e.lag = d.eq('\\begin{aligned} \\Pi_\\lambda &= \\Pi\\big(T^h\\big) - \\int_{\\Gamma_D}\\lambda^h\\big(T^h - \\bar T\\big)\\,d\\Gamma, \\\\ \\Pi\\big(T^h\\big) &= \\frac12\\int_\\Omega k\\left[\\left(\\frac{\\partial T^h}{\\partial x}\\right)^{2} + \\left(\\frac{\\partial T^h}{\\partial y}\\right)^{2}\\right]d\\Omega - \\int_\\Omega T^h q_h\\,d\\Omega - \\int_{\\Gamma_N}T^h q_b\\,d\\Gamma = \\frac12\\{\\hat T\\}^T[K]\\{\\hat T\\} - \\{\\hat T\\}^T\\{R\\} \\end{aligned}');
+        d.p('where \\(\\Pi\\) is the total potential of the problem without the essential condition: \\(\\partial\\Pi_\\lambda/\\partial\\{\\hat T\\} = \\{0\\}\\) is the first block row and \\(\\partial\\Pi_\\lambda/\\partial\\{\\lambda\\} = \\{0\\}\\) the second. The multiplier is the heat flowing into the domain through \\(\\Gamma_D\\). Summing the first block row over \\(I\\), the symmetry of \\([K]\\) and \\([K]\\{1\\} = \\{0\\}\\) remove \\([K]\\), and the partition of unity gives \\(\\sum_I C_{Il} = -\\int_{\\Gamma_D}\\psi_l\\,d\\Gamma\\); hence \\(\\int_{\\Gamma_D}\\lambda^h\\,d\\Gamma = -\\sum_I R_I\\): whatever the solution, the heat that leaves through \\(\\Gamma_D\\) equals the heat generated plus the heat let in through \\(\\Gamma_N\\).');
+      } else {
+        var nlam = sys.nlambda;
+        d.p('The Lagrange multiplier method keeps the reaction \\(\\{\\lambda\\}\\) of the weak form (' + e.weak + ') as an unknown field on \\(\\Gamma_D\\), interpolated linearly between ' + nmul + ' multiplier nodes along the pieces of the essential edges, \\(\\{\\lambda^h\\} = \\sum_l\\psi_l\\{\\lambda_l\\}\\) with \\(\\{\\lambda_l\\} = \\{\\lambda_{x,l}\\ \\ \\lambda_{y,l}\\}^T\\), and imposes the essential condition in the weighted form \\(\\int_{\\Gamma_D}\\psi_l\\,(\\{u^h\\} - \\{\\bar u\\})\\,t\\,d\\Gamma = \\{0\\}\\) for every \\(l\\). The reaction vector of (' + e.sys + ') becomes \\(\\{B^D\\} = -[C]\\{\\lambda\\}\\), and the two sets of equations form the saddle-point system');
+        d.eq('\\begin{bmatrix}[K] & [C]\\\\ [C]^T & [0]\\end{bmatrix}\\begin{Bmatrix}\\{\\hat u\\}\\\\ \\{\\lambda\\}\\end{Bmatrix} = \\begin{Bmatrix}\\{R\\}\\\\ \\{g\\}\\end{Bmatrix}, \\qquad [C_{Il}] = -\\int_{\\Gamma_D}N_I\\,\\psi_l\\,t\\,d\\Gamma\\begin{bmatrix}1 & 0\\\\ 0 & 1\\end{bmatrix}, \\qquad \\{g_l\\} = -\\int_{\\Gamma_D}\\psi_l\\,\\{\\bar u\\}\\,t\\,d\\Gamma');
+        d.p('\\([C]\\) has ' + C.ndof + ' rows and ' + nlam + ' columns: each pair \\((I, l)\\) is a \\(2 \\times 2\\) block that couples \\(\\hat u_I\\) with \\(\\lambda_{x,l}\\) and \\(\\hat v_I\\) with \\(\\lambda_{y,l}\\), which makes the displayed system \\((' + C.ndof + ' + ' + nlam + ') \\times (' + C.ndof + ' + ' + nlam + ') = ' + sys.size + ' \\times ' + sys.size + '\\). The same system makes stationary, with respect to both \\(\\{\\hat u\\}\\) and \\(\\{\\lambda\\}\\), the functional');
+        e.lag = d.eq('\\begin{aligned} \\Pi_\\lambda &= \\Pi\\big(\\{u^h\\}\\big) - \\int_{\\Gamma_D}\\{\\lambda^h\\}^T\\big(\\{u^h\\} - \\{\\bar u\\}\\big)\\,t\\,d\\Gamma, \\\\ \\Pi\\big(\\{u^h\\}\\big) &= \\frac12\\int_\\Omega\\{\\varepsilon^h\\}^T[E]\\{\\varepsilon^h\\}\\,t\\,d\\Omega - \\int_\\Omega\\{u^h\\}^T\\{f\\}\\,t\\,d\\Omega - \\int_{\\Gamma_N}\\{u^h\\}^T\\{\\bar b\\}\\,t\\,d\\Gamma = \\frac12\\{\\hat u\\}^T[K]\\{\\hat u\\} - \\{\\hat u\\}^T\\{R\\} \\end{aligned}');
+        d.p('where \\(\\Pi\\) is the total potential energy of the plate without the essential condition. The multiplier is the reaction: the traction that the supports exert on the plate. Summing the \\(x\\) rows of the first block row, a rigid translation removes \\([K]\\) (it is symmetric and \\([K]\\) times a translation is zero) and the partition of unity gives \\(\\sum_I N_I = 1\\) on \\(\\Gamma_D\\); with the \\(y\\) rows in the same way, \\(\\int_{\\Gamma_D}\\{\\lambda^h\\}\\,t\\,d\\Gamma = -\\sum_I\\{R_I\\}\\): whatever the solution, the reactions balance the applied loads.');
+      }
+      d.p('The system is symmetric but indefinite (the zero block), and the multiplier interpolation must not be too rich compared with the trace of the field on \\(\\Gamma_D\\) (the inf-sup condition); this is not checked here.');
+    }
+  }
+
+  /* ═════════════ 8  worked example ═════════════ */
+  function secExample(C) {
+    if (C.D) return exampleDiv(C);
+    var d = C.d, md = C.md, model = C.model, c = C.cell, cell = md.cells[c], LG = F.localGalerkin(model, c), e = C.e, GL = NB.GL[C.ng], fld = C.fld, dof = md.dof;
+    C.LG = LG;
+    var du = cell.u1 - cell.u0, dv = cell.v1 - cell.v0, nl = LG.nodes.length;
+    d.sec('Worked example: cell ' + (c + 1) + ', Gauss point by Gauss point');
+    d.sub('The cell and its shape functions');
+    d.p('Cell ' + (c + 1) + ' is the image of the parameter rectangle \\([' + num(cell.u0, 5) + ',\\ ' + num(cell.u1, 5) + '] \\times [' + num(cell.v0, 5) + ',\\ ' + num(cell.v1, 5) + ']\\), so \\(\\Delta\\xi_e = ' + num(du, 5) + '\\), \\(\\Delta\\eta_e = ' + num(dv, 5) + '\\) and \\(\\Delta\\xi_e\\Delta\\eta_e/4 = ' + num(du * dv / 4, 5) + '\\). ' + nl + ' shape functions are non-zero in it' + (fld.kind === 'mf' ? ' (the union over its Gauss points)' : '') + '; Table ' + (d.ntab + 1) + ' gives their local and global numbers, and Figure ' + (d.nfig + 1) + ' shows the cell with its Gauss points.');
+    var bbx = domainBox(md), scl = Math.max(bbx[1] - bbx[0], bbx[3] - bbx[2]);
+    var rows = LG.nodes.map(function (I, i) { var p = md.xy[I]; return [String(i + 1), String(I + 1), m$(num0(p[0], scl, 4)), m$(num0(p[1], scl, 4))]; });
+    d.table({ cols: [{ a: 'c' }, { a: 'c' }, { a: 'r' }, { a: 'r' }], head: ['local \\(i\\)', 'global \\(I\\)', '\\(x_I\\)', '\\(y_I\\)'], rows: rows, cap: 'Shape functions that are non-zero in cell ' + (c + 1) + ': local and global numbers, and the position of their node' + (fld.kind === 'nurbs' ? ' (image of the Greville point)' : '') + '.', size: nl > 12 ? 'small' : '' });
+    d.fig(figZoomCell(C, LG), 'Cell ' + (c + 1) + '. Left: its parent square with the ' + LG.pts.length + ' Gauss points, numbered as in Table ' + (d.ntab + 1) + '. Right: the cell (gold) in \\((x, y)\\), its Gauss points (blue crosses) and the local numbers \\(i\\) of the nodes whose functions are non-zero in it (grey: other nodes).');
+    d.sub('Gauss points, Jacobian and weights');
+    var grows = LG.pts.map(function (P, g) {
+      var a = Math.floor(g / C.ng), b = g % C.ng;
+      return [String(g + 1), nm(GL.p[a], 4), nm(GL.p[b], 4), nm(P.u, 5), nm(P.v, 5), nm(P.x, 5), nm(P.y, 5), nm(P.det, 5), nm(GL.w[a] * GL.w[b], 5), nm(P.w * P.det, 5)];
+    });
+    d.p('Table ' + (d.ntab + 1) + ' lists the Gauss points of the cell through both maps of (' + e.two + '), with \\(\\det[J]\\) and the factor \\(w_g\\) of (' + e.gsum + ').');
+    d.table({ cols: [{ a: 'c' }].concat([0, 1, 2, 3, 4, 5, 6, 7, 8].map(function () { return { a: 'r' }; })), head: ['\\(g\\)', '\\(\\tilde\\xi\\)', '\\(\\tilde\\eta\\)', '\\(\\xi\\)', '\\(\\eta\\)', '\\(x\\)', '\\(y\\)', '\\(\\det[J]\\)', '\\(W_g\\)', '\\(w_g\\)'], rows: grows, cap: 'Gauss points of cell ' + (c + 1) + ': parent, parameter and physical coordinates, Jacobian determinant, Gauss weight and \\(w_g = |\\det[J]|\\,(\\Delta\\xi_e\\Delta\\eta_e/4)\\,W_g\\).', size: 'small' });
+    var P0 = LG.pts[0], J = P0.J, det = P0.det, i0 = 0, j0 = Math.min(1, nl - 1), Ii = LG.nodes[i0], Ij = LG.nodes[j0];
+    d.p('At Gauss point 1 the Jacobian matrix and its inverse are');
+    var jmx = Math.max.apply(null, J.map(Math.abs));
+    d.eq(('[J]_1 = \\begin{bmatrix}' + (num0(J[0], jmx, 5)) + ' & ' + (num0(J[1], jmx, 5)) + '\\\\ ' + (num0(J[2], jmx, 5)) + ' & ' + (num0(J[3], jmx, 5)) + '\\end{bmatrix}, \\qquad \\det[J]_1 = ' + (num(det, 6)) + ', \\qquad [J]^{-1}_1 = \\begin{bmatrix}' + (num0(J[3] / det, jmx / Math.abs(det), 5)) + ' & ' + (num0(-J[1] / det, jmx / Math.abs(det), 5)) + '\\\\ ' + (num0(-J[2] / det, jmx / Math.abs(det), 5)) + ' & ' + (num0(J[0] / det, jmx / Math.abs(det), 5)) + '\\end{bmatrix}'));
+    // shape-function derivatives of the two chosen functions at Gauss point 1
+    var dpar = null;
+    if (C.isP) {
+      var m = fld.at(P0.u, P0.v, 1, 1); dpar = {};
+      for (var k = 0; k < m; k++) dpar[fld.idx[k]] = [fld.phi[k], fld.d1[k], fld.d2[k]];
+    }
+    var per0 = LG.per[0], ph = function (I) { var a = per0 ? per0.ids.indexOf(I) : -1; return a < 0 ? [0, 0, 0] : [per0.phi[a], per0.gx[a], per0.gy[a]]; };
+    if (C.isP && dpar) {
+      var pi = dpar[Ii] || [0, 0, 0], pj = dpar[Ij] || [0, 0, 0], xi = ph(Ii), xj = ph(Ij);
+      d.p('The shape functions of local nodes \\(i = ' + (i0 + 1) + '\\) (global ' + (Ii + 1) + ') and \\(j = ' + (j0 + 1) + '\\) (global ' + (Ij + 1) + ') have, at Gauss point 1, the values \\(N_i = ' + num(pi[0], 5) + '\\), \\(N_j = ' + num(pj[0], 5) + '\\) and the parameter derivatives below; (' + e.dNx + ') turns them into physical derivatives:');
+      d.eq(('\\begin{Bmatrix}\\dfrac{\\partial N_i}{\\partial x}\\\\[6pt] \\dfrac{\\partial N_i}{\\partial y}\\end{Bmatrix}_{\\!1} = [J]^{-1}_1\\begin{Bmatrix}' + (num(pi[1], 5)) + '\\\\ ' + (num(pi[2], 5)) + '\\end{Bmatrix} = \\begin{Bmatrix}' + (num(xi[1], 5)) + '\\\\ ' + (num(xi[2], 5)) + '\\end{Bmatrix}, \\qquad \\begin{Bmatrix}\\dfrac{\\partial N_j}{\\partial x}\\\\[6pt] \\dfrac{\\partial N_j}{\\partial y}\\end{Bmatrix}_{\\!1} = [J]^{-1}_1\\begin{Bmatrix}' + (num(pj[1], 5)) + '\\\\ ' + (num(pj[2], 5)) + '\\end{Bmatrix} = \\begin{Bmatrix}' + (num(xj[1], 5)) + '\\\\ ' + (num(xj[2], 5)) + '\\end{Bmatrix}'));
+    } else {
+      var yi = ph(Ii), yj = ph(Ij);
+      d.p('The shape functions of local nodes \\(i = ' + (i0 + 1) + '\\) (global ' + (Ii + 1) + ') and \\(j = ' + (j0 + 1) + '\\) (global ' + (Ij + 1) + ') are evaluated directly at the physical point of Gauss point 1: \\(N_i = ' + num(yi[0], 5) + '\\), \\(\\partial N_i/\\partial x = ' + num(yi[1], 5) + '\\), \\(\\partial N_i/\\partial y = ' + num(yi[2], 5) + '\\); \\(N_j = ' + num(yj[0], 5) + '\\), \\(\\partial N_j/\\partial x = ' + num(yj[1], 5) + '\\), \\(\\partial N_j/\\partial y = ' + num(yj[2], 5) + '\\).');
+    }
+    // one entry (heat) or the (1, 1) entry of one block (stress), point by point
+    d.sub(C.heat ? 'One entry of the local matrix' : 'One block of the local matrix');
+    var H = C.H, Dm = C.Dm, t = C.S.t, sum = 0, crow = [], scale = 0;
+    LG.pts.forEach(function (P, g) {
+      var S = LG.per[g]; if (!S) return;
+      var a = S.ids.indexOf(Ii), b = S.ids.indexOf(Ij), ax = a < 0 ? 0 : S.gx[a], ay = a < 0 ? 0 : S.gy[a], bx = b < 0 ? 0 : S.gx[b], by = b < 0 ? 0 : S.gy[b], wq = P.w * P.det;
+      var f = C.heat ? H.k * (ax * bx + ay * by) : t * (ax * Dm[0] * bx + ay * Dm[8] * by), cg = f * wq;
+      sum += cg; scale = Math.max(scale, Math.abs(cg));
+      crow.push([String(g + 1), nm(ax, 5), nm(ay, 5), nm(bx, 5), nm(by, 5), nm(f, 5), nm(wq, 5), nm(cg, 5)]);
+    });
+    var kij = C.heat ? LG.ke[i0 * LG.nl + j0] : LG.ke[(2 * i0) * LG.nl + 2 * j0];
+    C.exK = { manual: sum, code: kij };
+    d.p('By (' + e.gsum + '), ' + (C.heat ? '\\(k^e_{' + (i0 + 1) + (j0 + 1) + '}\\)' : 'the first entry of the block \\([k^e_{' + (i0 + 1) + (j0 + 1) + '}]\\), \\(t\\,(E_{11}\\,\\partial N_i/\\partial x\\ \\partial N_j/\\partial x + E_{33}\\,\\partial N_i/\\partial y\\ \\partial N_j/\\partial y)\\) integrated,') + ' is the sum of one integrand value times \\(w_g\\) per Gauss point (Table ' + (d.ntab + 1) + ').');
+    d.table({ cols: [{ a: 'c' }, { a: 'r' }, { a: 'r' }, { a: 'r' }, { a: 'r' }, { a: 'r' }, { a: 'r' }, { a: 'r' }],
+      head: ['\\(g\\)', '\\(\\partial N_i/\\partial x\\)', '\\(\\partial N_i/\\partial y\\)', '\\(\\partial N_j/\\partial x\\)', '\\(\\partial N_j/\\partial y\\)', 'integrand', '\\(w_g\\)', 'contribution'],
+      rows: crow.concat([['', '', '', '', '', '', 'sum', nm(sum, 8)]]), cap: (C.heat ? 'Contributions to \\(k^e_{' + (i0 + 1) + (j0 + 1) + '}\\)' : 'Contributions to the (1, 1) entry of \\([k^e_{' + (i0 + 1) + (j0 + 1) + '}]\\)') + ' (local \\(i = ' + (i0 + 1) + '\\), \\(j = ' + (j0 + 1) + '\\); global ' + (Ii + 1) + ', ' + (Ij + 1) + ').', size: 'small' });
+    var okK = Math.abs(sum - kij) <= 1e-12 * Math.max(1, Math.abs(kij), scale);
+    d.note(okK ? 'PASS' : 'FAIL', 'The sum, ' + nm(sum, 10) + ', equals the entry assembled by the tool, ' + nm(kij, 10) + '.');
+    if (!C.heat) {
+      var b0 = 2 * i0 * LG.nl + 2 * j0;
+      d.p('The whole block, from the local matrix:');
+      d.eq(('[k^e_{' + (i0 + 1) + (j0 + 1) + '}] = \\begin{bmatrix}' + (num0(LG.ke[b0], scale, 5)) + ' & ' + (num0(LG.ke[b0 + 1], scale, 5)) + '\\\\ ' + (num0(LG.ke[b0 + LG.nl], scale, 5)) + ' & ' + (num0(LG.ke[b0 + LG.nl + 1], scale, 5)) + '\\end{bmatrix}'));
+    }
+    // the local matrix (or its leading block) and where it goes
+    d.sub('The local matrix and its place in the global matrix');
+    var nshow = C.heat ? Math.min(nl, 9) : Math.min(nl, 4), ns = nshow * dof, kmax = 0;
+    for (var q = 0; q < LG.ke.length; q++) kmax = Math.max(kmax, Math.abs(LG.ke[q]));
+    // a common power of ten keeps the columns narrow
+    var ex = kmax > 0 ? Math.floor(Math.log10(kmax)) : 0; if (ex >= -1 && ex <= 2) ex = 0;
+    var sc = Math.pow(10, -ex);
+    var lab = function (r) { var node = Math.floor(r / dof), comp = r % dof; return String(LG.nodes[node] + 1) + (dof === 2 ? (comp ? 'y' : 'x') : ''); };
+    var head = [''].concat(Array.apply(null, Array(ns)).map(function (_, cc) { return lab(cc); }));
+    var dig = fixedDigits(kmax * sc), mrows = []; for (var r = 0; r < ns; r++) { var row = [lab(r)]; for (var cc = 0; cc < ns; cc++) row.push(m$(fixedNum(LG.ke[r * LG.nl + cc] * sc, dig))); mrows.push(row); }
+    d.p((ns < LG.nl ? 'The local matrix is ' + LG.nl + ' \\(\\times\\) ' + LG.nl + '; Table ' + (d.ntab + 1) + ' shows its leading ' + ns + ' \\(\\times\\) ' + ns + ' block' : 'Table ' + (d.ntab + 1) + ' shows the local matrix') + ', with every row and column labelled by the global ' + (dof === 2 ? 'unknown (node and direction)' : 'unknown') + ' it is added to. Row \\(i\\) of \\([k^e]\\) is added to row \\(I(e, i)\\) of \\([K]\\), column by column.');
+    d.table({ cols: [{ a: 'l' }].concat(head.slice(1).map(function () { return { a: 'r' }; })), head: head, rows: mrows, cap: 'Local matrix of cell ' + (c + 1) + (ns < LG.nl ? ' (leading block)' : '') + ', rows and columns labelled by global unknowns' + (ex ? '; entries \\(\\times 10^{' + ex + '}\\)' : '') + '.', size: ns > 6 ? 'tiny' : 'small' });
+    if (md.src) {
+      var fv = []; for (var r2 = 0; r2 < Math.min(LG.nl, 12); r2++) fv.push(lab(r2) + ': ' + m$(num0(LG.fe[r2], 1, 4)));
+      d.p('The local source vector \\(\\{q^e\\}\\) of the cell' + (LG.nl > 12 ? ' (first 12 entries)' : '') + ' is ' + fv.join(', ') + '; it sums to ' + nm(sumArr(LG.fe, dof, 0), 6) + (C.heat ? ', the source times the area of the cell.' : ' in \\(x\\) and ' + nm(sumArr(LG.fe, dof, 1), 6) + ' in \\(y\\), the body force times the volume of the cell.'));
+    }
+  }
+  // fixed-point numbers with four significant digits for the largest entry of a table (narrow, aligned columns)
+  function fixedDigits(max) { return max > 0 ? Math.max(0, Math.min(8, 3 - Math.floor(Math.log10(max)))) : 4; }
+  function fixedNum(v, d) { if (Math.abs(v) < 0.5 * Math.pow(10, -d)) return '0'; var s = v.toFixed(d); return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s; }
+  function sumArr(a, dof, comp) { var s = 0; for (var i = comp; i < a.length; i += dof) s += a[i]; return s; }
+
+  function exampleDiv(C) {
+    var d = C.d, md = C.md, model = C.model, I = C.node, LD = F.localDivergence(model, I), row = LD.row, cell = LD.cell, e = C.e, fld = C.fld, dof = md.dof, k = C.H.k, t = C.S.t, Dm = C.Dm;
+    C.LD = LD;
+    d.sec('Worked example: the row of node ' + (I + 1));
+    if (row.kind === 'dirichlet') {
+      var cols = LD.cols, vals = cols.map(function (J) { return model.A.get(dof * I, dof * J); }), s = vals.reduce(function (a, b) { return a + b; }, 0);
+      d.p('Node ' + (I + 1) + ' lies on \\(\\Gamma_D\\), so its row is the collocation condition (' + e.coll + '). The non-zero entries are the values of the shape functions at the node: ' + cols.slice(0, 24).map(function (J, q) { return '\\(N_{' + (J + 1) + '} = ' + num(vals[q], 5) + '\\)'; }).join(', ') + (cols.length > 24 ? ', ...' : '') + '.');
+      d.note(Math.abs(s - 1) < 1e-10 ? 'PASS' : 'FAIL', 'They sum to ' + nm(s, 10) + ' (partition of unity), so a uniform field equal to the prescribed value satisfies the row exactly.');
+      d.p('Choose a node away from \\(\\Gamma_D\\) in the tool to see a balance row worked out.');
+      return;
+    }
+    d.sub('The cell of node ' + (I + 1));
+    var sideName = function (s) { return cell.space === 'param' ? SIDE[s] : String(s + 1); };
+    if (cell.space === 'param') {
+      var p = cell.pts;
+      d.p('The cell of node ' + (I + 1) + ' is the image of the parameter rectangle \\([' + num(p[0][0], 5) + ',\\ ' + num(p[1][0], 5) + '] \\times [' + num(p[0][1], 5) + ',\\ ' + num(p[2][1], 5) + ']\\). Table ' + (d.ntab + 1) + ' lists its four sides with their length in \\((x, y)\\) and what is known on them.');
+    } else d.p('The cell of node ' + (I + 1) + ' is a polygon with ' + cell.pts.length + ' sides in \\((x, y)\\). Table ' + (d.ntab + 1) + ' lists them with their length and what is known on them.');
+    var srows = LD.sides.map(function (sd, s) {
+      var kind = !sd.tag ? 'interior: flux from the field' : sd.known === 'ess' ? 'on \\(\\Gamma_D\\) (node not on it): from the field' : sd.known === 'nat' ? 'on \\(\\Gamma_N\\), loaded: known, to \\(R_I\\)' : 'on \\(\\Gamma_N\\), zero: nothing';
+      return [sideName(s) + (cell.space === 'param' ? ' (' + SIDEN[SIDE[s]] + ')' : ''), sd.tag ? m$(EDGE[sd.tag]) : '-', nm(sd.len, 5), kind];
+    });
+    d.table({ cols: [{ a: 'l' }, { a: 'l' }, { a: 'r' }, { a: 'p', w: 0.42 }], head: ['Side', 'Edge', 'Length', 'Flux'], rows: srows, cap: 'Sides of the cell of node ' + (I + 1) + '.', size: 'small' });
+    // the diagonal entry, point by point
+    d.sub(C.heat ? 'The diagonal entry \\(K_{II}\\), point by point' : 'The diagonal block, point by point');
+    var tot = 0, scale = 0, prow = [], firstP = null, firstD = null;
+    row.pts.forEach(function (P, q) {
+      if (P.tag && md.bc[P.tag] !== 'ess') { prow.push([sideName(P.side), String(q + 1), nm(P.x, 4), nm(P.y, 4), nm(P.nx, 4), nm(P.ny, 4), '', '', 'known']); return; }
+      var m = cell.space === 'param' ? F.shapeAt(md, P.u, P.v, P.su, P.sv, P.o) : fld.at(P.x, P.y);
+      var gx = cell.space === 'param' ? md.gx : fld.d1, gy = cell.space === 'param' ? md.gy : fld.d2, a = -1;
+      for (var z = 0; z < m; z++) if (fld.idx[z] === I) a = z;
+      var nx = a < 0 ? 0 : gx[a], ny = a < 0 ? 0 : gy[a];
+      var cgv = C.heat ? k * (nx * P.nx + ny * P.ny) : t * (P.nx * Dm[0] * nx + P.ny * Dm[8] * ny);
+      tot += cgv; scale = Math.max(scale, Math.abs(cgv));
+      if (!firstP && cell.space === 'param') { firstP = P; firstD = [nx, ny]; }
+      prow.push([sideName(P.side), String(q + 1), nm(P.x, 4), nm(P.y, 4), nm(P.nx, 4), nm(P.ny, 4), nm(nx, 4), nm(ny, 4), nm(cgv, 5)]);
+    });
+    var code = C.heat ? model.A.get(I, I) : model.A.get(2 * I, 2 * I);
+    C.exK = { manual: tot, code: code };
+    d.p('Every Gauss point on a side contributes ' + (C.heat ? '\\(k(\\partial N_I/\\partial x\\,n_x + \\partial N_I/\\partial y\\,n_y)\\,d\\Gamma\\)' : '\\(t\\,n_x E_{11}\\,(\\partial N_I/\\partial x)\\,d\\Gamma\\) plus \\(t\\,n_y E_{33}\\,(\\partial N_I/\\partial y)\\,d\\Gamma\\) to the first entry of the block') + ', where \\(n_x d\\Gamma\\) and \\(n_y d\\Gamma\\) already include the Gauss weight and the length factor of the piece (Table ' + (d.ntab + 1) + ').');
+    d.table({ cols: [{ a: 'c' }, { a: 'c' }, { a: 'r' }, { a: 'r' }, { a: 'r' }, { a: 'r' }, { a: 'r' }, { a: 'r' }, { a: 'r' }],
+      head: ['side', '\\(g\\)', '\\(x\\)', '\\(y\\)', '\\(n_x d\\Gamma\\)', '\\(n_y d\\Gamma\\)', '\\(\\partial N_I/\\partial x\\)', '\\(\\partial N_I/\\partial y\\)', 'contribution'],
+      rows: prow.concat([['', '', '', '', '', '', '', 'sum', nm(tot, 8)]]), cap: 'Gauss points on the sides of the cell of node ' + (I + 1) + ' and their contributions to ' + (C.heat ? '\\(K_{II}\\)' : 'the (1, 1) entry of \\([K_{II}]\\)') + ' (known: the flux of a loaded or insulated side is not computed from the field).', size: 'tiny' });
+    var ok = Math.abs(tot - code) <= 1e-12 * Math.max(1, Math.abs(code), scale);
+    d.note(ok ? 'PASS' : 'FAIL', 'The sum, ' + nm(tot, 10) + ', equals the entry assembled by the tool, ' + nm(code, 10) + '.' + (C.heat ? ' It is negative: a unit \\(\\hat T_I\\) drives heat out of its own cell.' : ''));
+    // the NDM form at one point
+    if (C.heat && firstP) {
+      var o = firstP.o, J = [o[2], o[3], o[4], o[5]], det = J[0] * J[3] - J[2] * J[1], s = firstP.side;
+      var Ji = [J[3] / det, -J[1] / det, -J[2] / det, J[0] / det];   // [J]⁻¹ = [[a, b], [c, d]]
+      var Gm = [Ji[0] * Ji[0] + Ji[2] * Ji[2], Ji[0] * Ji[1] + Ji[2] * Ji[3], Ji[1] * Ji[0] + Ji[3] * Ji[2], Ji[1] * Ji[1] + Ji[3] * Ji[3]].map(function (v) { return v * Math.abs(det); });
+      var m2 = fld.at(firstP.u, firstP.v, firstP.su, firstP.sv), dn = [0, 0];
+      for (var z = 0; z < m2; z++) if (fld.idx[z] === I) dn = [fld.d1[z], fld.d2[z]];
+      var Hx = k * (Gm[0] * dn[0] + Gm[1] * dn[1]), He = k * (Gm[2] * dn[0] + Gm[3] * dn[1]);
+      var pts = cell.pts, A0 = pts[s], B0 = pts[(s + 1) % 4], dtau = s % 2 === 0 ? Math.abs(B0[0] - A0[0]) : Math.abs(B0[1] - A0[1]);
+      // weight of the point along the side: n dΓ = (T_y, −T_x)·w with T = J-mapped (B − A); recover w from the length
+      var Tx = o[2] * (B0[0] - A0[0]) + o[4] * (B0[1] - A0[1]), Ty = o[3] * (B0[0] - A0[0]) + o[5] * (B0[1] - A0[1]), wr = firstP.len / (Math.hypot(Tx, Ty) || 1);
+      var sgn = s === 0 || s === 3 ? -1 : 1, Hs = s % 2 === 0 ? He : Hx, viaH = sgn * Hs * dtau * wr, viaN = k * (firstD[0] * firstP.nx + firstD[1] * firstP.ny);
+      d.p('The same contribution in the NDM form (' + e.ndmK + '): at the first Gauss point on side ' + SIDE[s] + ',');
+      var jm = Math.max.apply(null, J.map(Math.abs)), gm = Math.max.apply(null, Gm.map(Math.abs));
+      d.eq(('[J] = \\begin{bmatrix}' + (num0(J[0], jm, 5)) + ' & ' + (num0(J[1], jm, 5)) + '\\\\ ' + (num0(J[2], jm, 5)) + ' & ' + (num0(J[3], jm, 5)) + '\\end{bmatrix}, \\quad [G] = \\begin{bmatrix}' + (num0(Gm[0], gm, 5)) + ' & ' + (num0(Gm[1], gm, 5)) + '\\\\ ' + (num0(Gm[2], gm, 5)) + ' & ' + (num0(Gm[3], gm, 5)) + '\\end{bmatrix}, \\quad \\begin{Bmatrix}\\dfrac{\\partial N_I}{\\partial\\xi}\\\\[6pt] \\dfrac{\\partial N_I}{\\partial\\eta}\\end{Bmatrix} = \\begin{Bmatrix}' + (num(dn[0], 5)) + '\\\\ ' + (num(dn[1], 5)) + '\\end{Bmatrix}, \\quad \\{H\\} = \\begin{Bmatrix}' + (num(Hx, 5)) + '\\\\ ' + (num(He, 5)) + '\\end{Bmatrix}'));
+      d.p('and with the length of the side in the parameter, \\(\\Delta\\tau = ' + num(dtau, 5) + '\\), and the weight of the point along it, \\(w = ' + num(wr, 5) + '\\) (its Gauss weight times half the fraction of the side in its piece), the term \\(' + (sgn < 0 ? '-' : '+') + 'H_{' + (s % 2 === 0 ? '\\eta' : '\\xi') + '}\\,\\Delta\\tau\\,w = ' + num(viaH, 8) + '\\), against \\(' + num(viaN, 8) + '\\) from the physical normal.');
+      d.note(Math.abs(viaH - viaN) <= 1e-12 * Math.max(1, Math.abs(viaN)) ? 'PASS' : 'FAIL', 'The \\(\\{H\\}\\) form of NDM and the physical normal give the same contribution.');
+    }
+    // the whole row
+    d.sub('The whole row');
+    var cols2 = LD.cols, list = [], rs = [0, 0];
+    cols2.forEach(function (J) { for (var a = 0; a < dof; a++) { var v = model.A.get(dof * I, dof * J + a); rs[a] += v; } });
+    var shown = cols2.slice(0, 32), rmax = 0;
+    shown.forEach(function (J) { rmax = Math.max(rmax, Math.abs(model.A.get(dof * I, dof * J))); });
+    var rdig = fixedDigits(rmax);
+    for (var q = 0; q < shown.length; q += 4) {
+      var r = [];
+      for (var z2 = 0; z2 < 4; z2++) { var J2 = shown[q + z2]; if (J2 == null) { r.push('', ''); continue; } r.push(String(J2 + 1) + (dof === 2 ? 'x' : ''), m$(fixedNum(model.A.get(dof * I, dof * J2), rdig))); }
+      list.push(r);
+    }
+    d.p('Row ' + (dof === 2 ? 2 * I + 1 : I + 1) + ' of \\([K]\\) has ' + cols2.length + ' non-zero ' + (dof === 2 ? 'blocks' : 'entries') + ' (Table ' + (d.ntab + 1) + (cols2.length > 32 ? ', the first 32' : '') + '): the functions whose support meets the boundary of the cell.');
+    d.table({ cols: [{ a: 'c' }, { a: 'r' }, { a: 'c' }, { a: 'r' }, { a: 'c' }, { a: 'r' }, { a: 'c' }, { a: 'r' }], head: ['\\(J\\)', '\\(K_{IJ}\\)', '\\(J\\)', '\\(K_{IJ}\\)', '\\(J\\)', '\\(K_{IJ}\\)', '\\(J\\)', '\\(K_{IJ}\\)'], rows: list, cap: 'Non-zero entries of row ' + (dof === 2 ? 2 * I + 1 : I + 1) + (dof === 2 ? ' (the \\(x\\) columns)' : '') + '.', size: 'small' });
+    d.note(Math.abs(rs[0]) <= 1e-10 * C.st.max ? 'PASS' : 'FAIL', 'The row sums to ' + nm(rs[0], 3) + ' over the ' + (dof === 2 ? '\\(x\\) columns' : 'columns') + ': a uniform field has no flux through the cell boundary.');
+    var known = 0; row.pts.forEach(function (P) { if (P.tag && md.bc[P.tag] === 'nat') known += C.heat ? -C.H.qbar * P.len : -t * C.S.tbar * P.nx; });
+    var Rb = LD.rhs[0], parts = [];
+    if (md.src) parts.push('the source part \\(' + num0(Rb - known, 1, 6) + '\\)');
+    if (Math.abs(known) > 0) parts.push('the known ' + (C.heat ? 'inflow' : 'traction') + ' part \\(' + num(known, 6) + '\\)');
+    d.p('The right-hand side of the row is \\(R_I = ' + num0(Rb, 1, 6) + '\\)' + (dof === 2 ? ' in \\(x\\) and \\(' + num0(LD.rhs[1], 1, 6) + '\\) in \\(y\\)' : '') + (parts.length ? (dof === 2 ? '; in \\(x\\): ' : ': ') + parts.join(' and ') : (md.src || C.anyNat ? '; the cell carries no source and no loaded side' : '')) + '.');
+  }
+
+  /* ═════════════ 9  verification ═════════════ */
+  function secVerify(C) {
+    var d = C.d, md = C.md, model = C.model, st = C.st, rows = [], dof = md.dof, n = C.ndof;
+    function add(name, expect, got, status) { rows.push([name, expect, got, '[[' + status + ']]']); }
+    d.sec('Verification');
+    d.p('The derivation predicts identities that the assembled matrices must satisfy. Table ' + (d.ntab + 1) + ' checks them for this model; PASS means the identity holds to rounding, OPEN that the property is not established by this document. Residuals are divided by \\(\\max|K_{IJ}|\\) and, when the test vector grows linearly with \\(x\\) or \\(y\\), also by the size \\(L = ' + num(C.size, 4) + '\\) of the domain (the diagonal of its bounding box), so that every relative value is dimensionless.');
+    if (!C.D) {
+      var K = model.K, kmax = maxAbs(K.a);
+      if (C.heat) {
+        var r1 = maxAbs(matvec(K, new Float64Array(n).fill(1))) / kmax;
+        add('Partition of unity: \\([K]\\{1\\} = \\{0\\}\\) before the essential conditions', '0', nm(r1, 2) + ' (relative)', r1 < 1e-10 ? 'PASS' : 'FAIL');
+      } else {
+        [0, 1].forEach(function (c) { var v = new Float64Array(n); for (var I = 0; I < n / 2; I++) v[2 * I + c] = 1; var r = maxAbs(matvec(K, v)) / kmax; add('Rigid translation in \\(' + (c ? 'y' : 'x') + '\\) gives no force', '0', nm(r, 2) + ' (relative)', r < 1e-10 ? 'PASS' : 'FAIL'); });
+        var rot = new Float64Array(n), pts = C.fld.kind === 'nurbs' ? C.fld.S.P : md.xy;
+        for (var I2 = 0; I2 < n / 2; I2++) { rot[2 * I2] = -pts[I2][1]; rot[2 * I2 + 1] = pts[I2][0]; }
+        var rr = maxAbs(matvec(K, rot)) / (kmax * C.size);
+        add('Rigid rotation gives no force', C.lin ? '0' : 'not exact on this pairing', nm(rr, 2) + ' (relative, per unit \\(L\\))', C.lin ? (rr < 1e-9 ? 'PASS' : 'FAIL') : 'NOTE');
+      }
+      var asym = 0; for (var i = 0; i < n; i++) for (var j = 0; j < i; j++) asym = Math.max(asym, Math.abs(K.a[i * n + j] - K.a[j * n + i]));
+      add('Symmetry of \\([K]\\)', '0', nm(asym / kmax, 2) + ' (relative)', asym <= 1e-10 * kmax ? 'PASS' : 'FAIL');
+      // source and boundary loads, separated by a second assembly without the source
+      var md2 = Object.create(md); md2.src = false; var g2 = F.galerkin(md2), fN = g2.f, fQ = model.f.map(function (v, q) { return v - fN[q]; });
+      if (md.src) {
+        if (C.heat) { var sQ = fQ.reduce(function (a, b) { return a + b; }, 0); add('Source: \\(\\sum_I Q_I = q_h\\times\\) area of the representation', nm(C.H.s * model.area, 8), nm(sQ, 8), Math.abs(sQ - C.H.s * model.area) < 1e-10 * Math.max(1, model.area) ? 'PASS' : 'FAIL'); }
+        else { var sy = sumArr(fQ, 2, 1); add('Body force: \\(\\sum_I Q_{I,y} = f_y\\,t\\times\\) area', nm(C.S.b[1] * C.S.t * model.area, 8), nm(sy, 8), Math.abs(sy - C.S.b[1] * C.S.t * model.area) < 1e-10 * Math.max(1, model.area) ? 'PASS' : 'FAIL'); }
+      }
+      if (C.anyNat) {
+        var L = 0, Lx = 0, Ly = 0;
+        F.EDGES.forEach(function (e) { if (md.bc[e] !== 'nat') return; model.epts[e].forEach(function (pc) { pc.forEach(function (P) { L += P.w; Lx += P.w * P.nx; Ly += P.w * P.ny; }); }); });
+        if (C.heat) { var sB = fN.reduce(function (a, b) { return a + b; }, 0); add('Inflow: \\(\\sum_I B_I = q_b\\,L_N\\), with \\(L_N\\) the length of the loaded edges by the same edge quadrature (a check of \\(\\sum_I N_I = 1\\) along them)', nm(C.H.qbar * L, 8), nm(sB, 8), Math.abs(sB - C.H.qbar * L) < 1e-10 * Math.max(1, L) ? 'PASS' : 'FAIL'); }
+        else { var bx = sumArr(fN, 2, 0), by = sumArr(fN, 2, 1); add('Traction: \\(\\sum_I \\{B_I\\} = \\bar\\sigma_n\\,t\\int\\{n\\}\\,d\\Gamma\\) over the loaded edges, by the same edge quadrature (a check of \\(\\sum_I N_I = 1\\) along them)', '(' + num(C.S.tbar * C.S.t * Lx, 6) + ', ' + num(C.S.tbar * C.S.t * Ly, 6) + ')', '(' + num(bx, 6) + ', ' + num(by, 6) + ')', Math.abs(bx - C.S.tbar * C.S.t * Lx) + Math.abs(by - C.S.tbar * C.S.t * Ly) < 1e-10 * Math.max(1, L) ? 'PASS' : 'FAIL'); }
+      }
+    } else {
+      var A = model.A, amax = maxAbs(A.a), one = matvec(A, new Float64Array(n).fill(1)), cellR = 0, collR = 0, anyColl = false;
+      model.rows.forEach(function (r, I) { for (var c2 = 0; c2 < dof; c2++) { var v = one[dof * I + c2]; if (r.kind === 'cell') cellR = Math.max(cellR, Math.abs(v)); else { anyColl = true; collR = Math.max(collR, Math.abs(v - 1)); } } });
+      add('Balance rows: \\(\\sum_J K_{IJ} = 0\\)', '0', nm(cellR / amax, 2) + ' (relative)', cellR <= 1e-10 * amax ? 'PASS' : 'FAIL');
+      if (anyColl) add('Collocation rows: \\(\\sum_J N_J(\\mathbf x_I) = 1\\)', '1', 'deviation ' + nm(collR, 2), collR < 1e-10 ? 'PASS' : 'FAIL');
+      if (C.heat) {
+        var pts2 = C.fld.kind === 'nurbs' ? C.fld.S.P : md.xy, xv = new Float64Array(n); for (var I3 = 0; I3 < n; I3++) xv[I3] = pts2[I3][0];
+        var rx = matvec(A, xv), worst = 0, cnt = 0;
+        model.dual.forEach(function (c3, I) { if (model.rows[I].kind === 'cell' && c3.tags.every(function (tg) { return tg === null; })) { worst = Math.max(worst, Math.abs(rx[I])); cnt++; } });
+        add('Closed interior cells: \\([K]\\{x\\} = 0\\) (\\(\\oint n_x\\,d\\Gamma = 0\\))', C.lin ? '0' : 'not exact on this pairing', nm(worst / (amax * C.size), 2) + ' (relative, per unit \\(L\\)) over ' + cnt + ' cells', C.lin ? (worst <= 1e-8 * amax * C.size ? 'PASS' : 'FAIL') : 'NOTE');
+      }
+      add('Symmetry', 'not expected', st.symmetric ? 'symmetric' : 'non-symmetric', 'NOTE');
+    }
+    var sd = sideDet(C);
+    if (sd) add('\\(\\det[J] > 0\\) at every Gauss point: on the cell sides (fluxes) and in the ' + C.cellsName + ' (area)', '\\(> 0\\)', '\\([' + num(sd[0], 4) + ',\\ ' + num(sd[1], 4) + ']\\) and \\([' + num(model.jmin, 4) + ',\\ ' + num(model.jmax, 4) + ']\\)', Math.min(sd[0], model.jmin) > 0 ? 'PASS' : 'FAIL');
+    else add('\\(\\det[J] > 0\\) at every Gauss point' + (C.D ? ' of the ' + C.cellsName + ' (area)' : ''), '\\(> 0\\)', '\\([' + num(model.jmin, 4) + ',\\ ' + num(model.jmax, 4) + ']\\)', model.jmin > 0 ? 'PASS' : 'FAIL');
+    if (C.fld.kind === 'mf' || C.geo.kind === 'mf') add('Meshfree evaluations (moment matrix invertible at every point)', 'none failed', (model.bad || 0) + ' failed', model.bad ? 'FAIL' : 'PASS');
+    if (C.exK) add('Worked example (Section 8) against the assembled ' + (C.D ? 'row' : 'local matrix'), nm(C.exK.code, 8), nm(C.exK.manual, 8), Math.abs(C.exK.manual - C.exK.code) <= 1e-10 * Math.max(1, Math.abs(C.exK.code)) ? 'PASS' : 'FAIL');
+    // solvability indicator of the displayed system
+    var expectSing = !C.anyEss || C.unavail, pr = C.sys.size <= 700 ? pivotRatio(C.sys.A) : NaN, sing = isFinite(pr) && !expectSing && !(pr > 1e-12);
+    if (isFinite(pr)) add('Displayed system: smallest / largest pivot of LU with partial pivoting', expectSing ? 'about 0 (singular, as derived)' : 'clearly above 0', nm(pr, 2), expectSing ? (pr < 1e-9 ? 'PASS' : 'NOTE') : (pr > 1e-12 ? 'PASS' : 'FAIL'));
+    if (!C.D && (C.method === 'nitsche' || C.method === 'penalty') && C.anyEss && C.sys.size <= 700) {
+      var pd = cholOK(C.sys.A);
+      add('Displayed system positive definite (Cholesky factorization succeeds)', 'yes', pd ? 'yes' : 'no', pd ? 'PASS' : 'FAIL');
+      if (!pd) C.indefinite = true;
+    }
+    add('Accuracy and convergence of the solution', '', 'not computed (the system is not solved)', 'OPEN');
+    add('Quadrature error of the integrals', '', 'not estimated', 'OPEN');
+    if (C.D) add('Stability of the divergence form (uniqueness on refinement)', '', 'not established here', 'OPEN');
+    d.table({ cols: [{ a: 'p', w: 0.4 }, { a: 'p', w: 0.2 }, { a: 'p', w: 0.24 }, { a: 'l' }], head: ['Check', 'Expected', 'Computed', ''], rows: rows, cap: 'Verification of the assembled system for this model.', size: 'small' });
+    if (sing) { C.singular = true; d.p(singular(C)); }
+    else if (C.indefinite) d.p(indefinite(C));
+  }
+  // why a Nitsche (or penalty) system that should be positive definite is not
+  function indefinite(C) {
+    var f = C.fld;
+    if (f.kind === 'fe' && f.order === 2 && C.ng < 3)
+      return '**The displayed system is not positive definite.** Q9 elements integrated with ' + C.ng + ' \\(\\times\\) ' + C.ng + ' Gauss points have a zero-energy (hourglass) mode, \\(\\phi = (\\tilde\\xi^2 - 1/3)(\\tilde\\eta^2 - 1/3)\\), whose gradient vanishes at the Gauss points. ' +
+        (C.method === 'nitsche' ? 'Nitsche\'s method is positive definite only when the domain matrix controls the normal derivative of the field on \\(\\Gamma_D\\) (the inverse estimate of Section 7); under-integration breaks that control, and the indefinite consistency terms \\(-[N_\\Gamma] - [N_\\Gamma]^T\\) are no longer outweighed. ' : '') +
+        'With 3 \\(\\times\\) 3 Gauss points the mode disappears and the check passes.';
+    return '**The displayed system is not positive definite.** ' + (C.method === 'nitsche' ? 'The factor \\(\\alpha_N = ' + num(C.sys.alphaN, 3) + '\\) is below the constant of the inverse estimate for these shape functions (Section 7); a larger \\(\\alpha_N\\) (NITSCHE_ALPHA in the Python script) restores positive definiteness, at the cost of conditioning.' : 'The penalty term does not remove a null mode of \\([K]\\) on this discretization.');
+  }
+  // why a system that should be regular came out singular
+  function singular(C) {
+    var f = C.fld;
+    if (f.kind === 'fe' && f.order === 2 && C.ng < 3 && !C.D) {
+      return '**The displayed system is singular.** Q9 elements integrated with ' + C.ng + ' \\(\\times\\) ' + C.ng + ' Gauss points have a zero-energy (hourglass) mode: \\(\\phi = (\\tilde\\xi^2 - 1/3)(\\tilde\\eta^2 - 1/3)\\) is biquadratic, so it lies in every Q9 element, yet its gradient vanishes at the Gauss points \\(\\tilde\\xi, \\tilde\\eta = \\pm 1/\\sqrt3\\), so it adds nothing to \\([K]\\); with the same pattern in every element it is a global mode. ' +
+        (C.method === 'lagrange' ? 'Its trace on an essential edge, proportional to \\(\\tilde\\eta^2 - 1/3\\) on every piece, is orthogonal to the linear multipliers, so the constraint does not remove it either. ' : C.method === 'penalty' ? 'Its trace on an essential edge vanishes at the two Gauss points of every edge piece, so the penalty term does not remove it either. ' : C.method === 'nitsche' ? 'Its trace and its normal derivative on an essential edge both vanish at the two Gauss points of every edge piece, so Nitsche\'s terms do not remove it either. ' : '') +
+        'With 3' + ' \\(\\times\\) ' + '3 Gauss points (exact for this integrand on an affine element) the mode disappears; this is the classical lesson of reduced integration.';
+    }
+    return '**The displayed system is singular to working precision.** The derivation holds, but this discretization leaves a null mode that the essential conditions do not remove; more Gauss points or another essential-condition method should be tried.';
+  }
+
+  /* ═════════════ 10  limitations ═════════════ */
+  function secLimits(C) {
+    var d = C.d, L = [];
+    d.sec('Limitations');
+    L.push('The system is assembled but not solved: this document shows how it comes about, not how accurate its solution is. Convergence rates and errors need a solver and a reference solution.');
+    L.push(C.heat ? 'All data are dimensionless (\\(k = ' + C.H.k + '\\), unit loads): \\(k\\) scales \\([K]\\), and \\(q_h\\), \\(q_b\\) and \\(\\bar T\\) scale the right-hand side; none of them changes the sparsity pattern or the identities of Section 9.'
+      : 'All data are dimensionless (\\(E = ' + C.S.E + '\\), unit loads): \\(E\\) and \\(t\\) scale \\([K]\\) (and \\(\\nu\\) changes its entries), and the loads scale \\(\\{R\\}\\); none of them changes the sparsity pattern or the identities of Section 9.');
+    L.push('Integrals are evaluated with a fixed number of Gauss points; for rational or meshfree integrands the quadrature error is not estimated.');
+    if (C.geo.kind === 'fe') L.push('The finite element mesh replaces curved edges by ' + (C.geo.order === 1 ? 'chords' : 'parabolas') + '; the geometric error decreases with refinement but is not zero.');
+    if (C.geo.kind === 'mf') L.push('The meshfree map approximates the boundary (relative error ' + nm(C.geo.mf.err[C.geo.mf.order], 2) + ')' + (C.geo.mf.basis === 'rbf' ? '; its RBF supports change from point to point, so the map has small jumps where a node enters or leaves a support' : '') + '.');
+    if (!C.iso && !C.lin) L.push('Geometry and field do not share their functions, and the field does not reproduce linear functions of \\(x\\), \\(y\\) on this map: the patch test is not passed exactly.');
+    if (C.fld.kind === 'mf') L.push('Meshfree shape functions need enough nodes in every support; with too few (coarse levels, small \\(\\alpha\\)' + (C.isP ? '' : ', the visibility criterion near holes') + ') the moment matrix becomes singular and the tool reports failed points.');
+    if (!C.interp && !C.D) L.push(C.fld.kind === 'nurbs'
+      ? 'The field does not interpolate in general, so the unknowns are control variables. ' + (C.anyEss ? (C.method === 'direct' ? 'The direct imposition is exact here only because the prescribed value is constant and the trace functions of an edge sum to 1; a varying prescribed value would be imposed only approximately (by interpolation or projection onto the edge control variables).' : 'The essential condition is imposed weakly here; for this constant prescribed value the direct method would also be exact, since the trace functions of an edge sum to 1.') : '')
+      : 'The field does not interpolate, so the unknowns are coefficients; essential conditions need a weak method (penalty, multipliers) or a transformation.');
+    if (!C.D && C.method === 'penalty') L.push('The penalty method satisfies the essential condition only approximately and is not variationally consistent; Nitsche\'s method (also in the tool) is the consistent alternative.');
+    if (!C.D && C.method === 'nitsche') L.push('The Nitsche factor \\(\\alpha_N = ' + num(C.sys.alphaN, 3) + '\\) is a fixed choice, not computed from the inverse estimate; the positive definiteness of the matrix is checked numerically (Section 9).' + (C.fld.kind === 'mf' && !C.isP ? ' With the physical-space MLS field (EFG) the boundary integrals of non-polynomial shape functions are taken with the same Gauss rule; the consistency terms make Nitsche\'s method more sensitive to that quadrature error than the penalty method, and a larger \\(\\alpha_N\\) moves it towards penalty.' : ''));
+    if (!C.D && C.method === 'lagrange') L.push('The inf-sup stability of the multiplier interpolation is not checked.');
+    if (C.D) L.push('The divergence form gives a non-symmetric system whose solvability and stability on refinement are not established here; ' + (C.fld.kind === 'mf' ? 'the NDM paper ' + d.cite('ndm') + ' studies the convergence of its own construction numerically.'
+      : C.mk === 'm_fenurbsD' ? 'the NDFEM paper ' + d.cite('ndfem') + ' compares NDFEM temperatures with FEM, NDM and ANSYS on a square and a quarter annulus (Q4 elements, heat conduction), without a convergence-rate analysis.'
+      : 'for this field the cell balance is shown for comparison.'));
+    if (C.singular) L.push('The displayed system of this model is singular (Section 9): it can be assembled, but not solved.');
+    if (C.indefinite && !C.singular) L.push('The displayed system of this model is not positive definite (Section 9): it can be solved with LU, but not with Cholesky or conjugate gradients.');
+    L.push('Dense storage limits the size of the models (a few hundred unknowns); a production code would store \\([K]\\) as a sparse matrix.');
+    d.list(L);
+  }
+
+  /* ── the document ─────────────────────────────────────────────── */
+  function notes(model, opt) {
+    if (!model || model.error) throw new Error('no model');
+    var C = ctx(model, opt || {});
+    front(C); secChoices(C); secGoverning(C); secIntegral(C); secGeometry(C); secField(C); secDiscrete(C); secSystem(C); secExample(C); secVerify(C); secLimits(C);
+    // for the Python script (RZFORM.python): equation numbers, the worked example, the names used in the document
+    C.d.py = { eq: C.e, cell: C.cell, node: C.node, name: C.name, shapeName: C.shapeName, geoShort: C.geoShort, fldShort: C.fldShort, exK: C.exK || null, singular: !!C.singular };
+    return C.d;
+  }
+  F.notes = notes;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+window.RZFORM._py="#@header\nimport math\nimport sys\n\nimport numpy as np\n\n#@data\n\n\n# ==================================================================================================\n# {{sec}}. Gauss-Legendre rules{{ref:gq}}\n# ==================================================================================================\n# The points and weights of the tool: an n-point rule integrates a polynomial of degree 2n - 1 exactly.\nGAUSS = {\n    1: ([0.0], [2.0]),\n    2: ([-0.5773502691896257, 0.5773502691896257], [1.0, 1.0]),\n    3: ([-0.7745966692414834, 0.0, 0.7745966692414834], [5 / 9, 8 / 9, 5 / 9]),\n    4: ([-0.8611363115940526, -0.3399810435848563, 0.3399810435848563, 0.8611363115940526],\n        [0.3478548451374538, 0.6521451548625461, 0.6521451548625461, 0.3478548451374538]),\n    5: ([-0.9061798459386640, -0.5384693101056831, 0.0, 0.5384693101056831, 0.9061798459386640],\n        [0.2369268850561891, 0.4786286704993665, 0.5688888888888889, 0.4786286704993665, 0.2369268850561891]),\n    6: ([-0.9324695142031521, -0.6612093864662645, -0.2386191860831969, 0.2386191860831969, 0.6612093864662645,\n         0.9324695142031521],\n        [0.1713244923791704, 0.3607615730481386, 0.4679139345726910, 0.4679139345726910, 0.3607615730481386,\n         0.1713244923791704]),\n}\n\nEDGES = ('s0', 's1', 't0', 't1')        # the edges xi = 0, xi = 1, eta = 0, eta = 1 of the parameter square\n\n\n# ==================================================================================================\n# {{sec}}. B-spline basis functions: the Cox-de Boor recursion{{ref:cdb,cdbd}}\n# ==================================================================================================\ndef find_span(n_basis, p, u, U, side=1):\n    \"\"\"Index i of the knot span with U[i] <= u < U[i+1] (the last non-empty span when u is the last knot).\n    With side < 0, a parameter on an interior knot takes the span on its left (the left limit).\"\"\"\n    n = n_basis - 1\n    if u >= U[n + 1]:\n        i = n\n    elif u <= U[p]:\n        i = p\n    else:\n        i = p\n        while not (U[i] <= u < U[i + 1]):\n            i += 1\n    if side < 0 and u > U[p] and u == U[i]:\n        while i > p and U[i - 1] == u:\n            i -= 1\n        i -= 1\n    return i\n\n\ndef basis_funs(i, u, p, U):\n    \"\"\"The p + 1 B-splines N_{i-p..i, p}(u) that are non-zero in span i, and their derivatives (0/0 is taken as 0).\"\"\"\n    T = [[1.0]]\n    for k in range(1, p + 1):\n        row = [0.0] * (k + 1)\n        for j in range(k + 1):\n            a = i - k + j\n            d1, d2 = U[a + k] - U[a], U[a + k + 1] - U[a + 1]\n            v = 0.0\n            if j >= 1 and d1 > 0:\n                v += (u - U[a]) / d1 * T[k - 1][j - 1]\n            if j <= k - 1 and d2 > 0:\n                v += (U[a + k + 1] - u) / d2 * T[k - 1][j]\n            row[j] = v\n        T.append(row)\n    dN = []\n    for j in range(p + 1):\n        b, dv = i - p + j, 0.0\n        if p > 0:\n            e1, e2 = U[b + p] - U[b], U[b + p + 1] - U[b + 1]\n            if j >= 1 and e1 > 0:\n                dv += p / e1 * T[p - 1][j - 1]\n            if j <= p - 1 and e2 > 0:\n                dv -= p / e2 * T[p - 1][j]\n        dN.append(dv)\n    return T[p], dN\n\n\ndef distinct(U):\n    \"\"\"The distinct values of a knot vector, in increasing order.\"\"\"\n    out = []\n    for x in U:\n        if not out or x > out[-1] + 1e-14:\n            out.append(x)\n    return out\n\n\ndef c0_knots(p, U):\n    \"\"\"Interior knots where a curve of degree p is only C0 (multiplicity >= p): the map may have a kink there.\"\"\"\n    out = []\n    for v in distinct(U)[1:-1]:\n        mult = sum(1 for x in U if abs(x - v) < 1e-12)\n        if p - mult <= 0:\n            out.append(v)\n    return out\n\n\ndef greville(p, U):\n    \"\"\"Greville abscissae xi*_k = (xi_{k+1} + ... + xi_{k+p}) / p.\"\"\"\n    return [sum(U[k + 1:k + p + 1]) / p for k in range(len(U) - p - 1)]\n\n\n# ==================================================================================================\n# {{sec}}. The NURBS patch of the shape: evaluation{{ref:nurbs,ratd}} and refinement by knot insertion\n# ==================================================================================================\nclass Patch:\n    \"\"\"Tensor-product NURBS patch. Control point (i, j), i along xi and j along eta, is P[i * nv + j] = (x, y, w).\"\"\"\n\n    def __init__(self, p, q, U, V, P):\n        self.p, self.q = p, q\n        self.U, self.V = [float(x) for x in U], [float(x) for x in V]\n        self.nu, self.nv = len(U) - p - 1, len(V) - q - 1\n        self.P = np.array(P, dtype=float).reshape(self.nu * self.nv, 3)\n\n    def eval(self, u, v, su=1, sv=1):\n        \"\"\"[x, y, dx/dxi, dy/dxi, dx/deta, dy/deta] at (u, v); su, sv < 0 take the left limit on a knot line.\"\"\"\n        p, q, nv = self.p, self.q, self.nv\n        iu, iv = find_span(self.nu, p, u, self.U, su), find_span(nv, q, v, self.V, sv)\n        Nu, Du = basis_funs(iu, u, p, self.U)\n        Nv, Dv = basis_funs(iv, v, q, self.V)\n        W = Wu = Wv = X = Xu = Xv = Y = Yu = Yv = 0.0\n        for a in range(p + 1):\n            base = (iu - p + a) * nv + iv - q\n            for b in range(q + 1):\n                x, y, w = self.P[base + b]\n                n0, n1, n2 = Nu[a] * Nv[b] * w, Du[a] * Nv[b] * w, Nu[a] * Dv[b] * w\n                W += n0; Wu += n1; Wv += n2\n                X += n0 * x; Xu += n1 * x; Xv += n2 * x\n                Y += n0 * y; Yu += n1 * y; Yv += n2 * y\n        x0, y0 = X / W, Y / W\n        # quotient rule: d(X / W) = (dX - x dW) / W\n        return np.array([x0, y0, (Xu - Wu * x0) / W, (Yu - Wu * y0) / W, (Xv - Wv * x0) / W, (Yv - Wv * y0) / W])\n\n\ndef insert_knot(p, U, Pw, u):\n    \"\"\"Boehm's algorithm: insert the knot u once into B-spline curves of degree p with homogeneous control points Pw\n    (first axis = control point index). The curves do not change; one control point is added.\"\"\"\n    n = Pw.shape[0]\n    k = find_span(n, p, u, U)\n    Q = np.empty((n + 1,) + Pw.shape[1:])\n    Q[:k - p + 1] = Pw[:k - p + 1]\n    for i in range(k - p + 1, k + 1):\n        alpha = (u - U[i]) / (U[i + p] - U[i])\n        Q[i] = alpha * Pw[i] + (1 - alpha) * Pw[i - 1]\n    Q[k + 1:] = Pw[k:]\n    return U[:k + 1] + [u] + U[k + 1:], Q\n\n\ndef h_refine(S, direction):\n    \"\"\"Insert the mid-point of every non-empty knot span in one direction ('u' = xi, 'v' = eta). The insertion works on\n    the homogeneous points (w x, w y, w), so the map, conic arcs included, stays exactly the same.\"\"\"\n    net = S.P.reshape(S.nu, S.nv, 3)\n    Pw = np.concatenate([net[:, :, :2] * net[:, :, 2:3], net[:, :, 2:3]], axis=2)\n    if direction == 'v':\n        Pw = Pw.transpose(1, 0, 2)\n    p, U = (S.p, list(S.U)) if direction == 'u' else (S.q, list(S.V))\n    d = distinct(U)\n    for u_new in [(d[k] + d[k + 1]) / 2 for k in range(len(d) - 1)]:\n        U, Pw = insert_knot(p, U, Pw, u_new)\n    if direction == 'v':\n        Pw = Pw.transpose(1, 0, 2)\n    net = np.concatenate([Pw[:, :, :2] / Pw[:, :, 2:3], Pw[:, :, 2:3]], axis=2)\n    if direction == 'u':\n        return Patch(S.p, S.q, U, S.V, net.reshape(-1, 3))\n    return Patch(S.p, S.q, S.U, U, net.reshape(-1, 3))\n\n\ndef refine(S, level):\n    \"\"\"Refinement level r: every knot span split into 2**r equal parts in each direction.\"\"\"\n    for _ in range(level):\n        S = h_refine(h_refine(S, 'u'), 'v')\n    return S\n\n\n#@if mesh | lag\n# ==================================================================================================\n# {{sec}}. Nodes on the exact patch, and one-dimensional Lagrange polynomials\n# ==================================================================================================\n#@end\n#@if mesh\nclass Mesh:\n    \"\"\"Nodes of a structured lattice on the exact patch: every knot span of the patch is cut into m * order equal\n    parameter intervals, and the nodes are the images of the interval ends. Node (i, j) is number i * J + j.\"\"\"\n\n    def __init__(self, S0, m, order):\n        def sub(d):\n            out = []\n            for s in range(len(d) - 1):\n                for k in range(m * order):\n                    out.append(d[s] + (d[s + 1] - d[s]) * k / (m * order))\n            out.append(d[-1])\n            return out\n        self.order, self.m = order, m\n        self.us, self.vs = sub(distinct(S0.U)), sub(distinct(S0.V))\n        self.I, self.J = len(self.us), len(self.vs)\n        self.nn = self.I * self.J\n        self.X, self.Y = np.zeros(self.nn), np.zeros(self.nn)\n        for i in range(self.I):\n            for j in range(self.J):\n                o = S0.eval(self.us[i], self.vs[j], -1 if i == self.I - 1 else 1, -1 if j == self.J - 1 else 1)\n                self.X[i * self.J + j], self.Y[i * self.J + j] = o[0], o[1]\n\n\n#@end\n#@if lag\ndef locate(d, u, side=1):\n    \"\"\"Index of the interval of the sorted values d that contains u (the left one on a break when side < 0).\"\"\"\n    n = len(d) - 1\n    if u <= d[0]:\n        return 0\n    if u >= d[n]:\n        return n - 1\n    i = 0\n    while i < n and not u < d[i + 1]:\n        i += 1\n    if i > 0 and side < 0 and abs(u - d[i]) < 1e-12:\n        i -= 1\n    return min(i, n - 1)\n\n\ndef lagrange_1d(order, s):\n    \"\"\"Lagrange polynomials on [-1, 1] and their derivatives{{ref:lag1,lag2}}: nodes at -1, 1 (order 1)\n    or at -1, 0, 1 (order 2).\"\"\"\n    if order == 1:\n        return [(1 - s) / 2, (1 + s) / 2], [-0.5, 0.5]\n    return [s * (s - 1) / 2, 1 - s * s, s * (s + 1) / 2], [s - 0.5, -2 * s, s + 0.5]\n\n\n#@end\n#@if idx\n# ==================================================================================================\n# {{sec}}. The index space of the node lattice, as in N-RPIM and NDM\n# ==================================================================================================\nclass IndexAxis:\n    \"\"\"Index coordinate a along one parameter direction. Each knot span of the unrefined patch holds m node\n    intervals, so the nodes sit at the integers a = 0, 1, ..., M and a support of radius d covers d node spacings.\n    Supports stop only at the C0 knot lines of the unrefined patch.\"\"\"\n\n    def __init__(self, knots, m, c0_values):\n        self.knots = list(knots)\n        self.S = len(knots) - 1\n        self.m = [m] * self.S\n        self.A = [0]\n        for s in range(self.S):\n            self.A.append(self.A[s] + self.m[s])\n        self.M = self.A[-1]\n        self.c0 = [self.A[s] for s in range(1, self.S) if any(abs(v - knots[s]) < 1e-12 for v in c0_values)]\n\n    def segment(self, a, side):\n        \"\"\"[lo, hi]: the stretch between C0 lines that contains a (the left one when a is on a line and side < 0).\"\"\"\n        lo, hi = 0, self.M\n        for c in self.c0:\n            if a < c - 1e-9 or (abs(a - c) <= 1e-9 and side < 0):\n                hi = c\n                break\n            lo = c\n        return lo, hi\n\n    def span(self, a, side):\n        for s in range(self.S):\n            if a < self.A[s + 1] - 1e-12:\n                return s\n            if abs(a - self.A[s + 1]) <= 1e-12:\n                return s + 1 if (side > 0 and s < self.S - 1) else s\n        return self.S - 1\n\n    def param(self, a, side=1):\n        \"\"\"Parameter value of the index coordinate a.\"\"\"\n        s = self.span(a, side)\n        return self.knots[s] + (a - self.A[s]) / self.m[s] * (self.knots[s + 1] - self.knots[s])\n\n    def dparam(self, a, side=1):\n        \"\"\"d(parameter)/da, the parameter length of one node interval: d/d(xi) = (1 / dparam) d/da.\"\"\"\n        s = self.span(a, side)\n        return (self.knots[s + 1] - self.knots[s]) / self.m[s]\n\n    def index(self, u):\n        \"\"\"Index coordinate of the parameter value u.\"\"\"\n        for s in range(self.S):\n            if u <= self.knots[s + 1] + 1e-14 or s == self.S - 1:\n                return self.A[s] + (u - self.knots[s]) / (self.knots[s + 1] - self.knots[s]) * self.m[s]\n        return self.M\n\n\nclass Lattice:\n    \"\"\"Nodes at the integer points (i, j) of the index space, numbered with the shorter direction running fastest.\"\"\"\n\n    def __init__(self, ax, ay):\n        self.ax, self.ay = ax, ay\n        self.I, self.J = ax.M + 1, ay.M + 1\n        self.nn = self.I * self.J\n        self.id = np.zeros(self.nn, dtype=int)\n        self.LI, self.LJ = np.zeros(self.nn, dtype=int), np.zeros(self.nn, dtype=int)\n        order = ([(i, j) for i in range(self.I) for j in range(self.J)] if self.J <= self.I\n                 else [(i, j) for j in range(self.J) for i in range(self.I)])\n        for k, (i, j) in enumerate(order):\n            self.id[i * self.J + j], self.LI[k], self.LJ[k] = k, i, j\n        self.A, self.B = self.LI.astype(float), self.LJ.astype(float)       # index coordinates of node k\n\n\n#@if mq\ndef multiquadric(r2, q=2.1, c2=0.01):\n    \"\"\"Multiquadric R = (r^2 + (alpha_c d_c)^2)^q with alpha_c = 0.1, d_c = 1, and g = R'(r) / r, both as functions\n    of r^2.\"\"\"\n    s = r2 + c2\n    sq = s ** (q - 1)\n    return sq * s, 2 * q * sq\n\n\n#@end\nclass IndexApproximation:\n    \"\"\"Meshfree shape functions built in the index space of a lattice.\"\"\"\n\n    def __init__(self, lat, kind, m, d, c=0.3):\n        self.lat, self.kind, self.m, self.d, self.c = lat, kind, m, d, c\n\n    def gather(self, a, b, sa, sb):\n        \"\"\"Nodes closer than the support radius d to the index point (a, b), inside the same C0-bounded stretch:\n        their numbers and their offsets (a_K - a, b_K - b).\"\"\"\n        lat, d = self.lat, self.d\n        pad = d + 1e-9\n        lo_a, hi_a = lat.ax.segment(a, sa)\n        lo_b, hi_b = lat.ay.segment(b, sb)\n        idx, ra, rb = [], [], []\n        for i in range(max(lo_a, math.ceil(a - pad)), min(hi_a, math.floor(a + pad)) + 1):\n            for j in range(max(lo_b, math.ceil(b - pad)), min(hi_b, math.floor(b + pad)) + 1):\n                k = lat.id[i * lat.J + j]\n                da, db = lat.A[k] - a, lat.B[k] - b\n                if da * da + db * db >= d * d:\n                    continue\n                idx.append(k); ra.append(da); rb.append(db)\n        return np.array(idx, dtype=int), np.array(ra), np.array(rb)\n#@if imls | irpim\n\n    def at(self, a, b, sa=1, sb=1):\n        \"\"\"(idx, N, dN/da, dN/db) at the index point (a, b), or None where the construction fails.\"\"\"\n        idx, ra, rb = self.gather(a, b, sa, sb)\n#@if imls & irpim\n        return self._mls(idx, ra, rb) if self.kind == 'mls' else self._rpim(idx, ra, rb)\n#@elif imls\n        return self._mls(idx, ra, rb)\n#@else\n        return self._rpim(idx, ra, rb)\n#@end\n#@end\n#@if imls\n\n    def _mls(self, idx, ra, rb):\n        \"\"\"Moving least squares with the truncated Gaussian weight exp(-(r / (c d))^2) and the basis\n        p(z_K - z) = [1, da, db, da^2, da db, db^2][:m], centred at the evaluation point.\"\"\"\n        n, m = len(idx), self.m\n        if n < m:\n            return None\n        cd = self.c * self.d\n        s2 = 1 / (cd * cd)\n        w = np.exp(-(ra * ra + rb * rb) * s2)\n        wa, wb = 2 * s2 * w * ra, 2 * s2 * w * rb                 # dw/da and dw/db at the evaluation point\n        P = np.stack([np.ones(n), ra, rb, ra * ra, ra * rb, rb * rb], axis=1)[:, :m]\n        A = (P.T * w) @ P                                         # moment matrix [A] = sum w_K {p_K}{p_K}^T\n        Aa, Ab = (P.T * wa) @ P, (P.T * wb) @ P\n        L = cholesky(A)\n        if L is None:\n            return None\n        e1 = np.zeros(m)\n        e1[0] = 1.0\n        mu = chol_solve(L, e1)                                    # [A]{mu} = {e1}\n        ta, tb = -Aa @ mu, -Ab @ mu                               # d{p}/da - d[A]/da {mu}, the centre held fixed\n        ta[1] += 1.0\n        tb[2] += 1.0\n        mu_a, mu_b = chol_solve(L, ta), chol_solve(L, tb)\n        Pmu = P @ mu\n        return idx, w * Pmu, wa * Pmu + w * (P @ mu_a), wb * Pmu + w * (P @ mu_b)\n#@end\n#@if irpim\n\n    def _rpim(self, idx, ra, rb):\n        \"\"\"Radial point interpolation: multiquadrics at the nodes plus a linear polynomial centred at the point.\"\"\"\n        n, m = len(idx), self.m\n        if n < max(1, m):\n            return None\n        G = np.zeros((n + m, n + m))                              # [A] = [[R0, P0], [P0^T, 0]]\n        dx, dy = ra[:, None] - ra[None, :], rb[:, None] - rb[None, :]\n        G[:n, :n] = multiquadric(dx * dx + dy * dy)[0]\n        P = np.stack([np.ones(n), ra, rb], axis=1)[:, :m]\n        G[:n, n:], G[n:, :n] = P, P.T\n        R, g = multiquadric(ra * ra + rb * rb)\n        rhs = np.zeros((n + m, 3))\n        rhs[:n, 0], rhs[:n, 1], rhs[:n, 2] = R, -g * ra, -g * rb    # {R}, d{R}/da, d{R}/db at the point\n        rhs[n, 0] = 1.0\n        if m > 1:\n            rhs[n + 1, 1] = 1.0\n        if m > 2:\n            rhs[n + 2, 2] = 1.0\n        try:\n            sol = np.linalg.solve(G, rhs)                         # N = first n entries of [A]^-1 {R; p}, [A] symmetric\n        except np.linalg.LinAlgError:\n            return None\n        if not np.all(np.isfinite(sol)):\n            return None\n        return idx, sol[:n, 0], sol[:n, 1], sol[:n, 2]\n#@end\n\n\n#@end\n#@if chol\ndef cholesky(A):\n    \"\"\"Cholesky factor L of a small symmetric matrix ([A] = [L][L]^T), or None when [A] is not positive definite\n    (too few nodes in the support, or nodes on one line or one conic).\"\"\"\n    m = A.shape[0]\n    L = np.zeros((m, m))\n    scale = max(0.0, max(A[i, i] for i in range(m)))\n    for j in range(m):\n        s = A[j, j] - L[j, :j] @ L[j, :j]\n        if not s > 1e-12 * scale:\n            return None\n        L[j, j] = math.sqrt(s)\n        for i in range(j + 1, m):\n            L[i, j] = (A[i, j] - L[i, :j] @ L[j, :j]) / L[j, j]\n    return L\n\n\ndef chol_solve(L, b):\n    \"\"\"Solve [L][L]^T {x} = {b}: forward, then backward substitution.\"\"\"\n    m = len(b)\n    y = np.zeros(m)\n    for i in range(m):\n        y[i] = (b[i] - L[i, :i] @ y[:i]) / L[i, i]\n    for i in range(m - 1, -1, -1):\n        y[i] = (y[i] - L[i + 1:, i] @ y[i + 1:]) / L[i, i]\n    return y\n\n\n#@end\n# ==================================================================================================\n# {{sec}}. The geometry representation: the map (xi, eta) -> (x, y){{ref:map}} and its Jacobian{{ref:jac}}\n# ==================================================================================================\n#@if geom=nurbs\nclass Geometry:\n    \"\"\"The exact rational map of the refined NURBS patch (Section 4).\"\"\"\n    kind = 'nurbs'\n\n    def __init__(self, S0, Sr, level):\n        self.Sr = Sr\n        self.du, self.dv = distinct(Sr.U), distinct(Sr.V)       # the knot lines: edges of the integration cells\n\n    def map(self, u, v, su=1, sv=1):\n        \"\"\"[x, y, x_xi, y_xi, x_eta, y_eta].\"\"\"\n        return self.Sr.eval(u, v, su, sv)\n\n\n#@end\n#@if geom=fe\nclass Geometry:\n    \"\"\"A mesh of Lagrange elements (Q4 or Q9) whose nodes are points of the exact patch{{ref:femap}} (Section 4).\n    Between the nodes a curved boundary is replaced by chords (Q4) or parabolas (Q9).\"\"\"\n    kind = 'fe'\n\n    def __init__(self, S0, Sr, level):\n        self.order = GEOMETRY_ORDER\n        self.du, self.dv = distinct(Sr.U), distinct(Sr.V)       # element edges = knot lines of the refined patch\n        self.M = Mesh(S0, 2 ** level, self.order)\n\n    def map(self, u, v, su=1, sv=1):\n        \"\"\"[x, y, x_xi, y_xi, x_eta, y_eta] through the element that contains (u, v).\"\"\"\n        o, M = self.order, self.M\n        ei, ej = locate(self.du, u, su), locate(self.dv, v, sv)\n        u0, u1, v0, v1 = self.du[ei], self.du[ei + 1], self.dv[ej], self.dv[ej + 1]\n        s = max(-1.0, min(1.0, -1 + 2 * (u - u0) / (u1 - u0)))   # parent coordinates{{ref:two}}\n        t = max(-1.0, min(1.0, -1 + 2 * (v - v0) / (v1 - v0)))\n        La, Da = lagrange_1d(o, s)\n        Lb, Db = lagrange_1d(o, t)\n        x = y = xs = ys = xt = yt = 0.0\n        for a in range(o + 1):\n            for b in range(o + 1):\n                k = (ei * o + a) * M.J + ej * o + b\n                X, Y = M.X[k], M.Y[k]\n                x += La[a] * Lb[b] * X; y += La[a] * Lb[b] * Y\n                xs += Da[a] * Lb[b] * X; ys += Da[a] * Lb[b] * Y\n                xt += La[a] * Db[b] * X; yt += La[a] * Db[b] * Y\n        ku, kv = 2 / (u1 - u0), 2 / (v1 - v0)                    # d(parent)/d(parameter)\n        return np.array([x, y, xs * ku, ys * ku, xt * kv, yt * kv])\n\n\n#@end\n#@if geom=mf\n#@if gbasis=rbf\nclass RBFMap:\n    \"\"\"RBF interpolation of the node coordinates (multiquadrics plus a polynomial, as RPIM), support radius d.\n    The interpolant depends only on the set of nodes in the support, so its coefficients are solved once per set.\"\"\"\n\n    def __init__(self, lat, X, Y, nt, d):\n        self.ix = IndexApproximation(lat, 'rpim', nt, d)       # only its gather() is used\n        self.lat, self.X, self.Y, self.nt = lat, X, Y, nt\n        self.cache = {}\n\n    def _coefficients(self, idx):\n        lat, nt, n = self.lat, self.nt, len(idx)\n        ak, bk = lat.A[idx], lat.B[idx]\n        a0, b0 = ak[0], bk[0]                                    # polynomial centred on the first node of the set\n        G = np.zeros((n + nt, n + nt))\n        da, db = ak[:, None] - ak[None, :], bk[:, None] - bk[None, :]\n        G[:n, :n] = multiquadric(da * da + db * db)[0]\n        pa, pb = ak - a0, bk - b0\n        P = np.stack([np.ones(n), pa, pb, pa * pa, pa * pb, pb * pb], axis=1)[:, :nt]\n        G[:n, n:], G[n:, :n] = P, P.T\n        rhs = np.zeros((n + nt, 2))\n        rhs[:n, 0], rhs[:n, 1] = self.X[idx], self.Y[idx]\n        try:\n            c = np.linalg.solve(G, rhs)\n        except np.linalg.LinAlgError:\n            return None\n        return ak, bk, a0, b0, c\n\n    def at(self, a, b, sa=1, sb=1):\n        \"\"\"[x, y, x_a, y_a, x_b, y_b] at the index point (a, b), or None.\"\"\"\n        idx, _, _ = self.ix.gather(a, b, sa, sb)\n        if len(idx) < max(1, self.nt):\n            return None\n        key = tuple(idx)\n        if key not in self.cache:\n            self.cache[key] = self._coefficients(idx)\n        if self.cache[key] is None:\n            return None\n        ak, bk, a0, b0, c = self.cache[key]\n        n = len(idx)\n        da, db = a - ak, b - bk\n        R, g = multiquadric(da * da + db * db)\n        out = np.array([c[:n, 0] @ R, c[:n, 1] @ R, c[:n, 0] @ (g * da), c[:n, 1] @ (g * da),\n                        c[:n, 0] @ (g * db), c[:n, 1] @ (g * db)])\n        pa, pb = a - a0, b - b0\n        p = np.array([1, pa, pb, pa * pa, pa * pb, pb * pb])[:self.nt]\n        p_a = np.array([0, 1, 0, 2 * pa, pb, 0])[:self.nt]\n        p_b = np.array([0, 0, 1, 0, pa, 2 * pb])[:self.nt]\n        ux, uy = c[n:, 0], c[n:, 1]\n        return out + np.array([ux @ p, uy @ p, ux @ p_a, uy @ p_a, ux @ p_b, uy @ p_b])\n\n\n#@end\nclass Geometry:\n#@if gbasis=rbf\n    \"\"\"Meshfree map: nodes on the exact patch at the points of the index lattice and\n    x(xi, eta) = sum_K N^geo_K(xi, eta) x_K{{ref:mfmap}}, by RBF interpolation built in the index space (Section 4).\n    Its polynomial order is the lowest one whose boundary error the next order does not at least halve.\"\"\"\n#@else\n    \"\"\"Meshfree map: nodes on the exact patch at the points of the index lattice and\n    x(xi, eta) = sum_K N^geo_K(xi, eta) x_K{{ref:mfmap}}, by MLS built in the index space (Section 4).\n    Its basis is the lowest order whose boundary error the next order does not at least halve.\"\"\"\n#@end\n    kind = 'mf'\n\n    def __init__(self, S0, Sr, level):\n        m = 2 ** level\n        self.S0 = S0\n        self.du, self.dv = distinct(Sr.U), distinct(Sr.V)\n        self.M = Mesh(S0, m, 1)\n        self.ax = IndexAxis(distinct(S0.U), m, c0_knots(S0.p, S0.U))\n        self.ay = IndexAxis(distinct(S0.V), m, c0_knots(S0.q, S0.V))\n        self.lat = Lattice(self.ax, self.ay)\n        k = self.lat.LI * self.M.J + self.lat.LJ\n        self.X, self.Y = self.M.X[k], self.M.Y[k]                 # node coordinates in lattice order\n        self.errors = {}\n        for order in (1, 2):\n            self.approx = self._approximation(order)\n            self.errors[order] = self.boundary_error()\n        e1, e2 = self.errors[1], self.errors[2]\n        self.auto_order = 1 if (e1 <= 1e-10 or not e2 < 0.5 * e1) else 2\n        self.order = GEOMETRY_MAP_ORDER or self.auto_order\n        self.approx = self._approximation(self.order)\n\n    def _approximation(self, order):\n        nt = 6 if order == 2 else 3\n#@if gbasis=rbf\n        return RBFMap(self.lat, self.X, self.Y, nt, 3.0)\n#@else\n        return IndexApproximation(self.lat, 'mls', nt, 2.5, 0.3)\n#@end\n\n    def map(self, u, v, su=1, sv=1):\n        \"\"\"[x, y, x_xi, y_xi, x_eta, y_eta]; NaN where the approximation fails.\"\"\"\n        a, b = self.ax.index(u), self.ay.index(v)\n#@if gbasis=rbf\n        out = self.approx.at(a, b, su, sv)\n        if out is None:\n            return np.full(6, np.nan)\n#@else\n        res = self.approx.at(a, b, su, sv)\n        if res is None:\n            return np.full(6, np.nan)\n        idx, phi, da, db = res\n        X, Y = self.X[idx], self.Y[idx]\n        out = np.array([phi @ X, phi @ Y, da @ X, da @ Y, db @ X, db @ Y])\n#@end\n        ka, kb = 1 / self.ax.dparam(a, su), 1 / self.ay.dparam(b, sv)    # index derivatives -> parameter derivatives\n        out[2:4] *= ka\n        out[4:6] *= kb\n        return out\n\n    def boundary_error(self):\n        \"\"\"Largest distance between the represented and the exact boundary at equal (xi, eta), divided by the\n        diagonal of the bounding box (41 samples per edge).\"\"\"\n        ns, e = 40, 0.0\n        lo, hi = np.array([np.inf, np.inf]), np.array([-np.inf, -np.inf])\n        for i in range(ns + 1):\n            for j in range(ns + 1):\n                if 0 < i < ns and 0 < j < ns:\n                    continue\n                u, v, su, sv = i / ns, j / ns, -1 if i == ns else 1, -1 if j == ns else 1\n                o, p = self.S0.eval(u, v, su, sv), self.map(u, v, su, sv)\n                lo, hi = np.minimum(lo, o[:2]), np.maximum(hi, o[:2])\n                d = math.hypot(p[0] - o[0], p[1] - o[1])\n                e = max(e, d) if math.isfinite(d) else math.inf\n        return e / math.hypot(*(hi - lo))\n\n\n#@end\n# ==================================================================================================\n# {{sec}}. The field: shape functions N_J and their derivatives (Section 5)\n# ==================================================================================================\n#@if field=nurbs\nclass Field:\n#@if geom=nurbs\n    \"\"\"NURBS basis of the refined patch (the functions of the geometry): N_J = N_{k,p}(xi) M_{l,q}(eta) w_kl / W,\n    J = k * n_eta + l. The nodes are drawn at the images of the Greville points; the unknowns are control variables.\"\"\"\n#@else\n    \"\"\"B-spline basis of the refined knot vectors (all weights 1): N_J = N_{k,p}(xi) M_{l,q}(eta), J = k * n_eta + l.\n    The nodes are drawn at the images of the Greville points; the unknowns are control variables.\"\"\"\n#@end\n    kind = 'nurbs'\n\n    def __init__(self, Sr, rational):\n        self.S, self.rational = Sr, rational\n        self.n = Sr.nu * Sr.nv\n        self.gu, self.gv = greville(Sr.p, Sr.U), greville(Sr.q, Sr.V)\n        self.nodes_uv = [(gu, gv) for gu in self.gu for gv in self.gv]\n\n    def at(self, u, v, su=1, sv=1):\n        \"\"\"(idx, N, dN/dxi, dN/deta) of the (p + 1)(q + 1) functions that are non-zero at (u, v).\"\"\"\n        S = self.S\n        p, q, nv = S.p, S.q, S.nv\n        iu, iv = find_span(S.nu, p, u, S.U, su), find_span(nv, q, v, S.V, sv)\n        Nu, Du = basis_funs(iu, u, p, S.U)\n        Nv, Dv = basis_funs(iv, v, q, S.V)\n        idx, n0, n1, n2 = [], [], [], []\n        for a in range(p + 1):\n            for b in range(q + 1):\n                k = (iu - p + a) * nv + iv - q + b\n                w = S.P[k, 2] if self.rational else 1.0\n                idx.append(k); n0.append(Nu[a] * Nv[b] * w); n1.append(Du[a] * Nv[b] * w); n2.append(Nu[a] * Dv[b] * w)\n        n0, n1, n2 = np.array(n0), np.array(n1), np.array(n2)\n        W, Wu, Wv = n0.sum(), n1.sum(), n2.sum()\n        R = n0 / W                                                # quotient rule: R = N w / W\n        return np.array(idx), R, (n1 - Wu * R) / W, (n2 - Wv * R) / W\n\n\n#@end\n#@if field=fe\nclass Field:\n    \"\"\"Lagrange elements (Q4 or Q9) on the cell partition of the parameter square: nodes at the cell corners (and, for\n    Q9, at the edge mid-points and centres), numbered i * J + j. The unknowns are nodal values.\"\"\"\n    kind = 'fe'\n\n    def __init__(self, du, dv, order):\n        self.du, self.dv, self.order = du, dv, order\n        o = order\n        self.us = [du[i] + (du[i + 1] - du[i]) * k / o for i in range(len(du) - 1) for k in range(o)] + [du[-1]]\n        self.vs = [dv[j] + (dv[j + 1] - dv[j]) * k / o for j in range(len(dv) - 1) for k in range(o)] + [dv[-1]]\n        self.I, self.J = len(self.us), len(self.vs)\n        self.n = self.I * self.J\n        self.nodes_uv = [(u, v) for u in self.us for v in self.vs]\n\n    def at(self, u, v, su=1, sv=1):\n        \"\"\"(idx, N, dN/dxi, dN/deta) of the (order + 1)^2 functions of the cell that contains (u, v).\"\"\"\n        o = self.order\n        ei, ej = locate(self.du, u, su), locate(self.dv, v, sv)\n        u0, u1, v0, v1 = self.du[ei], self.du[ei + 1], self.dv[ej], self.dv[ej + 1]\n        s, t = -1 + 2 * (u - u0) / (u1 - u0), -1 + 2 * (v - v0) / (v1 - v0)\n        ku, kv = 2 / (u1 - u0), 2 / (v1 - v0)                    # chain rule through the affine map\n        La, Da = lagrange_1d(o, s)\n        Lb, Db = lagrange_1d(o, t)\n        idx, n0, n1, n2 = [], [], [], []\n        for a in range(o + 1):\n            for b in range(o + 1):\n                idx.append((ei * o + a) * self.J + ej * o + b)\n                n0.append(La[a] * Lb[b]); n1.append(Da[a] * Lb[b] * ku); n2.append(La[a] * Db[b] * kv)\n        return np.array(idx), np.array(n0), np.array(n1), np.array(n2)\n\n\n#@end\n#@if field=mf & fspace=param\nclass Field:\n#@if fbasis=rpim\n    \"\"\"Meshfree RPIM (multiquadrics plus a linear polynomial) built on the node lattice in the index space of the\n    parameter square, support radius ALPHA node spacings. The functions interpolate: the unknowns are nodal values.\"\"\"\n#@else\n    \"\"\"Meshfree MLS (quadratic basis, truncated Gaussian weight) built on the node lattice in the index space of the\n    parameter square, support radius ALPHA node spacings. The functions do not interpolate: the unknowns are\n    coefficients, not nodal values.\"\"\"\n#@end\n    kind = 'mf'\n\n    def __init__(self, S0, level):\n        m = 2 ** level\n        self.ax = IndexAxis(distinct(S0.U), m, c0_knots(S0.p, S0.U))\n        self.ay = IndexAxis(distinct(S0.V), m, c0_knots(S0.q, S0.V))\n        self.lat = Lattice(self.ax, self.ay)\n        self.n = self.lat.nn\n#@if fbasis=rpim\n        self.approx = IndexApproximation(self.lat, 'rpim', 3, ALPHA)\n#@else\n        self.approx = IndexApproximation(self.lat, 'mls', 6, ALPHA, 0.3)\n#@end\n        self.nodes_uv = [(self.ax.param(self.lat.A[k], 1), self.ay.param(self.lat.B[k], 1)) for k in range(self.n)]\n\n    def at(self, u, v, su=1, sv=1):\n        \"\"\"(idx, N, dN/dxi, dN/deta) at (u, v), or None where the construction fails.\"\"\"\n        a, b = self.ax.index(u), self.ay.index(v)\n        res = self.approx.at(a, b, su, sv)\n        if res is None:\n            return None\n        idx, phi, da, db = res\n        return idx, phi, da / self.ax.dparam(a, su), db / self.ay.dparam(b, sv)\n\n\n#@end\n#@if phys\ndef boundary_loop(M):\n    \"\"\"Node numbers around the boundary of the lattice: eta = 0, xi = 1, eta = 1, xi = 0 (counter-clockwise).\"\"\"\n    I, J = M.I, M.J\n    return ([i * J for i in range(I - 1)] + [(I - 1) * J + j for j in range(J - 1)]\n            + [i * J + J - 1 for i in range(I - 1, 0, -1)] + [j for j in range(J - 1, 0, -1)])\n\n\ndef real_edges(M, loop):\n    \"\"\"Segments of the boundary loop, without collapsed edges and without seams (an edge met twice, in opposite\n    senses).\"\"\"\n    n, tol = len(loop), 1e-10\n\n    def same(a, b):\n        return abs(M.X[a] - M.X[b]) < tol and abs(M.Y[a] - M.Y[b]) < tol\n    E = [(loop[e], loop[(e + 1) % n]) for e in range(n)]\n    return [E[e] for e in range(n) if not same(*E[e])\n            and not any(f != e and same(E[f][0], E[e][1]) and same(E[f][1], E[e][0]) for f in range(n))]\n\n\ndef in_polygon(X, Y, loop, x, y):\n    \"\"\"Even-odd rule (a seam traversed twice cancels).\"\"\"\n    inside, n = False, len(loop)\n    for k in range(n):\n        xi, yi, xj, yj = X[loop[k]], Y[loop[k]], X[loop[k - 1]], Y[loop[k - 1]]\n        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:\n            inside = not inside\n    return inside\n\n\ndef node_spacing(M, k):\n    \"\"\"Largest distance from node k to its lattice neighbours.\"\"\"\n    i, j, h = k // M.J, k % M.J, 0.0\n    for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n        a, b = i + di, j + dj\n        if 0 <= a < M.I and 0 <= b < M.J:\n            h = max(h, math.hypot(M.X[a * M.J + b] - M.X[k], M.Y[a * M.J + b] - M.Y[k]))\n    return h\n\n\ndef visibility_polygon(M, loop, edges, geo, sub=4):\n    \"\"\"The boundary used by the visibility criterion. Per interval between two boundary nodes, `sub` samples of the\n    boundary of the geometry representation (replaced by the chord where it bends inward); then every vertex is moved\n    outward by 3 % of the local node spacing, so that points on the boundary itself stay inside.\n    Returns the vertices (X, Y) and the boundary segments as rows [x0, y0, x1, y1].\"\"\"\n    real = set(edges)\n    n = len(loop)\n    area = sum(M.X[loop[e]] * M.Y[loop[(e + 1) % n]] - M.X[loop[(e + 1) % n]] * M.Y[loop[e]] for e in range(n))\n    sg = 1 if area > 0 else -1                                    # +1: counter-clockwise, outward normal (dy, -dx)\n    X, Y, E, H = [], [], [], []\n    for e in range(n):\n        a, b = loop[e], loop[(e + 1) % n]\n        pa, pb = (M.us[a // M.J], M.vs[a % M.J]), (M.us[b // M.J], M.vs[b % M.J])\n        cx, cy = M.X[b] - M.X[a], M.Y[b] - M.Y[a]\n        Lab = math.hypot(cx, cy)\n        nx0, ny0 = (sg * cy / Lab, -sg * cx / Lab) if Lab else (0.0, 0.0)\n        first = len(X)\n        X.append(M.X[a]); Y.append(M.Y[a]); H.append(Lab)\n        for s in range(1, sub):\n            u, v = pa[0] + (pb[0] - pa[0]) * s / sub, pa[1] + (pb[1] - pa[1]) * s / sub\n            qx, qy = M.X[a] + cx * s / sub, M.Y[a] + cy * s / sub\n            o = geo.map(u, v, -1 if u >= 1 else 1, -1 if v >= 1 else 1)\n            if (o[0] - qx) * nx0 + (o[1] - qy) * ny0 >= 0:          # the boundary bulges outward: keep it\n                X.append(o[0]); Y.append(o[1])\n            else:                                                 # it bends inward: the chord\n                X.append(qx); Y.append(qy)\n            H.append(Lab)\n        if (a, b) in real:\n            E.extend([k, k + 1] for k in range(first, first + sub))\n    nv = len(X)\n    for ed in E:\n        ed[1] %= nv\n    H = [min(H[k], H[k - 1] or H[k]) for k in range(nv)]         # the shorter of the two intervals at the vertex\n    NX, NY = np.zeros(nv), np.zeros(nv)\n    for e0, e1 in E:\n        dx, dy = X[e1] - X[e0], Y[e1] - Y[e0]\n        L = math.hypot(dx, dy)\n        if not L:\n            continue\n        nx, ny = sg * dy / L, -sg * dx / L\n        NX[e0] += nx; NY[e0] += ny; NX[e1] += nx; NY[e1] += ny\n    X2, Y2 = list(X), list(Y)\n    for k in range(nv):\n        m = math.hypot(NX[k], NY[k])\n        if not m:\n            continue\n        mx, my = NX[k] / m, NY[k] / m\n        e0, e1 = next(ed for ed in E if ed[0] == k or ed[1] == k)\n        ex, ey = X[e1] - X[e0], Y[e1] - Y[e0]\n        el = math.hypot(ex, ey) or 1.0\n        c = max(0.5, mx * sg * ey / el - my * sg * ex / el)        # keeps the offset normal to an edge at a corner\n        off = 0.03 * H[k] / c\n        X2[k], Y2[k] = X[k] + off * mx, Y[k] + off * my\n    X2, Y2 = np.array(X2), np.array(Y2)\n    seg = np.array([[X2[e0], Y2[e0], X2[e1], Y2[e1]] for e0, e1 in E]).reshape(-1, 4)\n    return X2, Y2, seg\n\n\ndef quartic(r):\n    \"\"\"Quartic spline weight w(s) = 1 - 6 s^2 + 8 s^3 - 3 s^4 for s <= 1 (0 beyond), and dw/ds.\"\"\"\n    if r >= 1:\n        return 0.0, 0.0\n    r2 = r * r\n    return 1 - 6 * r2 + 8 * r2 * r - 3 * r2 * r2, -12 * r + 24 * r2 - 12 * r2 * r\n\n\nclass Field:\n    \"\"\"Meshfree MLS built directly in (x, y), as in the element-free Galerkin method (Section 5): quadratic basis,\n    quartic spline weight with the support radius d_K = ALPHA h_K, and the visibility criterion.\"\"\"\n    kind = 'mf'\n\n    def __init__(self, S0, level, geo):\n        self.M = Mesh(S0, 2 ** level, 1)\n        self.n = self.M.nn\n        loop = boundary_loop(self.M)\n        self.poly_x, self.poly_y, self.poly_seg = visibility_polygon(self.M, loop, real_edges(self.M, loop), geo)\n        self.poly_loop = list(range(len(self.poly_x)))\n        self.d = np.array([ALPHA * node_spacing(self.M, k) for k in range(self.n)])\n        self.hbar = float(np.mean(self.d / ALPHA))                 # mean node spacing: scales the basis\n        self.nodes_xy = [(self.M.X[k], self.M.Y[k]) for k in range(self.n)]\n\n    def visible(self, x0, y0, x1, y1, inside0):\n        \"\"\"True when the segment from (x0, y0) to (x1, y1) crosses no boundary segment and stays inside.\"\"\"\n        S = self.poly_seg\n        cx, cy, dx, dy = S[:, 0], S[:, 1], S[:, 2], S[:, 3]\n        d1 = (dx - cx) * (y0 - cy) - (dy - cy) * (x0 - cx)\n        d2 = (dx - cx) * (y1 - cy) - (dy - cy) * (x1 - cx)\n        d3 = (x1 - x0) * (cy - y0) - (y1 - y0) * (cx - x0)\n        d4 = (x1 - x0) * (dy - y0) - (y1 - y0) * (dx - x0)\n        if np.any((d1 * d2 < 0) & (d3 * d4 < 0)):\n            return False\n        return inside0 or in_polygon(self.poly_x, self.poly_y, self.poly_loop, (x0 + x1) / 2, (y0 + y1) / 2)\n\n    def at_xy(self, x, y):\n        \"\"\"(idx, N, dN/dx, dN/dy) at the physical point (x, y), or None where the construction fails.\"\"\"\n        M, hb = self.M, self.hbar\n        inside0 = in_polygon(self.poly_x, self.poly_y, self.poly_loop, x, y)\n        r_all = np.hypot(M.X - x, M.Y - y)\n        idx, w, wx, wy, P = [], [], [], [], []\n        for k in np.nonzero(r_all < self.d)[0]:\n            dx, dy, r, d = M.X[k] - x, M.Y[k] - y, r_all[k], self.d[k]\n            if r > 1e-12 * d and not self.visible(x, y, M.X[k], M.Y[k], inside0):\n                continue\n            wk, dw = quartic(r / d)\n            dw /= d\n            rr = r if r > 1e-300 else 1e-300\n            sx, sy = dx / hb, dy / hb                             # scaled local coordinates\n            idx.append(k); w.append(wk); wx.append(-dw * dx / rr); wy.append(-dw * dy / rr)\n            P.append([1, sx, sy, sx * sx, sx * sy, sy * sy])\n        if len(idx) < 6:\n            return None\n        w, wx, wy, P = np.array(w), np.array(wx), np.array(wy), np.array(P, dtype=float)\n        A, Ax, Ay = (P.T * w) @ P, (P.T * wx) @ P, (P.T * wy) @ P\n        L = cholesky(A)\n        if L is None:\n            return None\n        e1 = np.zeros(6)\n        e1[0] = 1.0\n        mu = chol_solve(L, e1)\n        tx, ty = -Ax @ mu, -Ay @ mu\n        tx[1] += 1 / hb\n        ty[2] += 1 / hb\n        mux, muy = chol_solve(L, tx), chol_solve(L, ty)\n        Pmu = P @ mu\n        return np.array(idx), w * Pmu, wx * Pmu + w * (P @ mux), wy * Pmu + w * (P @ muy)\n\n\n#@end\ndef shape_at(model, u, v, su=1, sv=1, o=None):\n    \"\"\"Shape functions with physical derivatives at the parameter point (u, v): (idx, N, dN/dx, dN/dy), or None.\n    o = the geometry map at the point, when it is already known.\"\"\"\n    if o is None:\n        o = model.geo.map(u, v, su, sv)\n#@if phys\n    return model.field.at_xy(o[0], o[1])                          # built in (x, y): the derivatives are physical\n#@else\n    res = model.field.at(u, v, su, sv)\n    if res is None:\n        return None\n    idx, phi, d1, d2 = res\n    det = o[2] * o[5] - o[4] * o[3]\n    # physical derivatives through the inverse Jacobian{{ref:dNx}}\n    return idx, phi, (o[5] * d1 - o[3] * d2) / det, (-o[4] * d1 + o[2] * d2) / det\n#@end\n\n\n# ==================================================================================================\n# {{sec}}. The model: geometry, field, nodes and integration cells\n# ==================================================================================================\nclass Model:\n\n    def __init__(self):\n        self.S0 = Patch(DEGREES[0], DEGREES[1], KNOTS_XI, KNOTS_ETA, CONTROL_POINTS)\n#@if geom=mf | field=mf\n        self.level = max(1, LEVEL)          # meshfree maps and fields need two node intervals per knot span\n#@else\n        self.level = LEVEL\n#@end\n        self.Sr = refine(self.S0, self.level)\n        self.geo = Geometry(self.S0, self.Sr, self.level)\n#@if field=nurbs\n        self.field = Field(self.Sr, rational=(GEOMETRY == 'nurbs'))\n#@end\n#@if field=fe\n        self.field = Field(self.geo.du, self.geo.dv, FIELD_ORDER)\n#@end\n#@if field=mf & fspace=param\n        self.field = Field(self.S0, self.level)\n#@end\n#@if phys\n        self.field = Field(self.S0, self.level, self.geo)\n#@end\n        self.dof = 1 if PDE == 'heat' else 2\n        self.n = self.field.n * self.dof                          # unknowns\n        # physical positions of the nodes of the field\n#@if phys\n        self.xy = list(self.field.nodes_xy)\n#@else\n        self.xy = [tuple(self.geo.map(u, v, -1 if u >= 1 else 1, -1 if v >= 1 else 1)[:2])\n                   for u, v in self.field.nodes_uv]\n#@end\n        # integration cells: the knot spans of the refined patch (rectangles of the parameter square)\n        du, dv = self.geo.du, self.geo.dv\n        self.cells = [(du[i], du[i + 1], dv[j], dv[j + 1]) for i in range(len(du) - 1) for j in range(len(dv) - 1)]\n        self.ng = max(1, min(6, NG))\n        self.bc = dict(BC)\n\n\ndef cell_points(model, cell):\n    \"\"\"Gauss points of an integration cell: (u, v, w, o), w = W_a W_b (du dv / 4) and o = the geometry map.\"\"\"\n    u0, u1, v0, v1 = cell\n    pts, wts = GAUSS[model.ng]\n    hu, hv = (u1 - u0) / 2, (v1 - v0) / 2\n    out = []\n    for a in range(len(pts)):\n        for b in range(len(pts)):\n            u, v = u0 + hu * (1 + pts[a]), v0 + hv * (1 + pts[b])\n            out.append((u, v, wts[a] * wts[b] * hu * hv, model.geo.map(u, v)))\n    return out\n\n\n#@if form=galerkin\ndef edge_normal(geo, tag, u, v):\n    \"\"\"Outward unit normal (nx, ny) and length factor |dGamma/dt| on a boundary edge{{ref:nedge}}: the tangent of the\n    counter-clockwise boundary, turned clockwise by a right angle (det J > 0 keeps the orientation).\"\"\"\n    o = geo.map(u, v, -1 if tag == 's1' else 1, -1 if tag == 't1' else 1)\n    if tag == 't0':\n        tx, ty = o[2], o[3]\n    elif tag == 's1':\n        tx, ty = o[4], o[5]\n    elif tag == 't1':\n        tx, ty = -o[2], -o[3]\n    else:\n        tx, ty = -o[4], -o[5]\n    L = math.hypot(tx, ty) or 1.0\n    return ty / L, -tx / L, L\n\n\ndef edge_pieces(model, tag):\n    \"\"\"The pieces of a boundary edge between consecutive knot lines of the refined patch.\"\"\"\n    d = model.geo.dv if tag in ('s0', 's1') else model.geo.du\n    return [(d[k], d[k + 1]) for k in range(len(d) - 1)]\n\n\ndef edge_points(model, tag, t0, t1):\n    \"\"\"Gauss points on the piece [t0, t1] of a boundary edge: (u, v, su, sv, w, nx, ny), w including |dGamma/dt|.\"\"\"\n    pts, wts = GAUSS[max(2, model.ng)]\n    h, out = (t1 - t0) / 2, []\n    for a in range(len(pts)):\n        t = t0 + h * (1 + pts[a])\n        u = 0.0 if tag == 's0' else 1.0 if tag == 's1' else t\n        v = 0.0 if tag == 't0' else 1.0 if tag == 't1' else t\n        nx, ny, L = edge_normal(model.geo, tag, u, v)\n        out.append((u, v, -1 if tag == 's1' else 1, -1 if tag == 't1' else 1, wts[a] * h * L, nx, ny))\n    return out\n\n\n#@end\n#@if pde=stress\ndef material():\n    \"\"\"Plane-stress material matrix [E] in the Voigt order (xx, yy, xy){{ref:Emat}}.\"\"\"\n    c = E_MODULUS / (1 - POISSON * POISSON)\n    return np.array([[c, c * POISSON, 0.0], [c * POISSON, c, 0.0], [0.0, 0.0, c * (1 - POISSON) / 2]])\n\n\n#@end\ndef essential_nodes(model):\n    \"\"\"Nodes of the field that lie on an essential edge.\"\"\"\n    f, out, tol = model.field, [], 1e-9\n    for k in range(f.n):\n#@if phys\n        i, j = k // f.M.J, k % f.M.J\n        on = ((i == 0 and model.bc['s0'] == 'ess') or (i == f.M.I - 1 and model.bc['s1'] == 'ess')\n              or (j == 0 and model.bc['t0'] == 'ess') or (j == f.M.J - 1 and model.bc['t1'] == 'ess'))\n#@else\n        u, v = f.nodes_uv[k]\n        on = ((u < tol and model.bc['s0'] == 'ess') or (u > 1 - tol and model.bc['s1'] == 'ess')\n              or (v < tol and model.bc['t0'] == 'ess') or (v > 1 - tol and model.bc['t1'] == 'ess'))\n#@end\n        if on:\n            out.append(k)\n    return out\n\n\ndef prescribed():\n    \"\"\"The prescribed value(s) on Gamma_D, one per unknown of a node.\"\"\"\n#@if pde=heat\n    return [PRESCRIBED_T]\n#@else\n    return list(PRESCRIBED_U)\n#@end\n\n\n#@if form=galerkin\n# ==================================================================================================\n# {{sec}}. Galerkin assembly, cell by cell (Section 6)\n# ==================================================================================================\ndef local_matrix(model, cell):\n    \"\"\"Local matrix [k^e]{{ref:loc}} and local source vector of one cell, over the union of the shape functions met at\n    its Gauss points; each entry is a sum over the Gauss points{{ref:gsum}}.\n    Returns (nodes, ke, qe, bad), nodes = global node numbers in local order (order of first appearance).\"\"\"\n    dof, per, nodes, pos, bad = model.dof, [], [], {}, 0\n    for u, v, w, o in cell_points(model, cell):\n        res = shape_at(model, u, v, 1, 1, o)\n        if res is None:\n            bad += 1\n            continue\n        for I in res[0]:\n            if I not in pos:\n                pos[I] = len(nodes)\n                nodes.append(int(I))\n        per.append((res, w * (o[2] * o[5] - o[4] * o[3])))        # w_g = det[J] (du dv / 4) W_a W_b\n    nl = len(nodes) * dof\n    ke, qe = np.zeros((nl, nl)), np.zeros(nl)\n#@if pde=stress\n    D = material()\n#@end\n    for (idx, phi, gx, gy), wq in per:\n        loc = np.array([pos[I] for I in idx])\n#@if pde=heat\n        # k_ij += k (dN_i/dx dN_j/dx + dN_i/dy dN_j/dy) w_g\n        ke[np.ix_(loc, loc)] += wq * CONDUCTIVITY * (np.outer(gx, gx) + np.outer(gy, gy))\n        if SOURCE:\n            qe[loc] += wq * phi * HEAT_SOURCE\n#@else\n        # block (i, j) += t [B_i]^T [E] [B_j] w_g, [B_J] = [[dN_J/dx, 0], [0, dN_J/dy], [dN_J/dy, dN_J/dx]]{{ref:BJ}}\n        rows = np.stack([2 * loc, 2 * loc + 1], axis=1).ravel()\n        B = np.zeros((3, 2 * len(idx)))\n        B[0, 0::2], B[1, 1::2], B[2, 0::2], B[2, 1::2] = gx, gy, gy, gx\n        ke[np.ix_(rows, rows)] += wq * THICKNESS * (B.T @ D @ B)\n        if SOURCE:\n            qe[2 * loc] += wq * THICKNESS * phi * BODY_FORCE[0]\n            qe[2 * loc + 1] += wq * THICKNESS * phi * BODY_FORCE[1]\n#@end\n    return nodes, ke, qe, bad\n\n\ndef assemble(model):\n    \"\"\"[K] = the local matrices added at the global rows and columns I(e, i), cell by cell, and {R} = {Q} + {B}: the\n    source and the natural condition on the loaded edges{{ref:edge}}. Returns (K, R, failed points).\"\"\"\n    n, dof = model.n, model.dof\n    K, R, bad = np.zeros((n, n)), np.zeros(n), 0\n    for cell in model.cells:\n        nodes, ke, qe, b = local_matrix(model, cell)\n        g = np.array([dof * I + c for I in nodes for c in range(dof)], dtype=int)    # local -> global unknowns\n        K[np.ix_(g, g)] += ke\n        R[g] += qe\n        bad += b\n    for tag in EDGES:\n        if model.bc[tag] != 'nat':\n            continue\n        for t0, t1 in edge_pieces(model, tag):\n            for u, v, su, sv, w, nx, ny in edge_points(model, tag, t0, t1):\n                res = shape_at(model, u, v, su, sv)\n                if res is None:\n                    bad += 1\n                    continue\n                idx, phi = res[0], res[1]\n#@if pde=heat\n                R[idx] += w * phi * INFLOW                          # B_I = int N_I q_b dGamma\n#@else\n                R[2 * idx] += w * THICKNESS * phi * (PULL * nx)     # {B_I} = int N_I {b} t dGamma, {b} = sigma_n {n}\n                R[2 * idx + 1] += w * THICKNESS * phi * (PULL * ny)\n#@end\n    return K, R, bad\n\n\n#@end\n#@if form=div\n# ==================================================================================================\n# {{sec}}. Divergence form: one cell per unknown, one balance per cell (Sections 3 and 6)\n# ==================================================================================================\n#@if fspace=param\ndef dual_cells(model):\n    \"\"\"The cell of node (i, j): a rectangle of the parameter square, around the node coordinates (CELL_LAYOUT 'node')\n    or the (i, j) cell of a regular grid over the node indices ('grid'), scaled by GAMMA about its centre and clipped.\n    Its sides run bottom, right, top, left (counter-clockwise), each tagged with the boundary edge it lies on.\"\"\"\n    f, cells = model.field, []\n#@if field=nurbs\n    us, vs, I, J = f.gu, f.gv, f.S.nu, f.S.nv\n#@end\n#@if field=fe\n    us, vs, I, J = f.us, f.vs, f.I, f.J\n#@end\n#@if field=mf\n    I, J = f.lat.I, f.lat.J\n    us, vs = [f.ax.param(k, 1) for k in range(I)], [f.ay.param(k, 1) for k in range(J)]\n#@end\n    gam = GAMMA if GAMMA > 0 else 1.0\n\n    def at(c, s, n):\n        \"\"\"Parameter of the fractional node index s (node i at s = i), linear between the nodes.\"\"\"\n        k = min(int(math.floor(s)), n - 2)\n        return c[k] + (s - k) * (c[k + 1] - c[k])\n\n    def extent(c, i, n):\n        if CELL_LAYOUT == 'grid':\n            # cell i of a regular grid over the node index s in [0, n - 1], mapped to the parameter through the nodes:\n            # the regular grid of the parameter square when the nodes are evenly spaced, and node i stays in cell i\n            mid, h = (i + 0.5) * (n - 1) / n, gam * (n - 1) / (2 * n)\n            lo = -1.0 if mid - h < 0 else at(c, mid - h, n)\n            hi = 2.0 if mid + h > n - 1 else at(c, mid + h, n)\n        else:\n            hl = (c[i] - c[i - 1]) / 2 if i > 0 else 0.0\n            hr = (c[i + 1] - c[i]) / 2 if i < n - 1 else 0.0\n            lo, hi = c[i] - gam * hl, c[i] + gam * hr\n        return max(0.0, lo), min(1.0, hi)\n    for k in range(f.n):\n#@if field=mf\n        i, j = f.lat.LI[k], f.lat.LJ[k]\n#@else\n        i, j = k // J, k % J\n#@end\n        u0, u1 = extent(us, i, I)\n        v0, v1 = extent(vs, j, J)\n        e = 1e-12\n        cells.append(dict(node=k, pts=[(u0, v0), (u1, v0), (u1, v1), (u0, v1)],\n                          tags=['t0' if v0 <= e else None, 's1' if u1 >= 1 - e else None,\n                                't1' if v1 >= 1 - e else None, 's0' if u0 <= e else None]))\n    return cells\n\n\ndef side_points(model, cell):\n    \"\"\"Gauss points on the sides of a cell, each side split at the knot lines (the map may have a kink there), with\n    n dGamma = (T_y, -T_x) w from the mapped tangent T{{ref:ndg}}: dict(u, v, su, sv, o, nx, ny, length, tag, side).\"\"\"\n    pts, wts = GAUSS[max(2, model.ng)]\n    out, P = [], cell['pts']\n    for s in range(4):\n        A, B = P[s], P[(s + 1) % 4]\n        c = 0 if abs(B[1] - A[1]) < 1e-14 else 1               # 0: the side runs along xi, 1: along eta\n        lines = model.geo.du if c == 0 else model.geo.dv\n        lo, hi = min(A[c], B[c]), max(A[c], B[c])\n        brk = sorted([0.0, 1.0] + [(x - A[c]) / (B[c] - A[c]) for x in lines if lo + 1e-12 < x < hi - 1e-12])\n        tx, ty = B[0] - A[0], B[1] - A[1]\n        for p in range(len(brk) - 1):\n            for g in range(len(pts)):\n                r = brk[p] + (brk[p + 1] - brk[p]) * (1 + pts[g]) / 2\n                w = wts[g] * (brk[p + 1] - brk[p]) / 2\n                u, v = A[0] + r * tx, A[1] + r * ty\n                su, sv = -1 if u >= 1 - 1e-12 else 1, -1 if v >= 1 - 1e-12 else 1\n                o = model.geo.map(u, v, su, sv)\n                Tx, Ty = o[2] * tx + o[4] * ty, o[3] * tx + o[5] * ty     # physical tangent times dt\n                out.append(dict(u=u, v=v, su=su, sv=sv, o=o, nx=Ty * w, ny=-Tx * w,\n                                length=math.hypot(Tx, Ty) * w, tag=cell['tags'][s], side=s))\n    return out\n\n\ndef cell_integral(model, cell, value):\n    \"\"\"Integral of a constant over a cell{{ref:cellint}}: triangles from the centroid, three points each,\n    det J at every point.\"\"\"\n    P = cell['pts']\n    cx, cy = sum(p[0] for p in P) / len(P), sum(p[1] for p in P) / len(P)\n    tot = 0.0\n    for k in range(len(P)):\n        A, B = P[k], P[(k + 1) % len(P)]\n        ar2 = (A[0] - cx) * (B[1] - cy) - (B[0] - cx) * (A[1] - cy)\n        for l1, l2 in ((1 / 6, 1 / 6), (2 / 3, 1 / 6), (1 / 6, 2 / 3)):\n            l0 = 1 - l1 - l2\n            o = model.geo.map(l0 * cx + l1 * A[0] + l2 * B[0], l0 * cy + l1 * A[1] + l2 * B[1])\n            tot += ar2 / 2 / 3 * (o[2] * o[5] - o[4] * o[3]) * value\n    return tot\n\n\n#@else\ndef dual_cells(model):\n    \"\"\"The dual cell of every node of the lattice, in (x, y): the polygon through the mid-points of the lattice edges\n    and the centroids of the lattice cells around the node (and through the node itself on the boundary).\"\"\"\n    M, cells = model.field.M, []\n    I, J = M.I, M.J\n\n    def node(i, j):\n        return i * J + j\n\n    def mid(a, b):\n        return ((M.X[a] + M.X[b]) / 2, (M.Y[a] + M.Y[b]) / 2)\n\n    def cen(i, j):\n        a, b, c, d = node(i, j), node(i + 1, j), node(i + 1, j + 1), node(i, j + 1)\n        return ((M.X[a] + M.X[b] + M.X[c] + M.X[d]) / 4, (M.Y[a] + M.Y[b] + M.Y[c] + M.Y[d]) / 4)\n    for k in range(M.nn):\n        i, j = k // J, k % J\n        E, N, W, S = i + 1 < I, j + 1 < J, i > 0, j > 0\n        tj = 't0' if j == 0 else 't1' if j == J - 1 else None\n        ti = 's0' if i == 0 else 's1' if i == I - 1 else None\n        dirs = [(mid(k, node(i + 1, j)), tj) if E else None,          # counter-clockwise from +xi:\n                (cen(i, j), None) if E and N else None,                # E, NE, N, NW, W, SW, S, SE\n                (mid(k, node(i, j + 1)), ti) if N else None,\n                (cen(i - 1, j), None) if W and N else None,\n                (mid(k, node(i - 1, j)), tj) if W else None,\n                (cen(i - 1, j - 1), None) if W and S else None,\n                (mid(k, node(i, j - 1)), ti) if S else None,\n                (cen(i, j - 1), None) if E and S else None]\n        missing = any(d is None for d in dirs)\n        start = next(s for s in range(8) if dirs[s - 1] is None and dirs[s] is not None) if missing else 0\n        pts, vt = [], []\n        for s in range(8):\n            d = dirs[(start + s) % 8]\n            if d is not None:\n                pts.append(d[0]); vt.append(d[1])\n        if missing:                                               # a boundary node closes its own cell\n            pts.append((M.X[k], M.Y[k])); vt.append('node')\n        tags = []\n        for s in range(len(pts)):\n            ta, tb, tag = vt[s], vt[(s + 1) % len(pts)], None\n            if ta and tb:\n                tag = ta if ta == tb else tb if ta == 'node' else ta if tb == 'node' else None\n            tags.append(tag)\n        cells.append(dict(node=k, pts=pts, tags=tags))\n    return cells\n\n\ndef side_points(model, cell):\n    \"\"\"Gauss points on the straight sides of a polygon cell in (x, y), with\n    n dGamma = (y_B - y_A, -(x_B - x_A)) dtau{{ref:ndg}}.\"\"\"\n    pts, wts = GAUSS[max(2, model.ng)]\n    out, P = [], cell['pts']\n    for s in range(len(P)):\n        A, B = P[s], P[(s + 1) % len(P)]\n        tx, ty = B[0] - A[0], B[1] - A[1]\n        for g in range(len(pts)):\n            r, w = (1 + pts[g]) / 2, wts[g] / 2\n            out.append(dict(x=A[0] + r * tx, y=A[1] + r * ty, nx=ty * w, ny=-tx * w,\n                            length=math.hypot(tx, ty) * w, tag=cell['tags'][s], side=s))\n    return out\n\n\ndef cell_integral(model, cell, value):\n    \"\"\"Integral of a constant over a polygon cell{{ref:cellint}}: triangles from the centroid, three points each.\"\"\"\n    P = cell['pts']\n    cx, cy = sum(p[0] for p in P) / len(P), sum(p[1] for p in P) / len(P)\n    tot = 0.0\n    for k in range(len(P)):\n        A, B = P[k], P[(k + 1) % len(P)]\n        ar2 = (A[0] - cx) * (B[1] - cy) - (B[0] - cx) * (A[1] - cy)\n        for _ in range(3):\n            tot += ar2 / 2 / 3 * value\n    return tot\n\n\n#@end\ndef assemble(model):\n    \"\"\"Row I: the flux (heat) or traction (plane stress) of the field through the sides of cell I that are not on\n    Gamma_N{{ref:comp}}; known boundary terms and the source go to the right-hand side{{ref:bal2}}. A node on Gamma_D\n    gets the collocation row sum_J N_J(x_I) u_J = u_bar{{ref:coll}}. Returns (K, R, failed points, rows).\"\"\"\n    n, dof, f, ubar = model.n, model.dof, model.field, prescribed()\n    K, R, bad, rows = np.zeros((n, n)), np.zeros(n), 0, []\n    ess = set(essential_nodes(model))\n#@if pde=stress\n    D = material()\n#@end\n    for cell in dual_cells(model):\n        I = cell['node']\n        pts = side_points(model, cell)\n        if I in ess:\n#@if phys\n            res = f.at_xy(*f.nodes_xy[I])\n#@else\n            u, v = f.nodes_uv[I]\n            res = f.at(u, v, -1 if u >= 1 else 1, -1 if v >= 1 else 1)\n#@end\n            rows.append(('collocation', pts))\n            if res is None:\n                bad += 1\n                continue\n            idx, phi = res[0], res[1]\n            for c in range(dof):\n                K[dof * I + c, dof * idx + c] += phi\n                R[dof * I + c] = ubar[c]\n            continue\n        for P in pts:\n            tag = P['tag']\n            if tag and model.bc[tag] != 'ess':                     # a side on Gamma_N: its flux is known\n                if model.bc[tag] == 'nat':\n#@if pde=heat\n                    R[I] -= INFLOW * P['length']\n#@else\n                    R[2 * I] -= THICKNESS * PULL * P['nx']\n                    R[2 * I + 1] -= THICKNESS * PULL * P['ny']\n#@end\n                continue\n#@if phys\n            res = f.at_xy(P['x'], P['y'])\n#@else\n            res = shape_at(model, P['u'], P['v'], P['su'], P['sv'], P['o'])\n#@end\n            if res is None:\n                bad += 1\n                continue\n            idx, _, gx, gy = res\n            nx, ny = P['nx'], P['ny']\n#@if pde=heat\n            K[I, idx] += CONDUCTIVITY * (gx * nx + gy * ny)        # k (dN_J/dx n_x + dN_J/dy n_y) dGamma\n#@else\n            # the traction of the field of node J, [n][E][B_J] t dGamma{{ref:nEB}}\n            K[2 * I, 2 * idx] += THICKNESS * (nx * D[0, 0] * gx + ny * D[2, 2] * gy)\n            K[2 * I, 2 * idx + 1] += THICKNESS * (nx * D[0, 1] * gy + ny * D[2, 2] * gx)\n            K[2 * I + 1, 2 * idx] += THICKNESS * (ny * D[1, 0] * gx + nx * D[2, 2] * gy)\n            K[2 * I + 1, 2 * idx + 1] += THICKNESS * (ny * D[1, 1] * gy + nx * D[2, 2] * gx)\n#@end\n        if SOURCE:\n#@if pde=heat\n            R[I] -= cell_integral(model, cell, HEAT_SOURCE)\n#@else\n            R[2 * I] -= THICKNESS * cell_integral(model, cell, BODY_FORCE[0])\n            R[2 * I + 1] -= THICKNESS * cell_integral(model, cell, BODY_FORCE[1])\n#@end\n        rows.append(('balance', pts))\n    return K, R, bad, rows\n\n\n#@end\n#@if form=galerkin\n# ==================================================================================================\n# {{sec}}. The essential condition (Section 7)\n# ==================================================================================================\n#@if ebc=penalty | ebc=nitsche | ebc=lagrange\ndef multiplier_segments(model):\n    \"\"\"Pieces of the essential edges, with the numbers of their end points (shared at the corners).\"\"\"\n    nodes, key, segs = [], {}, []\n\n    def node_id(u, v):\n        k = '%.9f,%.9f' % (u, v)\n        if k not in key:\n            key[k] = len(nodes)\n            nodes.append((u, v))\n        return key[k]\n    for tag in EDGES:\n        if model.bc[tag] != 'ess':\n            continue\n        for t0, t1 in edge_pieces(model, tag):\n            ends = [(0.0, t) if tag == 's0' else (1.0, t) if tag == 's1' else (t, 0.0) if tag == 't0' else (t, 1.0)\n                    for t in (t0, t1)]\n            segs.append((tag, t0, t1, node_id(*ends[0]), node_id(*ends[1])))\n    return nodes, segs\n\n\n#@end\n#@if ebc=penalty\ndef mean_spacing(model):\n    \"\"\"Mean distance between consecutive nodes along the faster-running index.\"\"\"\n#@if phys\n    return model.field.hbar\n#@else\n    f, xy = model.field, model.xy\n#@if field=fe\n    J = f.J\n#@end\n#@if field=nurbs\n    J = f.S.nv\n#@end\n#@if field=mf\n    J = f.lat.J\n#@end\n    d = [math.hypot(xy[k + 1][0] - xy[k][0], xy[k + 1][1] - xy[k][1]) for k in range(len(xy) - 1) if (k + 1) % J]\n    return sum(d) / len(d) if d else 1.0\n#@end\n\n\n#@end\ndef apply_essential(model, K, R):\n    \"\"\"The system that is shown (and solved), with the essential condition imposed by the chosen method.\"\"\"\n    n, dof, ubar = model.n, model.dof, prescribed()\n    if not any(model.bc[e] == 'ess' for e in EDGES):\n        return dict(A=K, b=R, method='none')\n#@if ebc=direct\n#@if field=mf\n    # Direct imposition needs unknowns that fix the trace of the field on Gamma_D by themselves. This field does not\n    # interpolate, so the system is shown without the essential condition, as in the tool (Section 7).\n    return dict(A=K, b=R, method='unavailable')\n#@else\n    # condensation{{ref:part}}: [K_ff]{u_f} = {R_f} - [K_fc]{u_bar_c}\n    fixed = np.zeros(n, dtype=bool)\n    for k in essential_nodes(model):\n        fixed[dof * k:dof * k + dof] = True\n    free, pres = np.nonzero(~fixed)[0], np.nonzero(fixed)[0]\n    u_c = np.array([ubar[p % dof] for p in pres])\n    return dict(A=K[np.ix_(free, free)], b=R[free] - K[np.ix_(free, pres)] @ u_c, method='direct',\n                free=free, pres=pres, u_c=u_c)\n#@end\n#@end\n#@if ebc=penalty\n    # penalty{{ref:pen}}: ([K] + beta [M]){u} = {R} + beta {g}, beta = 1e4 (largest diagonal of [K]) / (node spacing)\n    beta = 1e4 * max(0.0, float(np.max(np.diag(K)))) / mean_spacing(model)\n    A, b = K.copy(), R.copy()\n    for tag, t0, t1, _, _ in multiplier_segments(model)[1]:\n        for u, v, su, sv, w, _, _ in edge_points(model, tag, t0, t1):\n            res = shape_at(model, u, v, su, sv)\n            if res is None:\n                continue\n            idx, phi = res[0], res[1]\n            for c in range(dof):\n                g = dof * idx + c\n                b[g] += beta * w * phi * ubar[c]\n                A[np.ix_(g, g)] += beta * w * np.outer(phi, phi)\n    return dict(A=A, b=b, method='penalty', beta=beta)\n#@end\n#@if ebc=nitsche\n    # Nitsche's method{{ref:nit}}: ([K] - [N] - [N]^T + beta_N [M]){u} = {R} - {n} + beta_N {g}, with\n    # N_IJ = int N_I [n][E][B_J] t dGamma (flux or traction of N_J), n_I = int ([n][E][B_I])^T u_bar t dGamma,\n    # beta_N = alpha_N k / h (heat) or alpha_N E / h (plane stress), h = |det J| Delta / |dGamma/dt| the width of the\n    # cell next to Gamma_D at each boundary point (Delta = parameter width of that cell across the edge)\n#@if pde=heat\n    t, e = 1.0, CONDUCTIVITY\n#@else\n    t, e, D = THICKNESS, E_MODULUS, material()\n    ub = np.array(ubar, dtype=float)\n#@end\n    A, b, betas = K.copy(), R.copy(), []\n    for tag, t0, t1, _, _ in multiplier_segments(model)[1]:\n        d = model.geo.dv if tag in ('t0', 't1') else model.geo.du     # knot lines across the edge\n        across = d[1] - d[0] if tag in ('s0', 't0') else d[-1] - d[-2]\n        for u, v, su, sv, w, nx, ny in edge_points(model, tag, t0, t1):\n            res = shape_at(model, u, v, su, sv)\n            if res is None:\n                continue\n            idx, phi, gx, gy = res\n            o = model.geo.map(u, v, su, sv)\n            h = abs(o[2] * o[5] - o[4] * o[3]) * across / edge_normal(model.geo, tag, u, v)[2]\n            beta = NITSCHE_ALPHA * e / h\n            betas.append(beta)\n#@if pde=heat\n            q = CONDUCTIVITY * (nx * gx + ny * gy)                   # [n][E][B_J]: flux of each N_J through the edge\n            A[np.ix_(idx, idx)] += w * t * (beta * np.outer(phi, phi) - np.outer(phi, q) - np.outer(q, phi))\n            b[idx] += w * t * (beta * phi - q) * ubar[0]\n#@else\n            m = len(idx)\n            g = np.empty(2 * m, dtype=int)\n            g[0::2], g[1::2] = 2 * idx, 2 * idx + 1\n            B = np.zeros((3, 2 * m))                                  # [B] of the m nodes, columns (u_1, v_1, u_2, ...)\n            B[0, 0::2], B[1, 1::2], B[2, 0::2], B[2, 1::2] = gx, gy, gy, gx\n            Nm = np.zeros((2, 2 * m))\n            Nm[0, 0::2], Nm[1, 1::2] = phi, phi\n            Tr = np.array([[nx, 0.0, ny], [0.0, ny, nx]]) @ D @ B     # [n][E][B]: traction of each unknown\n            A[np.ix_(g, g)] += w * t * (beta * Nm.T @ Nm - Nm.T @ Tr - Tr.T @ Nm)\n            b[g] += w * t * (beta * Nm.T @ ub - Tr.T @ ub)\n#@end\n    return dict(A=A, b=b, method='nitsche', beta=(min(betas), max(betas)) if betas else None)\n#@end\n#@if ebc=lagrange\n    # Lagrange multipliers{{ref:lag}}: lambda linear between the multiplier nodes on each piece of Gamma_D,\n    # [[K, C], [C^T, 0]] {u; lambda} = {R; g}, C_Il = -int N_I psi_l t dGamma, g_l = -int psi_l u_bar t dGamma\n    nodes, segs = multiplier_segments(model)\n    nl = len(nodes) * dof\n    t = 1.0 if dof == 1 else THICKNESS\n    A, b = np.zeros((n + nl, n + nl)), np.zeros(n + nl)\n    A[:n, :n], b[:n] = K, R\n    for tag, t0, t1, la, lb in segs:\n        for u, v, su, sv, w, _, _ in edge_points(model, tag, t0, t1):\n            res = shape_at(model, u, v, su, sv)\n            if res is None:\n                continue\n            idx, phi = res[0], res[1]\n            s = v if tag in ('s0', 's1') else u\n            r = (s - t0) / (t1 - t0)\n            for psi, l in ((1 - r, la), (r, lb)):\n                for c in range(dof):\n                    L = n + dof * l + c\n                    b[L] -= w * t * psi * ubar[c]\n                    g = -w * t * phi * psi\n                    A[dof * idx + c, L] += g\n                    A[L, dof * idx + c] += g\n    return dict(A=A, b=b, method='lagrange', n_multipliers=nl)\n#@end\n\n\n#@end\n# ==================================================================================================\n# {{sec}}. The matrix system: size, sparsity, and a check against the numbers of the tool\n# ==================================================================================================\ndef matrix_stats(A):\n    \"\"\"Non-zero entries, half-bandwidth and symmetry, with the tolerances of the tool.\"\"\"\n    mx = float(np.max(np.abs(A))) if A.size else 0.0\n    nz = np.abs(A) > 1e-13 * (mx or 1.0)\n    i, j = np.nonzero(nz)\n    return dict(n=A.shape[0], nnz=int(nz.sum()), bandwidth=int(np.max(np.abs(i - j))) if len(i) else 0, max=mx,\n                symmetric=bool(np.max(np.abs(A - A.T)) <= 1e-10 * (mx or 1.0)) if A.size else True)\n\n\ndef geometry_measures(model):\n    \"\"\"Area of the representation and the range of det J at the Gauss points of the integration cells.\"\"\"\n    area, dets = 0.0, []\n    for cell in model.cells:\n        for _, _, w, o in cell_points(model, cell):\n            det = o[2] * o[5] - o[4] * o[3]\n            area += w * det\n            dets.append(det)\n    return area, min(dets), max(dets)\n\n\ndef current_settings():\n    return {name: globals()[name] for name in TOOL['settings']}\n\n\nLABELS = (('n', 'unknowns of the field'), ('size', 'equations in the displayed system'),\n          ('nnz', 'non-zero entries'), ('bandwidth', 'half-bandwidth'), ('symmetric', 'symmetric'),\n          ('bad', 'failed points'), ('norm', 'Frobenius norm of the matrix'), ('rhs', 'sum of the right-hand side'),\n          ('area', 'area of the representation'), ('map_order', 'order of the meshfree map'),\n          ('example', 'worked example of Section 8'))\n\n\ndef compare_with_tool(report):\n    \"\"\"Print the numbers of this script beside those of the tool; True when all agree.\"\"\"\n    if current_settings() != TOOL['settings']:\n        print('\\nSettings changed since the download: the check against the tool is skipped.')\n        return True\n    print('\\nCheck against the tool (same model, independent code):')\n    print('  %-40s %20s %20s' % ('', 'this script', 'tool'))\n    ok_all = True\n    for key, label in LABELS:\n        if key not in TOOL or key not in report:\n            continue\n        mine, tool = report[key], TOOL[key]\n        if isinstance(tool, float):\n            ok = abs(mine - tool) <= 1e-9 * max(1.0, abs(tool)) or (math.isnan(mine) and math.isnan(tool))\n            line = '%-40s %20.12g %20.12g' % (label, mine, tool)\n        else:\n            ok = mine == tool\n            line = '%-40s %20s %20s' % (label, mine, tool)\n        ok_all = ok_all and ok\n        print('  ' + line + ('   PASS' if ok else '   FAIL'))\n    print('  ' + ('ALL CHECKS PASS: this script rebuilds the system of the tool.' if ok_all\n                  else 'SOME CHECKS FAILED: please report this script and its output.'))\n    return ok_all\n\n\n# ==================================================================================================\n# {{sec}}. Beyond the tool: solve the system and look at the field\n# ==================================================================================================\ndef solve(model, system):\n    \"\"\"The unknowns of the field (and the multipliers), or (None, None) when the system is singular.\"\"\"\n    A, b = system['A'], system['b']\n    if system['method'] in ('none', 'unavailable') or A.shape[0] == 0:\n        return None, None\n    s = np.linalg.svd(A, compute_uv=False)\n    if not s[-1] > 1e-12 * s[0]:                                  # a null mode is left: no unique solution\n        return None, None\n    x = np.linalg.solve(A, b)\n    if system['method'] == 'direct':\n        u = np.zeros(model.n)\n        u[system['free']], u[system['pres']] = x, system['u_c']\n        return u, None\n    if system['method'] == 'lagrange':\n        return x[:model.n], x[model.n:]\n    return x, None\n\n\ndef field_at(model, u_hat, u, v):\n    \"\"\"The field (temperature, or the two displacements) at the parameter point (u, v).\"\"\"\n    res = shape_at(model, u, v, -1 if u >= 1 else 1, -1 if v >= 1 else 1)\n    if res is None:\n        return np.full(model.dof, np.nan)\n    idx, phi = res[0], res[1]\n    return np.array([phi @ u_hat[model.dof * idx + c] for c in range(model.dof)])\n\n\n#@if exact\ndef exact_solution():\n    \"\"\"Radial conduction in the quarter annulus, r_i = 0.3 (edge xi = 0) to r_o = 0.6 (edge xi = 1), with insulated\n    straight edges: T(r) = -q_h r^2 / (4 k) + A ln r + B, the constants from the conditions on the two arcs.\n    Returns T(x, y), or None when the boundary conditions do not give a radial problem with a unique solution.\"\"\"\n    if BC['t0'] != 'zero' or BC['t1'] != 'zero' or 'ess' not in (BC['s0'], BC['s1']):\n        return None\n    k, qh, ri, ro = CONDUCTIVITY, HEAT_SOURCE if SOURCE else 0.0, 0.3, 0.6\n    rows, rhs = [], []\n    for r, edge, sign in ((ri, 's0', -1.0), (ro, 's1', 1.0)):       # outward normal -r on the inner arc, +r outer\n        if BC[edge] == 'ess':                                      # T(r) = T_bar\n            rows.append([math.log(r), 1.0])\n            rhs.append(PRESCRIBED_T + qh * r * r / (4 * k))\n        else:                                                      # sign k dT/dr = q_b (loaded) or 0 (insulated)\n            rows.append([sign * k / r, 0.0])\n            rhs.append((INFLOW if BC[edge] == 'nat' else 0.0) + sign * qh * r / 2)\n    A, B = np.linalg.solve(np.array(rows), np.array(rhs))\n    return lambda x, y: -qh * (x * x + y * y) / (4 * k) + A * math.log(math.hypot(x, y)) + B\n\n\ndef error_against_exact(model, u_hat, T_exact):\n    \"\"\"Relative L2 error of the field over the integration cells, and the largest error at their Gauss points.\"\"\"\n    num = den = worst = 0.0\n    for cell in model.cells:\n        for u, v, w, o in cell_points(model, cell):\n            T_h, T = field_at(model, u_hat, u, v)[0], T_exact(o[0], o[1])\n            wq = w * (o[2] * o[5] - o[4] * o[3])\n            num += wq * (T_h - T) ** 2\n            den += wq * T ** 2\n            worst = max(worst, abs(T_h - T))\n    return math.sqrt(num / den), worst\n\n\n#@end\ndef plot(model, system, u_hat):\n    \"\"\"The sparsity pattern of the displayed system, and the solved field on the domain.\"\"\"\n    import matplotlib\n    if '--no-show' in sys.argv:\n        matplotlib.use('Agg')\n    import matplotlib.pyplot as plt\n    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5.2))\n    A = system['A']\n    ax1.spy(A, precision=1e-13 * (np.max(np.abs(A)) or 1.0), markersize=max(1.0, 240.0 / A.shape[0]), color='#7B1535')\n    ax1.set_title('Sparsity of the displayed system (%d x %d)' % A.shape)\n    if u_hat is None:\n        ax2.text(0.5, 0.5, 'The displayed system is singular:\\nno unique solution', ha='center', va='center')\n        ax2.set_axis_off()\n    else:\n        def samples(d):                                            # about 40 points per direction, on every cell edge\n            k = max(1, math.ceil(40 / (len(d) - 1)))\n            return np.unique(np.concatenate([np.linspace(d[i], d[i + 1], k + 1) for i in range(len(d) - 1)]))\n        us, vs = samples(model.geo.du), samples(model.geo.dv)\n        X, Y = np.zeros((len(us), len(vs))), np.zeros((len(us), len(vs)))\n        F = np.zeros((len(us), len(vs), model.dof))\n        for i, u in enumerate(us):\n            for j, v in enumerate(vs):\n                o = model.geo.map(u, v, -1 if u >= 1 else 1, -1 if v >= 1 else 1)\n                X[i, j], Y[i, j] = o[0], o[1]\n                F[i, j] = field_at(model, u_hat, u, v)\n        Z = F[:, :, 0] if model.dof == 1 else np.hypot(F[:, :, 0], F[:, :, 1])\n        pc = ax2.pcolormesh(X, Y, np.ma.masked_invalid(Z), shading='gouraud', cmap='viridis')\n        fig.colorbar(pc, ax=ax2, shrink=0.85, label='T' if model.dof == 1 else '|u|')\n#@if pde=stress\n        size = max(np.ptp(X), np.ptp(Y))\n        scale = 0.1 * size / (np.nanmax(np.abs(F)) or 1.0)          # largest displacement drawn as 10 % of the size\n        Xd, Yd = X + scale * F[:, :, 0], Y + scale * F[:, :, 1]\n\n        def rim(Q):\n            return np.concatenate([Q[:, 0], Q[-1, :], Q[::-1, -1], Q[0, ::-1]])\n        ax2.plot(rim(X), rim(Y), color='0.6', lw=0.8, ls='--', label='undeformed')\n        ax2.plot(rim(Xd), rim(Yd), color='#7B1535', lw=1.4, label='deformed (x %.3g)' % scale)\n        ax2.legend(loc='best', fontsize=8)\n#@end\n        xy = np.array(model.xy)\n        ax2.plot(xy[:, 0], xy[:, 1], 'k.', ms=3)\n        ax2.set_aspect('equal')\n        ax2.set_title(('Temperature T' if model.dof == 1 else 'Displacement magnitude |u|') + ', solved by this script')\n    fig.tight_layout()\n    fig.savefig(SCRIPT_NAME + '.png', dpi=130, bbox_inches='tight')\n    print('Figure saved: %s.png' % SCRIPT_NAME)\n    if '--no-show' not in sys.argv:\n        plt.show()\n\n\n# ==================================================================================================\n# The steps, in the order of the derivation document\n# ==================================================================================================\ndef main():\n    model = Model()\n    print(TITLE)\n    print('Patch: degrees (%d, %d), %d x %d control points; refinement level %d: %d x %d control points.'\n          % (model.S0.p, model.S0.q, model.S0.nu, model.S0.nv, model.level, model.Sr.nu, model.Sr.nv))\n#@if geom=mf\n    print('Meshfree map: boundary error %.3g (linear basis), %.3g (quadratic basis): order %d%s.'\n          % (model.geo.errors[1], model.geo.errors[2], model.geo.order, '' if GEOMETRY_MAP_ORDER else ' (optimum)'))\n#@end\n    area, jmin, jmax = geometry_measures(model)\n    print('Area of the representation %.10g%s; det J from %.4g to %.4g at the Gauss points.'\n          % (area, '' if EXACT_AREA is None else ' (exact %.10g)' % EXACT_AREA, jmin, jmax))\n    print('Field: %d nodes, %d unknowns; %d integration cells with %d x %d Gauss points.'\n          % (model.field.n, model.n, len(model.cells), model.ng, model.ng))\n\n#@if form=galerkin\n    K, R, bad = assemble(model)\n    print('\\nAssembled [K] (%d x %d) and {R} cell by cell: sum of {R} = %.10g; failed points: %d.'\n          % (model.n, model.n, R.sum(), bad))\n    system = apply_essential(model, K, R)\n    print('Essential condition: %s; displayed system %d x %d.' % ((system['method'],) + system['A'].shape))\n    c = min(EXAMPLE_CELL, len(model.cells) - 1)                    # Section 8: the local matrix of one cell\n    nodes, ke, _, _ = local_matrix(model, model.cells[c])\n    i0, j0 = 0, min(1, len(nodes) - 1)\n    example = ke[i0 * model.dof, j0 * model.dof]\n    print('\\nWorked example, cell %d: %d shape functions are non-zero in it; entry (%d, %d) of its local matrix = %.10g'\n          ' (global %d, %d).' % (c + 1, len(nodes), i0 + 1, j0 + 1, example, nodes[i0] + 1, nodes[j0] + 1))\n#@else\n    K, R, bad, rows = assemble(model)\n    system = dict(A=K, b=R, method='collocation')\n    print('\\nAssembled [K] (%d x %d) row by row: %d balance rows, %d collocation rows; failed points: %d.'\n          % (model.n, model.n, sum(1 for r in rows if r[0] == 'balance'), sum(1 for r in rows if r[0] != 'balance'),\n             bad))\n    I = min(EXAMPLE_NODE, model.field.n - 1)                       # Section 8: the row of one node\n    example = K[model.dof * I, model.dof * I]\n    print('\\nWorked example, the row of node %d: K_II = %.10g.' % (I + 1, example))\n#@end\n    st = matrix_stats(system['A'])\n    print('Displayed system: %d x %d, %d non-zero entries, half-bandwidth %d, %s.'\n          % (st['n'], st['n'], st['nnz'], st['bandwidth'], 'symmetric' if st['symmetric'] else 'not symmetric'))\n    report = dict(n=model.n, size=st['n'], nnz=st['nnz'], bandwidth=st['bandwidth'], symmetric=st['symmetric'], bad=bad,\n                  norm=float(np.linalg.norm(system['A'])), rhs=float(np.sum(system['b'])), area=area,\n                  example=float(example))\n#@if geom=mf\n    report['map_order'] = model.geo.order\n#@end\n    ok = compare_with_tool(report)\n\n    u_hat, lam = solve(model, system)                              # one step further than the tool\n    if u_hat is None:\n        if system['method'] == 'none':\n            print('\\nNo edge carries an essential condition, so the system is singular: a uniform %s can be added to'\n                  ' any solution. Set an edge of BC to \\'ess\\' to solve it.'\n                  % ('temperature' if model.dof == 1 else 'rigid-body motion'))\n#@if form=galerkin & ebc=direct & field=mf\n        elif system['method'] == 'unavailable':\n            print('\\nDirect imposition does not apply to this field, so the system shown is singular: download the'\n                  ' script with the penalty or the Lagrange method from the tool to solve it.')\n#@end\n        else:\n            print('\\nThe displayed system is singular to working precision: it has no unique solution'\n                  ' (Section 9 of the document).')\n    else:\n        print('\\nSolved (one step further than the tool): %s from %.6g to %.6g.'\n              % ('T_hat' if model.dof == 1 else 'u_hat', u_hat.min(), u_hat.max()))\n#@if form=galerkin & ebc=lagrange\n        if lam is not None and len(lam):\n            print('Multipliers on Gamma_D (the reaction %s): from %.6g to %.6g.'\n                  % ('flux' if model.dof == 1 else 'traction', lam.min(), lam.max()))\n#@end\n#@if exact\n        T_exact = exact_solution()\n        if T_exact is not None:\n            e2, emax = error_against_exact(model, u_hat, T_exact)\n            print('Against the exact radial solution: relative L2 error %.3e, largest error %.3e at the Gauss points.'\n                  '\\n(Raise LEVEL and run again to watch the error fall.)' % (e2, emax))\n#@end\n    if '--no-plots' not in sys.argv:\n        try:\n            plot(model, system, u_hat)\n        except ImportError:\n            print('matplotlib is not installed: no figure (pip install matplotlib).')\n    return 0 if ok else 1\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n";
+/* ═══════════════════════════════════════════════════════════════
+   2D Formulation and Discretization Explorer — a Python script of the chosen formulation (RZFORM.python)
+   © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Not covered by any open-source licence.
+   Authors: A. R. Zainal Abidin (UTM), A. Y. Mohd Yassin (Heriot-Watt University Malaysia), H. Hirol (UTM),
+   M. H. Mokhtaram and M. A. A. Mohd Noor (Universiti Selangor), N. Rasin (MILA University).
+   python(model, { doc, shapeName, version, date }) → { text, name }
+   The script is cut from one template, src/form/python-template.py, which the build injects as
+   RZFORM._py. A line "#@if <condition>" … "#@elif <condition>" … "#@else" … "#@end" keeps the
+   lines that follow it only when the condition holds for the current pairing, so the student
+   reads the code of one formulation only.
+     condition: terms key=value (keys pde, form, geom, gbasis, field, fspace, fbasis, ebc) or a
+     flag (phys, mesh, lag, idx, imls, irpim, mq, chol, exact); "!" negates; "&" binds tighter than "|"
+     placeholders: {{sec}} the next section number; {{ref:a,b}} " (Eqs. n and m)" with the numbers of
+     the equations a, b in the derivation document of the same settings (empty when it has none)
+   The script rebuilds the model of the tool from the patch data, assembles the same system,
+   checks its numbers against those of the tool, then solves the system and plots the field.
+   ═══════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+  var F = root.RZFORM;
+  var PAGE = 'https://people.utm.my/arazin/2d-formulation-and-discretization-explorer/';
+
+  /* ── the switches of the template for this model ─────────────── */
+  function flags(model) {
+    var cfg = model.cfg, md = model.md, geo = md.geo, fld = md.field;
+    var fl = {
+      pde: md.dof === 1 ? 'heat' : 'stress', form: cfg.form === 'div' ? 'div' : 'galerkin',
+      geom: geo.kind, gbasis: geo.mf ? geo.mf.basis : 'none',
+      field: fld.kind, fspace: fld.space, fbasis: fld.kind === 'mf' ? (fld.basis || 'mls') : 'none',
+      ebc: cfg.form === 'div' ? 'none' : (cfg.ebc || 'direct')
+    };
+    fl.phys = fl.field === 'mf' && fl.fspace === 'phys';
+    fl.mesh = fl.geom === 'fe' || fl.geom === 'mf' || fl.phys;
+    fl.lag = fl.geom === 'fe' || fl.field === 'fe';
+    fl.idx = fl.geom === 'mf' || (fl.field === 'mf' && fl.fspace === 'param');
+    fl.imls = (fl.geom === 'mf' && fl.gbasis === 'mls') || (fl.field === 'mf' && fl.fspace === 'param' && fl.fbasis === 'mls');
+    fl.irpim = fl.field === 'mf' && fl.fspace === 'param' && fl.fbasis === 'rpim';
+    fl.mq = fl.irpim || (fl.geom === 'mf' && fl.gbasis === 'rbf');
+    fl.chol = fl.imls || fl.phys;
+    fl.exact = fl.pde === 'heat' && cfg.shape === 'annMin' && !cfg.surf;     // radial conduction in the quarter annulus
+    return fl;
+  }
+  function holds(expr, fl, where) {
+    return expr.split('|').some(function (alt) {
+      return alt.split('&').every(function (term) {
+        term = term.trim();
+        var neg = term.charAt(0) === '!', m, v;
+        if (neg) term = term.slice(1).trim();
+        if ((m = /^(\w+)\s*=\s*(\w+)$/.exec(term))) {
+          if (!(m[1] in fl)) throw new Error('python template ' + where + ': unknown key "' + m[1] + '"');
+          v = fl[m[1]] === m[2];
+        } else {
+          if (!/^\w+$/.test(term) || !(term in fl)) throw new Error('python template ' + where + ': unknown flag "' + term + '"');
+          v = !!fl[term];
+        }
+        return neg ? !v : v;
+      });
+    });
+  }
+  // the lines of the template that this pairing keeps
+  function cut(tpl, fl) {
+    var out = [], stack = [], on = true;
+    tpl.split('\n').forEach(function (line, k) {
+      var m = /^#@(if|elif|else|end)\b\s*(.*)$/.exec(line), where = 'line ' + (k + 1), top, c;
+      if (!m) { if (on) out.push(line); return; }
+      if (m[1] === 'if') { c = holds(m[2], fl, where); stack.push({ up: on, done: c }); on = on && c; return; }
+      top = stack[stack.length - 1];
+      if (!top) throw new Error('python template ' + where + ': #@' + m[1] + ' without #@if');
+      if (m[1] === 'elif') { c = holds(m[2], fl, where); on = top.up && !top.done && c; top.done = top.done || c; }
+      else if (m[1] === 'else') { on = top.up && !top.done; top.done = true; }
+      else { stack.pop(); on = top.up; }
+    });
+    if (stack.length) throw new Error('python template: ' + stack.length + ' #@if not closed');
+    return out;
+  }
+
+  /* ── Python literals (ASCII only, so the script prints on any console) ── */
+  function ascii(s) {
+    return String(s).replace(/[‘’′]/g, "'").replace(/[“”]/g, '"').replace(/[–—−]/g, '-')
+      .replace(/×/g, 'x').replace(/ξ/g, 'xi').replace(/η/g, 'eta').replace(/…/g, '...')
+      .normalize('NFKD').replace(/[^\x20-\x7e]/g, '');
+  }
+  function pyStr(s) { return "'" + ascii(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"; }
+  function pyNum(x) {
+    if (!isFinite(x)) return isNaN(x) ? "float('nan')" : (x > 0 ? "float('inf')" : "-float('inf')");
+    var s = String(+x);
+    return /^-?\d+$/.test(s) ? s + '.0' : s;
+  }
+  function pyBool(b) { return b ? 'True' : 'False'; }
+  function pyDict(o) { return '{' + Object.keys(o).map(function (k) { return pyStr(k) + ': ' + o[k]; }).join(', ') + '}'; }
+  function pad(s, n) { while (s.length < n) s += ' '; return s; }
+  function assign(name, lit, note) { var s = name + ' = ' + lit; return note ? pad(s, 31) + '# ' + note : s; }
+
+  /* ── what the script may change: [name, Python literal, comment] ── */
+  function settings(model, fl) {
+    var cfg = model.cfg, md = model.md, geo = md.geo, fld = md.field, H = F.HEAT, S = F.STRESS, out = [], heat = fl.pde === 'heat';
+    function add(name, lit, note) { out.push([name, lit, note]); }
+    add('LEVEL', String(md.level), 'refinement level: every knot span split into 2**LEVEL equal parts' + (fl.geom === 'mf' || fl.field === 'mf' ? ' (1 at least)' : ''));
+    add('NG', String(md.ng), 'Gauss points per direction in every cell (1 to 6)');
+    if (fl.geom === 'fe') add('GEOMETRY_ORDER', String(geo.order), 'elements of the geometry mesh: 1 = Q4, 2 = Q9');
+    if (fl.geom === 'mf') add('GEOMETRY_MAP_ORDER', String(geo.mf.auto ? 0 : geo.mf.order), 'basis of the map: 0 = the optimum, 1 = linear, 2 = quadratic');
+    if (fl.field === 'fe') add('FIELD_ORDER', String(fld.order), 'elements of the field: 1 = Q4, 2 = Q9');
+    if (fl.field === 'mf') add('ALPHA', pyNum(fld.alpha), 'support radius of the field, in node spacings');
+    if (fl.form === 'div' && fl.fspace === 'param') {
+      add('CELL_LAYOUT', pyStr(cfg.cellMode === 'grid' ? 'grid' : 'node'), "'node': cells around the nodes; 'grid': a regular grid (NDM)");
+      add('GAMMA', pyNum(cfg.gamma > 0 ? +cfg.gamma : 1), 'cell size factor: < 1 leaves gaps, > 1 overlaps');
+    }
+    if (fl.form === 'galerkin' && fl.ebc === 'nitsche') add('NITSCHE_ALPHA', pyNum(md.cfg.alphaN > 0 ? +md.cfg.alphaN : F.NITSCHE_ALPHA), 'alpha_N in beta_N = alpha_N k / h (or E / h): Nitsche stabilization');
+    var bc = {}; F.EDGES.forEach(function (e) { bc[e] = pyStr(md.bc[e]); });
+    add('BC', pyDict(bc), null);
+    add('SOURCE', pyBool(md.src), heat ? 'heat source q_h in the domain' : 'body force {f} in the domain');
+    if (heat) {
+      add('CONDUCTIVITY', pyNum(H.k), 'k');
+      add('PRESCRIBED_T', pyNum(H.Tbar), 'T_bar on the essential edges');
+      add('INFLOW', pyNum(H.qbar), 'q_b, heat flowing in through the loaded edges');
+      add('HEAT_SOURCE', pyNum(H.s), 'q_h per unit area, when SOURCE is True');
+    } else {
+      add('E_MODULUS', pyNum(S.E), "E, Young's modulus");
+      add('POISSON', pyNum(S.nu), "nu, Poisson's ratio");
+      add('THICKNESS', pyNum(S.t), 't');
+      add('PRESCRIBED_U', '(' + pyNum(S.ubar) + ', ' + pyNum(S.ubar) + ')', '(u_bar, v_bar) on the essential edges');
+      add('PULL', pyNum(S.tbar), 'sigma_n, normal traction on the loaded edges (> 0 pulls outward)');
+      add('BODY_FORCE', '(' + pyNum(S.b[0]) + ', ' + pyNum(S.b[1]) + ')', '{f} per unit volume, when SOURCE is True');
+    }
+    return out;
+  }
+
+  /* ── the numbers of the tool for this model ───────────────────── */
+  function numbers(model, fl, P) {
+    var md = model.md, sys = model.sys, st = model.stats, A = sys.A.a, b = sys.b, nrm = 0, rs = 0, k, ex;
+    for (k = 0; k < A.length; k++) nrm += A[k] * A[k];
+    for (k = 0; k < b.length; k++) rs += b[k];
+    if (fl.form === 'galerkin') {
+      var LG = F.localGalerkin(model, P.cell), nl = LG.nodes.length, j0 = Math.min(1, nl - 1);
+      ex = LG.ke[0 * LG.nl + md.dof * j0];
+    } else ex = model.A.get(md.dof * P.node, md.dof * P.node);
+    var out = [['n', String(md.n)], ['size', String(st.n)], ['nnz', String(st.nnz)], ['bandwidth', String(st.bandwidth)],
+      ['symmetric', pyBool(st.symmetric)], ['bad', String(model.bad || 0)], ['norm', pyNum(Math.sqrt(nrm))], ['rhs', pyNum(rs)],
+      ['area', pyNum(model.area)]];
+    if (fl.geom === 'mf') out.push(['map_order', String(md.geo.mf.order)]);
+    out.push(['example', pyNum(ex)]);
+    return out;
+  }
+
+  /* ── the data block ───────────────────────────────────────────── */
+  var RULE = '# ' + new Array(99).join('=');
+  function dataBlock(model, fl, P, name) {
+    var md = model.md, S0 = md.S0, heat = fl.pde === 'heat', set = settings(model, fl), L = [];
+    L.push(RULE, '# The model of the tool: written for this pairing', RULE, assign('TITLE', pyStr(P.title)), assign('SCRIPT_NAME', pyStr(name)), '');
+    L.push('# The pairing (fixed: the code below was cut for it)');
+    L.push(assign('PDE', pyStr(fl.pde), heat ? 'steady heat conduction: one unknown (T) per node' : 'plane stress: two unknowns (u, v) per node'));
+    L.push(assign('FORM', pyStr(fl.form), fl.form === 'div' ? 'divergence theorem, one balance per cell' : 'Galerkin weak form'));
+    L.push(assign('GEOMETRY', pyStr(fl.geom), ascii(P.geoShort)));
+    L.push(assign('FIELD', pyStr(fl.field), ascii(P.fldShort)));
+    if (fl.form === 'galerkin') L.push(assign('ESSENTIAL', pyStr(fl.ebc), { direct: 'condensation (partition)', penalty: 'penalty', nitsche: "Nitsche's method", lagrange: 'Lagrange multipliers' }[fl.ebc]));
+    L.push('');
+    L.push('# Settings you may change (the check against the tool is then skipped)');
+    set.forEach(function (s) {
+      if (s[0] === 'BC') {
+        L.push('# boundary conditions on the edges xi = 0, xi = 1, eta = 0, eta = 1:',
+          '#   ' + (heat ? "'ess' prescribed temperature, 'nat' heat inflow q_b, 'zero' insulated" : "'ess' prescribed displacement, 'nat' normal traction sigma_n, 'zero' free"));
+      }
+      L.push(assign(s[0], s[1], s[2]));
+    });
+    L.push('');
+    L.push('# The shape, before refinement: a NURBS patch; control point (i, j) is entry i * n_eta + j: (x, y, weight)');
+    L.push(assign('SHAPE', pyStr(P.shape)));
+    L.push(assign('DEGREES', '(' + S0.p + ', ' + S0.q + ')', 'p along xi, q along eta'));
+    L.push(assign('KNOTS_XI', '[' + S0.U.map(pyNum).join(', ') + ']'));
+    L.push(assign('KNOTS_ETA', '[' + S0.V.map(pyNum).join(', ') + ']'));
+    L.push('CONTROL_POINTS = [');
+    S0.P.forEach(function (c) { L.push('    (' + pyNum(c[0]) + ', ' + pyNum(c[1]) + ', ' + pyNum(c.length > 2 ? c[2] : 1) + '),'); });
+    L.push(']');
+    L.push(assign('EXACT_AREA', md.exactArea == null ? 'None' : pyNum(md.exactArea), md.exactArea == null ? 'not known for this shape' : null));
+    L.push('');
+    L.push('# The worked example of Section 8 (numbered from 0 here, from 1 in the document)');
+    L.push(fl.form === 'galerkin' ? assign('EXAMPLE_CELL', String(P.cell), 'cell ' + (P.cell + 1)) : assign('EXAMPLE_NODE', String(P.node), 'node ' + (P.node + 1)));
+    L.push('');
+    L.push('# The numbers of the tool for this model, to check the script against');
+    L.push('TOOL = {');
+    L.push('    ' + pyStr('settings') + ': {');
+    set.forEach(function (s) { L.push('        ' + pyStr(s[0]) + ': ' + s[1] + ','); });
+    L.push('    },');
+    numbers(model, fl, P).forEach(function (q) { L.push('    ' + pyStr(q[0]) + ': ' + q[1] + ','); });
+    L.push('}');
+    return L.join('\n');
+  }
+
+  /* ── the docstring at the top ─────────────────────────────────── */
+  function header(model, fl, P, opt, file) {
+    var cfg = model.cfg, md = model.md, heat = fl.pde === 'heat', D = fl.form === 'div', u = heat ? 'T' : 'u';
+    var ess = D ? "collocation rows at the nodes on the edges marked 'ess'"
+      : fl.ebc === 'penalty' ? "penalty method on the edges marked 'ess'"
+        : fl.ebc === 'nitsche' ? "Nitsche's method (symmetric) on the edges marked 'ess'"
+        : fl.ebc === 'lagrange' ? "Lagrange multipliers on the edges marked 'ess'"
+          : fl.field === 'mf' ? 'condensation, which this field does not allow (it does not interpolate): the system is shown without it'
+            : "condensation (partition of the unknowns) on the edges marked 'ess'";
+    var form = D ? 'divergence theorem cell by cell: one balance per cell, one cell per unknown' + (fl.fspace === 'param' ? ', cells ' + (cfg.cellMode === 'grid' ? 'on a regular grid' : 'around the nodes') : ', dual cells in (x, y)')
+      : 'Galerkin weak form, assembled cell by cell';
+    var L = [
+      '"""',
+      ascii(P.name) + ': ' + (heat ? 'steady heat conduction' : 'plane stress') + ', ' + (D ? 'divergence theorem cell by cell' : 'Galerkin weak form') + ', on the shape "' + ascii(P.shape) + '".',
+      'From the governing equation to the matrix system [K]{' + u + '} = {R}, and one step further: solve it and look at the field.',
+      '',
+      'Written by the 2D Formulation and Discretization Explorer (rz-tools' + (opt.version ? ' v' + opt.version : '') + ')' + (opt.date ? ' on ' + ascii(opt.date) : '') + ',',
+      'for teaching and learning: ' + PAGE,
+      'Authors of the tool: ' + ascii(F.CREDIT.authors) + '.',
+      '(c) 2026 Universiti Teknologi Malaysia - All Rights Reserved.',
+      '',
+      'The choices',
+      '    problem      ' + (heat ? 'steady heat conduction: the temperature T, one unknown per node' : 'plane stress: the displacements u and v, two unknowns per node'),
+      '    form         ' + form,
+      '    geometry     ' + ascii(P.geoShort) + ', refinement level ' + md.level,
+      '    field        ' + ascii(P.fldShort) + (fl.field === 'mf' ? ', support radius alpha = ' + md.field.alpha : ''),
+      '    essential    ' + ess,
+      '    method       ' + ascii(P.name),
+      '',
+      'What the script does (sections and equations of the derivation document of the tool, PDF or LaTeX,',
+      'downloaded with the same settings)',
+      '    1. builds the patch and refines it, then the geometry map and the shape functions (Sections 4 and 5);',
+      '    2. assembles [K] and {R} ' + (D ? 'row by row, one cell balance per unknown' : 'cell by cell') + ' (Section 6)' + (D ? '' : ' and imposes the essential condition (Section 7)') + ';',
+      '    3. repeats the worked example of Section 8 and checks the size, sparsity, norm and right-hand side of the',
+      '       system against the numbers of the tool (PASS or FAIL);',
+      '    4. goes one step further than the tool: solves the system and plots the field' + (fl.exact ? ', with the error against' : '.'),
+    ];
+    if (fl.exact) L.push('       the exact radial solution of this model when the boundary conditions allow one.');
+    L.push('',
+      'How to run it (Python 3 with numpy; matplotlib for the figure)',
+      '    python ' + file + '               numbers and figure',
+      '    python ' + file + ' --no-plots    numbers only',
+      '    python ' + file + ' --no-show     save the figure without opening a window',
+      '',
+      'What to change',
+      '    The settings in the block below (LEVEL, NG, BC, the material and the loads); the check against the tool',
+      '    is then skipped. The pairing itself is fixed: this file holds the code of this formulation only.',
+      '    Download another script from the tool for another geometry, field, form or essential-condition method.',
+      '"""');
+    return L.join('\n');
+  }
+
+  /* ── the script ───────────────────────────────────────────────── */
+  function refText(keys, eq) {
+    var ns = keys.split(',').map(function (k) { return eq[k.trim()]; }).filter(function (v) { return typeof v === 'number'; });
+    if (!ns.length) return '';
+    return ns.length === 1 ? ' (Eq. ' + ns[0] + ')' : ' (Eqs. ' + ns.slice(0, -1).join(', ') + ' and ' + ns[ns.length - 1] + ')';
+  }
+  function python(model, opt) {
+    if (!model || model.error) throw new Error('no model');
+    if (typeof F._py !== 'string') throw new Error('the Python template is not loaded (RZFORM._py)');
+    opt = opt || {};
+    var doc = opt.doc || F.notes(model, opt), P0 = doc.py || {}, fl = flags(model), md = model.md, cfg = model.cfg;
+    var heat = fl.pde === 'heat', D = fl.form === 'div';
+    var P = {
+      name: P0.name || 'formulation', shape: P0.shapeName || opt.shapeName || cfg.shape || 'imported patch',
+      geoShort: P0.geoShort || md.geo.kind, fldShort: P0.fldShort || md.field.kind,
+      cell: P0.cell != null ? P0.cell : 0, node: P0.node != null ? P0.node : F.checks(model).node, eq: P0.eq || {}
+    };
+    P.title = ascii(P.name) + ' | ' + (heat ? 'steady heat conduction' : 'plane stress') + ' | ' + (D ? 'divergence theorem, cell by cell' : 'Galerkin weak form') + ' | ' + ascii(P.shape);
+    var slug = '';      // whole words, 48 characters at most
+    ascii(P.name).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).every(function (w) { var s = slug ? slug + '_' + w : w; if (s.length > 48) return false; slug = s; return true; });
+    slug = slug || 'formulation';
+    var name = 'formulation_' + slug + '_' + fl.pde + '_' + (D ? 'divergence' : 'galerkin');
+    var sec = 0, text = cut(F._py, fl).join('\n')
+      .replace(/^#@header$/m, function () { return header(model, fl, P, opt, name + '.py'); })
+      .replace(/^#@data$/m, function () { return dataBlock(model, fl, P, name); })
+      .replace(/\{\{sec\}\}/g, function () { return String(++sec); })
+      .replace(/\{\{ref:([\w,\s]+)\}\}/g, function (_, k) { return refText(k, P.eq); })
+      .replace(/[ \t]+$/gm, '').replace(/\n{4,}/g, '\n\n\n').replace(/\s*$/, '\n');
+    if (/\{\{|#@/.test(text)) throw new Error('python template: an unresolved placeholder or directive is left');
+    return { text: text, name: name + '.py' };
+  }
+  F.python = python;
+  F._pyFlags = flags;     // for the tests
+})(typeof window !== 'undefined' ? window : globalThis);
+
+window.RZTools._katexCss="@font-face{font-family:KaTeX_AMS;font-style:normal;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_AMS-Regular.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_AMS-Regular.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_AMS-Regular.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Caligraphic;font-style:normal;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Bold.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Bold.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Bold.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Caligraphic;font-style:normal;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Regular.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Regular.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Caligraphic-Regular.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Fraktur;font-style:normal;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Bold.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Bold.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Bold.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Fraktur;font-style:normal;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Regular.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Regular.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Fraktur-Regular.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Main;font-style:normal;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Bold.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Bold.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Bold.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Main;font-style:italic;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-BoldItalic.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-BoldItalic.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-BoldItalic.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Main;font-style:italic;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Italic.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Italic.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Italic.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Main;font-style:normal;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Regular.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Regular.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Regular.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Math;font-style:italic;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-BoldItalic.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-BoldItalic.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-BoldItalic.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Math;font-style:italic;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-Italic.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-Italic.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-Italic.ttf) format(\"truetype\")}@font-face{font-family:\"KaTeX_SansSerif\";font-style:normal;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Bold.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Bold.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Bold.ttf) format(\"truetype\")}@font-face{font-family:\"KaTeX_SansSerif\";font-style:italic;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Italic.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Italic.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Italic.ttf) format(\"truetype\")}@font-face{font-family:\"KaTeX_SansSerif\";font-style:normal;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Regular.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Regular.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_SansSerif-Regular.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Script;font-style:normal;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Script-Regular.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Script-Regular.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Script-Regular.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Size1;font-style:normal;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size1-Regular.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size1-Regular.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size1-Regular.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Size2;font-style:normal;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size2-Regular.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size2-Regular.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size2-Regular.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Size3;font-style:normal;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size3-Regular.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size3-Regular.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size3-Regular.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Size4;font-style:normal;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size4-Regular.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size4-Regular.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Size4-Regular.ttf) format(\"truetype\")}@font-face{font-family:KaTeX_Typewriter;font-style:normal;font-weight:400;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Typewriter-Regular.woff2) format(\"woff2\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Typewriter-Regular.woff) format(\"woff\"),url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Typewriter-Regular.ttf) format(\"truetype\")}.katex{font:normal 1.21em KaTeX_Main,Times New Roman,serif;line-height:1.2;text-indent:0;text-rendering:auto}.katex *{-ms-high-contrast-adjust:none!important;border-color:currentColor}.katex .katex-version:after{content:\"0.16.11\"}.katex .katex-mathml{clip:rect(1px,1px,1px,1px);border:0;height:1px;overflow:hidden;padding:0;position:absolute;width:1px}.katex .katex-html>.newline{display:block}.katex .base{position:relative;white-space:nowrap;width:-webkit-min-content;width:-moz-min-content;width:min-content}.katex .base,.katex .strut{display:inline-block}.katex .textbf{font-weight:700}.katex .textit{font-style:italic}.katex .textrm{font-family:KaTeX_Main}.katex .textsf{font-family:KaTeX_SansSerif}.katex .texttt{font-family:KaTeX_Typewriter}.katex .mathnormal{font-family:KaTeX_Math;font-style:italic}.katex .mathit{font-family:KaTeX_Main;font-style:italic}.katex .mathrm{font-style:normal}.katex .mathbf{font-family:KaTeX_Main;font-weight:700}.katex .boldsymbol{font-family:KaTeX_Math;font-style:italic;font-weight:700}.katex .amsrm,.katex .mathbb,.katex .textbb{font-family:KaTeX_AMS}.katex .mathcal{font-family:KaTeX_Caligraphic}.katex .mathfrak,.katex .textfrak{font-family:KaTeX_Fraktur}.katex .mathboldfrak,.katex .textboldfrak{font-family:KaTeX_Fraktur;font-weight:700}.katex .mathtt{font-family:KaTeX_Typewriter}.katex .mathscr,.katex .textscr{font-family:KaTeX_Script}.katex .mathsf,.katex .textsf{font-family:KaTeX_SansSerif}.katex .mathboldsf,.katex .textboldsf{font-family:KaTeX_SansSerif;font-weight:700}.katex .mathitsf,.katex .textitsf{font-family:KaTeX_SansSerif;font-style:italic}.katex .mainrm{font-family:KaTeX_Main;font-style:normal}.katex .vlist-t{border-collapse:collapse;display:inline-table;table-layout:fixed}.katex .vlist-r{display:table-row}.katex .vlist{display:table-cell;position:relative;vertical-align:bottom}.katex .vlist>span{display:block;height:0;position:relative}.katex .vlist>span>span{display:inline-block}.katex .vlist>span>.pstrut{overflow:hidden;width:0}.katex .vlist-t2{margin-right:-2px}.katex .vlist-s{display:table-cell;font-size:1px;min-width:2px;vertical-align:bottom;width:2px}.katex .vbox{align-items:baseline;display:inline-flex;flex-direction:column}.katex .hbox{width:100%}.katex .hbox,.katex .thinbox{display:inline-flex;flex-direction:row}.katex .thinbox{max-width:0;width:0}.katex .msupsub{text-align:left}.katex .mfrac>span>span{text-align:center}.katex .mfrac .frac-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .hdashline,.katex .hline,.katex .mfrac .frac-line,.katex .overline .overline-line,.katex .rule,.katex .underline .underline-line{min-height:1px}.katex .mspace{display:inline-block}.katex .clap,.katex .llap,.katex .rlap{position:relative;width:0}.katex .clap>.inner,.katex .llap>.inner,.katex .rlap>.inner{position:absolute}.katex .clap>.fix,.katex .llap>.fix,.katex .rlap>.fix{display:inline-block}.katex .llap>.inner{right:0}.katex .clap>.inner,.katex .rlap>.inner{left:0}.katex .clap>.inner>span{margin-left:-50%;margin-right:50%}.katex .rule{border:0 solid;display:inline-block;position:relative}.katex .hline,.katex .overline .overline-line,.katex .underline .underline-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .hdashline{border-bottom-style:dashed;display:inline-block;width:100%}.katex .sqrt>.root{margin-left:.2777777778em;margin-right:-.5555555556em}.katex .fontsize-ensurer.reset-size1.size1,.katex .sizing.reset-size1.size1{font-size:1em}.katex .fontsize-ensurer.reset-size1.size2,.katex .sizing.reset-size1.size2{font-size:1.2em}.katex .fontsize-ensurer.reset-size1.size3,.katex .sizing.reset-size1.size3{font-size:1.4em}.katex .fontsize-ensurer.reset-size1.size4,.katex .sizing.reset-size1.size4{font-size:1.6em}.katex .fontsize-ensurer.reset-size1.size5,.katex .sizing.reset-size1.size5{font-size:1.8em}.katex .fontsize-ensurer.reset-size1.size6,.katex .sizing.reset-size1.size6{font-size:2em}.katex .fontsize-ensurer.reset-size1.size7,.katex .sizing.reset-size1.size7{font-size:2.4em}.katex .fontsize-ensurer.reset-size1.size8,.katex .sizing.reset-size1.size8{font-size:2.88em}.katex .fontsize-ensurer.reset-size1.size9,.katex .sizing.reset-size1.size9{font-size:3.456em}.katex .fontsize-ensurer.reset-size1.size10,.katex .sizing.reset-size1.size10{font-size:4.148em}.katex .fontsize-ensurer.reset-size1.size11,.katex .sizing.reset-size1.size11{font-size:4.976em}.katex .fontsize-ensurer.reset-size2.size1,.katex .sizing.reset-size2.size1{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size2.size2,.katex .sizing.reset-size2.size2{font-size:1em}.katex .fontsize-ensurer.reset-size2.size3,.katex .sizing.reset-size2.size3{font-size:1.1666666667em}.katex .fontsize-ensurer.reset-size2.size4,.katex .sizing.reset-size2.size4{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size2.size5,.katex .sizing.reset-size2.size5{font-size:1.5em}.katex .fontsize-ensurer.reset-size2.size6,.katex .sizing.reset-size2.size6{font-size:1.6666666667em}.katex .fontsize-ensurer.reset-size2.size7,.katex .sizing.reset-size2.size7{font-size:2em}.katex .fontsize-ensurer.reset-size2.size8,.katex .sizing.reset-size2.size8{font-size:2.4em}.katex .fontsize-ensurer.reset-size2.size9,.katex .sizing.reset-size2.size9{font-size:2.88em}.katex .fontsize-ensurer.reset-size2.size10,.katex .sizing.reset-size2.size10{font-size:3.4566666667em}.katex .fontsize-ensurer.reset-size2.size11,.katex .sizing.reset-size2.size11{font-size:4.1466666667em}.katex .fontsize-ensurer.reset-size3.size1,.katex .sizing.reset-size3.size1{font-size:.7142857143em}.katex .fontsize-ensurer.reset-size3.size2,.katex .sizing.reset-size3.size2{font-size:.8571428571em}.katex .fontsize-ensurer.reset-size3.size3,.katex .sizing.reset-size3.size3{font-size:1em}.katex .fontsize-ensurer.reset-size3.size4,.katex .sizing.reset-size3.size4{font-size:1.1428571429em}.katex .fontsize-ensurer.reset-size3.size5,.katex .sizing.reset-size3.size5{font-size:1.2857142857em}.katex .fontsize-ensurer.reset-size3.size6,.katex .sizing.reset-size3.size6{font-size:1.4285714286em}.katex .fontsize-ensurer.reset-size3.size7,.katex .sizing.reset-size3.size7{font-size:1.7142857143em}.katex .fontsize-ensurer.reset-size3.size8,.katex .sizing.reset-size3.size8{font-size:2.0571428571em}.katex .fontsize-ensurer.reset-size3.size9,.katex .sizing.reset-size3.size9{font-size:2.4685714286em}.katex .fontsize-ensurer.reset-size3.size10,.katex .sizing.reset-size3.size10{font-size:2.9628571429em}.katex .fontsize-ensurer.reset-size3.size11,.katex .sizing.reset-size3.size11{font-size:3.5542857143em}.katex .fontsize-ensurer.reset-size4.size1,.katex .sizing.reset-size4.size1{font-size:.625em}.katex .fontsize-ensurer.reset-size4.size2,.katex .sizing.reset-size4.size2{font-size:.75em}.katex .fontsize-ensurer.reset-size4.size3,.katex .sizing.reset-size4.size3{font-size:.875em}.katex .fontsize-ensurer.reset-size4.size4,.katex .sizing.reset-size4.size4{font-size:1em}.katex .fontsize-ensurer.reset-size4.size5,.katex .sizing.reset-size4.size5{font-size:1.125em}.katex .fontsize-ensurer.reset-size4.size6,.katex .sizing.reset-size4.size6{font-size:1.25em}.katex .fontsize-ensurer.reset-size4.size7,.katex .sizing.reset-size4.size7{font-size:1.5em}.katex .fontsize-ensurer.reset-size4.size8,.katex .sizing.reset-size4.size8{font-size:1.8em}.katex .fontsize-ensurer.reset-size4.size9,.katex .sizing.reset-size4.size9{font-size:2.16em}.katex .fontsize-ensurer.reset-size4.size10,.katex .sizing.reset-size4.size10{font-size:2.5925em}.katex .fontsize-ensurer.reset-size4.size11,.katex .sizing.reset-size4.size11{font-size:3.11em}.katex .fontsize-ensurer.reset-size5.size1,.katex .sizing.reset-size5.size1{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size5.size2,.katex .sizing.reset-size5.size2{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size5.size3,.katex .sizing.reset-size5.size3{font-size:.7777777778em}.katex .fontsize-ensurer.reset-size5.size4,.katex .sizing.reset-size5.size4{font-size:.8888888889em}.katex .fontsize-ensurer.reset-size5.size5,.katex .sizing.reset-size5.size5{font-size:1em}.katex .fontsize-ensurer.reset-size5.size6,.katex .sizing.reset-size5.size6{font-size:1.1111111111em}.katex .fontsize-ensurer.reset-size5.size7,.katex .sizing.reset-size5.size7{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size5.size8,.katex .sizing.reset-size5.size8{font-size:1.6em}.katex .fontsize-ensurer.reset-size5.size9,.katex .sizing.reset-size5.size9{font-size:1.92em}.katex .fontsize-ensurer.reset-size5.size10,.katex .sizing.reset-size5.size10{font-size:2.3044444444em}.katex .fontsize-ensurer.reset-size5.size11,.katex .sizing.reset-size5.size11{font-size:2.7644444444em}.katex .fontsize-ensurer.reset-size6.size1,.katex .sizing.reset-size6.size1{font-size:.5em}.katex .fontsize-ensurer.reset-size6.size2,.katex .sizing.reset-size6.size2{font-size:.6em}.katex .fontsize-ensurer.reset-size6.size3,.katex .sizing.reset-size6.size3{font-size:.7em}.katex .fontsize-ensurer.reset-size6.size4,.katex .sizing.reset-size6.size4{font-size:.8em}.katex .fontsize-ensurer.reset-size6.size5,.katex .sizing.reset-size6.size5{font-size:.9em}.katex .fontsize-ensurer.reset-size6.size6,.katex .sizing.reset-size6.size6{font-size:1em}.katex .fontsize-ensurer.reset-size6.size7,.katex .sizing.reset-size6.size7{font-size:1.2em}.katex .fontsize-ensurer.reset-size6.size8,.katex .sizing.reset-size6.size8{font-size:1.44em}.katex .fontsize-ensurer.reset-size6.size9,.katex .sizing.reset-size6.size9{font-size:1.728em}.katex .fontsize-ensurer.reset-size6.size10,.katex .sizing.reset-size6.size10{font-size:2.074em}.katex .fontsize-ensurer.reset-size6.size11,.katex .sizing.reset-size6.size11{font-size:2.488em}.katex .fontsize-ensurer.reset-size7.size1,.katex .sizing.reset-size7.size1{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size7.size2,.katex .sizing.reset-size7.size2{font-size:.5em}.katex .fontsize-ensurer.reset-size7.size3,.katex .sizing.reset-size7.size3{font-size:.5833333333em}.katex .fontsize-ensurer.reset-size7.size4,.katex .sizing.reset-size7.size4{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size7.size5,.katex .sizing.reset-size7.size5{font-size:.75em}.katex .fontsize-ensurer.reset-size7.size6,.katex .sizing.reset-size7.size6{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size7.size7,.katex .sizing.reset-size7.size7{font-size:1em}.katex .fontsize-ensurer.reset-size7.size8,.katex .sizing.reset-size7.size8{font-size:1.2em}.katex .fontsize-ensurer.reset-size7.size9,.katex .sizing.reset-size7.size9{font-size:1.44em}.katex .fontsize-ensurer.reset-size7.size10,.katex .sizing.reset-size7.size10{font-size:1.7283333333em}.katex .fontsize-ensurer.reset-size7.size11,.katex .sizing.reset-size7.size11{font-size:2.0733333333em}.katex .fontsize-ensurer.reset-size8.size1,.katex .sizing.reset-size8.size1{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size8.size2,.katex .sizing.reset-size8.size2{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size8.size3,.katex .sizing.reset-size8.size3{font-size:.4861111111em}.katex .fontsize-ensurer.reset-size8.size4,.katex .sizing.reset-size8.size4{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size8.size5,.katex .sizing.reset-size8.size5{font-size:.625em}.katex .fontsize-ensurer.reset-size8.size6,.katex .sizing.reset-size8.size6{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size8.size7,.katex .sizing.reset-size8.size7{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size8.size8,.katex .sizing.reset-size8.size8{font-size:1em}.katex .fontsize-ensurer.reset-size8.size9,.katex .sizing.reset-size8.size9{font-size:1.2em}.katex .fontsize-ensurer.reset-size8.size10,.katex .sizing.reset-size8.size10{font-size:1.4402777778em}.katex .fontsize-ensurer.reset-size8.size11,.katex .sizing.reset-size8.size11{font-size:1.7277777778em}.katex .fontsize-ensurer.reset-size9.size1,.katex .sizing.reset-size9.size1{font-size:.2893518519em}.katex .fontsize-ensurer.reset-size9.size2,.katex .sizing.reset-size9.size2{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size9.size3,.katex .sizing.reset-size9.size3{font-size:.4050925926em}.katex .fontsize-ensurer.reset-size9.size4,.katex .sizing.reset-size9.size4{font-size:.462962963em}.katex .fontsize-ensurer.reset-size9.size5,.katex .sizing.reset-size9.size5{font-size:.5208333333em}.katex .fontsize-ensurer.reset-size9.size6,.katex .sizing.reset-size9.size6{font-size:.5787037037em}.katex .fontsize-ensurer.reset-size9.size7,.katex .sizing.reset-size9.size7{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size9.size8,.katex .sizing.reset-size9.size8{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size9.size9,.katex .sizing.reset-size9.size9{font-size:1em}.katex .fontsize-ensurer.reset-size9.size10,.katex .sizing.reset-size9.size10{font-size:1.2002314815em}.katex .fontsize-ensurer.reset-size9.size11,.katex .sizing.reset-size9.size11{font-size:1.4398148148em}.katex .fontsize-ensurer.reset-size10.size1,.katex .sizing.reset-size10.size1{font-size:.2410800386em}.katex .fontsize-ensurer.reset-size10.size2,.katex .sizing.reset-size10.size2{font-size:.2892960463em}.katex .fontsize-ensurer.reset-size10.size3,.katex .sizing.reset-size10.size3{font-size:.337512054em}.katex .fontsize-ensurer.reset-size10.size4,.katex .sizing.reset-size10.size4{font-size:.3857280617em}.katex .fontsize-ensurer.reset-size10.size5,.katex .sizing.reset-size10.size5{font-size:.4339440694em}.katex .fontsize-ensurer.reset-size10.size6,.katex .sizing.reset-size10.size6{font-size:.4821600771em}.katex .fontsize-ensurer.reset-size10.size7,.katex .sizing.reset-size10.size7{font-size:.5785920926em}.katex .fontsize-ensurer.reset-size10.size8,.katex .sizing.reset-size10.size8{font-size:.6943105111em}.katex .fontsize-ensurer.reset-size10.size9,.katex .sizing.reset-size10.size9{font-size:.8331726133em}.katex .fontsize-ensurer.reset-size10.size10,.katex .sizing.reset-size10.size10{font-size:1em}.katex .fontsize-ensurer.reset-size10.size11,.katex .sizing.reset-size10.size11{font-size:1.1996142719em}.katex .fontsize-ensurer.reset-size11.size1,.katex .sizing.reset-size11.size1{font-size:.2009646302em}.katex .fontsize-ensurer.reset-size11.size2,.katex .sizing.reset-size11.size2{font-size:.2411575563em}.katex .fontsize-ensurer.reset-size11.size3,.katex .sizing.reset-size11.size3{font-size:.2813504823em}.katex .fontsize-ensurer.reset-size11.size4,.katex .sizing.reset-size11.size4{font-size:.3215434084em}.katex .fontsize-ensurer.reset-size11.size5,.katex .sizing.reset-size11.size5{font-size:.3617363344em}.katex .fontsize-ensurer.reset-size11.size6,.katex .sizing.reset-size11.size6{font-size:.4019292605em}.katex .fontsize-ensurer.reset-size11.size7,.katex .sizing.reset-size11.size7{font-size:.4823151125em}.katex .fontsize-ensurer.reset-size11.size8,.katex .sizing.reset-size11.size8{font-size:.578778135em}.katex .fontsize-ensurer.reset-size11.size9,.katex .sizing.reset-size11.size9{font-size:.6945337621em}.katex .fontsize-ensurer.reset-size11.size10,.katex .sizing.reset-size11.size10{font-size:.8336012862em}.katex .fontsize-ensurer.reset-size11.size11,.katex .sizing.reset-size11.size11{font-size:1em}.katex .delimsizing.size1{font-family:KaTeX_Size1}.katex .delimsizing.size2{font-family:KaTeX_Size2}.katex .delimsizing.size3{font-family:KaTeX_Size3}.katex .delimsizing.size4{font-family:KaTeX_Size4}.katex .delimsizing.mult .delim-size1>span{font-family:KaTeX_Size1}.katex .delimsizing.mult .delim-size4>span{font-family:KaTeX_Size4}.katex .nulldelimiter{display:inline-block;width:.12em}.katex .delimcenter,.katex .op-symbol{position:relative}.katex .op-symbol.small-op{font-family:KaTeX_Size1}.katex .op-symbol.large-op{font-family:KaTeX_Size2}.katex .accent>.vlist-t,.katex .op-limits>.vlist-t{text-align:center}.katex .accent .accent-body{position:relative}.katex .accent .accent-body:not(.accent-full){width:0}.katex .overlay{display:block}.katex .mtable .vertical-separator{display:inline-block;min-width:1px}.katex .mtable .arraycolsep{display:inline-block}.katex .mtable .col-align-c>.vlist-t{text-align:center}.katex .mtable .col-align-l>.vlist-t{text-align:left}.katex .mtable .col-align-r>.vlist-t{text-align:right}.katex .svg-align{text-align:left}.katex svg{fill:currentColor;stroke:currentColor;fill-rule:nonzero;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;display:block;height:inherit;position:absolute;width:100%}.katex svg path{stroke:none}.katex img{border-style:none;max-height:none;max-width:none;min-height:0;min-width:0}.katex .stretchy{display:block;overflow:hidden;position:relative;width:100%}.katex .stretchy:after,.katex .stretchy:before{content:\"\"}.katex .hide-tail{overflow:hidden;position:relative;width:100%}.katex .halfarrow-left{left:0;overflow:hidden;position:absolute;width:50.2%}.katex .halfarrow-right{overflow:hidden;position:absolute;right:0;width:50.2%}.katex .brace-left{left:0;overflow:hidden;position:absolute;width:25.1%}.katex .brace-center{left:25%;overflow:hidden;position:absolute;width:50%}.katex .brace-right{overflow:hidden;position:absolute;right:0;width:25.1%}.katex .x-arrow-pad{padding:0 .5em}.katex .cd-arrow-pad{padding:0 .55556em 0 .27778em}.katex .mover,.katex .munder,.katex .x-arrow{text-align:center}.katex .boxpad{padding:0 .3em}.katex .fbox,.katex .fcolorbox{border:.04em solid;box-sizing:border-box}.katex .cancel-pad{padding:0 .2em}.katex .cancel-lap{margin-left:-.2em;margin-right:-.2em}.katex .sout{border-bottom-style:solid;border-bottom-width:.08em}.katex .angl{border-right:.049em solid;border-top:.049em solid;box-sizing:border-box;margin-right:.03889em}.katex .anglpad{padding:0 .03889em}.katex .eqn-num:before{content:\"(\" counter(katexEqnNo) \")\";counter-increment:katexEqnNo}.katex .mml-eqn-num:before{content:\"(\" counter(mmlEqnNo) \")\";counter-increment:mmlEqnNo}.katex .mtr-glue{width:50%}.katex .cd-vert-arrow{display:inline-block;position:relative}.katex .cd-label-left{display:inline-block;position:absolute;right:calc(50% + .3em);text-align:left}.katex .cd-label-right{display:inline-block;left:calc(50% + .3em);position:absolute;text-align:right}.katex-display{display:block;margin:1em 0;text-align:center}.katex-display>.katex{display:block;text-align:center;white-space:nowrap}.katex-display>.katex>.katex-html{display:block;position:relative}.katex-display>.katex>.katex-html>.tag{position:absolute;right:0}.katex-display.leqno>.katex>.katex-html>.tag{left:0;right:auto}.katex-display.fleqn>.katex{padding-left:2em;text-align:left}body{counter-reset:katexEqnNo mmlEqnNo}\n";
+/* ═══════════════════════════════════════════════════════════════
+   2D Formulation and Discretization Explorer — UI
+   © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Not covered by any open-source licence.
+   Authors: A. R. Zainal Abidin (UTM), A. Y. Mohd Yassin (Heriot-Watt University Malaysia), H. Hirol (UTM),
+   M. H. Mokhtaram and M. A. A. Mohd Noor (Universiti Selangor), N. Rasin (MILA University).
+   Registered as RZTools tool 'form2d'; mount with <div data-rz-tool="form2d"></div>
+   Choose the PDE, the integral form, the geometry representation and the field
+   interpolation; follow the derivation to the matrix system, with the geometry,
+   the integration points, one cell's contribution and the sparsity pattern drawn.
+   Mathematics is typeset by KaTeX, loaded from jsDelivr when the tool mounts.
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var F = window.RZFORM, G = window.RZGEO, NB = window.RZNURBS, V = NB.view, RZT = window.RZTools, U = RZT.util, fmt = U.fmt;
+  var KATEX = { v: '0.16.11', js: 'sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg', css: 'sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+' };
+  var SUBD = ['₀', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'];
+  function subs(n) { return String(n).split('').map(function (d) { return SUBD[+d]; }).join(''); }
+
+  /* ── KaTeX, loaded once per page ──────────────────────────────── */
+  var katexState = { p: null, ok: false, failed: false };
+  function loadKatex() {
+    if (katexState.p) return katexState.p;
+    if (window.katex) { katexState.ok = true; return (katexState.p = Promise.resolve(true)); }
+    katexState.p = new Promise(function (res) {
+      try {
+        var base = 'https://cdn.jsdelivr.net/npm/katex@' + KATEX.v + '/dist/';
+        if (!document.getElementById('rzt-katex-css')) {
+          var l;
+          if (RZT._katexCss) { l = document.createElement('style'); l.textContent = RZT._katexCss; }
+          else { l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'katex.min.css'; l.integrity = KATEX.css; l.crossOrigin = 'anonymous'; }
+          l.id = 'rzt-katex-css'; document.head.appendChild(l);
+        }
+        var s = document.createElement('script'); s.src = base + 'katex.min.js'; s.integrity = KATEX.js; s.crossOrigin = 'anonymous'; s.async = true;
+        s.onload = function () { katexState.ok = !!window.katex; res(katexState.ok); };
+        s.onerror = function () { katexState.failed = true; res(false); };
+        document.head.appendChild(s);
+      } catch (e) { katexState.failed = true; res(false); }
+    });
+    return katexState.p;
+  }
+  function tex(src, display) {
+    if (window.katex) { try { return window.katex.renderToString(src, { displayMode: !!display, throwOnError: false, strict: 'ignore', output: 'html' }); } catch (e) { /* fall through */ } }
+    return '<code class="rzt-texraw">' + U.esc(src) + '</code>';
+  }
+  // Gauss point marker: a cross, as in the textbooks (dots are kept for nodes)
+  function cross(g, x, y, r) { g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x - r, y + r); g.lineTo(x + r, y - r); }
+  // a set of crosses: halo in the surface colour first (contrast over fills), then the mark
+  function crosses(g, pts, r, col, lw, halo) {
+    if (!pts.length) return;
+    if (halo) { g.beginPath(); pts.forEach(function (p) { cross(g, p[0], p[1], r); }); g.strokeStyle = halo; g.lineWidth = lw + 2; g.lineCap = 'round'; g.stroke(); }
+    g.beginPath(); pts.forEach(function (p) { cross(g, p[0], p[1], r); }); g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.stroke();
+  }
+  function fillKeep(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
+  function para(s) { return U.esc(s).replace(/\\\((.+?)\\\)/g, function (_, m) { return tex(m.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"'), false); }); }
+
+  var T = {
+    en: {
+      gProb: 'Problem', pde: 'PDE', pde_heat: 'Heat conduction (scalar T)', pde_stress: 'Plane stress (vector u)', form: 'Integral form', form_galerkin: 'Galerkin weak form', form_div: 'Divergence theorem (cells)',
+      gGeo: 'Geometry', shape: 'Shape', geom: 'Geometry representation', geom_nurbs: 'NURBS patch (exact)', geom_fe: 'Finite element mesh', geom_mf: 'Meshfree map (MLS / RBF)',
+      gBasis: 'Meshfree map basis', gb_mls: 'MLS', gb_rbf: 'RBF', gOrd: 'Order of the map', go_0: 'Optimum', go_1: 'Linear', go_2: 'Quadratic', gMfInfo: 'Map: {b}, {o}{a} · boundary error {e}', gAuto: ' (optimum)',
+      gOrder: 'Mesh elements', fOrder: 'Field elements', o1: 'Q4 linear', o2: 'Q9 quadratic', level: 'Refinement level', levHint: 'h-level: 2^level cells per knot span; the nodes of all representations coincide.',
+      gField: 'Field interpolation', field: 'Shape functions', field_nurbs: 'NURBS / B-spline basis', field_fe: 'Lagrange finite elements', field_mf: 'Meshfree (MLS / RPIM)',
+      mfKind: 'Meshfree basis', mf_mls: 'MLS', mf_rpim: 'RPIM', space: 'Built in', sp_param: 'parameter space (ξ, η)', sp_phys: 'physical space (x, y)', alpha: 'Support radius α (× spacing)',
+      gBc: 'Boundary conditions', e_s0: 'ξ = 0', e_s1: 'ξ = 1', e_t0: 'η = 0', e_t1: 'η = 1', bc_ess: 'Essential', bc_nat: 'Load', bc_zero: 'Zero', source: 'Body source / force', srcOn: 'on', srcOff: 'off',
+      gInt: 'Integration and essential BC', ng: 'Gauss points per direction', ebc: 'Essential BC method', ebc_direct: 'Condensation (partition)', ebc_penalty: 'Penalty', ebc_nitsche: 'Nitsche', ebc_lagrange: 'Lagrange multipliers',
+      cellMode: 'Integration cells', cm_node: 'Around the nodes', cm_grid: 'Regular grid', cmHint: 'One cell per unknown. Around the nodes: dual cells, as a vertex-centred finite volume. Regular grid: cells placed independently of the nodes, as in NDM.',
+      gamma: 'Cell size factor γ', gammaHint: 'γ < 1: gaps between cells; γ > 1: overlapping cells (NDM option). Parameter-space fields only.',
+      gView: 'View', color: 'Colour', c_none: 'Plain', c_phi: 'Shape function N_J of the selected node', c_jac: 'Jacobian determinant det J',
+      show: 'Show', oNodes: 'Nodes', oCells: 'Cells', oGauss: 'Gauss points', oSupport: 'Support', oBc: 'BC', oNet: 'Control net / mesh',
+      docT: 'Download the derivation of this choice', docF: 'PDF · LaTeX · Python', docPdf: 'Derivation (PDF)', docTex: 'LaTeX (.tex)', docPy: 'Python script (.py)', docBusy: 'Preparing the derivation…',
+      docHint: 'For the current choices, in English: from the differential element to the matrix system, with a worked example of the selected cell (or node) and a verification table. PDF opens a print view in a new tab (choose “Save as PDF”); the .tex file compiles with pdflatex. The Python script rebuilds the same system, checks it against the tool, then solves it and plots the field (numpy, matplotlib).',
+      docFail: 'The browser blocked the new tab; allow pop-ups for this page, or use the LaTeX source.', docNo: 'The file could not be saved here ({m}).',
+      gIO: 'Your geometry', imp: 'Import', paste: 'Paste RZNURBS 1 text', load: 'Load text', ioHint: 'A patch exported by the 2D NURBS-based Geometry Explorer (format RZNURBS 1) can be analysed here.', impFail: 'Import failed: {m}', s_import: 'Imported: {n}',
+      reset: 'Reset',
+      mMethod: 'this pairing is', mN: 'unknowns', mNl: '{n} nodes × {d}', mSize: 'equations in the system shown', mNnz: 'non-zero entries · {d} of the matrix', mBw: 'bandwidth', mSym: 'symmetric', mNsym: 'non-symmetric', mSyml: 'matrix structure', mCells: 'integration cells · {g} Gauss points each', mCellsD: 'cells, one per node', mTime: 'assembled in {t} ms',
+      p1: 'Physical space', p1s: 'The domain as the chosen representation sees it. Essential edges: maroon with hatching; loaded edges: gold arrows; zero-flux or free edges: thin dashed. Tap a cell or a node to follow it through the derivation; hover for the coordinates.',
+      p2: 'Parameter space', p2s: 'The unit square that every representation maps onto the domain, cut into the integration cells. Hover to follow a point into the physical view.', p2x: 'The field is built in x, y: the parameter square only places the integration points.',
+      p6: 'Sparsity pattern', p6s: 'Every non-zero entry of [K], stronger colour for larger |value|. Gold: the rows and columns of the selected cell. Hover over an entry to read it.',
+      read: '(ξ, η) = ({u}, {v}) → (x, y) = ({x}, {y}) · det[J] = {j}', readN: 'node {i} at ({x}, {y})', readPhi: ' · N{i} = {f}', readM: 'K[{i}, {j}] = {v}',
+      cellH: 'Cell \\(\\Omega_e\\), \\(e = {c}\\), in detail', nodeH: 'Row \\(I = {i}\\): the cell \\(\\Omega_I\\) in detail', gp: 'Gauss point', gpCols: ['g', '\\xi', '\\eta', 'x', 'y', '\\det[J]', 'W_g\\,\\Delta\\xi_e\\,\\Delta\\eta_e/4', 'N_J \\ne 0'], side: 'Side', sideCols: ['side', 'on', 'length', 'treatment'],
+      inside: 'interior', known: 'known {w}: → right-hand side', unknown: 'unknown flux: → row \\(I\\) of \\([K]\\)', unknownS: 'unknown traction: → rows of node \\(I\\) in \\([K]\\)', essRow: 'This node lies on \\(\\Gamma_D\\): its row is the collocation condition \\(\\sum_J N_J(x_I, y_I)\\,\\hat T_J = {v}\\) over {m} shape functions, right-hand side \\(R_I\\) = {b}.',
+      loc: 'Local matrix \\([k]\\) ({n} × {n}) over the shape functions non-zero in this cell, with the local vector \\(\\{r\\}\\) in the last column; each \\(k_{ij}\\) is added into \\(K_{IJ}\\) for the global rows and columns \\(I, J\\) = {list}.',
+      locD: 'Row {r} of \\([K]\\): {n} non-zero columns \\(J\\) = {list}; right-hand side \\(R_I\\) = {b}.',
+      locBig: 'The local matrix is {n} × {n}: shown as a colour grid, hover for a value.', bigList: '{k} nodes: {list}, …',
+      wBad: 'The meshfree approximation failed at {n} integration points (too few nodes in the support, or a singular moment matrix): increase α or the refinement level. The matrix shown is incomplete.',
+      wQ9: 'Q9 field with 2 × 2 Gauss points: the integration is reduced and every element matrix has a zero-energy (hourglass) mode; 3 × 3 points remove it (the derivation document explains why).',
+      wLevel: 'Meshfree maps and fields need at least refinement level 1 (set).', wDirect: 'Direct imposition is not possible for a non-interpolating field: the system is shown without the essential condition (step 6).',
+      wSing: 'No essential edge: the matrix is singular (step 6).',
+      tapCell: 'Tap a cell in the physical view.', tapNode: 'Tap a node in the physical view.'
+    },
+    ms: {
+      gProb: 'Masalah', pde: 'PDE', pde_heat: 'Heat conduction (skalar T)', pde_stress: 'Plane stress (vektor u)', form: 'Integral form', form_galerkin: 'Galerkin weak form', form_div: 'Divergence theorem (cell)',
+      gGeo: 'Geometri', shape: 'Bentuk', geom: 'Perwakilan geometri', geom_nurbs: 'Patch NURBS (exact)', geom_fe: 'Mesh finite element', geom_mf: 'Map meshfree (MLS / RBF)',
+      gBasis: 'Basis map meshfree', gb_mls: 'MLS', gb_rbf: 'RBF', gOrd: 'Darjah map', go_0: 'Optimum', go_1: 'Linear', go_2: 'Kuadratik', gMfInfo: 'Map: {b}, {o}{a} · ralat sempadan {e}', gAuto: ' (optimum)',
+      gOrder: 'Element mesh', fOrder: 'Element field', o1: 'Q4 linear', o2: 'Q9 kuadratik', level: 'Refinement level', levHint: 'h-level: 2^level cell setiap knot span; nod semua perwakilan bertindih.',
+      gField: 'Interpolasi field', field: 'Shape functions', field_nurbs: 'Basis NURBS / B-spline', field_fe: 'Finite element Lagrange', field_mf: 'Meshfree (MLS / RPIM)',
+      mfKind: 'Basis meshfree', mf_mls: 'MLS', mf_rpim: 'RPIM', space: 'Dibina dalam', sp_param: 'ruang parameter (ξ, η)', sp_phys: 'ruang fizikal (x, y)', alpha: 'Jejari support α (× jarak)',
+      gBc: 'Boundary conditions', e_s0: 'ξ = 0', e_s1: 'ξ = 1', e_t0: 'η = 0', e_t1: 'η = 1', bc_ess: 'Essential', bc_nat: 'Beban', bc_zero: 'Sifar', source: 'Source / body force', srcOn: 'ada', srcOff: 'tiada',
+      gInt: 'Kamiran dan essential BC', ng: 'Gauss points setiap arah', ebc: 'Kaedah essential BC', ebc_direct: 'Condensation (partition)', ebc_penalty: 'Penalty', ebc_nitsche: 'Nitsche', ebc_lagrange: 'Lagrange multipliers',
+      cellMode: 'Cell kamiran', cm_node: 'Sekeliling nod', cm_grid: 'Grid sekata', cmHint: 'Satu cell setiap anu. Sekeliling nod: dual cells, seperti finite volume berpusat bucu. Grid sekata: cell diletakkan bebas daripada nod, seperti NDM.',
+      gamma: 'Faktor saiz cell γ', gammaHint: 'γ < 1: jurang antara cell; γ > 1: cell bertindih (pilihan NDM). Field ruang parameter sahaja.',
+      gView: 'Paparan', color: 'Warna', c_none: 'Biasa', c_phi: 'Shape function N_J bagi nod terpilih', c_jac: 'Penentu Jacobian det J',
+      show: 'Papar', oNodes: 'Nod', oCells: 'Cell', oGauss: 'Gauss points', oSupport: 'Support', oBc: 'BC', oNet: 'Control net / mesh',
+      docT: 'Muat turun derivation bagi pilihan ini', docF: 'PDF · LaTeX · Python', docPdf: 'Derivation (PDF)', docTex: 'LaTeX (.tex)', docPy: 'Skrip Python (.py)', docBusy: 'Menyediakan derivation…',
+      docHint: 'Bagi pilihan semasa, dalam bahasa Inggeris: daripada elemen pembezaan hingga matrix system, dengan contoh berangka bagi cell (atau nod) yang dipilih dan jadual pengesahan. PDF membuka paparan cetak dalam tab baharu (pilih “Save as PDF”); fail .tex boleh dikompil dengan pdflatex. Skrip Python membina semula sistem yang sama, menyemaknya dengan tool, kemudian menyelesaikannya dan memplot field (numpy, matplotlib).',
+      docFail: 'Pelayar menyekat tab baharu; benarkan pop-up bagi halaman ini, atau gunakan sumber LaTeX.', docNo: 'Fail tidak dapat disimpan di sini ({m}).',
+      gIO: 'Geometri anda', imp: 'Import', paste: 'Tampal teks RZNURBS 1', load: 'Muat teks', ioHint: 'Patch yang dieksport daripada 2D NURBS-based Geometry Explorer (format RZNURBS 1) boleh dianalisis di sini.', impFail: 'Import gagal: {m}', s_import: 'Diimport: {n}',
+      reset: 'Set semula',
+      mMethod: 'gandingan ini ialah', mN: 'anu', mNl: '{n} nod × {d}', mSize: 'persamaan dalam sistem yang dipaparkan', mNnz: 'entri tidak sifar · {d} daripada matrix', mBw: 'bandwidth', mSym: 'simetri', mNsym: 'tidak simetri', mSyml: 'struktur matrix', mCells: 'cell kamiran · {g} Gauss points setiap satu', mCellsD: 'cell, satu setiap nod', mTime: 'di-assemble dalam {t} ms',
+      p1: 'Ruang fizikal', p1s: 'Domain seperti yang dilihat oleh perwakilan terpilih. Sisi essential: merah tua berlorek; sisi berbeban: anak panah emas; sisi flux sifar atau bebas: putus-putus halus. Ketik satu cell atau nod untuk mengikutinya melalui derivation; halakan tetikus untuk koordinat.',
+      p2: 'Ruang parameter', p2s: 'Segi empat sama unit yang dipetakan oleh setiap perwakilan ke domain, dipotong kepada cell kamiran. Halakan tetikus untuk menjejak titik ke paparan fizikal.', p2x: 'Field dibina dalam x, y: parameter square hanya meletakkan titik kamiran.',
+      p6: 'Sparsity pattern', p6s: 'Setiap entri tidak sifar [K], warna lebih pekat untuk |nilai| lebih besar. Emas: baris dan lajur cell terpilih. Halakan tetikus ke satu entri untuk membacanya.',
+      read: '(ξ, η) = ({u}, {v}) → (x, y) = ({x}, {y}) · det[J] = {j}', readN: 'nod {i} pada ({x}, {y})', readPhi: ' · N{i} = {f}', readM: 'K[{i}, {j}] = {v}',
+      cellH: 'Cell \\(\\Omega_e\\), \\(e = {c}\\), secara terperinci', nodeH: 'Baris \\(I = {i}\\): cell \\(\\Omega_I\\) secara terperinci', gp: 'Gauss point', gpCols: ['g', '\\xi', '\\eta', 'x', 'y', '\\det[J]', 'W_g\\,\\Delta\\xi_e\\,\\Delta\\eta_e/4', 'N_J \\ne 0'], side: 'Sisi', sideCols: ['sisi', 'pada', 'panjang', 'rawatan'],
+      inside: 'dalaman', known: '{w} diketahui: → sebelah kanan', unknown: 'flux tidak diketahui: → baris \\(I\\) bagi \\([K]\\)', unknownS: 'traction tidak diketahui: → baris nod \\(I\\) dalam \\([K]\\)', essRow: 'Nod ini terletak pada \\(\\Gamma_D\\): barisnya ialah syarat collocation \\(\\sum_J N_J(x_I, y_I)\\,\\hat T_J = {v}\\) atas {m} shape functions, sebelah kanan \\(R_I\\) = {b}.',
+      loc: 'Local matrix \\([k]\\) ({n} × {n}) atas shape functions yang tidak sifar dalam cell ini, dengan vektor local \\(\\{r\\}\\) pada lajur terakhir; setiap \\(k_{ij}\\) ditambah ke \\(K_{IJ}\\) bagi baris dan lajur global \\(I, J\\) = {list}.',
+      locD: 'Baris {r} bagi \\([K]\\): {n} lajur tidak sifar \\(J\\) = {list}; sebelah kanan \\(R_I\\) = {b}.',
+      locBig: 'Local matrix bersaiz {n} × {n}: dipaparkan sebagai grid warna, halakan tetikus untuk nilai.', bigList: '{k} nod: {list}, …',
+      wBad: 'Approximation meshfree gagal pada {n} titik kamiran (nod dalam support terlalu sedikit, atau moment matrix singular): naikkan α atau refinement level. Matrix yang dipaparkan tidak lengkap.',
+      wQ9: 'Field Q9 dengan 2 × 2 Gauss points: kamiran dikurangkan dan setiap matrix element mempunyai mod tenaga sifar (hourglass); 3 × 3 points menghapuskannya (dokumen derivation menerangkan sebabnya).',
+      wLevel: 'Map dan field meshfree memerlukan sekurang-kurangnya refinement level 1 (ditetapkan).', wDirect: 'Pengenaan terus tidak mungkin bagi field yang tidak menginterpolasi: sistem dipaparkan tanpa essential condition (langkah 6).',
+      wSing: 'Tiada sisi essential: matrix singular (langkah 6).',
+      tapCell: 'Ketik satu cell dalam paparan fizikal.', tapNode: 'Ketik satu nod dalam paparan fizikal.'
+    }
+  };
+  var SHAPE_T = { en: { square: 'Square', lshape: 'L-shaped domain', arch: 'Semicircular arch', annMin: 'Quarter annulus', plate: 'Plate with a hole (N-RPIM, NDM)', blade: 'Fan blade (Rasin et al. 2025)', cell: 'Cellular-beam web post (Mokhtaram et al. 2022)' },
+                 ms: { square: 'Segi empat sama', lshape: 'Domain bentuk L', arch: 'Gerbang separuh bulatan', annMin: 'Suku anulus', plate: 'Plat berlubang (N-RPIM, NDM)', blade: 'Bilah kipas (Rasin et al. 2025)', cell: 'Web post cellular beam (Mokhtaram et al. 2022)' } };
+
+  function seg(name, opts) {
+    return '<div class="rzt-seg" role="group" data-seg="' + name + '">' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '" data-k="' + o[1] + '"></button>'; }).join('') + '</div>';
+  }
+  function chip(k) { return '<button type="button" data-ov="' + k + '" data-k="o' + k.charAt(0).toUpperCase() + k.slice(1) + '"></button>'; }
+  function sel(k, opts) { return '<select class="rzt-sel" data-in="' + k + '">' + opts.map(function (o) { return '<option value="' + o + '" data-k="' + k + '_' + o + '"></option>'; }).join('') + '</select>'; }
+
+  var HTML =
+    '<div class="rzt-body">' +
+      '<div class="rzt-ctrl">' +
+        '<p class="rzt-grp" data-k="gProb"></p>' +
+        '<div class="rzt-field rzt-wide"><span class="rzt-lab" data-k="pde"></span>' + seg('pde', [['heat', 'pde_heat'], ['stress', 'pde_stress']]) + '</div>' +
+        '<div class="rzt-field rzt-wide"><span class="rzt-lab" data-k="form"></span>' + seg('form', [['galerkin', 'form_galerkin'], ['div', 'form_div']]) + '</div>' +
+        '<p class="rzt-grp" data-k="gGeo"></p>' +
+        '<label class="rzt-field rzt-wide"><span class="rzt-lab" data-k="shape"></span><select class="rzt-sel" data-in="shape">' + F.SHAPES.map(function (k) { return '<option value="' + k + '" data-ks="' + k + '"></option>'; }).join('') + '</select></label>' +
+        '<label class="rzt-field rzt-wide"><span class="rzt-lab" data-k="geom"></span>' + sel('geom', ['nurbs', 'fe', 'mf']) + '</label>' +
+        '<div class="rzt-field" data-fld="gBasis"><span class="rzt-lab" data-k="gBasis"></span>' + seg('gBasis', [['mls', 'gb_mls'], ['rbf', 'gb_rbf']]) + '</div>' +
+        '<div class="rzt-field rzt-wide" data-fld="gOrd"><span class="rzt-lab" data-k="gOrd"></span>' + seg('gOrd', [['0', 'go_0'], ['1', 'go_1'], ['2', 'go_2']]) + '<span class="rzt-size" data-out="gMf"></span></div>' +
+        '<div class="rzt-field" data-fld="gOrder"><span class="rzt-lab" data-k="gOrder"></span>' + seg('gOrder', [['1', 'o1'], ['2', 'o2']]) + '</div>' +
+        '<label class="rzt-field"><span class="rzt-lab"><span data-k="level"></span><output data-out="level"></output></span><input class="rzt-rng" type="range" min="0" max="3" step="1" data-in="level"><span class="rzt-size" data-k="levHint"></span></label>' +
+        '<p class="rzt-grp" data-k="gField"></p>' +
+        '<label class="rzt-field rzt-wide"><span class="rzt-lab" data-k="field"></span>' + sel('field', ['nurbs', 'fe', 'mf']) + '</label>' +
+        '<div class="rzt-field" data-fld="fOrder"><span class="rzt-lab" data-k="fOrder"></span>' + seg('fOrder', [['1', 'o1'], ['2', 'o2']]) + '</div>' +
+        '<div class="rzt-field" data-fld="mfKind"><span class="rzt-lab" data-k="mfKind"></span>' + seg('mfKind', [['mls', 'mf_mls'], ['rpim', 'mf_rpim']]) + '</div>' +
+        '<label class="rzt-field rzt-wide" data-fld="space"><span class="rzt-lab" data-k="space"></span>' + sel('space', ['param', 'phys']) + '</label>' +
+        '<label class="rzt-field" data-fld="alpha"><span class="rzt-lab"><span data-k="alpha"></span><output data-out="alpha"></output></span><input class="rzt-rng" type="range" min="2" max="5" step="0.5" data-in="alpha"></label>' +
+        '<p class="rzt-grp" data-k="gBc"></p>' +
+        F.EDGES.map(function (e) { return '<div class="rzt-field rzt-wide rzt-bcrow"><span class="rzt-lab rzt-bclab" data-k="e_' + e + '"></span>' + seg('bc_' + e, [['ess', 'bc_ess'], ['nat', 'bc_nat'], ['zero', 'bc_zero']]) + '</div>'; }).join('') +
+        '<div class="rzt-field rzt-wide"><span class="rzt-lab" data-k="source"></span>' + seg('source', [['1', 'srcOn'], ['0', 'srcOff']]) + '</div>' +
+        '<p class="rzt-grp" data-k="gInt"></p>' +
+        '<label class="rzt-field"><span class="rzt-lab"><span data-k="ng"></span><output data-out="ng"></output></span><input class="rzt-rng" type="range" min="1" max="4" step="1" data-in="ng"></label>' +
+        '<label class="rzt-field rzt-wide" data-fld="ebc"><span class="rzt-lab" data-k="ebc"></span>' + sel('ebc', ['direct', 'penalty', 'nitsche', 'lagrange']) + '</label>' +
+        '<div class="rzt-field rzt-wide" data-fld="cellMode"><span class="rzt-lab" data-k="cellMode"></span>' + seg('cellMode', [['node', 'cm_node'], ['grid', 'cm_grid']]) + '<span class="rzt-size" data-k="cmHint"></span></div>' +
+        '<label class="rzt-field" data-fld="gamma"><span class="rzt-lab"><span data-k="gamma"></span><output data-out="gamma"></output></span><input class="rzt-rng" type="range" min="0.5" max="2" step="0.1" data-in="gamma"><span class="rzt-size" data-k="gammaHint"></span></label>' +
+        '<p class="rzt-grp" data-k="gView"></p>' +
+        '<label class="rzt-field rzt-wide"><span class="rzt-lab" data-k="color"></span>' + sel('color', ['none', 'phi', 'jac']) + '</label>' +
+        '<div class="rzt-field rzt-wide"><span class="rzt-lab" data-k="show"></span><div class="rzt-chips">' + chip('nodes') + chip('net') + chip('cells') + chip('gauss') + chip('support') + chip('bc') + '</div></div>' +
+        '<p class="rzt-grp" data-k="gIO"></p>' +
+        '<div class="rzt-field rzt-wide"><div class="rzt-btns"><button type="button" class="rzt-btn" data-act="imp" data-k="imp"></button><button type="button" class="rzt-btn" data-act="reset" data-k="reset"></button></div>' +
+          '<input type="file" accept=".txt,.dat,text/plain" data-file hidden>' +
+          '<details class="rzt-paste"><summary data-k="paste"></summary><textarea class="rzt-sel rzt-ta" rows="6" spellcheck="false" data-ta></textarea><button type="button" class="rzt-btn" data-act="load" data-k="load"></button></details>' +
+          '<span class="rzt-size" data-k="ioHint"></span></div>' +
+      '</div>' +
+      '<div class="rzt-main">' +
+        '<div class="rzt-method"><span class="rzt-lab" data-k="mMethod"></span><div class="rzt-method-t" data-m="method"></div></div>' +
+        '<details class="rzt-docbar" data-docbar><summary><span class="rzt-doc-t" data-k="docT"></span><span class="rzt-doc-f" data-k="docF"></span></summary>' +
+          '<div class="rzt-doc-b"><span class="rzt-size" data-k="docHint"></span>' +
+          '<div class="rzt-btns rzt-btns3"><button type="button" class="rzt-btn rzt-primary" data-act="docpdf" data-k="docPdf"></button><button type="button" class="rzt-btn" data-act="doctex" data-k="docTex"></button><button type="button" class="rzt-btn" data-act="docpy" data-k="docPy"></button></div></div></details>' +
+        '<div class="rzt-metrics">' +
+          '<div class="rzt-m"><span class="rzt-mv" data-m="n"></span><span class="rzt-ml" data-m="nl"></span></div>' +
+          '<div class="rzt-m"><span class="rzt-mv" data-m="size"></span><span class="rzt-ml" data-k="mSize"></span></div>' +
+          '<div class="rzt-m"><span class="rzt-mv" data-m="nnz"></span><span class="rzt-ml" data-m="nnzl"></span></div>' +
+          '<div class="rzt-m"><span class="rzt-mv" data-m="bw"></span><span class="rzt-ml" data-k="mBw"></span></div>' +
+          '<div class="rzt-m"><span class="rzt-mv"><span class="rzt-chip" data-m="sym"></span></span><span class="rzt-ml" data-k="mSyml"></span></div>' +
+          '<div class="rzt-m"><span class="rzt-mv" data-m="cells"></span><span class="rzt-ml" data-m="cellsl"></span></div>' +
+        '</div>' +
+        '<div class="rzt-note rzt-warn" data-note="warn" hidden></div>' +
+        '<div class="rzt-plot"><div class="rzt-ph"><span class="rzt-h" data-k="p1"></span><span class="rzt-sub" data-k="p1s"></span></div>' +
+          '<div class="rzt-cvwrap"><canvas class="rzt-cv rzt-cv-geo" data-cv="1"></canvas><canvas class="rzt-ov" data-ov="1" aria-hidden="true"></canvas></div>' +
+          '<div class="rzt-cbar" data-cbar></div><span class="rzt-read rzt-read-b" data-read="1"></span></div>' +
+        '<div class="rzt-pair">' +
+          '<div class="rzt-plot"><div class="rzt-ph"><span class="rzt-h" data-k="p2"></span><span class="rzt-sub" data-sub="2"></span></div>' +
+            '<div class="rzt-cvwrap"><canvas class="rzt-cv rzt-cv-ps" data-cv="p"></canvas><canvas class="rzt-ov" data-ov="p" aria-hidden="true"></canvas></div></div>' +
+          '<div class="rzt-plot"><div class="rzt-ph"><span class="rzt-h" data-k="p6"></span><span class="rzt-sub" data-k="p6s"></span></div>' +
+            '<div class="rzt-cvwrap"><canvas class="rzt-cv rzt-cv-ps rzt-cv-mat" data-cv="m"></canvas><canvas class="rzt-ov" data-ov="m" aria-hidden="true"></canvas></div><span class="rzt-read rzt-read-b" data-read="m"></span></div>' +
+        '</div>' +
+        '<div class="rzt-steps" data-steps></div>' +
+      '</div>' +
+    '</div>' +
+    '<p class="rzt-copy" data-copy></p>';
+
+  var DEFAULTS = { pde: 'heat', form: 'galerkin', shape: 'annMin', geom: 'nurbs', gOrder: 1, gBasis: 'mls', gOrd: '0', level: 2, field: 'nurbs', fOrder: 1, mfKind: 'mls', space: 'param', alpha: 3,
+                   bc: { s0: 'nat', s1: 'ess', t0: 'zero', t1: 'zero' }, source: 0, ng: 2, ebc: 'direct', cellMode: 'node', gamma: 1, color: 'none',
+                   ov: { nodes: true, net: true, cells: true, gauss: true, support: true, bc: true } };
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  RZT.register('form2d', function (root) {
+    root.classList.add('rzt', 'rzt-on');
+    root.innerHTML = HTML;
+    var S = clone(DEFAULTS), C = U.readColors(root), lang = 'en', model = null, der = null, imported = null, msg = null;
+    var selCell = 0, selNode = null, hover = null, hoverM = null, cellRims = null, fit1 = null, fitP = null, fitM = null;
+    function q(s) { return root.querySelector(s); }
+    function qa(s) { return Array.prototype.slice.call(root.querySelectorAll(s)); }
+    function t(k) { return (T[lang] || T.en)[k] || T.en[k] || k; }
+    var cv1 = q('[data-cv="1"]'), ov1 = q('[data-ov="1"]'), cvp = q('[data-cv="p"]'), ovp = q('[data-ov="p"]'), cvm = q('[data-cv="m"]'), ovm = q('[data-ov="m"]');
+
+    /* ── derivation steps: six accordions, content refreshed in place ── */
+    var stepsEl = q('[data-steps]');
+    stepsEl.innerHTML = [0, 1, 2, 3, 4, 5, 6].map(function (k) {
+      return '<details class="rzt-acc rzt-step' + (k ? '' : ' rzt-step0') + '"' + (k === 1 || k === 2 || k === 5 || k === 6 ? ' open' : '') + ' data-step="' + k + '"><summary><span data-st="' + k + '"></span></summary>' +
+        '<div class="rzt-der" data-der="' + k + '"></div>' + (k === 5 ? '<div class="rzt-cellbox" data-cellbox></div>' : '') + '</details>';
+    }).join('');
+
+    /* ── the download section: closed at first; this browser remembers the reader's choice ── */
+    var docbar = q('[data-docbar]'), DOCKEY = 'rzt-form2d-downloads';
+    try { if (window.localStorage.getItem(DOCKEY) === 'open') docbar.open = true; } catch (e) { /* storage blocked: stays closed */ }
+    docbar.addEventListener('toggle', function () { try { window.localStorage.setItem(DOCKEY, docbar.open ? 'open' : 'closed'); } catch (e) { /* ignore */ } });
+
+    /* ── configuration → model ────────────────────────────────── */
+    function cfg() {
+      var c = { pde: S.pde, form: S.form, geom: S.geom, gOrder: +S.gOrder, gBasis: S.gBasis, gOrd: +S.gOrd, level: +S.level, field: S.field, fOrder: +S.fOrder, mfKind: S.mfKind, space: S.space, alpha: +S.alpha,
+                bc: clone(S.bc), source: +S.source, ng: +S.ng, ebc: S.ebc, cellMode: S.cellMode, gamma: +S.gamma, shape: S.shape };
+      if (S.shape === 'import' && imported) c.surf = G.clone(imported.surf);
+      return c;
+    }
+    function compute() {
+      if (S.field === 'mf' && +S.level < 1) S.level = 1;
+      model = F.run(cfg());
+      if (model.error) { der = null; cellRims = null; return; }
+      if (selCell >= model.md.cells.length) selCell = 0;
+      if (selNode == null || selNode >= model.md.field.n) selNode = F.checks(model).node;
+      der = F.derive(model, lang);
+      cellRims = null;
+    }
+
+    /* ── language ─────────────────────────────────────────────── */
+    function applyLang() {
+      var b = document.body && document.body.getAttribute('data-rzlang'); lang = b === 'ms' ? 'ms' : 'en';
+      qa('[data-k]').forEach(function (el) {
+        var key = el.getAttribute('data-k'), txt = t(key);
+        if (el.tagName !== 'OPTION' && /[`α-ωξη]/.test(txt)) el.innerHTML = U.labelHtml(txt); else el.textContent = U.plain(txt);
+      });
+      qa('[data-ks]').forEach(function (el) { el.textContent = (SHAPE_T[lang] || SHAPE_T.en)[el.getAttribute('data-ks')]; });
+      var cp = q('[data-copy]'); if (cp) cp.textContent = F.CREDIT.copy + ' ' + (lang === 'ms' ? 'Dibangunkan oleh ' : 'Developed by ') + F.CREDIT.long[lang] + '.';
+      if (model && !model.error) der = F.derive(model, lang);
+      update();
+    }
+
+    /* ── controls ─────────────────────────────────────────────── */
+    function sync() {
+      ['pde', 'form', 'gOrder', 'gBasis', 'gOrd', 'fOrder', 'mfKind', 'source', 'cellMode'].forEach(function (k) { qa('[data-seg="' + k + '"] button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === String(S[k]))); }); });
+      F.EDGES.forEach(function (e) { qa('[data-seg="bc_' + e + '"] button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === S.bc[e])); }); });
+      ['shape', 'geom', 'field', 'space', 'ebc', 'color'].forEach(function (k) { q('[data-in="' + k + '"]').value = S[k]; });
+      q('[data-in="level"]').value = S.level; q('[data-out="level"]').textContent = S.level;
+      q('[data-in="alpha"]').value = S.alpha; q('[data-out="alpha"]').textContent = (+S.alpha).toFixed(1);
+      q('[data-in="ng"]').value = S.ng; q('[data-out="ng"]').textContent = S.ng + ' × ' + S.ng;
+      q('[data-fld="gOrder"]').hidden = S.geom !== 'fe'; q('[data-fld="fOrder"]').hidden = S.field !== 'fe';
+      q('[data-fld="mfKind"]').hidden = S.field !== 'mf'; q('[data-fld="space"]').hidden = S.field !== 'mf'; q('[data-fld="alpha"]').hidden = S.field !== 'mf';
+      q('[data-fld="ebc"]').hidden = S.form !== 'galerkin';
+      var paramDiv = S.form === 'div' && !(S.field === 'mf' && S.space === 'phys');
+      q('[data-fld="cellMode"]').hidden = !paramDiv; q('[data-fld="gamma"]').hidden = !paramDiv;
+      q('[data-in="gamma"]').value = S.gamma; q('[data-out="gamma"]').textContent = (+S.gamma).toFixed(1);
+      q('[data-seg="mfKind"] [data-v="rpim"]').disabled = S.field === 'mf' && S.space === 'phys';
+      q('[data-fld="gBasis"]').hidden = S.geom !== 'mf'; q('[data-fld="gOrd"]').hidden = S.geom !== 'mf';
+      var gi = q('[data-out="gMf"]'), gm = model && !model.error && model.md.geo.mf;
+      gi.textContent = gm ? U.fill(t('gMfInfo'), { b: gm.basis === 'rbf' ? 'RBF' : 'MLS', o: t('go_' + gm.order).toLowerCase(), a: gm.auto ? t('gAuto') : '', e: fmt(gm.err[gm.order]) }) : '';
+      q('[data-in="color"] option[value="phi"]').disabled = false;
+      qa('[data-ov]').forEach(function (b) { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(!!S.ov[b.getAttribute('data-ov')])); });
+      var og = q('optgroup[data-imp]');
+      if (imported) {
+        if (!og) { og = document.createElement('optgroup'); og.setAttribute('data-imp', '1'); og.innerHTML = '<option value="import"></option>'; q('[data-in="shape"]').appendChild(og); }
+        og.label = t('gIO'); og.firstChild.textContent = U.fill(t('s_import'), { n: imported.name || 'patch' });
+        q('[data-in="shape"]').value = S.shape;
+      }
+    }
+    function metrics() {
+      var warn = q('[data-note="warn"]');
+      if (!model || model.error) {
+        q('[data-m="method"]').textContent = '—';
+        ['n', 'size', 'nnz', 'bw', 'cells'].forEach(function (k) { q('[data-m="' + k + '"]').textContent = '—'; });
+        q('[data-m="sym"]').textContent = '—'; q('[data-m="sym"]').className = 'rzt-chip';
+        warn.hidden = false; warn.textContent = String(model && model.error || '');
+        return;
+      }
+      var md = model.md, st = model.stats;
+      q('[data-m="method"]').innerHTML = (der.methodName ? '<b>' + U.esc(der.methodName) + '.</b> ' : '') + para(der.method);
+      q('[data-m="n"]').textContent = md.n; q('[data-m="nl"]').textContent = U.fill(t('mNl'), { n: md.field.n, d: md.dof });
+      q('[data-m="size"]').textContent = model.size;
+      q('[data-m="nnz"]').textContent = U.group(st.nnz); q('[data-m="nnzl"]').textContent = U.fill(t('mNnz'), { d: (100 * st.density).toFixed(1) + ' %' });
+      q('[data-m="bw"]').textContent = st.bandwidth;
+      var sy = q('[data-m="sym"]'); sy.textContent = st.symmetric ? t('mSym') : t('mNsym'); sy.className = 'rzt-chip ' + (st.symmetric ? 'is-good' : 'is-ok');
+      if (model.form === 'div') { q('[data-m="cells"]').textContent = model.dual.length; q('[data-m="cellsl"]').textContent = t('mCellsD'); }
+      else { q('[data-m="cells"]').textContent = md.cells.length; q('[data-m="cellsl"]').textContent = U.fill(t('mCells'), { g: md.ng * md.ng }); }
+      var w = [];
+      if (msg) w.push(msg);
+      if (model.bad) w.push(U.fill(t('wBad'), { n: model.bad }));
+      if (model.form === 'galerkin' && model.sys.unavailable) w.push(t('wDirect'));
+      if (model.form === 'galerkin' && md.field.kind === 'fe' && md.field.order === 2 && md.ng < 3) w.push(t('wQ9'));
+      if (!F.EDGES.some(function (e) { return md.bc[e] === 'ess'; })) w.push(t('wSing'));
+      warn.hidden = !w.length; warn.textContent = w.join(' ');
+    }
+
+    /* ── derivation rendering ─────────────────────────────────── */
+    function renderSteps() {
+      for (var k = 0; k <= 6; k++) {
+        var box = q('[data-der="' + k + '"]'), head = q('[data-st="' + k + '"]');
+        if (!der) { box.innerHTML = ''; head.textContent = (k ? k + ' · ' : '') + '—'; continue; }
+        var st = der.steps[k]; head.textContent = (k ? k + ' · ' : '') + st.title;
+        box.innerHTML = st.blocks.map(function (b) {
+          if (b.tex) return '<div class="rzt-tex">' + tex(b.tex, true) + '</div>';
+          if (b.p) return '<p>' + para(b.p) + '</p>';
+          if (b.symbols) return '<div class="rzt-tblwrap rzt-symwrap"><table class="rzt-tbl rzt-symtbl"><tbody>' + b.symbols.map(function (r) {
+            return '<tr><td class="rzt-sym">' + tex(r[0], false) + '</td><td>' + para(r[1]) + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+          if (b.table) return '<table class="rzt-tbl rzt-bctbl"><thead><tr><th colspan="4">' + U.esc(b.head) + '</th></tr></thead><tbody>' + b.table.map(function (r) {
+            return '<tr class="is-' + r[4] + '"><td>' + para(r[0]) + '</td><td>' + para(r[1]) + '</td><td>' + para(r[2]) + '</td><td>' + para(r[3]) + '</td></tr>';
+          }).join('') + '</tbody></table>';
+          return '';
+        }).join('');
+      }
+      renderCell();
+    }
+
+    /* ── the selected cell / node in detail (inside step 5) ───── */
+    function nodeList(arr, max) {
+      var s = arr.slice(0, max).join(', ');
+      return arr.length > max ? U.fill(t('bigList'), { k: arr.length, list: s }) : s;
+    }
+    function matrixGrid(a, n, labels, rhs) {
+      var mx = 0, i, j; for (i = 0; i < a.length; i++) mx = Math.max(mx, Math.abs(a[i]));
+      if (n <= 10) {
+        var h = '<div class="rzt-tblwrap rzt-locwrap"><table class="rzt-tbl rzt-loc"><thead><tr><th></th>' + labels.map(function (l) { return '<th>' + U.esc(l) + '</th>'; }).join('') + (rhs ? '<th class="rzt-loc-f">r</th>' : '') + '</tr></thead><tbody>';
+        for (i = 0; i < n; i++) { h += '<tr><th>' + U.esc(labels[i]) + '</th>'; for (j = 0; j < n; j++) { var v = a[i * n + j]; h += '<td' + (Math.abs(v) < 1e-13 * (mx || 1) ? ' class="is-zero"' : '') + '>' + fmt(v) + '</td>'; } if (rhs) h += '<td class="rzt-loc-f">' + fmt(rhs[i]) + '</td>'; h += '</tr>'; }
+        return h + '</tbody></table></div>';
+      }
+      var cols = U.ramp(U.scales(C).seq, 8), cells = '';
+      for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
+        var v2 = a[i * n + j], r = Math.abs(v2) / (mx || 1), b = r < 1e-12 ? -1 : Math.min(7, Math.floor(7.99 * Math.sqrt(r)));
+        cells += '<i style="background:' + (b < 0 ? 'transparent' : cols[b]) + '" title="' + U.esc(labels[i] + ', ' + labels[j] + ' = ' + fmt(v2)) + '"></i>';
+      }
+      return '<p class="rzt-size">' + U.esc(U.fill(t('locBig'), { n: n })) + '</p><div class="rzt-locgrid" style="grid-template-columns:repeat(' + n + ',1fr)">' + cells + '</div>';
+    }
+    function dofLabels(nodes, dof) { var out = []; nodes.forEach(function (I) { if (dof === 1) out.push(String(I + 1)); else { out.push((I + 1) + 'x'); out.push((I + 1) + 'y'); } }); return out; }   // numbered from 1, as in the derivation
+    function renderCell() {
+      var box = q('[data-cellbox]'); if (!model || model.error) { box.innerHTML = ''; return; }
+      var md = model.md, dof = md.dof, h = '';
+      if (model.form === 'galerkin') {
+        var L = F.localGalerkin(model, selCell), c = L.cell;
+        h += '<p class="rzt-eq-h">' + para(fillKeep(t('cellH'), { c: selCell + 1 })) + ' · ' + tex('\\widehat\\Omega_e = [' + fmt(c.u0) + ',\\ ' + fmt(c.u1) + '] \\times [' + fmt(c.v0) + ',\\ ' + fmt(c.v1) + ']', false) + '</p>';
+        h += '<div class="rzt-tblwrap"><table class="rzt-tbl"><thead><tr>' + t('gpCols').map(function (s) { return '<th>' + tex(s, false) + '</th>'; }).join('') + '</tr></thead><tbody>';
+        L.pts.forEach(function (P, g) { var m = L.per[g]; h += '<tr><td>' + (g + 1) + '</td><td>' + fmt(P.u) + '</td><td>' + fmt(P.v) + '</td><td>' + fmt(P.x) + '</td><td>' + fmt(P.y) + '</td><td>' + fmt(P.det) + '</td><td>' + fmt(P.w) + '</td><td>' + (m ? m.m : '—') + '</td></tr>'; });
+        h += '</tbody></table></div>';
+        h += '<p>' + para(fillKeep(t('loc'), { n: L.nl, list: nodeList(dofLabels(L.nodes, dof), 12) })) + '</p>';
+        h += matrixGrid(L.ke, L.nl, dofLabels(L.nodes, dof), L.fe);
+      } else {
+        var D = F.localDivergence(model, selNode), row = D.row;
+        h += '<p class="rzt-eq-h">' + para(fillKeep(t('nodeH'), { i: selNode + 1 })) + '</p>';
+        if (row.kind === 'dirichlet') {
+          h += '<p>' + para(fillKeep(t('essRow'), { v: dof === 1 ? F.HEAT.Tbar : F.STRESS.ubar, m: row.cols, b: D.rhs.map(fmt).join(', ') })) + '</p>';
+        } else {
+          h += '<div class="rzt-tblwrap"><table class="rzt-tbl"><thead><tr>' + t('sideCols').map(function (s) { return '<th>' + U.esc(s) + '</th>'; }).join('') + '</tr></thead><tbody>';
+          var bRtl = D.cell.space === 'param' && D.sides.length === 4 ? ['b', 'r', 't', 'l'] : null;     // the NDM names of the four sides
+          D.sides.forEach(function (s, k) {
+            var on = s.tag ? '\\(' + (s.tag === 's0' ? '\\xi = 0' : s.tag === 's1' ? '\\xi = 1' : s.tag === 't0' ? '\\eta = 0' : '\\eta = 1') + '\\)' : t('inside');
+            var tr = s.known === 'nat' ? fillKeep(t('known'), { w: dof === 1 ? '\\(q_b\\)' : '\\(\\{\\bar b\\}\\)' }) : s.known === 'zero' ? fillKeep(t('known'), { w: '\\(0\\)' }) : t(dof === 1 ? 'unknown' : 'unknownS');
+            h += '<tr><td>' + (bRtl ? bRtl[k] : k + 1) + '</td><td>' + para(on) + '</td><td>' + fmt(s.len) + '</td><td>' + para(tr) + '</td></tr>';
+          });
+          h += '</tbody></table></div>';
+          h += '<p>' + para(fillKeep(t('locD'), { r: dof === 1 ? selNode + 1 : (selNode + 1) + 'x, ' + (selNode + 1) + 'y', n: D.cols.length, list: nodeList(D.cols.map(function (J) { return J + 1; }), 16), b: D.rhs.map(fmt).join(', ') })) + '</p>';
+          // the row entries as a small table
+          var A = model.A, lab = dofLabels(D.cols, dof), vals = [];
+          D.cols.forEach(function (J) { for (var e = 0; e < dof; e++) { var v = []; for (var d = 0; d < dof; d++) v.push(A.get(dof * selNode + d, dof * J + e)); vals.push(v); } });
+          if (lab.length <= 14) {
+            h += '<div class="rzt-tblwrap"><table class="rzt-tbl rzt-loc"><thead><tr><th>K</th>' + lab.map(function (l) { return '<th>' + U.esc(l) + '</th>'; }).join('') + '</tr></thead><tbody>';
+            for (var d2 = 0; d2 < dof; d2++) { h += '<tr><th>' + (dof === 1 ? selNode + 1 : (selNode + 1) + (d2 ? 'y' : 'x')) + '</th>' + vals.map(function (v) { return '<td>' + fmt(v[d2]) + '</td>'; }).join('') + '</tr>'; }
+            h += '</tbody></table></div>';
+          }
+        }
+      }
+      box.innerHTML = h;
+    }
+
+    /* ── drawing: physical view ───────────────────────────────── */
+    function setSize(cvs, W, H) {
+      var dpr = window.devicePixelRatio || 1;
+      cvs.forEach(function (c) { c.style.height = H + 'px'; if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); } });
+    }
+    var SUB = 6;
+    function samples() {     // (SUB+1)² samples of every integration cell, mapped; cached on the model
+      if (model._sm) return model._sm;
+      var md = model.md, o = new Float64Array(6), out = [];
+      md.cells.forEach(function (c) {
+        var S1 = SUB + 1, s = { u: new Float64Array(S1 * S1), v: new Float64Array(S1 * S1), x: new Float64Array(S1 * S1), y: new Float64Array(S1 * S1), j: new Float64Array(S1 * S1) };
+        for (var jj = 0; jj <= SUB; jj++) for (var ii = 0; ii <= SUB; ii++) {
+          var k = jj * S1 + ii, u = c.u0 + (c.u1 - c.u0) * ii / SUB, v = c.v0 + (c.v1 - c.v0) * jj / SUB;
+          md.geo.map(u, v, o, ii === SUB ? -1 : 1, jj === SUB ? -1 : 1);
+          s.u[k] = u; s.v[k] = v; s.x[k] = o[0]; s.y[k] = o[1]; s.j[k] = o[2] * o[5] - o[4] * o[3];
+        }
+        out.push(s);
+      });
+      return (model._sm = out);
+    }
+    function rim(s, X, Y) {
+      var S1 = SUB + 1, out = [], a;
+      for (a = 0; a <= SUB; a++) out.push([X(s, a), Y(s, a)]);
+      for (a = 1; a <= SUB; a++) out.push([X(s, a * S1 + SUB), Y(s, a * S1 + SUB)]);
+      for (a = SUB - 1; a >= 0; a--) out.push([X(s, SUB * S1 + a), Y(s, SUB * S1 + a)]);
+      for (a = SUB - 1; a > 0; a--) out.push([X(s, a * S1), Y(s, a * S1)]);
+      return out;
+    }
+    function bbox() {
+      var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      samples().forEach(function (s) { for (var k = 0; k < s.x.length; k++) { x0 = Math.min(x0, s.x[k]); x1 = Math.max(x1, s.x[k]); y0 = Math.min(y0, s.y[k]); y1 = Math.max(y1, s.y[k]); } });
+      model.md.xy.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+      if (model.md.geo.kind === 'nurbs') model.md.geo.points().forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+      var pad = 0.04 * Math.max(x1 - x0, y1 - y0);
+      return [x0 - pad, x1 + pad, y0 - pad, y1 + pad];
+    }
+    function curveUV(f, n, SX, SY) {
+      var o = new Float64Array(6), out = [];
+      for (var i = 0; i <= n; i++) { var p = f(i / n); model.md.geo.map(p[0], p[1], o, p[2] || 1, p[3] || 1); out.push([SX(o[0]), SY(o[1])]); }
+      return out;
+    }
+    function edgeCurve(e, n, SX, SY) {
+      return curveUV(function (s) { var uv = G.edgeUV(model.md.Sr, e, s); return [uv[0], uv[1], uv[0] >= 1 ? -1 : 1, uv[1] >= 1 ? -1 : 1]; }, n, SX, SY);
+    }
+    function fieldVals() {
+      if (S.color === 'none') return null;
+      var md = model.md, lo = Infinity, hi = -Infinity;
+      var vals = samples().map(function (s) {
+        var v = new Float64Array(s.u.length), S1 = SUB + 1;
+        for (var k = 0; k < v.length; k++) {
+          var x = S.color === 'jac' ? s.j[k] : F.phiAt(md, selNode, s.u[k], s.v[k], (k % S1) === SUB ? -1 : 1, Math.floor(k / S1) === SUB ? -1 : 1);
+          v[k] = x; if (isFinite(x)) { if (x < lo) lo = x; if (x > hi) hi = x; }
+        }
+        return v;
+      });
+      return { vals: vals, lo: lo, hi: hi };
+    }
+    function drawPhys() {
+      var dpr = window.devicePixelRatio || 1, W = cv1.parentNode.clientWidth; if (!W || !model || model.error) { if (cv1.getContext) cv1.getContext('2d').clearRect(0, 0, cv1.width, cv1.height); return; }
+      var bb = bbox(), fit = V.fit(W, bb[0], bb[1], bb[2], bb[3], 26, 280, 560), SX = fit.SX, SY = fit.SY, H = fit.H;
+      fit1 = fit; setSize([cv1, ov1], W, H);
+      var g = cv1.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      var md = model.md, geo = md.geo, sm = samples(), X = function (s, k) { return SX(s.x[k]); }, Y = function (s, k) { return SY(s.y[k]); };
+      cellRims = sm.map(function (s) { return rim(s, X, Y); });
+      var fv = fieldVals(), cbar = q('[data-cbar]');
+      if (fv && isFinite(fv.lo)) {
+        var bp = S.color === 'jac' ? (fv.lo < -1e-9 * Math.abs(fv.hi) ? U.bandPainter(fv.lo, fv.hi, true, C) : U.bandPainter(Math.max(0, fv.lo), fv.hi, false, C)) : U.bandPainter(Math.min(0, fv.lo), Math.max(fv.hi, 1e-9), fv.lo < -1e-6, C);
+        sm.forEach(function (s, ci) {
+          var S1 = SUB + 1, v = fv.vals[ci];
+          for (var jj = 0; jj < SUB; jj++) for (var ii = 0; ii < SUB; ii++) {
+            var k0 = jj * S1 + ii, k1 = k0 + 1, k2 = k0 + S1 + 1, k3 = k0 + S1;
+            bp.tri([[X(s, k0), Y(s, k0), v[k0]], [X(s, k1), Y(s, k1), v[k1]], [X(s, k2), Y(s, k2), v[k2]]]); bp.tri([[X(s, k0), Y(s, k0), v[k0]], [X(s, k2), Y(s, k2), v[k2]], [X(s, k3), Y(s, k3), v[k3]]]);
+          }
+        });
+        bp.paint(g); U.colorbar(cbar, bp.cols, bp.lev, S.color === 'phi' ? 'N' + subs(selNode + 1) : 'det[J]');
+      } else {
+        cbar.innerHTML = '';
+        g.fillStyle = U.rgba(C.accent, C.dark ? 0.16 : 0.07);
+        cellRims.forEach(function (r) { V.stroke(g, r, true); g.fill(); });
+      }
+      // integration cells (Galerkin) or dual cells (divergence)
+      if (S.ov.cells) {
+        g.save();
+        if (model.form === 'galerkin') { g.strokeStyle = U.rgba(C.fg, 0.35); g.lineWidth = 0.8; cellRims.forEach(function (r) { V.stroke(g, r, true); g.stroke(); }); }
+        else { g.strokeStyle = U.rgba(C.fg, 0.5); g.lineWidth = 0.8; model.dual.forEach(function (c) { V.stroke(g, dualRim(c, SX, SY), true); g.stroke(); }); }
+        g.restore();
+      }
+      // representation: control net (nurbs geometry) or mesh edges (fe); knot lines of the field partition
+      if (S.ov.net) {
+        g.save();
+        if (geo.kind === 'nurbs') {
+          var P = geo.Sr; g.strokeStyle = U.rgba(C.gold, 0.85); g.lineWidth = 1; g.setLineDash([3, 3]);
+          for (var i = 0; i < P.nu; i++) { g.beginPath(); for (var j = 0; j < P.nv; j++) { var c = P.P[i * P.nv + j]; if (j) g.lineTo(SX(c[0]), SY(c[1])); else g.moveTo(SX(c[0]), SY(c[1])); } g.stroke(); }
+          for (j = 0; j < P.nv; j++) { g.beginPath(); for (i = 0; i < P.nu; i++) { c = P.P[i * P.nv + j]; if (i) g.lineTo(SX(c[0]), SY(c[1])); else g.moveTo(SX(c[0]), SY(c[1])); } g.stroke(); }
+          g.setLineDash([]);
+          for (i = 0; i < P.P.length; i++) { c = P.P[i]; g.beginPath(); g.rect(SX(c[0]) - 3, SY(c[1]) - 3, 6, 6); if (Math.abs(c[2] - 1) < 1e-9) { g.fillStyle = C.gold; g.fill(); } else { g.fillStyle = C.surface; g.fill(); g.lineWidth = 1.4; g.strokeStyle = C.gold; g.stroke(); } }
+          g.setLineDash([7, 3, 2, 3]); g.strokeStyle = U.rgba(C.fg, 0.6); g.lineWidth = 1;
+          G.knotInfo(P.p, P.U).forEach(function (ki) { g.lineWidth = ki.cont <= 0 ? 1.6 : 1; V.stroke(g, curveUV(function (s) { return [ki.v, s, 1, 1]; }, 48, SX, SY)); g.stroke(); });
+          G.knotInfo(P.q, P.V).forEach(function (ki) { g.lineWidth = ki.cont <= 0 ? 1.6 : 1; V.stroke(g, curveUV(function (s) { return [s, ki.v, 1, 1]; }, 48, SX, SY)); g.stroke(); });
+        } else if (geo.kind === 'fe') { g.strokeStyle = U.rgba(C.fg, 0.8); g.lineWidth = 1; cellRims.forEach(function (r) { V.stroke(g, r, true); g.stroke(); }); }
+        else {
+          g.strokeStyle = U.rgba(C.fg2, 0.6); g.lineWidth = 0.7; g.setLineDash([2, 3]); cellRims.forEach(function (r) { V.stroke(g, r, true); g.stroke(); });
+          g.setLineDash([]); g.strokeStyle = C.gold; g.lineWidth = 1.4;
+          for (var gk = 0; gk < geo.lat.nn; gk++) { g.beginPath(); g.arc(SX(geo.X[gk]), SY(geo.Y[gk]), 4.2, 0, 2 * Math.PI); g.stroke(); }
+        }
+        g.restore();
+      }
+      // exact outline for approximations
+      if (geo.kind !== 'nurbs') {
+        g.save(); g.setLineDash([5, 4]); g.strokeStyle = C.fg2; g.lineWidth = 1.2;
+        var o = new Float64Array(6);
+        ['t0', 's1', 't1', 's0'].forEach(function (e) { var pts = []; for (var k2 = 0; k2 <= 120; k2++) { var uv = G.edgeUV(md.Sr, e, k2 / 120); G.evalS(md.Sr, uv[0], uv[1], o, true, uv[0] >= 1 ? -1 : 1, uv[1] >= 1 ? -1 : 1); pts.push([SX(o[0]), SY(o[1])]); } V.stroke(g, pts); g.stroke(); });
+        g.restore();
+      }
+      // boundary with its conditions; outward normals in screen units from the map (screen y points down)
+      g.save();
+      var NE = 96;
+      function screenNormal(e, k) { var uv = G.edgeUV(md.Sr, e, k / NE), nr = geo.edgeNormal(e, uv[0], uv[1]); return [nr[0], -nr[1]]; }
+      F.EDGES.forEach(function (e) {
+        var pts = edgeCurve(e, NE, SX, SY), b = md.bc[e];
+        if (!S.ov.bc) { g.strokeStyle = C.fg; g.lineWidth = 1.6; g.setLineDash([]); V.stroke(g, pts); g.stroke(); return; }
+        if (b === 'ess') {
+          g.strokeStyle = C.accent; g.lineWidth = 3; g.setLineDash([]); V.stroke(g, pts); g.stroke();
+          g.lineWidth = 1;
+          for (var k = 2; k < pts.length - 1; k += 4) { var nn = screenNormal(e, k), tx = -nn[1], ty = nn[0]; g.beginPath(); g.moveTo(pts[k][0], pts[k][1]); g.lineTo(pts[k][0] + nn[0] * 7 + tx * 4, pts[k][1] + nn[1] * 7 + ty * 4); g.stroke(); }
+        } else if (b === 'nat') {
+          g.strokeStyle = C.fg; g.lineWidth = 1.6; g.setLineDash([]); V.stroke(g, pts); g.stroke();
+          g.strokeStyle = C.gold; g.fillStyle = C.gold; g.lineWidth = 1.6;
+          for (var k3 = 4; k3 < pts.length - 2; k3 += 8) {
+            var n3 = screenNormal(e, k3), nx3 = n3[0], ny3 = n3[1];
+            // heat: inflow arrows point into the domain; stress: the normal pull points outward
+            var dir = md.dof === 1 ? -1 : 1, off = md.dof === 1 ? 18 : 4, x0 = pts[k3][0] + nx3 * off, y0 = pts[k3][1] + ny3 * off, x1 = x0 + dir * nx3 * 14, y1 = y0 + dir * ny3 * 14;
+            g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+            g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - dir * nx3 * 5 - ny3 * 3, y1 - dir * ny3 * 5 + nx3 * 3); g.lineTo(x1 - dir * nx3 * 5 + ny3 * 3, y1 - dir * ny3 * 5 - nx3 * 3); g.closePath(); g.fill();
+          }
+        } else { g.strokeStyle = C.fg2; g.lineWidth = 1.2; g.setLineDash([4, 3]); V.stroke(g, pts); g.stroke(); }
+      });
+      g.restore();
+      // selected cell (Galerkin) or dual cell (divergence) with its integration points
+      g.save();
+      if (model.form === 'galerkin') {
+        var r = cellRims[selCell]; g.fillStyle = U.rgba(C.gold, 0.28); V.stroke(g, r, true); g.fill(); g.strokeStyle = C.gold; g.lineWidth = 2; g.stroke();
+        if (S.ov.gauss) {
+          var gpA = [], gpE = [];
+          model.gps.forEach(function (pts, ci) { if (ci === selCell) return; pts.forEach(function (P) { gpA.push([SX(P.x), SY(P.y)]); }); });
+          F.EDGES.forEach(function (e) { if (md.bc[e] !== 'nat') return; model.epts[e].forEach(function (pts) { pts.forEach(function (P) { gpE.push([SX(P.x), SY(P.y)]); }); }); });
+          crosses(g, gpA, 2, U.rgba(C.accent, 0.75), 1);
+          crosses(g, gpE, 2.4, U.rgba(C.accent, 0.95), 1.2);
+        }
+        crosses(g, model.gps[selCell].map(function (P) { return [SX(P.x), SY(P.y)]; }), 4, C.accent, 1.8, C.surface);
+      } else if (selNode != null) {
+        var dc = model.dual[selNode], dr = dualRim(dc, SX, SY); g.fillStyle = U.rgba(C.gold, 0.28); V.stroke(g, dr, true); g.fill(); g.strokeStyle = C.gold; g.lineWidth = 2; g.stroke();
+        var row = model.rows[selNode];
+        if (row.kind === 'cell') crosses(g, row.pts.map(function (P) { return [SX(P.x), SY(P.y)]; }), 3.4, C.accent, 1.6, C.surface);
+      }
+      g.restore();
+      // support of the selected node (meshfree)
+      if (S.ov.support && selNode != null && md.field.kind === 'mf') {
+        var sp = md.field.support(selNode); g.save(); g.strokeStyle = C.accent; g.lineWidth = 1.4; g.setLineDash([4, 3]);
+        if (md.field.space === 'phys') { var xy = md.xy[selNode]; g.beginPath(); g.arc(SX(xy[0]), SY(xy[1]), sp.d * fit.k, 0, 2 * Math.PI); g.stroke(); }
+        else {
+          var f = md.field, a0 = f.lat.A[selNode], b0 = f.lat.B[selNode], pts2 = [];
+          for (var k4 = 0; k4 <= 72; k4++) {
+            var th = 2 * Math.PI * k4 / 72, a = Math.max(0, Math.min(f.ax.M, a0 + f.alpha * Math.cos(th))), bq = Math.max(0, Math.min(f.ay.M, b0 + f.alpha * Math.sin(th)));
+            var o3 = md.geo.map(f.ax.param(a, 1), f.ay.param(bq, 1), new Float64Array(6), a >= f.ax.M ? -1 : 1, bq >= f.ay.M ? -1 : 1); pts2.push([SX(o3[0]), SY(o3[1])]);
+          }
+          V.stroke(g, pts2, true); g.stroke();
+        }
+        g.setLineDash([]); g.fillStyle = U.rgba(C.accent, 0.9);
+        sp.inside.forEach(function (I) { var p = md.xy[I]; g.beginPath(); g.arc(SX(p[0]), SY(p[1]), 3.4, 0, 2 * Math.PI); g.fill(); });
+        g.restore();
+      }
+      // nodes of the field
+      if (S.ov.nodes) {
+        g.save(); var ess = {}; F.essentialNodes(md).forEach(function (e) { ess[e.node] = 1; });
+        md.xy.forEach(function (p, I) {
+          g.beginPath();
+          if (md.field.kind === 'nurbs') g.rect(SX(p[0]) - 2.5, SY(p[1]) - 2.5, 5, 5); else g.arc(SX(p[0]), SY(p[1]), 2.6, 0, 2 * Math.PI);
+          g.fillStyle = ess[I] ? C.accent : C.fg; g.fill();
+        });
+        if (selNode != null) { var ps = md.xy[selNode]; g.beginPath(); g.arc(SX(ps[0]), SY(ps[1]), 6, 0, 2 * Math.PI); g.strokeStyle = C.accent; g.lineWidth = 2; g.stroke(); }
+        g.restore();
+      }
+      drawHover();
+    }
+    function dualRim(c, SX, SY) {
+      var out = [], o = new Float64Array(6), np = c.pts.length;
+      for (var s = 0; s < np; s++) {
+        var A = c.pts[s], B = c.pts[(s + 1) % np];
+        if (c.space === 'phys') { out.push([SX(A[0]), SY(A[1])]); continue; }
+        for (var k = 0; k < 8; k++) { var r = k / 8, u = A[0] + r * (B[0] - A[0]), v = A[1] + r * (B[1] - A[1]); model.md.geo.map(u, v, o, u >= 1 ? -1 : 1, v >= 1 ? -1 : 1); out.push([SX(o[0]), SY(o[1])]); }
+      }
+      return out;
+    }
+
+    /* ── parameter view ───────────────────────────────────────── */
+    function drawParam() {
+      var dpr = window.devicePixelRatio || 1, W = cvp.parentNode.clientWidth; if (!W) return;
+      var H = Math.min(300, Math.max(220, W)), M = 24, fit = V.fit(W, 0, 1, 0, 1, M, H, H), SX = fit.SX, SY = fit.SY; fitP = fit;
+      setSize([cvp, ovp], W, fit.H);
+      var g = cvp.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, fit.H);
+      if (!model || model.error) return;
+      var md = model.md, isP = md.space === 'param';
+      q('[data-sub="2"]').textContent = isP ? t('p2s') : t('p2x');
+      g.fillStyle = U.rgba(C.accent, C.dark ? 0.16 : 0.07); g.fillRect(SX(0), SY(1), SX(1) - SX(0), SY(0) - SY(1));
+      g.strokeStyle = U.rgba(C.fg, 0.35); g.lineWidth = 0.8;
+      md.cells.forEach(function (c) { g.strokeRect(SX(c.u0), SY(c.v1), SX(c.u1) - SX(c.u0), SY(c.v0) - SY(c.v1)); });
+      if (model.form === 'galerkin') {
+        var c = md.cells[selCell]; g.fillStyle = U.rgba(C.gold, 0.3); g.fillRect(SX(c.u0), SY(c.v1), SX(c.u1) - SX(c.u0), SY(c.v0) - SY(c.v1)); g.strokeStyle = C.gold; g.lineWidth = 2; g.strokeRect(SX(c.u0), SY(c.v1), SX(c.u1) - SX(c.u0), SY(c.v0) - SY(c.v1));
+        if (S.ov.gauss) { var gpP = []; model.gps.forEach(function (pts, ci) { if (ci === selCell) return; pts.forEach(function (P) { gpP.push([SX(P.u), SY(P.v)]); }); }); crosses(g, gpP, 2, U.rgba(C.accent, 0.75), 1); }
+        crosses(g, model.gps[selCell].map(function (P) { return [SX(P.u), SY(P.v)]; }), 3.6, C.accent, 1.6, C.surface);
+      } else if (isP) {
+        g.strokeStyle = U.rgba(C.fg, 0.5); g.lineWidth = 0.8;
+        model.dual.forEach(function (d) { var p = d.pts; g.strokeRect(SX(p[0][0]), SY(p[2][1]), SX(p[1][0]) - SX(p[0][0]), SY(p[0][1]) - SY(p[2][1])); });
+        if (selNode != null) { var d2 = model.dual[selNode], p2 = d2.pts; g.fillStyle = U.rgba(C.gold, 0.3); g.fillRect(SX(p2[0][0]), SY(p2[2][1]), SX(p2[1][0]) - SX(p2[0][0]), SY(p2[0][1]) - SY(p2[2][1])); g.strokeStyle = C.gold; g.lineWidth = 2; g.strokeRect(SX(p2[0][0]), SY(p2[2][1]), SX(p2[1][0]) - SX(p2[0][0]), SY(p2[0][1]) - SY(p2[2][1]));
+          var row = model.rows[selNode]; if (row.kind === 'cell') crosses(g, row.pts.map(function (P) { return [SX(P.u), SY(P.v)]; }), 3.2, C.accent, 1.5, C.surface); }
+      }
+      // field nodes in the parameter space, support circle
+      if (isP) {
+        if (S.ov.support && selNode != null && md.field.kind === 'mf') {
+          var f = md.field, a0 = f.lat.A[selNode], b0 = f.lat.B[selNode]; g.save(); g.strokeStyle = C.accent; g.setLineDash([4, 3]); g.lineWidth = 1.4; g.beginPath();
+          for (var k = 0; k <= 72; k++) { var th = 2 * Math.PI * k / 72, a = Math.max(0, Math.min(f.ax.M, a0 + f.alpha * Math.cos(th))), b = Math.max(0, Math.min(f.ay.M, b0 + f.alpha * Math.sin(th))), px = SX(f.ax.param(a, 1)), py = SY(f.ay.param(b, 1)); if (k) g.lineTo(px, py); else g.moveTo(px, py); }
+          g.closePath(); g.stroke(); g.restore();
+        }
+        if (S.ov.nodes) {
+          g.fillStyle = C.fg;
+          md.field.nodesUV.forEach(function (uv) { g.beginPath(); if (md.field.kind === 'nurbs') g.rect(SX(uv[0]) - 2.5, SY(uv[1]) - 2.5, 5, 5); else g.arc(SX(uv[0]), SY(uv[1]), 2.4, 0, 2 * Math.PI); g.fill(); });
+          if (selNode != null) { var sv = md.field.nodesUV[selNode]; g.beginPath(); g.arc(SX(sv[0]), SY(sv[1]), 6, 0, 2 * Math.PI); g.strokeStyle = C.accent; g.lineWidth = 2; g.stroke(); }
+        }
+      }
+      // axes labels and the boundary with its conditions
+      g.save();
+      F.EDGES.forEach(function (e) {
+        var b = md.bc[e], x0 = e === 's1' ? SX(1) : SX(0), x1 = e === 's0' ? SX(0) : SX(1), y0 = e === 't1' ? SY(1) : SY(0), y1 = e === 't0' ? SY(0) : SY(1);
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1);
+        g.setLineDash(b === 'zero' ? [4, 3] : []); g.strokeStyle = b === 'ess' ? C.accent : b === 'nat' ? C.gold : C.fg2; g.lineWidth = b === 'zero' ? 1.2 : 3; g.stroke();
+      });
+      g.restore();
+      g.fillStyle = C.fg2; g.font = '11px "IBM Plex Mono", ui-monospace, monospace'; g.textAlign = 'center'; g.textBaseline = 'top';
+      g.fillText('ξ', (SX(0) + SX(1)) / 2, SY(0) + 6); g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText('η', SX(0) - 8, (SY(0) + SY(1)) / 2);
+    }
+
+    /* ── sparsity pattern ─────────────────────────────────────── */
+    function drawMatrix() {
+      var dpr = window.devicePixelRatio || 1, W = cvm.parentNode.clientWidth; if (!W) return;
+      var H = Math.min(300, Math.max(220, W)), M = 16, side = Math.min(W, H) - 2 * M, ox = (W - side) / 2, oy = (H - side) / 2 + 4;
+      setSize([cvm, ovm], W, H);
+      var g = cvm.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      if (!model || model.error) { fitM = null; return; }
+      var A = model.sys.A, n = A.n, px = side / n, cols = U.ramp(U.scales(C).seq, 8), mx = model.stats.max || 1, i, j;
+      fitM = { ox: ox, oy: oy, side: side, n: n, px: px };
+      g.fillStyle = C.surface; g.fillRect(ox, oy, side, side); g.strokeStyle = C.border; g.strokeRect(ox + 0.5, oy + 0.5, side - 1, side - 1);
+      for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
+        var v = Math.abs(A.a[i * n + j]) / mx; if (v < 1e-13) continue;
+        var b = Math.min(7, Math.floor(1 + 6.99 * Math.max(0, 1 + Math.log10(v) / 6)));
+        g.fillStyle = cols[b]; g.fillRect(ox + j * px, oy + i * px, Math.max(px, 1), Math.max(px, 1));
+      }
+      // block lines of the augmented system; highlight of the selected cell's rows and columns
+      var nf = model.sys.nfree;
+      if (nf && nf < n) { g.strokeStyle = C.fg2; g.setLineDash([3, 3]); g.lineWidth = 1; g.beginPath(); g.moveTo(ox + nf * px, oy); g.lineTo(ox + nf * px, oy + side); g.moveTo(ox, oy + nf * px); g.lineTo(ox + side, oy + nf * px); g.stroke(); g.setLineDash([]); }
+      var dofs = selectedDofs();
+      if (dofs.length && dofs.length < n) {
+        g.fillStyle = U.rgba(C.gold, 0.22);
+        dofs.forEach(function (d) { g.fillRect(ox, oy + d * px, side, Math.max(px, 1)); if (model.form === 'galerkin') g.fillRect(ox + d * px, oy, Math.max(px, 1), side); });
+        g.strokeStyle = C.gold; g.lineWidth = 1;
+        if (model.form === 'galerkin') dofs.forEach(function (d) { dofs.forEach(function (e) { g.strokeRect(ox + e * px, oy + d * px, Math.max(px, 1), Math.max(px, 1)); }); });
+      }
+      g.fillStyle = C.fg2; g.font = '11px "IBM Plex Mono", ui-monospace, monospace'; g.textAlign = 'right'; g.textBaseline = 'bottom';
+      g.fillText(n + ' × ' + n, ox + side, oy - 2);
+    }
+    // dofs of the system that the selected cell (Galerkin) or node (divergence) touches, in the displayed system's numbering
+    function selectedDofs() {
+      var md = model.md, dof = md.dof, out = [];
+      if (model.form === 'div') { if (selNode == null) return out; for (var d = 0; d < dof; d++) out.push(dof * selNode + d); return out; }
+      var L = F.localGalerkin(model, selCell), map = model.sys.free ? (function () { var m = {}; model.sys.free.forEach(function (k, i) { m[k] = i; }); return m; })() : null;
+      L.nodes.forEach(function (I) { for (var d = 0; d < dof; d++) { var k = dof * I + d; if (map) { if (map[k] != null) out.push(map[k]); } else out.push(k); } });
+      return out;
+    }
+
+    /* ── hover crosshairs ─────────────────────────────────────── */
+    function drawHover() {
+      var dpr = window.devicePixelRatio || 1;
+      [ov1, ovp].forEach(function (o) { var g = o.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, o.width, o.height); });
+      var rd = q('[data-read="1"]');
+      if (!hover || !model || model.error || !fit1 || !fitP) { rd.textContent = ''; return; }
+      var md = model.md, o = md.geo.map(hover[0], hover[1], new Float64Array(6), hover[0] >= 1 ? -1 : 1, hover[1] >= 1 ? -1 : 1), det = o[2] * o[5] - o[4] * o[3];
+      var g1 = ov1.getContext('2d'), gp = ovp.getContext('2d');
+      [[g1, fit1.SX(o[0]), fit1.SY(o[1])], [gp, fitP.SX(hover[0]), fitP.SY(hover[1])]].forEach(function (a) { var g = a[0]; g.strokeStyle = C.accent; g.lineWidth = 1.2; g.beginPath(); g.arc(a[1], a[2], 5, 0, 2 * Math.PI); g.stroke(); g.beginPath(); g.moveTo(a[1] - 9, a[2]); g.lineTo(a[1] + 9, a[2]); g.moveTo(a[1], a[2] - 9); g.lineTo(a[1], a[2] + 9); g.stroke(); });
+      var s = U.fill(t('read'), { u: fmt(hover[0]), v: fmt(hover[1]), x: fmt(o[0]), y: fmt(o[1]), j: fmt(det) });
+      if (selNode != null && S.color === 'phi') s += U.fill(t('readPhi'), { i: subs(selNode + 1), f: fmt(F.phiAt(md, selNode, hover[0], hover[1], hover[0] >= 1 ? -1 : 1, hover[1] >= 1 ? -1 : 1)) });
+      rd.textContent = s;
+    }
+    // (ξ, η) of a screen point in the physical view: the sampled cell containing it, then bilinear in its sub-cell
+    function uvAtScreen(px, py) {
+      if (!cellRims) return null;
+      var sm = samples(), S1 = SUB + 1;
+      for (var ci = 0; ci < sm.length; ci++) {
+        if (!inPoly(cellRims[ci], px, py)) continue;
+        var s = sm[ci];
+        for (var jj = 0; jj < SUB; jj++) for (var ii = 0; ii < SUB; ii++) {
+          var k0 = jj * S1 + ii, k1 = k0 + 1, k2 = k0 + S1 + 1, k3 = k0 + S1;
+          var quad = [[fit1.SX(s.x[k0]), fit1.SY(s.y[k0])], [fit1.SX(s.x[k1]), fit1.SY(s.y[k1])], [fit1.SX(s.x[k2]), fit1.SY(s.y[k2])], [fit1.SX(s.x[k3]), fit1.SY(s.y[k3])]];
+          if (inPoly(quad, px, py)) {
+            // interpolate (u, v) on the sub-cell by inverting the bilinear map iteratively
+            var u = (s.u[k0] + s.u[k1]) / 2, v = (s.v[k0] + s.v[k3]) / 2, o = new Float64Array(6), X = fit1.IX(px), Y = fit1.IY(py);
+            for (var it = 0; it < 8; it++) {
+              model.md.geo.map(u, v, o, 1, 1); var det = o[2] * o[5] - o[4] * o[3]; if (!det) break;
+              var dx = X - o[0], dy = Y - o[1]; u += (o[5] * dx - o[4] * dy) / det; v += (-o[3] * dx + o[2] * dy) / det;
+            }
+            return [Math.max(0, Math.min(1, u)), Math.max(0, Math.min(1, v)), ci];
+          }
+        }
+        return [(s.u[0] + s.u[S1 * S1 - 1]) / 2, (s.v[0] + s.v[S1 * S1 - 1]) / 2, ci];
+      }
+      return null;
+    }
+    function inPoly(P, x, y) { var c = false; for (var k = 0, l = P.length - 1; k < P.length; l = k++) { if ((P[k][1] > y) !== (P[l][1] > y) && x < (P[l][0] - P[k][0]) * (y - P[k][1]) / (P[l][1] - P[k][1]) + P[k][0]) c = !c; } return c; }
+    function nearestNode(px, py) {
+      var best = -1, bd = 12;
+      model.md.xy.forEach(function (p, I) { var d = Math.hypot(fit1.SX(p[0]) - px, fit1.SY(p[1]) - py); if (d < bd) { bd = d; best = I; } });
+      return best;
+    }
+
+    /* ── events ───────────────────────────────────────────────── */
+    function pos(ev, el) { var r = el.getBoundingClientRect(), p = ev.touches ? ev.touches[0] : ev; return [p.clientX - r.left, p.clientY - r.top]; }
+    ov1.addEventListener('mousemove', function (ev) { if (!model || model.error) return; var p = pos(ev, ov1), uv = uvAtScreen(p[0], p[1]); hover = uv ? [uv[0], uv[1]] : null; drawHover(); });
+    ov1.addEventListener('mouseleave', function () { hover = null; drawHover(); });
+    ovp.addEventListener('mousemove', function (ev) { if (!fitP) return; var p = pos(ev, ovp), u = fitP.IX(p[0]), v = fitP.IY(p[1]); hover = (u >= 0 && u <= 1 && v >= 0 && v <= 1) ? [u, v] : null; drawHover(); });
+    ovp.addEventListener('mouseleave', function () { hover = null; drawHover(); });
+    function tapPhys(ev) {
+      if (!model || model.error) return;
+      var p = pos(ev, ov1), I = nearestNode(p[0], p[1]);
+      if (I >= 0) { selNode = I; if (model.form === 'div') { redraw(); renderCell(); return; } }
+      var uv = uvAtScreen(p[0], p[1]);
+      if (uv && model.form === 'galerkin') selCell = uv[2];
+      if (I < 0 && !uv) return;
+      redraw(); renderCell();
+    }
+    ov1.addEventListener('click', tapPhys);
+    ovp.addEventListener('click', function (ev) {
+      if (!model || model.error || !fitP) return;
+      var p = pos(ev, ovp), u = fitP.IX(p[0]), v = fitP.IY(p[1]), md = model.md; if (u < 0 || u > 1 || v < 0 || v > 1) return;
+      if (model.form === 'galerkin') { md.cells.forEach(function (c, ci) { if (u >= c.u0 && u <= c.u1 && v >= c.v0 && v <= c.v1) selCell = ci; }); }
+      else if (md.space === 'param') { var best = -1, bd = Infinity; md.field.nodesUV.forEach(function (q2, I) { var d = Math.hypot(q2[0] - u, q2[1] - v); if (d < bd) { bd = d; best = I; } }); if (best >= 0) selNode = best; }
+      redraw(); renderCell();
+    });
+    ovm.addEventListener('mousemove', function (ev) {
+      var rd = q('[data-read="m"]'); if (!fitM || !model || model.error) { rd.textContent = ''; return; }
+      var p = pos(ev, ovm), j = Math.floor((p[0] - fitM.ox) / fitM.px), i = Math.floor((p[1] - fitM.oy) / fitM.px);
+      if (i < 0 || j < 0 || i >= fitM.n || j >= fitM.n) { rd.textContent = ''; return; }
+      rd.textContent = U.fill(t('readM'), { i: i + 1, j: j + 1, v: fmt(model.sys.A.get(i, j)) });
+    });
+    ovm.addEventListener('mouseleave', function () { q('[data-read="m"]').textContent = ''; });
+
+    root.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b || !root.contains(b)) return;
+      var sg = b.closest('[data-seg]');
+      if (sg) {
+        var name = sg.getAttribute('data-seg'), v = b.getAttribute('data-v');
+        if (name.indexOf('bc_') === 0) S.bc[name.slice(3)] = v; else S[name] = v;
+        if (['gOrder', 'gBasis', 'gOrd', 'fOrder', 'mfKind'].indexOf(name) >= 0) { selNode = null; selCell = 0; }
+        if (name === 'mfKind' && v === 'rpim' && S.space === 'phys') S.space = 'param';
+        recompute(); return;
+      }
+      if (b.hasAttribute('data-ov')) { var k = b.getAttribute('data-ov'); S.ov[k] = !S.ov[k]; sync(); redraw(); return; }
+      var act = b.getAttribute('data-act'); if (!act) return;
+      if (act === 'reset') { S = clone(DEFAULTS); if (imported) S.shape = 'import'; selCell = 0; selNode = null; msg = null; recompute(); }
+      else if (act === 'imp') q('[data-file]').click();
+      else if (act === 'load') importText(q('[data-ta]').value);
+      else if (act === 'docpdf') docPdf();
+      else if (act === 'doctex') docTex();
+      else if (act === 'docpy') docPy();
+    });
+    root.addEventListener('change', function (ev) {
+      var el = ev.target, k = el.getAttribute('data-in'); if (!k) return;
+      if (k === 'shape') { S.shape = el.value; selCell = 0; selNode = null; }
+      else if (k === 'geom') { S.geom = el.value; if (S.geom === 'mf' && +S.level < 1) { S.level = 1; msg = t('wLevel'); } }
+      else if (k === 'field') { S.field = el.value; if (S.field === 'mf' && +S.level < 1) { S.level = 1; msg = t('wLevel'); } }
+      else if (k === 'space') { S.space = el.value; if (S.space === 'phys' && S.mfKind === 'rpim') S.mfKind = 'mls'; }
+      else S[k] = el.value;
+      if (['shape', 'geom', 'field', 'space'].indexOf(k) >= 0) { selNode = null; selCell = 0; }
+      if (k !== 'color') { if (k !== 'field' && k !== 'geom') msg = null; recompute(); } else { sync(); redraw(); }
+    });
+    root.addEventListener('input', function (ev) {
+      var el = ev.target, k = el.getAttribute('data-in'); if (!k || el.type !== 'range') return;
+      S[k] = el.value; if (k === 'level' && (S.field === 'mf' || S.geom === 'mf') && +S.level < 1) { S.level = 1; }
+      if (k === 'level') { selNode = null; selCell = 0; }
+      msg = null; recompute();
+    });
+    function importText(txt) {
+      var r = G.parseText(txt, { maxN: 60, maxDeg: 6 });
+      if (r.error) { msg = U.fill(t('impFail'), { m: r.error + (r.line ? ' (line ' + r.line + ')' : '') }); update(); return; }
+      imported = { surf: r.surf, name: r.name || 'patch' }; S.shape = 'import'; selCell = 0; selNode = null; msg = null;
+      recompute();
+    }
+    q('[data-file]').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () { var txt = String(rd.result); if (!/^\s*NAME\s/im.test(txt)) txt = 'NAME ' + f.name.replace(/\.[^.]*$/, '') + '\n' + txt; importText(txt); e.target.value = ''; };
+      rd.readAsText(f);
+    });
+
+    /* ── update cycle ─────────────────────────────────────────── */
+    /* ── the detailed derivation document (PDF through the print dialog, or LaTeX source) ── */
+    function docOpt() {
+      var d = new Date(), months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      var shapeName = S.shape === 'import' && imported ? 'imported patch “' + (imported.name || 'patch') + '”' : (SHAPE_T.en[S.shape] || S.shape);
+      return { cell: selCell, node: model.form === 'div' ? selNode : null, shapeName: shapeName, version: RZT.version || '', date: d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() };
+    }
+    function docModel() { return F.notes(model, docOpt()); }
+    // the page that embeds the tool may save the files itself (RZTools.host.save / .printView, e.g. a sandboxed preview)
+    function host(fn) { var h = RZT.host; return h && typeof h[fn] === 'function' ? h : null; }
+    function hostDone(p) {
+      if (p && p.then) p.then(null, function (e) { if (e && e.code === 'declined') return; msg = U.fill(t('docNo'), { m: (e && (e.code || e.message)) || 'unavailable' }); metrics(); });
+    }
+    function docName(doc, ext) {
+      var c = model.cfg, slug = (doc.title.split(': ').pop() || 'derivation').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return 'derivation-' + slug + '-' + c.pde + '-' + (c.form === 'div' ? 'divergence' : 'galerkin') + '.' + ext;
+    }
+    function download(text, name, type) {
+      var h = host('save'); if (h) { hostDone(h.save(name, text, type)); return; }
+      var blob = new Blob([text], { type: type }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name; a.rel = 'noopener'; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    }
+    function docTex() {
+      if (!model || model.error) return;
+      try { var doc = docModel(); download(F.notesTeX(doc), docName(doc, 'tex'), 'application/x-tex'); } catch (e) { msg = String(e.message || e); metrics(); }
+    }
+    function docPy() {
+      if (!model || model.error) return;
+      try { var o = docOpt(); o.doc = F.notes(model, o); var py = F.python(model, o); download(py.text, py.name, 'text/x-python'); } catch (e) { msg = String(e.message || e); metrics(); }
+    }
+    function docPdf() {
+      if (!model || model.error) return;
+      var hp = host('printView');
+      if (hp) {
+        loadKatex().then(function () {
+          try {
+            var doc = docModel(), tex = F.notesTeX(doc);
+            hostDone(hp.printView(F.notesHTML(doc, window.katex || null, { css: RZT._katexCss || '', autoPrint: true, tex: tex, texName: docName(doc, 'tex'), pageTitle: docName(doc, 'pdf').replace(/\.pdf$/, ''), sri: KATEX.js }), docName(doc, 'html')));
+          } catch (e) { msg = String(e.message || e); metrics(); }
+        });
+        return;
+      }
+      // the tab is opened inside the click (pop-up blockers), then filled once KaTeX is ready
+      var w = null; try { w = window.open('', '_blank'); } catch (e) { w = null; }
+      if (w) { try { w.document.write('<!doctype html><meta charset="utf-8"><title>…</title><p style="font:15px system-ui,sans-serif;padding:2em;color:#555">' + U.esc(t('docBusy')) + '</p>'); } catch (e) { /* cross-origin about:blank */ } }
+      loadKatex().then(function () {
+        var doc = docModel(), tex = F.notesTeX(doc);
+        var html = F.notesHTML(doc, window.katex || null, { css: RZT._katexCss || '', autoPrint: true, tex: tex, texName: docName(doc, 'tex'), pageTitle: docName(doc, 'pdf').replace(/\.pdf$/, ''), sri: KATEX.js });
+        if (w && !w.closed) { w.document.open(); w.document.write(html); w.document.close(); return; }
+        // pop-ups blocked: print from a hidden frame of this page
+        var fr = document.createElement('iframe'); fr.setAttribute('aria-hidden', 'true'); fr.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+        document.body.appendChild(fr);
+        try {
+          var fd = fr.contentWindow.document; fd.open(); fd.write(html); fd.close();
+          setTimeout(function () { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { msg = t('docFail'); metrics(); } }, 1200);
+          setTimeout(function () { fr.remove(); }, 120000);
+        } catch (e) { fr.remove(); msg = t('docFail'); metrics(); }
+      });
+    }
+    function redraw() { drawPhys(); drawParam(); drawMatrix(); }
+    function update() { sync(); metrics(); renderSteps(); redraw(); }
+    var pending = null;
+    function recompute() {
+      sync();
+      if (pending) cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(function () { pending = null; compute(); update(); });
+    }
+    var lastW = 0;
+    function onResize() { var w = cv1.parentNode.clientWidth; if (w && w !== lastW) { lastW = w; redraw(); } }
+    var ro = ('ResizeObserver' in window) ? new ResizeObserver(onResize) : null;
+    if (ro) ro.observe(root); else window.addEventListener('resize', onResize);
+    new MutationObserver(function () { var b = document.body.getAttribute('data-rzlang'); if ((b === 'ms' ? 'ms' : 'en') !== lang) applyLang(); C = U.readColors(root); redraw(); })
+      .observe(document.body, { attributes: true, attributeFilter: ['data-rzlang', 'class'] });
+    new MutationObserver(function () { C = U.readColors(root); redraw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+
+    compute(); applyLang();
+    loadKatex().then(function () { renderSteps(); metrics(); });
+  });
+})();
+
+window.RZTools.version='1.5.0';
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.RZTools.boot);else window.RZTools.boot();

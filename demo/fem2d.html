@@ -37,6 +37,12 @@ a { color: var(--accent); }
 .eyebrow { margin: 0 0 8px; font: 500 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -.01em; line-height: 1.15; text-wrap: balance; }
 .lead { margin: 0; font-size: 16px; line-height: 1.65; color: var(--fg2); }
+/* a description folded under the title (open it to read) */
+.lead-fold > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: 500 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.lead-fold > summary::-webkit-details-marker { display: none; }
+.lead-fold > summary::after { content: '+'; font-size: 14px; line-height: 1; }
+.lead-fold[open] > summary::after { content: '\2212'; }
+.lead-fold > .lead { margin-top: 10px; }
 .rzt-doc { margin-top: 22px; max-width: 900px; }
 .foot { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--fg2); }
 body[data-rzlang="en"] [lang="ms"], body[data-rzlang="ms"] [lang="en"] { display: none !important; }
@@ -54,8 +60,10 @@ body[data-rzlang="en"] [lang="ms"], body[data-rzlang="ms"] [lang="en"] { display
   <div class="intro">
     <p class="eyebrow"><span lang="en">Interactive tool &middot; Finite element method</span><span lang="ms">Alatan interaktif &middot; Finite element method</span></p>
     <h1>2D Plane Stress FEM Explorer</h1>
+    <details class="lead-fold"><summary><span lang="en">About this tool</span><span lang="ms">Tentang alatan ini</span></summary>
     <p class="lead" lang="en">Solve three classic plane stress benchmarks with four element types, then compare the stresses and deflections with the exact solutions. See shear locking, stress averaging, mesh distortion and convergence rates for yourself.</p>
     <p class="lead" lang="ms">Selesaikan tiga benchmark plane stress klasik dengan empat jenis element, kemudian bandingkan tegasan dan pesongan dengan exact solution. Lihat sendiri shear locking, purata tegasan, herotan mesh dan kadar convergence.</p>
+    </details>
   </div>
 
   <div data-rz-tool="fem2d"><p>Loading the interactive tool&hellip; (JavaScript required)</p></div>
@@ -134,7 +142,7 @@ body[data-rzlang="en"] [lang="ms"], body[data-rzlang="ms"] [lang="en"] { display
 </div>
 
   </div>
-  <p class="foot">rz-tools v1.4.0 &middot; Faculty of Civil Engineering, Universiti Teknologi Malaysia &middot; <a href="https://people.utm.my/arazin/">people.utm.my/arazin</a> &middot; <a href="https://github.com/RazinUTM/rz-tools">source</a></p>
+  <p class="foot">rz-tools v1.5.0 &middot; Faculty of Civil Engineering, Universiti Teknologi Malaysia &middot; <a href="https://people.utm.my/arazin/">people.utm.my/arazin</a> &middot; <a href="https://github.com/RazinUTM/rz-tools">source</a></p>
 </div>
 <script>
 (function () {

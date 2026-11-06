@@ -1,0 +1,41 @@
+# Decisions
+
+## 2026-11-04 Release v1.4.0 and copyright of the Geometry Explorer
+Decision: nurbs2d released with "© 2026 Universiti Teknologi Malaysia - All Rights Reserved." and copyright filing
+no. LY2026E09924 (UTM ICC). No open-source licence for the repository; licensing through ICC.
+Decided by: Ahmad Razin Zainal Abidin
+
+## 2026-11-05 Name of NURBS geometry + Lagrange field + cell balances
+Decision: called NDFEM, the NURBS-Divergence FEM (Rasin et al. 2026, doi:10.21608/auej.2026.482419); the tool also
+explains that its cell balances are those of CVFEM on the exact NURBS map.
+Decided by: Ahmad Razin Zainal Abidin
+
+## 2026-11-06 Name, authors and copyright of form2d
+Decision: "2D Formulation and Discretization Explorer", page slug `2d-formulation-and-discretization-explorer`.
+No separate ICC copyright filing (one filed tool is enough); published publicly with
+"© 2026 Universiti Teknologi Malaysia - All Rights Reserved." Authors, in this order: A. R. Zainal Abidin (UTM),
+A. Y. Mohd Yassin (Heriot-Watt University Malaysia), H. Hirol (UTM), M. H. Mokhtaram and M. A. A. Mohd Noor
+(Universiti Selangor), N. Rasin (MILA University).
+Decided by: Ahmad Razin Zainal Abidin
+
+## 2026-11-06 Nitsche's method for essential conditions (form2d, Galerkin form)
+Decision: symmetric Nitsche with β_N = α_N k/h (or α_N E/h), α_N = 100 as in the EFG explorer, and h the local width of
+the cell next to Γ_D at each boundary Gauss point, h = |det J| Δ / |dΓ/dt|.
+Alternatives: a mean node spacing (lost positive definiteness on 96 of 2380 test configurations, all on the thin
+blade cells); the width per edge piece (27 failures); the pointwise width (0 failures).
+Known limit: with the physical-space MLS field (EFG) the boundary quadrature error is larger for Nitsche than for
+penalty; stated in the derivation document.
+Decided by: Ahmad Razin Zainal Abidin (request); parameter choice proposed by Claude and checked by sweep
+
+## 2026-11-06 Folded descriptions on every tool page
+Decision: the description under each tool title is folded ("About this tool"), as on the form2d page.
+Decided by: Ahmad Razin Zainal Abidin
+
+## 2026-11-06 Grid cells of the divergence form follow the node spacing
+Decision: the "regular grid" cells are a regular grid over the node indices, mapped to the parameter through the node
+coordinates. With evenly spaced nodes this is the regular grid of the parameter square of NDM; with unequal knot spans it
+keeps every node inside its own cell.
+Reason: on the cellular-beam web post (unequal spans) the grid of the parameter square left most nodes outside their
+cells and the NDM system was singular at level 3; the owner's NDM codes, with evenly spaced nodes, never meet this case.
+Decided by: Ahmad Razin Zainal Abidin (asked to re-check); fix proposed by Claude
+

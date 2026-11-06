@@ -195,4 +195,64 @@ body.razin-dark .rzt.rzt-on, .rzt.rzt-on.is-dark {
 .rzt.rzt-on .rzt-paste { margin: 6px 0 0; }
 .rzt.rzt-on .rzt-paste > summary { cursor: pointer; font-size: 12.5px; color: var(--accent, #7B1535); margin-bottom: 6px; }
 .rzt.rzt-on .rzt-ta { display: block; width: 100%; min-height: 120px; margin: 0 0 6px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.4; white-space: pre; overflow: auto; resize: vertical; }
+
 .rzt.rzt-on .rzt-copy { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--fg2, #5D6B85); }
+/* Formulation explorer: method line, derivation steps, KaTeX blocks, local matrices, BC rows */
+.rzt.rzt-on .rzt-method { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-left: 3px solid var(--gold, #C8A020); border-radius: 0 6px 6px 0; }
+.rzt.rzt-on .rzt-method-t { font-size: 14px; line-height: 1.5; color: var(--fg, #0F1624); }
+.rzt.rzt-on .rzt-bcrow { flex-direction: row; align-items: center; gap: 8px; }
+.rzt.rzt-on .rzt-bclab { flex: 0 0 50px; justify-content: flex-start; }
+.rzt.rzt-on .rzt-bcrow .rzt-seg { flex: 1; }
+.rzt.rzt-on .rzt-bcrow .rzt-seg button { padding: 5px 4px; font-size: 12px; }
+.rzt.rzt-on .rzt-steps { display: flex; flex-direction: column; gap: 10px; }
+.rzt.rzt-on details.rzt-step > summary { font-size: 15px; }
+.rzt.rzt-on .rzt-der { padding: 2px 22px 16px; font-family: KaTeX_Main, 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', serif; font-size: 16.5px; line-height: 1.6; color: var(--fg, #0F1624); }
+.rzt.rzt-on .rzt-der p { margin: 0 0 10px; }
+.rzt.rzt-on .rzt-der .katex { font-size: 1.04em; color: var(--fg, #0F1624); }
+.rzt.rzt-on .rzt-der .rzt-tex .katex { font-size: 1.12em; }
+.rzt.rzt-on .rzt-symwrap { padding: 0; margin: 6px 0 4px; }
+.rzt.rzt-on .rzt-symtbl td { text-align: left; white-space: normal; vertical-align: top; padding: 7px 10px; font-size: 13.5px; line-height: 1.5; color: var(--fg2, #5D6B85); }
+.rzt.rzt-on .rzt-symtbl td.rzt-sym { width: 1%; white-space: nowrap; color: var(--fg, #0F1624); padding-right: 18px; }
+.rzt.rzt-on .rzt-symtbl td.rzt-sym .katex { font-size: 1.15em; }
+.rzt.rzt-on .rzt-step0 > summary { color: var(--accent, #7B1535); }
+.rzt.rzt-on .rzt-tex { display: flex; justify-content: safe center; margin: 8px 0 14px; padding: 4px 0; overflow-x: auto; overflow-y: hidden; }
+.rzt.rzt-on .rzt-tex .katex-display { margin: 4px 0; text-align: left; }
+.rzt.rzt-on .rzt-tex .katex-display > .katex { display: inline-block; white-space: nowrap; text-align: left; }
+.rzt.rzt-on .rzt-method-t .katex { font-size: 1em; }
+.rzt.rzt-on .rzt-texraw { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--fg, #0F1624); white-space: pre-wrap; }
+.rzt.rzt-on .rzt-bctbl { margin: 6px 0 10px; }
+.rzt.rzt-on .rzt-bctbl td, .rzt.rzt-on .rzt-bctbl th { text-align: left; white-space: normal; }
+.rzt.rzt-on .rzt-bctbl tr.is-ess td:first-child { border-left: 3px solid var(--accent, #7B1535); }
+.rzt.rzt-on .rzt-bctbl tr.is-nat td:first-child { border-left: 3px solid var(--gold, #C8A020); }
+.rzt.rzt-on .rzt-bctbl tr.is-zero td:first-child { border-left: 3px solid var(--border, #DDE3EF); }
+.rzt.rzt-on .rzt-cellbox { padding: 0 18px 16px; border-top: 1px dashed var(--border, #DDE3EF); font-size: 14px; line-height: 1.55; color: var(--fg2, #5D6B85); }
+.rzt.rzt-on .rzt-cellbox .rzt-eq-h { margin: 12px 0 6px; font-weight: 600; color: var(--fg, #0F1624); }
+.rzt.rzt-on .rzt-cellbox .rzt-tblwrap { padding: 0 0 10px; }
+.rzt.rzt-on .rzt-cellbox p { margin: 0 0 8px; }
+.rzt.rzt-on .rzt-loc th, .rzt.rzt-on .rzt-loc td { text-align: right; padding: 3px 7px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; }
+.rzt.rzt-on .rzt-loc td.is-zero { color: var(--border, #DDE3EF); }
+.rzt.rzt-on .rzt-loc .rzt-loc-f { border-left: 1px solid var(--fg2, #5D6B85); color: var(--accent, #7B1535); }
+.rzt.rzt-on .rzt-locgrid { display: grid; gap: 1px; max-width: 360px; aspect-ratio: 1; background: var(--border, #DDE3EF); border: 1px solid var(--border, #DDE3EF); }
+.rzt.rzt-on .rzt-locgrid i { display: block; background: var(--surface, #fff); }
+.rzt.rzt-on .rzt-cv-mat { cursor: crosshair; }
+/* form2d explanation: table of pairing names */
+.rzt-doc .rzt-names-wrap { overflow-x: auto; margin: 10px 0 6px; }
+.rzt-doc table.rzt-names { border-collapse: collapse; font-size: 13.5px; line-height: 1.4; min-width: 640px; }
+.rzt-doc table.rzt-names th, .rzt-doc table.rzt-names td { border: 1px solid var(--border, #DDE3EF); padding: 6px 9px; text-align: left; vertical-align: top; color: var(--fg, #0F1624); background: transparent; }
+.rzt-doc table.rzt-names thead th, .rzt-doc table.rzt-names tbody th { background: var(--bg, #F4F6FA); font-weight: 600; white-space: nowrap; }
+.rzt-doc table.rzt-names small { color: var(--fg2, #5D6B85); font-size: 12px; }
+.rzt-doc .rzt-names-note { font-size: 13px; margin-top: 0; }
+/* form2d: the bar that downloads the detailed derivation */
+/* downloads of the derivation (PDF, LaTeX) and of the Python script, right under the method box; folded at first */
+.rzt.rzt-on details.rzt-docbar { border: 1px solid var(--border, #DDE3EF); border-left: 3px solid var(--accent, #7B1535); border-radius: 0 6px 6px 0; background: var(--surface, #fff); }
+.rzt.rzt-on details.rzt-docbar > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 14px; }
+.rzt.rzt-on details.rzt-docbar > summary::-webkit-details-marker { display: none; }
+.rzt.rzt-on details.rzt-docbar > summary::after { content: '+'; margin-left: auto; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 16px; line-height: 1; color: var(--accent, #7B1535); }
+.rzt.rzt-on details.rzt-docbar[open] > summary::after { content: '\2212'; }
+.rzt.rzt-on details.rzt-docbar > summary:hover .rzt-doc-t { color: var(--accent, #7B1535); }
+.rzt.rzt-on .rzt-doc-t { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--fg, #0F1624); }
+.rzt.rzt-on .rzt-doc-f { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #7B1535); }
+.rzt.rzt-on .rzt-doc-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 10px 18px; padding: 0 14px 14px; }
+.rzt.rzt-on .rzt-doc-b .rzt-btns .rzt-btn { padding: 9px 8px; font-weight: 500; }
+@media (max-width: 760px) { .rzt.rzt-on .rzt-doc-b { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .rzt.rzt-on .rzt-doc-b .rzt-btns { grid-template-columns: minmax(0, 1fr); } }

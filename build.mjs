@@ -22,6 +22,8 @@ const TOOLS = [
   { name: 'ndm2d', files: ['src/ndm/core.js', 'src/ndm/ui.js'] },
   // uses RZNURBS and RZNURBS.view, loaded above with nrpim2d
   { name: 'nurbs2d', files: ['src/geo/core.js', 'src/geo/ui.js'] },
+  // uses RZNURBS, RZNURBS.view and RZGEO, loaded above
+  { name: 'form2d', files: ['src/form/core.js', 'src/form/math.js', 'src/form/notes.js', 'src/form/notes-content.js', 'src/form/python.js', 'src/form/ui.js'] },
 ];
 
 const css = read('./src/base.css');
@@ -30,12 +32,21 @@ const injectCss =
   "s.id='rzt-css';s.textContent=" + JSON.stringify(css) + ";(document.head||document.documentElement).appendChild(s);})();\n";
 
 const banner = `/*! rz-tools v${V} | A. R. Zainal Abidin, Universiti Teknologi Malaysia | https://github.com/RazinUTM/rz-tools */\n`;
-const notice = `/*! 2D NURBS-based Geometry Explorer (nurbs2d): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Copyright filing no. LY2026E09924. */\n`;
 const boot =
   `window.RZTools.version='${V}';\n` +
   "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.RZTools.boot);else window.RZTools.boot();\n";
 
-const body = [...SHARED, ...TOOLS.flatMap((t) => t.files)].map((f) => read('./' + f)).join('\n');
+// KaTeX stylesheet (MIT, src/form/KATEX-LICENSE) carried inside the bundle so the Formulation and Discretization Explorer needs no <link>;
+// its fonts are fetched from jsDelivr at the pinned version
+const KATEX_V = '0.16.11';
+const katexCss = read('./src/form/katex.min.css').replace(/url\(fonts\//g, 'url(https://cdn.jsdelivr.net/npm/katex@' + KATEX_V + '/dist/fonts/');
+const katexJs = 'window.RZTools._katexCss=' + JSON.stringify(katexCss) + ';\n';
+// the template of the Python script of a formulation (cut for the chosen pairing by src/form/python.js)
+const pyJs = 'window.RZFORM._py=' + JSON.stringify(read('./src/form/python-template.py')) + ';\n';
+const pre = { 'src/form/ui.js': katexJs, 'src/form/python.js': pyJs };
+const body = [...SHARED, ...TOOLS.flatMap((t) => t.files)].map((f) => (pre[f] || '') + read('./' + f)).join('\n');
+const notice = `/*! 2D NURBS-based Geometry Explorer (nurbs2d): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Copyright filing no. LY2026E09924. */\n`
+  + `/*! 2D Formulation and Discretization Explorer (form2d): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. */\n`;
 const bundle = banner + notice + injectCss + body + '\n' + boot;
 
 const min = await minify(bundle, {
@@ -44,6 +55,12 @@ const min = await minify(bundle, {
   format: { comments: /^!/ },
 });
 if (min.error) throw min.error;
+// both bundles are also inlined into <script> blocks (site previews, copyright attachments): a literal "</script" or "<!--"
+// anywhere in the code would end that block early and show the rest of the file as text
+for (const [name, code] of [['dist/rz-tools.js', bundle], ['dist/rz-tools.min.js', min.code]]) {
+  const bad = code.match(/<\/script|<!--/i);
+  if (bad) throw new Error(`${name} contains "${bad[0]}" at offset ${bad.index}: escape it as "<\\/script" (or "<\\!--") in the source`);
+}
 
 mkdirSync(new URL('./dist/', import.meta.url), { recursive: true });
 writeFileSync(new URL('./dist/rz-tools.js', import.meta.url), bundle);
@@ -79,11 +96,18 @@ const DEMOS = {
     desc: 'Interactive NURBS geometry explorer: drag control points, change weights, refine by knot insertion and degree elevation, and compare exact NURBS with B-splines and Lagrange finite element meshes.',
     en: 'Drag the control points and change the weights of a NURBS patch, and see why a few numbers describe a circle, an annulus or a fan blade exactly. Add control points by knot insertion or degree elevation without moving the shape, then switch to a B-spline, a finite element mesh or a meshfree node cloud and measure what is lost.',
     ms: 'Seret control points dan ubah weight bagi satu patch NURBS, dan lihat mengapa beberapa nombor sahaja dapat memerihalkan bulatan, anulus atau bilah kipas secara exact. Tambah control points melalui knot insertion atau degree elevation tanpa menggerakkan bentuk, kemudian tukar kepada B-spline, mesh finite element atau awan nod meshfree dan ukur apa yang hilang.' },
+  form2d: { title: '2D Formulation and Discretization Explorer', eyebrow: 'From the PDE to the matrix system', doc: 'src/form/doc.html', fold: true,
+    desc: 'Interactive derivation from a PDE (heat conduction or plane stress) to its matrix system: Galerkin weak form or divergence theorem, NURBS, finite element or meshfree geometry and field, with the integration cells, one cell\u2019s local matrix and the sparsity pattern drawn.',
+    en: 'Choose the problem, the integral form, how the geometry is represented and how the field is interpolated, and follow the derivation from the strong form to the matrix system, step by step, with the numbers of your model. The tool assembles the system but does not solve it: the point is to see how NURBS, finite elements and meshfree shape functions enter the same equations. For every choice, a detailed derivation with a worked example can be saved as a PDF or a LaTeX file, and a Python script rebuilds the same system, checks it against the tool and goes one step further: it solves the system and plots the field.',
+    ms: 'Pilih masalah, integral form, cara geometri diwakili dan cara field diinterpolasi, dan ikuti derivation daripada strong form hingga matrix system, langkah demi langkah, dengan nombor model anda. Tool ini meng-assemble sistem tetapi tidak menyelesaikannya: tujuannya ialah melihat bagaimana NURBS, finite element dan shape functions meshfree masuk ke dalam persamaan yang sama. Bagi setiap pilihan, derivation terperinci dengan contoh berangka boleh disimpan sebagai PDF atau fail LaTeX, dan skrip Python membina semula sistem yang sama, menyemaknya dengan tool dan melangkah setapak lagi: menyelesaikan sistem itu dan memplot field.' },
 };
 const tpl = read('./demo/template.html');
 for (const [name, d] of Object.entries(DEMOS)) {
+  // the description under the title, folded on every page (closed until the reader opens it); `fold: false` shows it open
+  const leads = `<p class="lead" lang="en">${d.en}</p>\n    <p class="lead" lang="ms">${d.ms}</p>`;
+  const lead = d.fold !== false ? `<details class="lead-fold"><summary><span lang="en">About this tool</span><span lang="ms">Tentang alatan ini</span></summary>\n    ${leads}\n    </details>` : leads;
   const html = tpl.replaceAll('{{VERSION}}', V).replaceAll('{{TITLE}}', d.title).replaceAll('{{EYEBROW}}', d.eyebrow)
-    .replace('{{DESC}}', d.desc).replace('{{LEAD_EN}}', d.en).replace('{{LEAD_MS}}', d.ms).replace('{{TOOL}}', name).replace('{{DOC}}', read('./' + d.doc));
+    .replace('{{DESC}}', d.desc).replace('{{LEAD}}', lead).replace('{{TOOL}}', name).replace('{{DOC}}', read('./' + d.doc));
   writeFileSync(new URL(`./demo/${name}.html`, import.meta.url), html);
 }
 
