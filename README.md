@@ -63,7 +63,7 @@ Interpolation Functions Explorer:
 > https://people.utm.my/arazin/interpolation-functions-explorer/
 
 The collection as a whole: Zainal Abidin, A. R. (2026). *rz-tools: interactive teaching tools for computational
-mechanics* (Version 1.6.0) [Computer software]. https://github.com/RazinUTM/rz-tools
+mechanics* (Version 1.6.1) [Computer software]. https://github.com/RazinUTM/rz-tools
 
 `CITATION.cff` holds the same information (GitHub shows it under "Cite this repository").
 

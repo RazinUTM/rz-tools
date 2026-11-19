@@ -67,3 +67,13 @@ Decided by: Claude, for the owner to confirm
 Decision: the inputs and outputs of the Python codes are stored gzipped (`test/interp/reference.json.gz`, 0.7 MB instead of
 1.8 MB) and read with node's zlib; `export_reference.py` rewrites it from a copy of the Python codes.
 Decided by: Claude
+
+## 2026-11-19 Range sliders drawn by base.css, v1.6.1
+Decision: `.rzt-rng` sets `appearance: none` itself and draws the track (4 px, `--border` darkened 40 % towards `--fg2`) and the
+thumb (16 px, `--accent`; `--fg2` when disabled) with `::-webkit-slider-*` and `::-moz-range-*`, so a slider looks the same on
+the demo pages and on the website, where the Divi theme's `input { appearance: none }` had left only the thumb (all nine tools).
+The 22 px hit area and the focus ring are kept. The accent fill left of the thumb that Chrome drew natively is gone: WebKit has no
+pseudo-element for it, and a fill set from JS would go stale whenever a tool sets a value in code.
+Alternatives: `appearance: auto` on `.rzt-rng` (one line, keeps the native fill, but the look then varies by browser and the
+unfilled track stays light on a dark page); a fill from a CSS variable updated by every tool.
+Decided by: Claude, for the owner to confirm

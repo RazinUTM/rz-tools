@@ -1,6 +1,6 @@
 {
   "name": "rz-tools",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "private": true,
   "description": "Browser-based interactive tools for teaching computational mechanics: meshfree, NURBS-enhanced meshfree and finite element methods.",
   "author": "Ahmad Razin Zainal Abidin (Universiti Teknologi Malaysia)",
