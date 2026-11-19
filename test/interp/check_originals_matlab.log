@@ -1,0 +1,33 @@
+NURBS_SF: size Ri = 10x36
+NURBS_SF: max|sum(R)-1| = 2.22045e-16
+NURBS_SF: max|sum(dRds)| = 8.88178e-16 , max|sum(dRdn)| = 1.77636e-15
+NURBS_SF: min(R) = 0
+NURBS_SF: dRds vs FD, max diff = 6.53977e-11
+NURBS_SF: dRdn vs FD, max diff = 1.63826e-10
+NURBS_SF repeated knot: max|sum(R)-1| = 0
+NURBS_SF unclamped knots, points inside [xi(p+1),xi(end-p)]: max|sum(R)-1| = 0
+HERMITE_CON_SF: N at the 4 corners (value dofs 1 5 9 13):
+     1     0     0     0
+     0     1     0     0
+     0     0     1     0
+     0     0     0     1
+
+HERMITE_CON_SF: max|N(other dofs) at corners| = 0
+HERMITE_CON_SF: max|sum(N value dofs)-1| at all points = 0
+HERMITE_CON_SF: d2Nts/d2Ntn/d2Ntsn vs FD, max diff = 1.16581e-08 / 1.19853e-08 / 2.72093e-09
+HERMITE_CON_SF: at corner 1, dN2/ds = 0.9999 , dN3/dn = 0.9999 (one-sided FD)
+HERMITE_nCON_SF: N at the 4 corners (value dofs 1 4 7 10):
+     1     0     0     0
+     0     1     0     0
+     0     0     1     0
+     0     0     0     1
+
+HERMITE_nCON_SF: max|sum(N value dofs)-1| = 2.22045e-16
+HERMITE_nCON_SF: at corner 1 (xi=-1,eta=-1): dN2/dxi = 0, dN2/deta = 1, dN3/dxi = -1, dN3/deta = 0
+HERMITE_nCON_SF: dNdx/dNdy vs FD, max diff = 2.12524e-09 / 1.62515e-09
+HERMITE_nCON_SF: d2x/d2y/d2xy vs FD, max diff = 3.16482e-08 / 1.20614e-08 / 4.38142e-09
+MAP_HERMITE_nCON_SF: matJ = diag(2,0.5); N2,N3 scaled by: NaN , NaN
+MAP_HERMITE_nCON_SF: at corner 1, physical dN2/dy = 4.0000 , dN3/dx = -0.2500 (a unit rotation dof needs +-1)
+MAP_HERMITE_CON_SF: at corner 1, physical dN2/dx = 1.0000 , dN3/dy = 1.0000 , d2N4/dxdy = 1.0000 (each needs 1)
+HERMITE_SF(2): ERROR Undefined function 'struct2array' for input arguments of type 'struct'.
+done

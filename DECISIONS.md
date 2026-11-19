@@ -39,3 +39,31 @@ Reason: on the cellular-beam web post (unequal spans) the grid of the parameter 
 cells and the NDM system was singular at level 3; the owner's NDM codes, with evenly spaced nodes, never meet this case.
 Decided by: Ahmad Razin Zainal Abidin (asked to re-check); fix proposed by Claude
 
+## 2026-11-19 Interpolation Functions Explorer (interp), v1.6.0
+Decision: the explorer first built as a teaching page in `My_Lectures/Interpolation-Functions` (12–13 Nov 2026) is published as
+the ninth rz-tools tool, "Interpolation Functions Explorer", id `interp`, page slug `interpolation-functions-explorer`.
+"© 2026 Universiti Teknologi Malaysia - All Rights Reserved.", one author (A. R. Zainal Abidin); MSNM credited for `NURBS_SF.m`,
+which `SF_NURBS` follows, with MSNM's permission (owner, 13 Nov 2026). The CC BY-NC-SA / MIT lines of the My_Lectures version
+do not apply here.
+Decided by: Ahmad Razin Zainal Abidin
+
+## 2026-11-19 Dr RJ inside the interp tool
+Decision: unlike the other tools, interp keeps its scripted guide Dr RJ as a third column (controls · plots and table · guide),
+as in the owner's layout for Explorer tabs. The seven avatar poses are in `assets/avatar/` and load from beside `dist/` at the
+same commit (jsDelivr), not inside the bundle. The avatar is the owner's likeness: excepted from any reuse.
+The columns follow the tool's own width (container queries): three at ≥ 1060 px, the guide above the plots below that, one
+column below 880 px with the guide first.
+Decided by: Ahmad Razin Zainal Abidin (keep Dr RJ); layout details proposed by Claude
+
+## 2026-11-19 Equations of the interp explanation blocks
+Decision: the LaTeX source of every equation stays in the page (`data-tex`) and the tool draws it with HTML and CSS
+(`RZTools.tex2html`) when it mounts. No KaTeX for this tool (form2d still loads it): the subset needed (fractions, scripts,
+sums, matrices, stretchy brackets) is small, and the page content then holds no SVG or script for WordPress to alter.
+Alternatives: KaTeX from jsDelivr as in form2d (one more run-time dependency for a page of notes); pre-rendered HTML in the
+page (WordPress content full of markup, the source lost).
+Decided by: Claude, for the owner to confirm
+
+## 2026-11-19 Reference data of test/interp
+Decision: the inputs and outputs of the Python codes are stored gzipped (`test/interp/reference.json.gz`, 0.7 MB instead of
+1.8 MB) and read with node's zlib; `export_reference.py` rewrites it from a copy of the Python codes.
+Decided by: Claude

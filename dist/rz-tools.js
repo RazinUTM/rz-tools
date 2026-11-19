@@ -1,7 +1,8 @@
-/*! rz-tools v1.5.0 | A. R. Zainal Abidin, Universiti Teknologi Malaysia | https://github.com/RazinUTM/rz-tools */
+/*! rz-tools v1.6.0 | A. R. Zainal Abidin, Universiti Teknologi Malaysia | https://github.com/RazinUTM/rz-tools */
 /*! 2D NURBS-based Geometry Explorer (nurbs2d): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Copyright filing no. LY2026E09924. */
 /*! 2D Formulation and Discretization Explorer (form2d): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. */
-(function(){if(document.getElementById('rzt-css'))return;var s=document.createElement('style');s.id='rzt-css';s.textContent="/* ═══════════════════════════════════════════════════════════════\n   Shared styles for interactive tools (.rzt). Every selector starts with\n   .rzt.rzt-on so it outranks theme rules like `body.x .entry-content p`.\n   Colours come from the host tokens with UTM fallbacks.\n   ═══════════════════════════════════════════════════════════════ */\n.rzt.rzt-on {\n  --rzt-ok: #2A6B2A; --rzt-ok-bg: #EAF5EA; --rzt-warn: #8B5E00; --rzt-warn-bg: #FFF4E0; --rzt-bad: #A52A2A; --rzt-bad-bg: #FBECEC;\n  font-family: 'Poppins', system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.5;\n  color: var(--fg, #0F1624); text-align: left;\n}\nbody.razin-dark .rzt.rzt-on, .rzt.rzt-on.is-dark {\n  --rzt-ok: #7AC97A; --rzt-ok-bg: #0D2B0D; --rzt-warn: #E0B44A; --rzt-warn-bg: #2B1E00; --rzt-bad: #F08A8A; --rzt-bad-bg: #3A1414;\n}\n.rzt.rzt-on *, .rzt.rzt-on *::before, .rzt.rzt-on *::after { box-sizing: border-box; }\n.rzt.rzt-on .rzt-body { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 20px; align-items: start; }\n@media (max-width: 880px) { .rzt.rzt-on .rzt-body { grid-template-columns: minmax(0, 1fr); } }\n\n/* controls */\n.rzt.rzt-on .rzt-ctrl {\n  display: flex; flex-direction: column; gap: 16px; padding: 18px;\n  background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px;\n  position: sticky; top: calc(var(--rz-nav-h, 0px) + 14px);\n}\n@media (max-width: 880px) { .rzt.rzt-on .rzt-ctrl { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 12px; padding: 14px; } }\n.rzt.rzt-on .rzt-nt { text-transform: none; }\n.rzt.rzt-on .rzt-field { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; min-width: 0; }\n.rzt.rzt-on .rzt-lab {\n  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0;\n  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500;\n  letter-spacing: .07em; text-transform: uppercase; color: var(--fg2, #5D6B85);\n}\n.rzt.rzt-on .rzt-lab output { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent, #7B1535); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-sel {\n  width: 100%; margin: 0; padding: 8px 10px; font: inherit; font-size: 14px; line-height: 1.3;\n  color: var(--fg, #0F1624); background: var(--bg, #F4F6FA); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; height: auto;\n}\n.rzt.rzt-on .rzt-sel:focus-visible, .rzt.rzt-on .rzt-rng:focus-visible, .rzt.rzt-on button:focus-visible { outline: 2px solid var(--accent, #7B1535); outline-offset: 2px; }\n.rzt.rzt-on .rzt-rng { width: 100%; margin: 4px 0 0; padding: 0; accent-color: var(--accent, #7B1535); background: transparent; border: 0; height: 22px; }\n.rzt.rzt-on .rzt-seg { display: flex; margin: 0; border: 1px solid var(--border, #DDE3EF); border-radius: 4px; overflow: hidden; }\n.rzt.rzt-on .rzt-seg button {\n  flex: 1; margin: 0; padding: 7px 6px; font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 0; border-radius: 0; box-shadow: none;\n}\n.rzt.rzt-on .rzt-seg button + button { border-left: 1px solid var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-seg button[aria-pressed=\"true\"] { background: var(--accent, #7B1535); color: #fff; }\n.rzt.rzt-on .rzt-btn {\n  margin: 0; padding: 6px 12px; font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer; align-self: flex-start;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; box-shadow: none;\n}\n.rzt.rzt-on .rzt-btn:hover { border-color: var(--accent, #7B1535); color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-stepper { display: flex; align-items: center; gap: 8px; }\n.rzt.rzt-on .rzt-stepper output { flex: 1; text-align: center; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-stepper .rzt-btn { padding: 4px 12px; font-size: 16px; }\n.rzt.rzt-on .rzt-reset { align-self: stretch; text-align: center; }\n\n/* metrics */\n.rzt.rzt-on .rzt-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }\n.rzt.rzt-on .rzt-metrics {\n  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0;\n  background: var(--border, #DDE3EF); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; overflow: hidden;\n}\n@media (max-width: 560px) { .rzt.rzt-on .rzt-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n.rzt.rzt-on .rzt-m { display: flex; flex-direction: column; gap: 3px; padding: 11px 14px; background: var(--surface, #fff); min-width: 0; }\n.rzt.rzt-on .rzt-mv { font-size: 19px; font-weight: 600; line-height: 1.15; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; white-space: nowrap; }\n.rzt.rzt-on .rzt-ml { font-size: 12px; line-height: 1.35; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-chip { display: inline-block; margin-left: 2px; padding: 0 6px; border-radius: 3px; font-size: 11px; font-weight: 600; white-space: nowrap; }\n.rzt.rzt-on .rzt-chip.is-good { background: var(--rzt-ok-bg); color: var(--rzt-ok); }\n.rzt.rzt-on .rzt-chip.is-ok { background: var(--rzt-warn-bg); color: var(--rzt-warn); }\n.rzt.rzt-on .rzt-chip.is-bad { background: var(--rzt-bad-bg); color: var(--rzt-bad); }\n.rzt.rzt-on .rzt-note { margin: 0; padding: 10px 14px; font-size: 13.5px; line-height: 1.5; border-radius: 0 4px 4px 0; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-warn { background: var(--rzt-warn-bg); border-left: 3px solid var(--rzt-warn); }\n.rzt.rzt-on .rzt-ok { background: var(--rzt-ok-bg); border-left: 3px solid var(--rzt-ok); }\n\n/* plots */\n.rzt.rzt-on .rzt-plot { position: relative; margin: 0; padding: 14px 14px 8px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt.rzt-on .rzt-ph { display: flex; flex-direction: column; gap: 3px; margin: 0 0 8px; }\n.rzt.rzt-on .rzt-h { font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-sub { font-size: 12.5px; line-height: 1.45; color: var(--fg2, #5D6B85); max-width: 68ch; }\n.rzt.rzt-on .rzt-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 12px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-legend span { display: inline-flex; align-items: center; gap: 6px; }\n.rzt.rzt-on .rzt-sw { display: inline-block; flex-shrink: 0; }\n.rzt.rzt-on .rzt-sw.line { width: 18px; height: 0; border-top: 2.5px solid; }\n.rzt.rzt-on .rzt-sw.dash { width: 18px; height: 0; border-top: 2px dashed; }\n.rzt.rzt-on .rzt-sw.dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid; }\n.rzt.rzt-on .rzt-sw.band { width: 14px; height: 10px; border-radius: 2px; }\n.rzt.rzt-on .rzt-cv { display: block; width: 100%; height: 210px; margin: 0; cursor: pointer; touch-action: manipulation; }\n.rzt.rzt-on .rzt-cv-main { height: 270px; }\n@media (max-width: 560px) { .rzt.rzt-on .rzt-cv { height: 180px; } .rzt.rzt-on .rzt-cv-main { height: 220px; } }\n.rzt.rzt-on .rzt-read { position: absolute; right: 16px; top: 14px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; }\n\n/* shared additions: groups, size line, overlays, colour bar, markers */\n@media (min-width: 881px) { .rzt.rzt-on .rzt-ctrl { max-height: calc(100vh - var(--rz-nav-h, 0px) - 28px); overflow-y: auto; } }\n.rzt.rzt-on .rzt-grp { grid-column: 1 / -1; margin: 2px 0 -6px; padding: 12px 0 0; border-top: 1px solid var(--border, #DDE3EF); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-grp:first-child { border-top: 0; padding-top: 0; }\n.rzt.rzt-on .rzt-wide { grid-column: 1 / -1; }\n.rzt.rzt-on .rzt-field[hidden] { display: none; }\n.rzt.rzt-on .rzt-field.is-off { opacity: .45; }\n.rzt.rzt-on .rzt-size { font-size: 11.5px; line-height: 1.35; color: var(--fg2, #5D6B85); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }\n.rzt.rzt-on .rzt-primary { background: var(--accent, #7B1535); border-color: var(--accent, #7B1535); color: #fff; }\n.rzt.rzt-on .rzt-primary:hover { color: #fff; opacity: .9; }\n.rzt.rzt-on .rzt-btn:disabled { opacity: .5; cursor: default; }\n.rzt.rzt-on .rzt-sel-inline { width: auto; max-width: 100%; margin: 2px 0 0; padding: 6px 8px; font-size: 13px; }\n.rzt.rzt-on .rzt-cvwrap { position: relative; }\n.rzt.rzt-on .rzt-cv-fem { height: 320px; cursor: crosshair; }\n.rzt.rzt-on .rzt-ov { position: absolute; left: 0; top: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }\n.rzt.rzt-on .rzt-cbar { position: relative; margin: 6px 0 0; padding-right: 40px; }\n.rzt.rzt-on .rzt-cb-sw { display: flex; height: 12px; border-radius: 2px; overflow: hidden; }\n.rzt.rzt-on .rzt-cb-sw i { flex: 1; }\n.rzt.rzt-on .rzt-cb-tk { position: relative; height: 20px; }\n.rzt.rzt-on .rzt-cb-tk b, .rzt.rzt-on .rzt-cb-u { position: absolute; top: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; line-height: 1.2; color: var(--fg2, #5D6B85); white-space: nowrap; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-cb-u { top: -1px; right: 0; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-read-b, .rzt.rzt-on .rzt-plot .rzt-read[data-read=\"2\"], .rzt.rzt-on .rzt-plot .rzt-read[data-read=\"3\"] { position: static; display: block; min-height: 18px; margin-top: 4px; }\n.rzt.rzt-on .rzt-sw.mk { width: 10px; height: 10px; }\n.rzt.rzt-on .rzt-sw.mk-circle { border-radius: 50%; }\n.rzt.rzt-on .rzt-sw.mk-square { border-radius: 1px; }\n.rzt.rzt-on .rzt-sw.mk-tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); }\n.rzt.rzt-on .rzt-sw.mk-diamond { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }\n\n/* 1D bar: number inputs, paired plots, tables, code */\n.rzt.rzt-on .rzt-num { -moz-appearance: textfield; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-cv-bar { height: 170px; cursor: default; }\n.rzt.rzt-on .rzt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }\n@media (max-width: 1100px) { .rzt.rzt-on .rzt-pair { grid-template-columns: minmax(0, 1fr); } }\n.rzt.rzt-on details.rzt-acc { margin: 0; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt.rzt-on details.rzt-acc > summary { cursor: pointer; padding: 12px 16px; font-size: 14.5px; font-weight: 600; color: var(--fg, #0F1624); list-style: none; display: flex; justify-content: space-between; }\n.rzt.rzt-on details.rzt-acc > summary::-webkit-details-marker { display: none; }\n.rzt.rzt-on details.rzt-acc > summary::after { content: '+'; font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent, #7B1535); }\n.rzt.rzt-on details.rzt-acc[open] > summary::after { content: '\\2212'; }\n.rzt.rzt-on .rzt-tblwrap { overflow-x: auto; padding: 0 16px 14px; }\n.rzt.rzt-on .rzt-tbl { width: 100%; margin: 0; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-tbl th, .rzt.rzt-on .rzt-tbl td { padding: 6px 10px; border: 0; border-bottom: 1px solid var(--border, #DDE3EF); text-align: right; white-space: nowrap; color: var(--fg, #0F1624); background: transparent; }\n.rzt.rzt-on .rzt-tbl th { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; font-weight: 500; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-tbl th:first-child, .rzt.rzt-on .rzt-tbl td:first-child, .rzt.rzt-on .rzt-tbl td:last-child, .rzt.rzt-on .rzt-tbl th:last-child { text-align: left; }\n.rzt.rzt-on .rzt-code { position: relative; padding: 0 16px 14px; }\n.rzt.rzt-on .rzt-code .rzt-btn { position: absolute; right: 24px; top: 8px; }\n.rzt.rzt-on .rzt-code pre { margin: 0; padding: 14px 16px; overflow-x: auto; background: var(--bg, #F4F6FA); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12.5px; line-height: 1.55; color: var(--fg, #0F1624); white-space: pre; }\n.rzt.rzt-on .rzt-code code { font: inherit; color: inherit; background: none; padding: 0; }\n\n/* toggle chips (EFG overlays) */\n.rzt.rzt-on .rzt-chips { display: flex; flex-wrap: wrap; gap: 6px; }\n.rzt.rzt-on .rzt-chips button { margin: 0; padding: 5px 10px; font: inherit; font-size: 12.5px; line-height: 1.2; cursor: pointer; border-radius: 999px;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); box-shadow: none; }\n.rzt.rzt-on .rzt-chips button[aria-pressed=\"true\"] { color: var(--accent, #7B1535); border-color: var(--accent, #7B1535); background: var(--tag-bg, #F8EEF0); }\n\n/* explanation blocks (rendered by the host page, styled here) */\n.rzt-doc details { margin: 0 0 10px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt-doc summary { cursor: pointer; padding: 13px 16px; font-weight: 600; color: var(--fg, #0F1624); }\n.rzt-doc details > div { padding: 0 18px 14px; color: var(--fg2, #5D6B85); font-size: 14.5px; line-height: 1.65; }\n.rzt-doc .rzt-eq { margin: 10px 0; padding: 10px 14px; overflow-x: auto; white-space: nowrap; background: var(--bg, #F4F6FA); border-radius: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13.5px; color: var(--fg, #0F1624); }\n.rzt-doc ul, .rzt-doc ol { margin: 8px 0; padding-left: 1.3em; }\n.rzt-doc li { margin-bottom: 6px; }\n.rzt-doc b { color: var(--fg, #0F1624); }\n/* themes such as Divi reset sub/sup to the baseline; restore them without disturbing line height */\n.rzt-doc sub, .rzt-doc sup, .rzt.rzt-on sub, .rzt.rzt-on sup { position: relative; font-size: 75%; line-height: 0; vertical-align: baseline; }\n.rzt-doc sub, .rzt.rzt-on sub { bottom: -0.25em; }\n.rzt-doc sup, .rzt.rzt-on sup { top: -0.5em; }\n@media (prefers-reduced-motion: reduce) { .rzt.rzt-on * { transition: none !important; } }\n\n/* NURBS explorers: parameter-space panel with an info list */\n.rzt.rzt-on .rzt-ps { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }\n@media (max-width: 720px) { .rzt.rzt-on .rzt-ps { grid-template-columns: minmax(0, 1fr); } }\n.rzt.rzt-on .rzt-cv-ps { height: 300px; cursor: crosshair; }\n.rzt.rzt-on .rzt-info { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; }\n.rzt.rzt-on .rzt-info dt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--fg2, #5D6B85); padding-top: 1px; }\n.rzt.rzt-on .rzt-info dd { margin: 0; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }\n.rzt.rzt-on .rzt-info dd [data-out=\"hover\"] { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; }\n.rzt.rzt-on .rzt-eq { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-eq p { margin: 0 0 6px; }\n.rzt.rzt-on .rzt-eq .rzt-eq-h { font-weight: 600; font-size: 13.5px; }\n.rzt.rzt-on .rzt-eq .rzt-eq-n { margin-top: 6px; font-size: 12px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-eq-t td { padding: 4px 6px; font-size: 12.5px; white-space: normal; }\n.rzt.rzt-on .rzt-eq-t td:last-child { text-align: right; white-space: nowrap; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-f { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-f em { font-family: 'Poppins', system-ui, sans-serif; font-style: normal; font-size: 11px; color: var(--gold, #C8A020); }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-s td { font-weight: 600; border-top: 1px solid var(--fg2, #5D6B85); }\n\n/* NURBS geometry explorer: selected-point inputs, button grids, inline segment, drag canvas */\n.rzt.rzt-on .rzt-xyw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }\n.rzt.rzt-on .rzt-xyw label { display: flex; flex-direction: column; gap: 3px; margin: 0; min-width: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; color: var(--fg2, #5D6B85); white-space: nowrap; overflow: hidden; }\n.rzt.rzt-on .rzt-xyw .rzt-sel { padding: 6px 6px; font-size: 13px; }\n.rzt.rzt-on [data-box=\"sel\"] { display: flex; flex-direction: column; gap: 6px; }\n.rzt.rzt-on [data-box=\"sel\"][hidden], .rzt.rzt-on .rzt-size[hidden] { display: none; }\n.rzt.rzt-on .rzt-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }\n.rzt.rzt-on .rzt-btns .rzt-btn { align-self: stretch; text-align: center; padding: 7px 6px; }\n.rzt.rzt-on .rzt-insrow { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 6px; align-items: stretch; margin-bottom: 6px; }\n.rzt.rzt-on .rzt-insrow .rzt-sel { padding: 6px 8px; }\n.rzt.rzt-on .rzt-insrow .rzt-btn { align-self: stretch; }\n.rzt.rzt-on .rzt-seg-inline { display: inline-flex; vertical-align: middle; margin-left: 6px; }\n.rzt.rzt-on .rzt-seg-inline button { flex: 0 0 auto; padding: 3px 12px; font-size: 13px; }\n.rzt.rzt-on .rzt-cv-geo { height: 360px; cursor: crosshair; }\n.rzt.rzt-on [data-ov=\"1\"] { touch-action: none; }\n.rzt.rzt-on .rzt-btns3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }\n.rzt.rzt-on .rzt-knot { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12.5px; padding: 7px 8px; }\n.rzt.rzt-on .rzt-paste { margin: 6px 0 0; }\n.rzt.rzt-on .rzt-paste > summary { cursor: pointer; font-size: 12.5px; color: var(--accent, #7B1535); margin-bottom: 6px; }\n.rzt.rzt-on .rzt-ta { display: block; width: 100%; min-height: 120px; margin: 0 0 6px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.4; white-space: pre; overflow: auto; resize: vertical; }\n\n.rzt.rzt-on .rzt-copy { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--fg2, #5D6B85); }\n/* Formulation explorer: method line, derivation steps, KaTeX blocks, local matrices, BC rows */\n.rzt.rzt-on .rzt-method { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-left: 3px solid var(--gold, #C8A020); border-radius: 0 6px 6px 0; }\n.rzt.rzt-on .rzt-method-t { font-size: 14px; line-height: 1.5; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-bcrow { flex-direction: row; align-items: center; gap: 8px; }\n.rzt.rzt-on .rzt-bclab { flex: 0 0 50px; justify-content: flex-start; }\n.rzt.rzt-on .rzt-bcrow .rzt-seg { flex: 1; }\n.rzt.rzt-on .rzt-bcrow .rzt-seg button { padding: 5px 4px; font-size: 12px; }\n.rzt.rzt-on .rzt-steps { display: flex; flex-direction: column; gap: 10px; }\n.rzt.rzt-on details.rzt-step > summary { font-size: 15px; }\n.rzt.rzt-on .rzt-der { padding: 2px 22px 16px; font-family: KaTeX_Main, 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', serif; font-size: 16.5px; line-height: 1.6; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-der p { margin: 0 0 10px; }\n.rzt.rzt-on .rzt-der .katex { font-size: 1.04em; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-der .rzt-tex .katex { font-size: 1.12em; }\n.rzt.rzt-on .rzt-symwrap { padding: 0; margin: 6px 0 4px; }\n.rzt.rzt-on .rzt-symtbl td { text-align: left; white-space: normal; vertical-align: top; padding: 7px 10px; font-size: 13.5px; line-height: 1.5; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-symtbl td.rzt-sym { width: 1%; white-space: nowrap; color: var(--fg, #0F1624); padding-right: 18px; }\n.rzt.rzt-on .rzt-symtbl td.rzt-sym .katex { font-size: 1.15em; }\n.rzt.rzt-on .rzt-step0 > summary { color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-tex { display: flex; justify-content: safe center; margin: 8px 0 14px; padding: 4px 0; overflow-x: auto; overflow-y: hidden; }\n.rzt.rzt-on .rzt-tex .katex-display { margin: 4px 0; text-align: left; }\n.rzt.rzt-on .rzt-tex .katex-display > .katex { display: inline-block; white-space: nowrap; text-align: left; }\n.rzt.rzt-on .rzt-method-t .katex { font-size: 1em; }\n.rzt.rzt-on .rzt-texraw { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--fg, #0F1624); white-space: pre-wrap; }\n.rzt.rzt-on .rzt-bctbl { margin: 6px 0 10px; }\n.rzt.rzt-on .rzt-bctbl td, .rzt.rzt-on .rzt-bctbl th { text-align: left; white-space: normal; }\n.rzt.rzt-on .rzt-bctbl tr.is-ess td:first-child { border-left: 3px solid var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-bctbl tr.is-nat td:first-child { border-left: 3px solid var(--gold, #C8A020); }\n.rzt.rzt-on .rzt-bctbl tr.is-zero td:first-child { border-left: 3px solid var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-cellbox { padding: 0 18px 16px; border-top: 1px dashed var(--border, #DDE3EF); font-size: 14px; line-height: 1.55; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-cellbox .rzt-eq-h { margin: 12px 0 6px; font-weight: 600; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-cellbox .rzt-tblwrap { padding: 0 0 10px; }\n.rzt.rzt-on .rzt-cellbox p { margin: 0 0 8px; }\n.rzt.rzt-on .rzt-loc th, .rzt.rzt-on .rzt-loc td { text-align: right; padding: 3px 7px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; }\n.rzt.rzt-on .rzt-loc td.is-zero { color: var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-loc .rzt-loc-f { border-left: 1px solid var(--fg2, #5D6B85); color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-locgrid { display: grid; gap: 1px; max-width: 360px; aspect-ratio: 1; background: var(--border, #DDE3EF); border: 1px solid var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-locgrid i { display: block; background: var(--surface, #fff); }\n.rzt.rzt-on .rzt-cv-mat { cursor: crosshair; }\n/* form2d explanation: table of pairing names */\n.rzt-doc .rzt-names-wrap { overflow-x: auto; margin: 10px 0 6px; }\n.rzt-doc table.rzt-names { border-collapse: collapse; font-size: 13.5px; line-height: 1.4; min-width: 640px; }\n.rzt-doc table.rzt-names th, .rzt-doc table.rzt-names td { border: 1px solid var(--border, #DDE3EF); padding: 6px 9px; text-align: left; vertical-align: top; color: var(--fg, #0F1624); background: transparent; }\n.rzt-doc table.rzt-names thead th, .rzt-doc table.rzt-names tbody th { background: var(--bg, #F4F6FA); font-weight: 600; white-space: nowrap; }\n.rzt-doc table.rzt-names small { color: var(--fg2, #5D6B85); font-size: 12px; }\n.rzt-doc .rzt-names-note { font-size: 13px; margin-top: 0; }\n/* form2d: the bar that downloads the detailed derivation */\n/* downloads of the derivation (PDF, LaTeX) and of the Python script, right under the method box; folded at first */\n.rzt.rzt-on details.rzt-docbar { border: 1px solid var(--border, #DDE3EF); border-left: 3px solid var(--accent, #7B1535); border-radius: 0 6px 6px 0; background: var(--surface, #fff); }\n.rzt.rzt-on details.rzt-docbar > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 14px; }\n.rzt.rzt-on details.rzt-docbar > summary::-webkit-details-marker { display: none; }\n.rzt.rzt-on details.rzt-docbar > summary::after { content: '+'; margin-left: auto; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 16px; line-height: 1; color: var(--accent, #7B1535); }\n.rzt.rzt-on details.rzt-docbar[open] > summary::after { content: '\\2212'; }\n.rzt.rzt-on details.rzt-docbar > summary:hover .rzt-doc-t { color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-doc-t { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-doc-f { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-doc-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 10px 18px; padding: 0 14px 14px; }\n.rzt.rzt-on .rzt-doc-b .rzt-btns .rzt-btn { padding: 9px 8px; font-weight: 500; }\n@media (max-width: 760px) { .rzt.rzt-on .rzt-doc-b { grid-template-columns: minmax(0, 1fr); } }\n@media (max-width: 420px) { .rzt.rzt-on .rzt-doc-b .rzt-btns { grid-template-columns: minmax(0, 1fr); } }\n";(document.head||document.documentElement).appendChild(s);})();
+/*! Interpolation Functions Explorer (interp): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. The avatar of Dr RJ is a likeness of the author and may not be reused. */
+(function(){if(document.getElementById('rzt-css'))return;var s=document.createElement('style');s.id='rzt-css';s.textContent="/* ═══════════════════════════════════════════════════════════════\n   Shared styles for interactive tools (.rzt). Every selector starts with\n   .rzt.rzt-on so it outranks theme rules like `body.x .entry-content p`.\n   Colours come from the host tokens with UTM fallbacks.\n   ═══════════════════════════════════════════════════════════════ */\n.rzt.rzt-on {\n  --rzt-ok: #2A6B2A; --rzt-ok-bg: #EAF5EA; --rzt-warn: #8B5E00; --rzt-warn-bg: #FFF4E0; --rzt-bad: #A52A2A; --rzt-bad-bg: #FBECEC;\n  font-family: 'Poppins', system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.5;\n  color: var(--fg, #0F1624); text-align: left;\n}\nbody.razin-dark .rzt.rzt-on, .rzt.rzt-on.is-dark {\n  --rzt-ok: #7AC97A; --rzt-ok-bg: #0D2B0D; --rzt-warn: #E0B44A; --rzt-warn-bg: #2B1E00; --rzt-bad: #F08A8A; --rzt-bad-bg: #3A1414;\n}\n.rzt.rzt-on *, .rzt.rzt-on *::before, .rzt.rzt-on *::after { box-sizing: border-box; }\n.rzt.rzt-on .rzt-body { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 20px; align-items: start; }\n@media (max-width: 880px) { .rzt.rzt-on .rzt-body { grid-template-columns: minmax(0, 1fr); } }\n\n/* controls */\n.rzt.rzt-on .rzt-ctrl {\n  display: flex; flex-direction: column; gap: 16px; padding: 18px;\n  background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px;\n  position: sticky; top: calc(var(--rz-nav-h, 0px) + 14px);\n}\n@media (max-width: 880px) { .rzt.rzt-on .rzt-ctrl { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 12px; padding: 14px; } }\n.rzt.rzt-on .rzt-nt { text-transform: none; }\n.rzt.rzt-on .rzt-field { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; min-width: 0; }\n.rzt.rzt-on .rzt-lab {\n  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0;\n  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500;\n  letter-spacing: .07em; text-transform: uppercase; color: var(--fg2, #5D6B85);\n}\n.rzt.rzt-on .rzt-lab output { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent, #7B1535); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-sel {\n  width: 100%; margin: 0; padding: 8px 10px; font: inherit; font-size: 14px; line-height: 1.3;\n  color: var(--fg, #0F1624); background: var(--bg, #F4F6FA); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; height: auto;\n}\n.rzt.rzt-on .rzt-sel:focus-visible, .rzt.rzt-on .rzt-rng:focus-visible, .rzt.rzt-on button:focus-visible { outline: 2px solid var(--accent, #7B1535); outline-offset: 2px; }\n.rzt.rzt-on .rzt-rng { width: 100%; margin: 4px 0 0; padding: 0; accent-color: var(--accent, #7B1535); background: transparent; border: 0; height: 22px; }\n.rzt.rzt-on .rzt-seg { display: flex; margin: 0; border: 1px solid var(--border, #DDE3EF); border-radius: 4px; overflow: hidden; }\n.rzt.rzt-on .rzt-seg button {\n  flex: 1; margin: 0; padding: 7px 6px; font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 0; border-radius: 0; box-shadow: none;\n}\n.rzt.rzt-on .rzt-seg button + button { border-left: 1px solid var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-seg button[aria-pressed=\"true\"] { background: var(--accent, #7B1535); color: #fff; }\n.rzt.rzt-on .rzt-btn {\n  margin: 0; padding: 6px 12px; font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer; align-self: flex-start;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; box-shadow: none;\n}\n.rzt.rzt-on .rzt-btn:hover { border-color: var(--accent, #7B1535); color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-stepper { display: flex; align-items: center; gap: 8px; }\n.rzt.rzt-on .rzt-stepper output { flex: 1; text-align: center; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-stepper .rzt-btn { padding: 4px 12px; font-size: 16px; }\n.rzt.rzt-on .rzt-reset { align-self: stretch; text-align: center; }\n\n/* metrics */\n.rzt.rzt-on .rzt-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }\n.rzt.rzt-on .rzt-metrics {\n  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0;\n  background: var(--border, #DDE3EF); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; overflow: hidden;\n}\n@media (max-width: 560px) { .rzt.rzt-on .rzt-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n.rzt.rzt-on .rzt-m { display: flex; flex-direction: column; gap: 3px; padding: 11px 14px; background: var(--surface, #fff); min-width: 0; }\n.rzt.rzt-on .rzt-mv { font-size: 19px; font-weight: 600; line-height: 1.15; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; white-space: nowrap; }\n.rzt.rzt-on .rzt-ml { font-size: 12px; line-height: 1.35; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-chip { display: inline-block; margin-left: 2px; padding: 0 6px; border-radius: 3px; font-size: 11px; font-weight: 600; white-space: nowrap; }\n.rzt.rzt-on .rzt-chip.is-good { background: var(--rzt-ok-bg); color: var(--rzt-ok); }\n.rzt.rzt-on .rzt-chip.is-ok { background: var(--rzt-warn-bg); color: var(--rzt-warn); }\n.rzt.rzt-on .rzt-chip.is-bad { background: var(--rzt-bad-bg); color: var(--rzt-bad); }\n.rzt.rzt-on .rzt-note { margin: 0; padding: 10px 14px; font-size: 13.5px; line-height: 1.5; border-radius: 0 4px 4px 0; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-warn { background: var(--rzt-warn-bg); border-left: 3px solid var(--rzt-warn); }\n.rzt.rzt-on .rzt-ok { background: var(--rzt-ok-bg); border-left: 3px solid var(--rzt-ok); }\n\n/* plots */\n.rzt.rzt-on .rzt-plot { position: relative; margin: 0; padding: 14px 14px 8px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt.rzt-on .rzt-ph { display: flex; flex-direction: column; gap: 3px; margin: 0 0 8px; }\n.rzt.rzt-on .rzt-h { font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-sub { font-size: 12.5px; line-height: 1.45; color: var(--fg2, #5D6B85); max-width: 68ch; }\n.rzt.rzt-on .rzt-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; font-size: 12px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-legend span { display: inline-flex; align-items: center; gap: 6px; }\n.rzt.rzt-on .rzt-sw { display: inline-block; flex-shrink: 0; }\n.rzt.rzt-on .rzt-sw.line { width: 18px; height: 0; border-top: 2.5px solid; }\n.rzt.rzt-on .rzt-sw.dash { width: 18px; height: 0; border-top: 2px dashed; }\n.rzt.rzt-on .rzt-sw.dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid; }\n.rzt.rzt-on .rzt-sw.band { width: 14px; height: 10px; border-radius: 2px; }\n.rzt.rzt-on .rzt-cv { display: block; width: 100%; height: 210px; margin: 0; cursor: pointer; touch-action: manipulation; }\n.rzt.rzt-on .rzt-cv-main { height: 270px; }\n@media (max-width: 560px) { .rzt.rzt-on .rzt-cv { height: 180px; } .rzt.rzt-on .rzt-cv-main { height: 220px; } }\n.rzt.rzt-on .rzt-read { position: absolute; right: 16px; top: 14px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; }\n\n/* shared additions: groups, size line, overlays, colour bar, markers */\n@media (min-width: 881px) { .rzt.rzt-on .rzt-ctrl { max-height: calc(100vh - var(--rz-nav-h, 0px) - 28px); overflow-y: auto; } }\n.rzt.rzt-on .rzt-grp { grid-column: 1 / -1; margin: 2px 0 -6px; padding: 12px 0 0; border-top: 1px solid var(--border, #DDE3EF); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-grp:first-child { border-top: 0; padding-top: 0; }\n.rzt.rzt-on .rzt-wide { grid-column: 1 / -1; }\n.rzt.rzt-on .rzt-field[hidden] { display: none; }\n.rzt.rzt-on .rzt-field.is-off { opacity: .45; }\n.rzt.rzt-on .rzt-size { font-size: 11.5px; line-height: 1.35; color: var(--fg2, #5D6B85); font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }\n.rzt.rzt-on .rzt-primary { background: var(--accent, #7B1535); border-color: var(--accent, #7B1535); color: #fff; }\n.rzt.rzt-on .rzt-primary:hover { color: #fff; opacity: .9; }\n.rzt.rzt-on .rzt-btn:disabled { opacity: .5; cursor: default; }\n.rzt.rzt-on .rzt-sel-inline { width: auto; max-width: 100%; margin: 2px 0 0; padding: 6px 8px; font-size: 13px; }\n.rzt.rzt-on .rzt-cvwrap { position: relative; }\n.rzt.rzt-on .rzt-cv-fem { height: 320px; cursor: crosshair; }\n.rzt.rzt-on .rzt-ov { position: absolute; left: 0; top: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: manipulation; }\n.rzt.rzt-on .rzt-cbar { position: relative; margin: 6px 0 0; padding-right: 40px; }\n.rzt.rzt-on .rzt-cb-sw { display: flex; height: 12px; border-radius: 2px; overflow: hidden; }\n.rzt.rzt-on .rzt-cb-sw i { flex: 1; }\n.rzt.rzt-on .rzt-cb-tk { position: relative; height: 20px; }\n.rzt.rzt-on .rzt-cb-tk b, .rzt.rzt-on .rzt-cb-u { position: absolute; top: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 400; line-height: 1.2; color: var(--fg2, #5D6B85); white-space: nowrap; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-cb-u { top: -1px; right: 0; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-read-b, .rzt.rzt-on .rzt-plot .rzt-read[data-read=\"2\"], .rzt.rzt-on .rzt-plot .rzt-read[data-read=\"3\"] { position: static; display: block; min-height: 18px; margin-top: 4px; }\n.rzt.rzt-on .rzt-sw.mk { width: 10px; height: 10px; }\n.rzt.rzt-on .rzt-sw.mk-circle { border-radius: 50%; }\n.rzt.rzt-on .rzt-sw.mk-square { border-radius: 1px; }\n.rzt.rzt-on .rzt-sw.mk-tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); }\n.rzt.rzt-on .rzt-sw.mk-diamond { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }\n\n/* 1D bar: number inputs, paired plots, tables, code */\n.rzt.rzt-on .rzt-num { -moz-appearance: textfield; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-cv-bar { height: 170px; cursor: default; }\n.rzt.rzt-on .rzt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }\n@media (max-width: 1100px) { .rzt.rzt-on .rzt-pair { grid-template-columns: minmax(0, 1fr); } }\n.rzt.rzt-on details.rzt-acc { margin: 0; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt.rzt-on details.rzt-acc > summary { cursor: pointer; padding: 12px 16px; font-size: 14.5px; font-weight: 600; color: var(--fg, #0F1624); list-style: none; display: flex; justify-content: space-between; }\n.rzt.rzt-on details.rzt-acc > summary::-webkit-details-marker { display: none; }\n.rzt.rzt-on details.rzt-acc > summary::after { content: '+'; font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent, #7B1535); }\n.rzt.rzt-on details.rzt-acc[open] > summary::after { content: '\\2212'; }\n.rzt.rzt-on .rzt-tblwrap { overflow-x: auto; padding: 0 16px 14px; }\n.rzt.rzt-on .rzt-tbl { width: 100%; margin: 0; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-tbl th, .rzt.rzt-on .rzt-tbl td { padding: 6px 10px; border: 0; border-bottom: 1px solid var(--border, #DDE3EF); text-align: right; white-space: nowrap; color: var(--fg, #0F1624); background: transparent; }\n.rzt.rzt-on .rzt-tbl th { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; font-weight: 500; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-tbl th:first-child, .rzt.rzt-on .rzt-tbl td:first-child, .rzt.rzt-on .rzt-tbl td:last-child, .rzt.rzt-on .rzt-tbl th:last-child { text-align: left; }\n.rzt.rzt-on .rzt-code { position: relative; padding: 0 16px 14px; }\n.rzt.rzt-on .rzt-code .rzt-btn { position: absolute; right: 24px; top: 8px; }\n.rzt.rzt-on .rzt-code pre { margin: 0; padding: 14px 16px; overflow-x: auto; background: var(--bg, #F4F6FA); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12.5px; line-height: 1.55; color: var(--fg, #0F1624); white-space: pre; }\n.rzt.rzt-on .rzt-code code { font: inherit; color: inherit; background: none; padding: 0; }\n\n/* toggle chips (EFG overlays) */\n.rzt.rzt-on .rzt-chips { display: flex; flex-wrap: wrap; gap: 6px; }\n.rzt.rzt-on .rzt-chips button { margin: 0; padding: 5px 10px; font: inherit; font-size: 12.5px; line-height: 1.2; cursor: pointer; border-radius: 999px;\n  color: var(--fg2, #5D6B85); background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); box-shadow: none; }\n.rzt.rzt-on .rzt-chips button[aria-pressed=\"true\"] { color: var(--accent, #7B1535); border-color: var(--accent, #7B1535); background: var(--tag-bg, #F8EEF0); }\n\n/* explanation blocks (rendered by the host page, styled here) */\n.rzt-doc details { margin: 0 0 10px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; }\n.rzt-doc summary { cursor: pointer; padding: 13px 16px; font-weight: 600; color: var(--fg, #0F1624); }\n.rzt-doc details > div { padding: 0 18px 14px; color: var(--fg2, #5D6B85); font-size: 14.5px; line-height: 1.65; }\n.rzt-doc .rzt-eq { margin: 10px 0; padding: 10px 14px; overflow-x: auto; white-space: nowrap; background: var(--bg, #F4F6FA); border-radius: 4px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13.5px; color: var(--fg, #0F1624); }\n.rzt-doc ul, .rzt-doc ol { margin: 8px 0; padding-left: 1.3em; }\n.rzt-doc li { margin-bottom: 6px; }\n.rzt-doc b { color: var(--fg, #0F1624); }\n/* themes such as Divi reset sub/sup to the baseline; restore them without disturbing line height */\n.rzt-doc sub, .rzt-doc sup, .rzt.rzt-on sub, .rzt.rzt-on sup { position: relative; font-size: 75%; line-height: 0; vertical-align: baseline; }\n.rzt-doc sub, .rzt.rzt-on sub { bottom: -0.25em; }\n.rzt-doc sup, .rzt.rzt-on sup { top: -0.5em; }\n@media (prefers-reduced-motion: reduce) { .rzt.rzt-on * { transition: none !important; } }\n\n/* NURBS explorers: parameter-space panel with an info list */\n.rzt.rzt-on .rzt-ps { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }\n@media (max-width: 720px) { .rzt.rzt-on .rzt-ps { grid-template-columns: minmax(0, 1fr); } }\n.rzt.rzt-on .rzt-cv-ps { height: 300px; cursor: crosshair; }\n.rzt.rzt-on .rzt-info { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; }\n.rzt.rzt-on .rzt-info dt { margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--fg2, #5D6B85); padding-top: 1px; }\n.rzt.rzt-on .rzt-info dd { margin: 0; color: var(--fg, #0F1624); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }\n.rzt.rzt-on .rzt-info dd [data-out=\"hover\"] { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; }\n.rzt.rzt-on .rzt-eq { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-eq p { margin: 0 0 6px; }\n.rzt.rzt-on .rzt-eq .rzt-eq-h { font-weight: 600; font-size: 13.5px; }\n.rzt.rzt-on .rzt-eq .rzt-eq-n { margin-top: 6px; font-size: 12px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-eq-t td { padding: 4px 6px; font-size: 12.5px; white-space: normal; }\n.rzt.rzt-on .rzt-eq-t td:last-child { text-align: right; white-space: nowrap; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-f { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-f em { font-family: 'Poppins', system-ui, sans-serif; font-style: normal; font-size: 11px; color: var(--gold, #C8A020); }\n.rzt.rzt-on .rzt-eq-t .rzt-eq-s td { font-weight: 600; border-top: 1px solid var(--fg2, #5D6B85); }\n\n/* NURBS geometry explorer: selected-point inputs, button grids, inline segment, drag canvas */\n.rzt.rzt-on .rzt-xyw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }\n.rzt.rzt-on .rzt-xyw label { display: flex; flex-direction: column; gap: 3px; margin: 0; min-width: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; color: var(--fg2, #5D6B85); white-space: nowrap; overflow: hidden; }\n.rzt.rzt-on .rzt-xyw .rzt-sel { padding: 6px 6px; font-size: 13px; }\n.rzt.rzt-on [data-box=\"sel\"] { display: flex; flex-direction: column; gap: 6px; }\n.rzt.rzt-on [data-box=\"sel\"][hidden], .rzt.rzt-on .rzt-size[hidden] { display: none; }\n.rzt.rzt-on .rzt-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }\n.rzt.rzt-on .rzt-btns .rzt-btn { align-self: stretch; text-align: center; padding: 7px 6px; }\n.rzt.rzt-on .rzt-insrow { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 6px; align-items: stretch; margin-bottom: 6px; }\n.rzt.rzt-on .rzt-insrow .rzt-sel { padding: 6px 8px; }\n.rzt.rzt-on .rzt-insrow .rzt-btn { align-self: stretch; }\n.rzt.rzt-on .rzt-seg-inline { display: inline-flex; vertical-align: middle; margin-left: 6px; }\n.rzt.rzt-on .rzt-seg-inline button { flex: 0 0 auto; padding: 3px 12px; font-size: 13px; }\n.rzt.rzt-on .rzt-cv-geo { height: 360px; cursor: crosshair; }\n.rzt.rzt-on [data-ov=\"1\"] { touch-action: none; }\n.rzt.rzt-on .rzt-btns3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }\n.rzt.rzt-on .rzt-knot { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12.5px; padding: 7px 8px; }\n.rzt.rzt-on .rzt-paste { margin: 6px 0 0; }\n.rzt.rzt-on .rzt-paste > summary { cursor: pointer; font-size: 12.5px; color: var(--accent, #7B1535); margin-bottom: 6px; }\n.rzt.rzt-on .rzt-ta { display: block; width: 100%; min-height: 120px; margin: 0 0 6px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; line-height: 1.4; white-space: pre; overflow: auto; resize: vertical; }\n\n.rzt.rzt-on .rzt-copy { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--fg2, #5D6B85); }\n/* Formulation explorer: method line, derivation steps, KaTeX blocks, local matrices, BC rows */\n.rzt.rzt-on .rzt-method { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-left: 3px solid var(--gold, #C8A020); border-radius: 0 6px 6px 0; }\n.rzt.rzt-on .rzt-method-t { font-size: 14px; line-height: 1.5; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-bcrow { flex-direction: row; align-items: center; gap: 8px; }\n.rzt.rzt-on .rzt-bclab { flex: 0 0 50px; justify-content: flex-start; }\n.rzt.rzt-on .rzt-bcrow .rzt-seg { flex: 1; }\n.rzt.rzt-on .rzt-bcrow .rzt-seg button { padding: 5px 4px; font-size: 12px; }\n.rzt.rzt-on .rzt-steps { display: flex; flex-direction: column; gap: 10px; }\n.rzt.rzt-on details.rzt-step > summary { font-size: 15px; }\n.rzt.rzt-on .rzt-der { padding: 2px 22px 16px; font-family: KaTeX_Main, 'Latin Modern Roman', 'CMU Serif', 'Times New Roman', serif; font-size: 16.5px; line-height: 1.6; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-der p { margin: 0 0 10px; }\n.rzt.rzt-on .rzt-der .katex { font-size: 1.04em; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-der .rzt-tex .katex { font-size: 1.12em; }\n.rzt.rzt-on .rzt-symwrap { padding: 0; margin: 6px 0 4px; }\n.rzt.rzt-on .rzt-symtbl td { text-align: left; white-space: normal; vertical-align: top; padding: 7px 10px; font-size: 13.5px; line-height: 1.5; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-symtbl td.rzt-sym { width: 1%; white-space: nowrap; color: var(--fg, #0F1624); padding-right: 18px; }\n.rzt.rzt-on .rzt-symtbl td.rzt-sym .katex { font-size: 1.15em; }\n.rzt.rzt-on .rzt-step0 > summary { color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-tex { display: flex; justify-content: safe center; margin: 8px 0 14px; padding: 4px 0; overflow-x: auto; overflow-y: hidden; }\n.rzt.rzt-on .rzt-tex .katex-display { margin: 4px 0; text-align: left; }\n.rzt.rzt-on .rzt-tex .katex-display > .katex { display: inline-block; white-space: nowrap; text-align: left; }\n.rzt.rzt-on .rzt-method-t .katex { font-size: 1em; }\n.rzt.rzt-on .rzt-texraw { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--fg, #0F1624); white-space: pre-wrap; }\n.rzt.rzt-on .rzt-bctbl { margin: 6px 0 10px; }\n.rzt.rzt-on .rzt-bctbl td, .rzt.rzt-on .rzt-bctbl th { text-align: left; white-space: normal; }\n.rzt.rzt-on .rzt-bctbl tr.is-ess td:first-child { border-left: 3px solid var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-bctbl tr.is-nat td:first-child { border-left: 3px solid var(--gold, #C8A020); }\n.rzt.rzt-on .rzt-bctbl tr.is-zero td:first-child { border-left: 3px solid var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-cellbox { padding: 0 18px 16px; border-top: 1px dashed var(--border, #DDE3EF); font-size: 14px; line-height: 1.55; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-cellbox .rzt-eq-h { margin: 12px 0 6px; font-weight: 600; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-cellbox .rzt-tblwrap { padding: 0 0 10px; }\n.rzt.rzt-on .rzt-cellbox p { margin: 0 0 8px; }\n.rzt.rzt-on .rzt-loc th, .rzt.rzt-on .rzt-loc td { text-align: right; padding: 3px 7px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11.5px; }\n.rzt.rzt-on .rzt-loc td.is-zero { color: var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-loc .rzt-loc-f { border-left: 1px solid var(--fg2, #5D6B85); color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-locgrid { display: grid; gap: 1px; max-width: 360px; aspect-ratio: 1; background: var(--border, #DDE3EF); border: 1px solid var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-locgrid i { display: block; background: var(--surface, #fff); }\n.rzt.rzt-on .rzt-cv-mat { cursor: crosshair; }\n/* form2d explanation: table of pairing names */\n.rzt-doc .rzt-names-wrap { overflow-x: auto; margin: 10px 0 6px; }\n.rzt-doc table.rzt-names { border-collapse: collapse; font-size: 13.5px; line-height: 1.4; min-width: 640px; }\n.rzt-doc table.rzt-names th, .rzt-doc table.rzt-names td { border: 1px solid var(--border, #DDE3EF); padding: 6px 9px; text-align: left; vertical-align: top; color: var(--fg, #0F1624); background: transparent; }\n.rzt-doc table.rzt-names thead th, .rzt-doc table.rzt-names tbody th { background: var(--bg, #F4F6FA); font-weight: 600; white-space: nowrap; }\n.rzt-doc table.rzt-names small { color: var(--fg2, #5D6B85); font-size: 12px; }\n.rzt-doc .rzt-names-note { font-size: 13px; margin-top: 0; }\n/* form2d: the bar that downloads the detailed derivation */\n/* downloads of the derivation (PDF, LaTeX) and of the Python script, right under the method box; folded at first */\n.rzt.rzt-on details.rzt-docbar { border: 1px solid var(--border, #DDE3EF); border-left: 3px solid var(--accent, #7B1535); border-radius: 0 6px 6px 0; background: var(--surface, #fff); }\n.rzt.rzt-on details.rzt-docbar > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 14px; }\n.rzt.rzt-on details.rzt-docbar > summary::-webkit-details-marker { display: none; }\n.rzt.rzt-on details.rzt-docbar > summary::after { content: '+'; margin-left: auto; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 16px; line-height: 1; color: var(--accent, #7B1535); }\n.rzt.rzt-on details.rzt-docbar[open] > summary::after { content: '\\2212'; }\n.rzt.rzt-on details.rzt-docbar > summary:hover .rzt-doc-t { color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-doc-t { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-doc-f { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-doc-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 10px 18px; padding: 0 14px 14px; }\n.rzt.rzt-on .rzt-doc-b .rzt-btns .rzt-btn { padding: 9px 8px; font-weight: 500; }\n@media (max-width: 760px) { .rzt.rzt-on .rzt-doc-b { grid-template-columns: minmax(0, 1fr); } }\n@media (max-width: 420px) { .rzt.rzt-on .rzt-doc-b .rzt-btns { grid-template-columns: minmax(0, 1fr); } }\n\n/* Interpolation Functions Explorer (interp): three columns — controls, plots and table, guide Dr RJ. The columns follow the\n   width the tool really has (container queries): the guide sits above the plots when there is no room for a third column,\n   and above everything in one column. */\n.rzt.rzt-ix-root { container-type: inline-size; }\n.rzt.rzt-on .rzt-body.rzt-ix { grid-template-columns: 272px minmax(0, 1fr); grid-template-areas: \"ctrl rj\" \"ctrl main\"; }\n.rzt.rzt-on .rzt-ix-ctrl { grid-area: ctrl; } .rzt.rzt-on .rzt-ix-main { grid-area: main; container-type: inline-size; } .rzt.rzt-on .rzt-rj { grid-area: rj; }\n@container (min-width: 1060px) {\n  .rzt.rzt-on .rzt-body.rzt-ix { grid-template-columns: 272px minmax(0, 1fr) 290px; grid-template-areas: \"ctrl main rj\"; }\n  .rzt.rzt-on .rzt-rj { position: sticky; top: calc(var(--rz-nav-h, 0px) + 14px); }\n}\n@container (max-width: 879px) { .rzt.rzt-on .rzt-body.rzt-ix { grid-template-columns: minmax(0, 1fr); grid-template-areas: \"rj\" \"ctrl\" \"main\"; } }\n.rzt.rzt-on .rzt-ix-main .rzt-pair { grid-template-columns: minmax(0, 1fr); }\n@container (min-width: 640px) { .rzt.rzt-on .rzt-ix-main .rzt-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n.rzt.rzt-on .rzt-ix-main .rzt-pair[hidden] { display: none; }\n.rzt.rzt-on .rzt-seg.rzt-ix-wrap { flex-wrap: wrap; }\n.rzt.rzt-on .rzt-seg.rzt-ix-wrap button { flex: 1 0 30%; border-bottom: 1px solid var(--border, #DDE3EF); margin-bottom: -1px; }\n.rzt.rzt-on .rzt-seg.rzt-ix-col { flex-direction: column; }\n.rzt.rzt-on .rzt-seg.rzt-ix-col button + button { border-left: 0; border-top: 1px solid var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-ix-ctrl [hidden] { display: none; }\n/* methods */\n.rzt.rzt-on .rzt-ix-methods { display: flex; flex-direction: column; gap: 6px; }\n.rzt.rzt-on .rzt-ix-fam { margin: 6px 0 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-ix-m { padding: 6px 8px; background: var(--bg, #F4F6FA); border: 1px solid var(--border, #DDE3EF); border-radius: 4px; }\n.rzt.rzt-on .rzt-ix-m.is-on { background: var(--surface, #fff); border-color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-ix-msw { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; cursor: pointer; font-size: 13px; line-height: 1.3; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-ix-msw input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent, #7B1535); flex: none; }\n.rzt.rzt-on .rzt-ix-msw b { font-weight: 600; }\n.rzt.rzt-on .rzt-ix-msw code { margin-left: auto; padding: 0; background: none; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-ix-sw { flex: none; vertical-align: middle; }\n.rzt.rzt-on .rzt-ix-pars { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }\n.rzt.rzt-on .rzt-ix-par { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; margin: 0; font-size: 11.5px; line-height: 1.3; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-ix-par input { grid-column: 1 / -1; }\n.rzt.rzt-on .rzt-ix-par output { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; color: var(--accent, #7B1535); }\n.rzt.rzt-on .rzt-ix-par output em { font-family: 'Poppins', system-ui, sans-serif; font-size: 11px; font-style: normal; font-weight: 400; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-ix-par.is-off { opacity: .65; }\n/* plots, read-out, table */\n.rzt.rzt-on .rzt-ix-plot { position: relative; }\n.rzt.rzt-on .rzt-ix-cv { display: block; width: 100%; margin: 0; touch-action: pan-y; }\n.rzt.rzt-on .rzt-ix-tip { position: absolute; z-index: 2; max-width: 260px; padding: 6px 9px; pointer-events: none; font-size: 12px; line-height: 1.5; color: var(--fg, #0F1624); background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-radius: 6px; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }\n.rzt.rzt-on .rzt-ix-tip[hidden] { display: none; }\n.rzt.rzt-on .rzt-ix-tip .h { font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-ix-tip div:not(.h) { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 0 7px; }\n.rzt.rzt-on .rzt-ix-tip i { width: 10px; height: 3px; border-radius: 2px; }\n.rzt.rzt-on .rzt-ix-tip b { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 600; font-variant-numeric: tabular-nums; }\n.rzt.rzt-on .rzt-ix-tbl { overflow-x: auto; margin: 0 0 6px; }\n.rzt.rzt-on .rzt-ix-tbl .rzt-tbl th { white-space: normal; vertical-align: bottom; }\n.rzt.rzt-on .rzt-ix-tbl .rzt-tbl td.rzt-ix-notes { white-space: normal; min-width: 12em; font-size: 12px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-ix-dot { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; }\n/* guide Dr RJ: the bubble takes the width, Dr RJ stands in front of its bottom-right corner, mirrored to face the text */\n.rzt.rzt-on .rzt-rj { --rj-h: 170px; --rj-aspect: .58; --rj-out: 8px; --rj-clear: calc(var(--rj-h) * var(--rj-aspect) - var(--rj-out) - 19px); min-width: 0; }\n.rzt.rzt-on .rzt-rj-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-rj-head i { width: 10px; height: 10px; border-radius: 3px; background: var(--gold, #C8A020); flex: none; }\n.rzt.rzt-on .rzt-rj-box { position: relative; padding: 10px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE3EF); border-left: 4px solid var(--gold, #C8A020); border-radius: 6px; }\n.rzt.rzt-on .rzt-rj-bubble { position: relative; z-index: 1; min-height: calc(var(--rj-h) + 34px); padding: 10px 12px 12px; background: var(--bg, #F4F6FA); border: 1px solid var(--border, #DDE3EF); border-radius: 10px; }\n.rzt.rzt-on .rzt-rj-bubble.is-new { background: var(--rzt-warn-bg); border-color: var(--gold, #C8A020); }\n.rzt.rzt-on .rzt-rj-bubble.is-ok { background: var(--rzt-ok-bg); border-color: var(--rzt-ok); }\n.rzt.rzt-on .rzt-rj-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--gold, #C8A020); color: #1b2330; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }\n.rzt.rzt-on .rzt-rj-step { margin-left: 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; color: var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-rj-say { margin: 8px var(--rj-clear) 8px 0; font-size: 14px; line-height: 1.5; color: var(--fg, #0F1624); }\n.rzt.rzt-on .rzt-rj-hint { display: block; margin-top: 8px; padding: 7px 9px; font-size: 13px; background: var(--surface, #fff); border: 1px dashed var(--gold, #C8A020); border-radius: 6px; }\n.rzt.rzt-on .rzt-rj-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-right: var(--rj-clear); }\n.rzt.rzt-on .rzt-rj-act .rzt-btn { align-self: auto; text-align: left; }\n.rzt.rzt-on .rzt-rj-link { padding: 6px 2px; border: 0; background: none; color: var(--accent, #7B1535); text-decoration: underline; }\n.rzt.rzt-on .rzt-rj-dots { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px var(--rj-clear) 0 0; }\n.rzt.rzt-on .rzt-rj-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--border, #DDE3EF); }\n.rzt.rzt-on .rzt-rj-dots i.is-done { background: var(--rzt-ok); }\n.rzt.rzt-on .rzt-rj-dots i.is-skip { background: transparent; border: 1.5px solid var(--fg2, #5D6B85); }\n.rzt.rzt-on .rzt-rj-dots i.is-cur { background: var(--gold, #C8A020); box-shadow: 0 0 0 2px rgba(200, 160, 32, .35); }\n.rzt.rzt-on .rzt-rj-av { position: absolute; right: calc(-1 * var(--rj-out)); bottom: 0; z-index: 3; height: var(--rj-h); width: auto; max-width: calc(var(--rj-h) * var(--rj-aspect)); object-fit: contain; object-position: bottom; pointer-events: none; transform: scaleX(-1); filter: drop-shadow(-3px 5px 6px rgba(0, 0, 0, .18)); transition: opacity .11s; }\n.rzt.rzt-on .rzt-rj-av.is-swap { opacity: 0; }\n.rzt.rzt-on .rzt-rj-av[hidden] { display: none; }\n.rzt.rzt-on .rzt-coach, .rzt-doc .rzt-coach { outline: 3px solid var(--gold, #C8A020); outline-offset: 4px; border-radius: 6px; animation: rzt-coach 1.4s ease-in-out 3; }\n@keyframes rzt-coach { 0%, 100% { box-shadow: 0 0 0 3px rgba(200, 160, 32, .35); } 50% { box-shadow: 0 0 0 10px rgba(200, 160, 32, .08); } }\n@media (prefers-reduced-motion: reduce) { .rzt.rzt-on .rzt-coach, .rzt-doc .rzt-coach { animation: none; } }\n/* interp explanation blocks: equations typeset from data-tex by the tool, side boxes, the table of key features, glossary */\n.rzt-doc .rzt-ix-eq { display: flex; align-items: center; gap: .8em; margin: .9em 0; }\n.rzt-doc .rzt-ix-eqm { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; padding: .25em 0; }\n.rzt-doc .rzt-ix-eqn { flex: none; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--fg2, #5D6B85); }\n.rzt-doc .rzt-ix-def { margin: 12px 0; padding: 9px 13px; background: var(--bg, #F4F6FA); border-left: 3px solid var(--accent, #7B1535); border-radius: 0 4px 4px 0; }\n.rzt-doc .rzt-ix-def b.t { display: block; margin-bottom: 2px; color: var(--fg, #0F1624); }\n.rzt-doc .rzt-ix-def .rzt-ix-eq { margin: .3em 0; justify-content: flex-start; }\n.rzt-doc .rzt-ix-note { margin: 12px 0; padding: 9px 13px; font-size: 13.5px; background: rgba(200, 160, 32, .11); border-left: 3px solid var(--gold, #C8A020); border-radius: 0 4px 4px 0; }\n.rzt-doc .rzt-ix-src { display: inline-block; margin: 0 0 8px; padding: 2px 9px; font-size: 12px; color: var(--fg, #0F1624); background: var(--tag-bg, #F8EEF0); border-radius: 4px; }\n.rzt-doc .rzt-ix-wrap { overflow-x: auto; margin: 10px 0 6px; }\n.rzt-doc table.rzt-ix-feat { border-collapse: collapse; font-size: 12.5px; line-height: 1.4; min-width: 980px; }\n.rzt-doc table.rzt-ix-feat th, .rzt-doc table.rzt-ix-feat td { padding: 6px 8px; text-align: left; vertical-align: top; border: 1px solid var(--border, #DDE3EF); color: var(--fg, #0F1624); background: transparent; }\n.rzt-doc table.rzt-ix-feat thead th { background: var(--bg, #F4F6FA); font-weight: 600; }\n.rzt-doc table.rzt-ix-feat td:first-child { white-space: nowrap; }\n.rzt-doc table.rzt-ix-feat code, .rzt-doc .rzt-ix-note code { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .92em; }\n.rzt-doc dl.rzt-ix-gloss { margin: 6px 0 0; }\n.rzt-doc dl.rzt-ix-gloss dt { margin-top: 10px; font-weight: 600; color: var(--fg, #0F1624); }\n.rzt-doc dl.rzt-ix-gloss dd { margin: 2px 0 0; }\n.rzt-doc h4.rzt-ix-h { margin: 16px 0 4px; font-size: 14.5px; color: var(--fg, #0F1624); }\n/* the equations: HTML and CSS drawn by RZTools.tex2html (fractions, scripts, stretchy brackets, matrices) */\n.rzt-doc .rzt-m { font-family: 'STIX Two Text', 'Times New Roman', Times, Georgia, serif; font-style: normal; font-weight: 400; white-space: nowrap; line-height: 1.25; color: var(--fg, #0F1624); }\n.rzt-doc .rzt-m.dm { display: table; margin: 0 auto; font-size: 1.14em; }\n.rzt-doc .rzt-ix-def .rzt-m.dm { margin: 0; }\n.rzt-doc .rzt-m i { font-style: italic; padding-right: .03em; }\n.rzt-doc .rzt-m .bf { font-weight: 700; font-style: normal; color: inherit; }\n.rzt-doc .rzt-m .rm, .rzt-doc .rzt-m .tx { font-style: normal; }\n.rzt-doc .rzt-m .tx { font-family: 'Poppins', system-ui, sans-serif; font-size: .88em; }\n.rzt-doc .rzt-m .fnm { margin-right: .12em; }\n.rzt-doc .rzt-m .bn { margin: 0 .26em; }\n.rzt-doc .rzt-m .pc { margin-right: .22em; }\n.rzt-doc .rzt-m sub, .rzt-doc .rzt-m sup { font-size: 70%; }\n.rzt-doc .rzt-m sub .bn, .rzt-doc .rzt-m sup .bn, .rzt-doc .rzt-m .ss .bn, .rzt-doc .rzt-m .lm .bn { margin: 0 .08em; }\n.rzt-doc .rzt-m .ss { display: inline-flex; flex-direction: column; font-size: .7em; line-height: 1.1; vertical-align: .6em; text-align: left; margin-left: .04em; }\n.rzt-doc .rzt-m .fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .14em; font-size: .94em; }\n.rzt-doc .rzt-m .fr .nu { padding: 0 .22em .08em; }\n.rzt-doc .rzt-m .fr .de { padding: .08em .22em 0; border-top: 1px solid currentColor; align-self: stretch; text-align: center; }\n.rzt-doc .rzt-m sub .fr, .rzt-doc .rzt-m sup .fr { font-size: 1em; }\n.rzt-doc .rzt-m .sq .rd { border-top: 1px solid currentColor; padding: .05em .1em 0; }\n.rzt-doc .rzt-m .bg { font-size: 1.5em; line-height: 1; vertical-align: -.14em; margin: 0 .06em; }\n.rzt-doc .rzt-m .bg.int { font-size: 1.7em; vertical-align: -.2em; margin-right: 0; }\n.rzt-doc .rzt-m .bo { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .14em; }\n.rzt-doc .rzt-m .bo .bg { vertical-align: baseline; margin: 0; }\n.rzt-doc .rzt-m .bo .lm { font-size: .68em; line-height: 1.15; min-height: 1.15em; }\n.rzt-doc .rzt-m .lr { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 .1em; }\n.rzt-doc .rzt-m .lr > .in { display: inline-flex; align-items: center; padding: .06em 0; }\n.rzt-doc .rzt-m .fn { flex: none; position: relative; width: .42em; margin: 0 .04em; }\n.rzt-doc .rzt-m .fn svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }\n.rzt-doc .rzt-m .fn path { fill: none; stroke: currentColor; stroke-width: 1.15; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }\n.rzt-doc .rzt-m .mt { display: inline-grid; gap: .34em .95em; justify-items: center; align-items: center; vertical-align: middle; margin: .12em .12em; }\n.rzt-doc .rzt-m .mt.lft { justify-items: start; }\n.rzt-doc .rzt-m .ac { position: relative; display: inline-block; }\n.rzt-doc .rzt-m .ac::before { position: absolute; left: 0; right: 0; top: -.42em; text-align: center; line-height: 1; font-style: normal; }\n.rzt-doc .rzt-m .ac.hat::before { content: \"^\"; font-size: .9em; top: -.3em; }\n.rzt-doc .rzt-m .ac.bar::before { content: \"\"; top: .04em; border-top: 1px solid currentColor; left: .08em; right: .04em; }\n.rzt-doc .rzt-m .ac.tilde::before { content: \"~\"; top: -.5em; }\n";(document.head||document.documentElement).appendChild(s);})();
 /* ═══════════════════════════════════════════════════════════════
    Tool registry. Each tool calls RZTools.register(name, mountFn).
    Any element <div data-rz-tool="name"></div> on the page is mounted
@@ -12445,5 +12446,2620 @@ window.RZTools._katexCss="@font-face{font-family:KaTeX_AMS;font-style:normal;fon
   });
 })();
 
-window.RZTools.version='1.5.0';
+/* ═══════════════════════════════════════════════════════════════
+   Interpolation Functions Explorer — core (window.RZINTERP)
+   Shape functions of finite elements (Lagrange linear, quadratic and one
+   global element; cubic Hermite), meshfree methods (PIM, RBF, RPIM, MLS as
+   in EFG, RKPM, SPH) and B-spline / NURBS, each with its first and second
+   derivatives, in 2D on a tensor grid and in 1D on a line.
+   The 2D functions keep the names and the arithmetic of the author's
+   Python codes SF_*.py (Meshless_Kemas, module 01, 2021-2026); test/interp
+   compares them with those codes on stored inputs (npm test).
+   One section per original file, in the author's style (header block,
+   formula comment before its implementation).
+   © 2026 Universiti Teknologi Malaysia - All Rights Reserved.
+   ═══════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  /* ── UT_LinAlg.js ────────────────────────────────────────────── */
+  // Title: Small dense linear algebra for the Interpolation Functions Explorer
+  // Attempt: to give the MATLAB operators A\B, B/A, rcond(A) to the JavaScript SF codes
+  // Created on: 13/11/2026 by Claude (not yet double checked by Razin)
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //
+  // A matrix is an array of rows; each row is a Float64Array.
+  // MATLAB operators:  A\B -> ldiv(A,B)   B/A -> rdiv(B,A)   A*B -> mtimes(A,B)   A' -> transpose(A)
+
+  var UT_LinAlg = (function () {
+
+      function zeros(m, n) {
+          var A = new Array(m);
+          for (var i = 0; i < m; i++) A[i] = new Float64Array(n);
+          return A;
+      }
+
+      function eye(n) {
+          var A = zeros(n, n);
+          for (var i = 0; i < n; i++) A[i][i] = 1;
+          return A;
+      }
+
+      function transpose(A) {
+          var m = A.length, n = A[0].length, T = zeros(n, m);
+          for (var i = 0; i < m; i++) for (var j = 0; j < n; j++) T[j][i] = A[i][j];
+          return T;
+      }
+
+      function mtimes(A, B) { //A (m x k) * B (k x n)
+          var m = A.length, k = B.length, n = B[0].length, C = zeros(m, n);
+          for (var i = 0; i < m; i++) {
+              var Ai = A[i], Ci = C[i];
+              for (var l = 0; l < k; l++) {
+                  var a = Ai[l];
+                  if (a === 0) continue;
+                  var Bl = B[l];
+                  for (var j = 0; j < n; j++) Ci[j] += a * Bl[j];
+              }
+          }
+          return C;
+      }
+
+      function mv(A, v) { //matrix * column vector
+          var m = A.length, n = v.length, c = new Float64Array(m);
+          for (var i = 0; i < m; i++) {
+              var s = 0, Ai = A[i];
+              for (var j = 0; j < n; j++) s += Ai[j] * v[j];
+              c[i] = s;
+          }
+          return c;
+      }
+
+      function vm(v, A) { //row vector * matrix
+          var k = A.length, n = A[0].length, c = new Float64Array(n);
+          for (var l = 0; l < k; l++) {
+              var a = v[l];
+              if (a === 0) continue;
+              var Al = A[l];
+              for (var j = 0; j < n; j++) c[j] += a * Al[j];
+          }
+          return c;
+      }
+
+      //A = P*L*U with partial pivoting (L & U kept in one matrix)
+      function lu(A) {
+          var n = A.length, LU = new Array(n), piv = new Int32Array(n), i, j, k;
+          for (i = 0; i < n; i++) { LU[i] = Float64Array.from(A[i]); piv[i] = i; }
+          for (k = 0; k < n; k++) {
+              var p = k, mx = Math.abs(LU[k][k]);
+              for (i = k + 1; i < n; i++) {
+                  var v = Math.abs(LU[i][k]);
+                  if (v > mx) { mx = v; p = i; }
+              }
+              if (p !== k) {
+                  var t = LU[p]; LU[p] = LU[k]; LU[k] = t;
+                  var tp = piv[p]; piv[p] = piv[k]; piv[k] = tp;
+              }
+              var d = LU[k][k];
+              if (d === 0) continue; //singular: the solution comes out as Inf or NaN
+              var Lk = LU[k];
+              for (i = k + 1; i < n; i++) {
+                  var Li = LU[i], f = Li[k] / d;
+                  Li[k] = f;
+                  if (f !== 0) for (j = k + 1; j < n; j++) Li[j] -= f * Lk[j];
+              }
+          }
+          return { LU: LU, piv: piv, n: n };
+      }
+
+      //solve A*X = B with the factors F = lu(A); B is a matrix (n x m)
+      function lusolve(F, B) {
+          var n = F.n, LU = F.LU, m = B[0].length, X = new Array(n), i, j, k, f, Xi, Xk;
+          for (i = 0; i < n; i++) X[i] = Float64Array.from(B[F.piv[i]]);
+          for (i = 0; i < n; i++) { //forward
+              Xi = X[i];
+              for (k = 0; k < i; k++) {
+                  f = LU[i][k];
+                  if (f !== 0) { Xk = X[k]; for (j = 0; j < m; j++) Xi[j] -= f * Xk[j]; }
+              }
+          }
+          for (i = n - 1; i >= 0; i--) { //backward
+              Xi = X[i];
+              for (k = i + 1; k < n; k++) {
+                  f = LU[i][k];
+                  if (f !== 0) { Xk = X[k]; for (j = 0; j < m; j++) Xi[j] -= f * Xk[j]; }
+              }
+              var d = LU[i][i];
+              for (j = 0; j < m; j++) Xi[j] /= d;
+          }
+          return X;
+      }
+
+      function isvec(B) { return typeof B[0] === 'number'; }
+
+      //A\B (B is a matrix, or a column vector given as a plain array)
+      function ldiv(A, B) {
+          var F = lu(A);
+          if (isvec(B)) {
+              var Bc = zeros(B.length, 1), i;
+              for (i = 0; i < B.length; i++) Bc[i][0] = B[i];
+              var X = lusolve(F, Bc), x = new Float64Array(B.length);
+              for (i = 0; i < B.length; i++) x[i] = X[i][0];
+              return x;
+          }
+          return lusolve(F, B);
+      }
+
+      //B/A for every B in the list; A is factorised once
+      function rdivs(Bs, A) {
+          var F = lu(transpose(A)), out = [];
+          for (var q = 0; q < Bs.length; q++) out.push(transpose(lusolve(F, transpose(Bs[q]))));
+          return out;
+      }
+
+      //B/A
+      function rdiv(B, A) { return rdivs([B], A)[0]; }
+
+      function inv(A) { return lusolve(lu(A), eye(A.length)); }
+
+      function norm1(A) { //largest column sum
+          var m = A.length, n = A[0].length, mx = 0;
+          for (var j = 0; j < n; j++) {
+              var s = 0;
+              for (var i = 0; i < m; i++) s += Math.abs(A[i][j]);
+              if (!(s <= mx)) mx = s; //NaN goes through
+          }
+          return mx;
+      }
+
+      //reciprocal condition number in the 1-norm, 1/(norm1(A)*norm1(inv(A)))
+      //(Ai = inv(A) can be given if it is already known)
+      function rcond(A, Ai) {
+          if (!Ai) Ai = inv(A);
+          var c = norm1(A) * norm1(Ai);
+          if (!isFinite(c) || c === 0) return 0;
+          return 1 / c;
+      }
+
+      //sorted values without repetition (as unique in MATLAB)
+      function unique(v) {
+          var s = Array.from(v).sort(function (a, b) { return a - b; }), u = [];
+          for (var i = 0; i < s.length; i++) if (i === 0 || s[i] !== s[i - 1]) u.push(s[i]);
+          return u;
+      }
+
+      return { zeros: zeros, eye: eye, transpose: transpose, mtimes: mtimes, mv: mv, vm: vm,
+          lu: lu, lusolve: lusolve, ldiv: ldiv, rdiv: rdiv, rdivs: rdivs, inv: inv,
+          norm1: norm1, rcond: rcond, unique: unique };
+  })();
+
+  /* ── SF_FEMLG.js ─────────────────────────────────────────────── */
+  // Title: 2D SF Code considering Lagrange interpolation
+  // Attempt: JavaScript form of SF_FEMLG.py for the Interpolation Functions Explorer (SF & 1st & 2nd derivatives)
+  // Created on: 13/11/2026 by Claude (not yet double checked by Razin)
+  //   from SF_FEMLG.py (Razin 05/07/2021; 2nd derivatives added 12/11/2026)
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //   (1) one global Lagrange element on a tensor grid, as in SF_FEMLG.py
+  //   (2) the 1D part is SF_FEMLG_1D; N, dN & ddN are built with the product rule,
+  //       one factor (x-xm)/(xj-xm) at a time, instead of the dA/dB pattern of
+  //       SF_FEMLG.py (same polynomial; n^2 operations per point instead of n^4)
+
+  function SF_FEMLG_1D(Xp, Xm) {
+      // Lagrange SF through all nodes Xm (one element), at points Xp
+      var zeros = UT_LinAlg.zeros;
+
+      var Nx = zeros(Xp.length, Xm.length);
+      var dNx = zeros(Xp.length, Xm.length);
+      var ddNx = zeros(Xp.length, Xm.length);
+      for (var p = 0; p < Xp.length; p++) { //loops over points of interest
+          for (var j = 0; j < Xm.length; j++) {
+              //N = prod(A/B), A = X-Xm (numerator), B = Xj-Xm (denominator)
+              var N = 1, dN = 0, ddN = 0;
+              for (var m = 0; m < Xm.length; m++) {
+                  if (m === j) continue;
+                  var B = Xm[j] - Xm[m];
+                  var f = (Xp[p] - Xm[m]) / B;
+                  var df = 1 / B;
+                  ddN = ddN * f + 2 * dN * df; //2nd derivative
+                  dN = dN * f + N * df;        //derivative
+                  N = N * f;
+              }
+              Nx[p][j] = N;
+              dNx[p][j] = dN;
+              ddNx[p][j] = ddN;
+          }
+      }
+
+      return [Nx, dNx, ddNx];
+  }
+
+  function SF_FEMLG(points, nodes) {
+      var zeros = UT_LinAlg.zeros, unique = UT_LinAlg.unique;
+
+      // calculate SFunc for 1 element
+      // in 1D (x-direction)
+      var Xp = points.map(function (P) { return P[0]; });
+      var Xm = unique(nodes.map(function (P) { return P[0]; }));
+      var Lx = SF_FEMLG_1D(Xp, Xm);
+      var Nx = Lx[0], dNx = Lx[1], ddNx = Lx[2];
+
+      // in 1D (y-direction)
+      var Yp = points.map(function (P) { return P[1]; });
+      var Ym = unique(nodes.map(function (P) { return P[1]; }));
+      var Ly = SF_FEMLG_1D(Yp, Ym);
+      var Ny = Ly[0], dNy = Ly[1], ddNy = Ly[2];
+
+      // in 2D (x-y directions)
+      var np = points.length, nn = Xm.length * Ym.length;
+      var NN = zeros(np, nn), dNNx = zeros(np, nn), dNNy = zeros(np, nn);
+      var dNNxx = zeros(np, nn), dNNxy = zeros(np, nn), dNNyy = zeros(np, nn);
+      for (var p = 0; p < np; p++) {
+          var k = 0;
+          for (var j = 0; j < Ym.length; j++) {
+              for (var i = 0; i < Xm.length; i++) {
+                  NN[p][k] = Nx[p][i] * Ny[p][j];
+                  dNNx[p][k] = dNx[p][i] * Ny[p][j];
+                  dNNy[p][k] = Nx[p][i] * dNy[p][j];
+                  dNNxx[p][k] = ddNx[p][i] * Ny[p][j];
+                  dNNxy[p][k] = dNx[p][i] * dNy[p][j];
+                  dNNyy[p][k] = Nx[p][i] * ddNy[p][j];
+                  k = k + 1;
+              }
+          }
+      }
+
+      return [NN, dNNx, dNNy, dNNxx, dNNxy, dNNyy];
+  }
+
+  /* ── SF_FEM.js ───────────────────────────────────────────────── */
+  // Title: 2D SF Code considering element-wise Lagrange FEM (linear, quadratic)
+  // Attempt: SF & 1st & 2nd derivatives of Lagrange elements of degree p on a tensor grid
+  // Created on: 13/11/2026 by Claude (new for the Interpolation Functions Explorer; not yet double checked by Razin)
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //   (1) 1D: element e holds nodes e*p ... e*p+p (2 nodes when p = 1, 3 nodes when p = 2);
+  //       if (number of nodes - 1) is not a multiple of p, the last element takes the nodes
+  //       that are left (lower degree)
+  //   (2) 2D: tensor product of the 1D functions (Q4 when p = 1, Q9 when p = 2)
+  //   (3) a point on the border of two elements is given to the element on its right
+  //       (the derivatives jump there)
+
+  function SF_FEM_1D(Xp, Xm, p) {
+      // Xm must be sorted (ascending)
+      var zeros = UT_LinAlg.zeros;
+
+      var n = Xm.length;
+      var Nx = zeros(Xp.length, n), dNx = zeros(Xp.length, n), ddNx = zeros(Xp.length, n);
+      var ne = Math.ceil((n - 1) / p); //number of elements
+      for (var q = 0; q < Xp.length; q++) { //loops over points of interest
+
+          //the element that holds the point
+          var e = 0;
+          while (e < ne - 1 && Xp[q] >= Xm[Math.min((e + 1) * p, n - 1)]) e = e + 1;
+          var i1 = e * p, i2 = Math.min(i1 + p, n - 1);
+
+          //Lagrange SF of that element
+          var L = SF_FEMLG_1D([Xp[q]], Xm.slice(i1, i2 + 1));
+          for (var j = i1; j <= i2; j++) {
+              Nx[q][j] = L[0][0][j - i1];
+              dNx[q][j] = L[1][0][j - i1];
+              ddNx[q][j] = L[2][0][j - i1];
+          }
+      }
+
+      return [Nx, dNx, ddNx];
+  }
+
+  function SF_FEM(points, nodes, p) {
+      var zeros = UT_LinAlg.zeros, unique = UT_LinAlg.unique;
+
+      // in 1D (x-direction)
+      var Xp = points.map(function (P) { return P[0]; });
+      var Xm = unique(nodes.map(function (P) { return P[0]; }));
+      var Lx = SF_FEM_1D(Xp, Xm, p);
+      var Nx = Lx[0], dNx = Lx[1], ddNx = Lx[2];
+
+      // in 1D (y-direction)
+      var Yp = points.map(function (P) { return P[1]; });
+      var Ym = unique(nodes.map(function (P) { return P[1]; }));
+      var Ly = SF_FEM_1D(Yp, Ym, p);
+      var Ny = Ly[0], dNy = Ly[1], ddNy = Ly[2];
+
+      // in 2D (x-y directions)
+      var np = points.length, nn = Xm.length * Ym.length;
+      var NN = zeros(np, nn), dNNx = zeros(np, nn), dNNy = zeros(np, nn);
+      var dNNxx = zeros(np, nn), dNNxy = zeros(np, nn), dNNyy = zeros(np, nn);
+      for (var q = 0; q < np; q++) {
+          var k = 0;
+          for (var j = 0; j < Ym.length; j++) {
+              for (var i = 0; i < Xm.length; i++) {
+                  NN[q][k] = Nx[q][i] * Ny[q][j];
+                  dNNx[q][k] = dNx[q][i] * Ny[q][j];
+                  dNNy[q][k] = Nx[q][i] * dNy[q][j];
+                  dNNxx[q][k] = ddNx[q][i] * Ny[q][j];
+                  dNNxy[q][k] = dNx[q][i] * dNy[q][j];
+                  dNNyy[q][k] = Nx[q][i] * ddNy[q][j];
+                  k = k + 1;
+              }
+          }
+      }
+
+      return [NN, dNNx, dNNy, dNNxx, dNNxy, dNNyy];
+  }
+
+  /* ── SF_HERMITE.js ───────────────────────────────────────────── */
+  // Title: 2D SF Code considering cubic Hermite elements (conforming, 4 dof per node)
+  // Attempt: SF & 1st & 2nd derivatives of Hermite elements on a tensor grid
+  // Created on: 13/11/2026 by Claude (new for the Interpolation Functions Explorer; not yet double checked by Razin)
+  //   the four cubic polynomials are the factors of HERMITE_CON_SF.m ("From Dr Razin" block,
+  //   BACKUP/CODING/MODULES/SHAPE_FUNCTION, Sept 2021), written here in xg = -1...1
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //   (1) 1D: 2 dof per node [u , du/dx]; column 2i is the value SF of node i,
+  //       column 2i+1 is the slope SF of node i (multiplied by J = L/2, so the dof is du/dx)
+  //   (2) 2D: 4 dof per node [u , du/dx , du/dy , d2u/dxdy], tensor product of the 1D SF,
+  //       column 4k+0...3 for node k (nodes sorted by y then x, as in SF_FEMLG)
+  //   (3) a point on the border of two elements is given to the element on its right
+
+  function SF_HERMITE_1D(Xp, Xm) {
+      // Xm must be sorted (ascending)
+      var zeros = UT_LinAlg.zeros;
+
+      var n = Xm.length;
+      var Nx = zeros(Xp.length, 2 * n), dNx = zeros(Xp.length, 2 * n), ddNx = zeros(Xp.length, 2 * n);
+      for (var q = 0; q < Xp.length; q++) { //loops over points of interest
+
+          //the element that holds the point
+          var e = 0;
+          while (e < n - 2 && Xp[q] >= Xm[e + 1]) e = e + 1;
+          var J = (Xm[e + 1] - Xm[e]) / 2;            //Jacobian, dx/dxg
+          var xg = (Xp[q] - Xm[e]) / J - 1;           //natural coordinate, -1...1
+
+          //SF in xg: [value 1 , slope 1 , value 2 , slope 2]
+          var N = [xg * xg * xg / 4 - 3 * xg / 4 + 1 / 2,
+              xg * xg * xg / 4 - xg * xg / 4 - xg / 4 + 1 / 4,
+              -xg * xg * xg / 4 + 3 * xg / 4 + 1 / 2,
+              xg * xg * xg / 4 + xg * xg / 4 - xg / 4 - 1 / 4];
+          //derivative over xg
+          var dN = [3 * xg * xg / 4 - 3 / 4,
+              3 * xg * xg / 4 - xg / 2 - 1 / 4,
+              -3 * xg * xg / 4 + 3 / 4,
+              3 * xg * xg / 4 + xg / 2 - 1 / 4];
+          //2nd derivative over xg
+          var ddN = [3 * xg / 2,
+              3 * xg / 2 - 1 / 2,
+              -3 * xg / 2,
+              3 * xg / 2 + 1 / 2];
+
+          //map to x (the slope SF carry J; each derivative carries 1/J)
+          var s = [1, J, 1, J];
+          for (var k = 0; k < 4; k++) {
+              Nx[q][2 * e + k] = s[k] * N[k];
+              dNx[q][2 * e + k] = s[k] * dN[k] / J;
+              ddNx[q][2 * e + k] = s[k] * ddN[k] / (J * J);
+          }
+      }
+
+      return [Nx, dNx, ddNx];
+  }
+
+  function SF_HERMITE(points, nodes) {
+      var zeros = UT_LinAlg.zeros, unique = UT_LinAlg.unique;
+
+      // in 1D (x-direction)
+      var Xp = points.map(function (P) { return P[0]; });
+      var Xm = unique(nodes.map(function (P) { return P[0]; }));
+      var Lx = SF_HERMITE_1D(Xp, Xm);
+      var Nx = Lx[0], dNx = Lx[1], ddNx = Lx[2];
+
+      // in 1D (y-direction)
+      var Yp = points.map(function (P) { return P[1]; });
+      var Ym = unique(nodes.map(function (P) { return P[1]; }));
+      var Ly = SF_HERMITE_1D(Yp, Ym);
+      var Ny = Ly[0], dNy = Ly[1], ddNy = Ly[2];
+
+      // in 2D (x-y directions): dof [u , du/dx , du/dy , d2u/dxdy] of every node
+      var np = points.length, nd = 4 * Xm.length * Ym.length;
+      var NN = zeros(np, nd), dNNx = zeros(np, nd), dNNy = zeros(np, nd);
+      var dNNxx = zeros(np, nd), dNNxy = zeros(np, nd), dNNyy = zeros(np, nd);
+      for (var q = 0; q < np; q++) {
+          var k = 0;
+          for (var j = 0; j < Ym.length; j++) {
+              for (var i = 0; i < Xm.length; i++) {
+                  for (var t = 0; t < 4; t++) {
+                      var ii = 2 * i + (t % 2);         //value or slope SF in x
+                      var jj = 2 * j + (t > 1 ? 1 : 0); //value or slope SF in y
+                      NN[q][k] = Nx[q][ii] * Ny[q][jj];
+                      dNNx[q][k] = dNx[q][ii] * Ny[q][jj];
+                      dNNy[q][k] = Nx[q][ii] * dNy[q][jj];
+                      dNNxx[q][k] = ddNx[q][ii] * Ny[q][jj];
+                      dNNxy[q][k] = dNx[q][ii] * dNy[q][jj];
+                      dNNyy[q][k] = Nx[q][ii] * ddNy[q][jj];
+                      k = k + 1;
+                  }
+              }
+          }
+      }
+
+      return [NN, dNNx, dNNy, dNNxx, dNNxy, dNNyy];
+  }
+
+  /* ── SF_PIM.js ───────────────────────────────────────────────── */
+  // Title: 2D SF Code considering Meshfree-PIM
+  // Attempt: port of SF_PIM.py for the Interpolation Functions Explorer (SF & 1st & 2nd derivatives)
+  // Created on: 13/11/2026 by Claude (not yet double checked by Razin)
+  //   from SF_PIM.py (Razin 05/07/2021; 2nd derivatives added 12/11/2026), line by line
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //   (1) rcond(Pm) is attached to the output (out.rcond), for the warning on the page
+  //   (2) SF_PIM_1D is the same code for nodes on a line (ny = 0)
+
+  function SF_PIM(points, nodes, nx, ny) {
+      // UDF to calculates
+      // shape function [Nx] and its derivatives [dNx],[dNy],[dNxx],[dNxy],[dNyy]
+      // from given domain nodes (nodes) and points to be evaluated (points)
+      // and the polynomial order (nx ny)
+      var zeros = UT_LinAlg.zeros, rdivs = UT_LinAlg.rdivs, rcond = UT_LinAlg.rcond;
+      var pow = Math.pow;
+      var i, j, k, n, x, y;
+
+      // Generate matrix Pm
+      var nt = (nx + 1) * (ny + 1);
+      var Pm = zeros(nodes.length, nt);
+      for (n = 0; n < nodes.length; n++) {
+          x = nodes[n][0]; y = nodes[n][1];
+          k = 0;
+          for (j = 1; j <= ny + 1; j++) {
+              for (i = 1; i <= nx + 1; i++) {
+                  Pm[n][k] = pow(x, i - 1) * pow(y, j - 1);
+                  k = k + 1;
+              }
+          }
+      }
+
+      // Generate matrix pT(x)
+      var d0 = 1e-99; //adjustment to avoid 0/0
+      var px = zeros(points.length, nt), dpx = zeros(points.length, nt), dpy = zeros(points.length, nt);
+      var dpxx = zeros(points.length, nt), dpxy = zeros(points.length, nt), dpyy = zeros(points.length, nt);
+      for (n = 0; n < points.length; n++) {
+          x = points[n][0]; y = points[n][1];
+          k = 0;
+          for (j = 1; j <= ny + 1; j++) {
+              for (i = 1; i <= nx + 1; i++) {
+                  px[n][k] = pow(x, i - 1) * pow(y, j - 1);
+                  dpx[n][k] = (i - 1) * pow(x + d0, i - 2) * pow(y, j - 1);
+                  dpy[n][k] = (j - 1) * pow(y + d0, j - 2) * pow(x, i - 1);
+                  //2nd derivatives
+                  dpxx[n][k] = (i - 1) * (i - 2) * pow(x + d0, i - 3) * pow(y, j - 1);
+                  dpxy[n][k] = (i - 1) * (j - 1) * pow(x + d0, i - 2) * pow(y + d0, j - 2);
+                  dpyy[n][k] = (j - 1) * (j - 2) * pow(y + d0, j - 3) * pow(x, i - 1);
+                  k = k + 1;
+              }
+          }
+      }
+
+      // Calculate SF (Nx) & derivatives (dNx dNy dNxx dNxy dNyy)
+      // Nx = px/Pm, dNx = dpx/Pm, ...
+      var out = rdivs([px, dpx, dpy, dpxx, dpxy, dpyy], Pm);
+      out.rcond = rcond(Pm);
+
+      return out;
+  }
+
+  function SF_PIM_1D(Xp, Xm) {
+      // nodes on a line: polynomial order nx = (number of nodes - 1), ny = 0
+      var points = Xp.map(function (x) { return [x, 0]; });
+      var nodes = Xm.map(function (x) { return [x, 0]; });
+      var S = SF_PIM(points, nodes, Xm.length - 1, 0);
+      var out = [S[0], S[1], S[3]]; //N, dN/dx, d2N/dx2
+      out.rcond = S.rcond;
+
+      return out;
+  }
+
+  /* ── SF_RBF.js ───────────────────────────────────────────────── */
+  // Title: 2D SF Code considering Meshfree-RBF
+  // Attempt: port of SF_RBF.py for the Interpolation Functions Explorer (SF & 1st & 2nd derivatives)
+  // Created on: 13/11/2026 by Claude (not yet double checked by Razin)
+  //   from SF_RBF.py (Razin 05/07/2021; 2nd derivatives added 12/11/2026), line by line
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //   (1) dc = 5*dc inside the function is kept, as in SF_RBF.py (Ro is then close to singular)
+  //   (2) q = 0.98 of SF_RBF.py is not used there, so it is left out here
+  //   (3) Ro, Rx & derivatives are sized first and filled (they were grown with cat)
+  //   (4) rcond(Ro) is attached to the output (out.rcond), for the warning on the page
+  //   (5) SF_RBF_1D is the same code for nodes on a line
+
+  function SF_RBF(points, nodes, ac, dc) {
+      var zeros = UT_LinAlg.zeros, rdivs = UT_LinAlg.rdivs, rcond = UT_LinAlg.rcond;
+      var exp = Math.exp, sqrt = Math.sqrt;
+      var i, n, xc, yc, xi, yi, ri, E;
+
+      //Generate matrix Ro (RBF/EXP)
+      dc = 5 * dc;
+      var Ro = zeros(nodes.length, nodes.length);
+      for (i = 0; i < nodes.length; i++) {
+          xc = nodes[i][0]; // x coordinate of center node
+          yc = nodes[i][1]; // y coordinate of center node
+          for (n = 0; n < nodes.length; n++) {
+              xi = nodes[n][0]; yi = nodes[n][1];
+              ri = sqrt((xc - xi) * (xc - xi) + (yc - yi) * (yc - yi)); // distance
+              Ro[n][i] = exp(-ac * (ri / dc) * (ri / dc));
+          }
+      }
+
+      //Generate matrix RT(x) (RBF/EXP) - one row per point (= Rx' of SF_RBF.py)
+      var Rx = zeros(points.length, nodes.length), dRx = zeros(points.length, nodes.length);
+      var dRy = zeros(points.length, nodes.length), dRxx = zeros(points.length, nodes.length);
+      var dRxy = zeros(points.length, nodes.length), dRyy = zeros(points.length, nodes.length);
+      var dc2 = dc * dc, dc4 = dc2 * dc2;
+      for (i = 0; i < points.length; i++) {
+          xc = points[i][0]; // x coordinate of center point
+          yc = points[i][1]; // y coordinate of center point
+          for (n = 0; n < nodes.length; n++) {
+              xi = nodes[n][0]; yi = nodes[n][1];
+              ri = sqrt((xc - xi) * (xc - xi) + (yc - yi) * (yc - yi)); // distance
+              E = exp(-ac * (ri / dc) * (ri / dc));
+              Rx[i][n] = E;
+
+              //derivatives x & y
+              dRx[i][n] = -(ac * E * (2 * xc - 2 * xi)) / dc2;
+              dRy[i][n] = -(ac * E * (2 * yc - 2 * yi)) / dc2;
+
+              //derivatives xx, xy & yy
+              dRxx[i][n] = (ac * ac * E * (2 * xc - 2 * xi) * (2 * xc - 2 * xi)) / dc4 - (2 * ac * E) / dc2;
+              dRxy[i][n] = (ac * ac * E * (2 * xc - 2 * xi) * (2 * yc - 2 * yi)) / dc4;
+              dRyy[i][n] = (ac * ac * E * (2 * yc - 2 * yi) * (2 * yc - 2 * yi)) / dc4 - (2 * ac * E) / dc2;
+          }
+      }
+
+      //Calculate SF (Nx) & derivatives (dNx dNy dNxx dNxy dNyy)
+      // Nx = Rx'/Ro, dNx = dRx'/Ro, ...
+      var out = rdivs([Rx, dRx, dRy, dRxx, dRxy, dRyy], Ro);
+      out.rcond = rcond(Ro);
+
+      return out;
+  }
+
+  function SF_RBF_1D(Xp, Xm, ac, dc) {
+      // nodes on a line
+      var points = Xp.map(function (x) { return [x, 0]; });
+      var nodes = Xm.map(function (x) { return [x, 0]; });
+      var S = SF_RBF(points, nodes, ac, dc);
+      var out = [S[0], S[1], S[3]]; //N, dN/dx, d2N/dx2
+      out.rcond = S.rcond;
+
+      return out;
+  }
+
+  /* ── SF_RPIM.js ──────────────────────────────────────────────── */
+  // Title: 2D SF Code considering Meshfree-RPIM
+  // Attempt: port of SF_RPIM.py for the Interpolation Functions Explorer (SF & 1st & 2nd derivatives)
+  // Created on: 13/11/2026 by Claude (not yet double checked by Razin)
+  //   from SF_RPIM.py (Razin 20/05/2022; updated 11/11/2026), line by line
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //   (1) all six outputs are always calculated (no nout)
+  //   (2) q = 0.98 of SF_RPIM.py is not used there, so it is left out here
+  //   (3) rcond(G) is attached to the output (out.rcond), for the warning on the page
+  //   (4) SF_RPIM_1D (new): nodes on a line, m polynomial terms [1 x ... x^(m-1)]
+  //       in the same scaled coordinate; m = 5 is px = 4 of SF_RPIM
+
+  function SF_RPIM(points, nodes, ac, dc) {
+      var zeros = UT_LinAlg.zeros, rdivs = UT_LinAlg.rdivs, rcond = UT_LinAlg.rcond;
+      var exp = Math.exp, sqrt = Math.sqrt, pow = Math.pow, max = Math.max, min = Math.min;
+      var i, j, k, n, x, y, xc, yc, xi, yi, ri, E;
+
+      var px = 4;
+      var py = 4;
+      var nn = nodes.length, np = points.length, nt = (px + 1) * (py + 1);
+
+      //scaled coordinates for the polynomial part: (x-x0)/sx & (y-y0)/sy in [-1,1]
+      var xmax = -Infinity, xmin = Infinity, ymax = -Infinity, ymin = Infinity;
+      for (n = 0; n < nn; n++) {
+          xmax = max(xmax, nodes[n][0]); xmin = min(xmin, nodes[n][0]);
+          ymax = max(ymax, nodes[n][1]); ymin = min(ymin, nodes[n][1]);
+      }
+      var x0 = (xmax + xmin) / 2, sx = (xmax - xmin) / 2;
+      var y0 = (ymax + ymin) / 2, sy = (ymax - ymin) / 2;
+      if (sx === 0) sx = 1;
+      if (sy === 0) sy = 1;
+
+      //Generate matrix Pm (PIM)
+      var Pm = zeros(nn, nt);
+      for (n = 0; n < nn; n++) {
+          x = (nodes[n][0] - x0) / sx; y = (nodes[n][1] - y0) / sy;
+          k = 0;
+          for (j = 1; j <= py + 1; j++) {
+              for (i = 1; i <= px + 1; i++) {
+                  Pm[n][k] = pow(x, i - 1) * pow(y, j - 1);
+                  k = k + 1;
+              }
+          }
+      }
+
+      //Generate matrix pT(x) (PIM) - each derivative carries 1/sx or 1/sy
+      var d0 = 1e-99; //adjustment to avoid 0/0
+      var Px = zeros(np, nt), dPx = zeros(np, nt), dPy = zeros(np, nt);
+      var dPxx = zeros(np, nt), dPxy = zeros(np, nt), dPyy = zeros(np, nt);
+      for (n = 0; n < np; n++) {
+          x = (points[n][0] - x0) / sx; y = (points[n][1] - y0) / sy;
+          k = 0;
+          for (j = 1; j <= py + 1; j++) {
+              for (i = 1; i <= px + 1; i++) {
+                  Px[n][k] = pow(x, i - 1) * pow(y, j - 1);
+                  //1st derivatives
+                  dPx[n][k] = (i - 1) * pow(x + d0, i - 2) * pow(y, j - 1) / sx;
+                  dPy[n][k] = (j - 1) * pow(y + d0, j - 2) * pow(x, i - 1) / sy;
+                  //2nd derivatives
+                  dPxx[n][k] = (i - 1) * (i - 2) * pow(x + d0, i - 3) * pow(y, j - 1) / (sx * sx);
+                  dPxy[n][k] = (i - 1) * (j - 1) * pow(x + d0, i - 2) * pow(y + d0, j - 2) / (sx * sy);
+                  dPyy[n][k] = (j - 1) * (j - 2) * pow(y + d0, j - 3) * pow(x, i - 1) / (sy * sy);
+                  k = k + 1;
+              }
+          }
+      }
+
+      //Generate matrix G = [Ro Pm; Pm' 0], Ro (RBF/EXP)
+      var G = zeros(nn + nt, nn + nt);
+      for (i = 0; i < nn; i++) {
+          xc = nodes[i][0]; // x coordinate of center node
+          yc = nodes[i][1]; // y coordinate of center node
+          for (n = 0; n < nn; n++) {
+              xi = nodes[n][0]; yi = nodes[n][1];
+              ri = sqrt((xc - xi) * (xc - xi) + (yc - yi) * (yc - yi)); // distance
+              G[n][i] = exp(-ac * (ri / dc) * (ri / dc));
+          }
+          for (k = 0; k < nt; k++) {
+              G[i][nn + k] = Pm[i][k];
+              G[nn + k][i] = Pm[i][k];
+          }
+      }
+
+      //Generate matrix [RT(x) pT(x)] (RBF/EXP) - one row per point
+      var R = zeros(np, nn + nt), dR1 = zeros(np, nn + nt), dR2 = zeros(np, nn + nt);
+      var dR11 = zeros(np, nn + nt), dR12 = zeros(np, nn + nt), dR22 = zeros(np, nn + nt);
+      var dc2 = dc * dc, dc4 = dc2 * dc2;
+      for (i = 0; i < np; i++) {
+          xc = points[i][0]; // x coordinate of center point
+          yc = points[i][1]; // y coordinate of center point
+          for (n = 0; n < nn; n++) {
+              xi = nodes[n][0]; yi = nodes[n][1];
+              ri = sqrt((xc - xi) * (xc - xi) + (yc - yi) * (yc - yi)); // distance
+              E = exp(-ac * (ri / dc) * (ri / dc));
+              R[i][n] = E;
+
+              //derivatives x & y
+              dR1[i][n] = -(ac * E * (2 * xc - 2 * xi)) / dc2;
+              dR2[i][n] = -(ac * E * (2 * yc - 2 * yi)) / dc2;
+
+              //derivatives xx, xy & yy
+              dR11[i][n] = (ac * ac * E * (2 * xc - 2 * xi) * (2 * xc - 2 * xi)) / dc4 - (2 * ac * E) / dc2;
+              dR12[i][n] = (ac * ac * E * (2 * xc - 2 * xi) * (2 * yc - 2 * yi)) / dc4;
+              dR22[i][n] = (ac * ac * E * (2 * yc - 2 * yi) * (2 * yc - 2 * yi)) / dc4 - (2 * ac * E) / dc2;
+          }
+          for (k = 0; k < nt; k++) {
+              R[i][nn + k] = Px[i][k];
+              dR1[i][nn + k] = dPx[i][k];
+              dR2[i][nn + k] = dPy[i][k];
+              dR11[i][nn + k] = dPxx[i][k];
+              dR12[i][nn + k] = dPxy[i][k];
+              dR22[i][nn + k] = dPyy[i][k];
+          }
+      }
+
+      //Calculate SF (Nx) & derivatives: Nx0 = [Rx' Px]/G, Nx = Nx0(:,1:length(nodes))
+      var S = rdivs([R, dR1, dR2, dR11, dR12, dR22], G);
+      var out = S.map(function (N0) {
+          return N0.map(function (row) { return row.slice(0, nn); });
+      });
+      out.rcond = rcond(G);
+
+      return out;
+  }
+
+  function SF_RPIM_1D(Xp, Xm, ac, dc, m) {
+      // nodes on a line; m = number of polynomial terms (m <= number of nodes)
+      var zeros = UT_LinAlg.zeros, rdivs = UT_LinAlg.rdivs, rcond = UT_LinAlg.rcond;
+      var exp = Math.exp, pow = Math.pow;
+      var i, k, n, x, ri, E;
+
+      var nn = Xm.length, np = Xp.length;
+      m = Math.min(m, nn);
+
+      //scaled coordinate for the polynomial part: (x-x0)/sx in [-1,1]
+      var xmax = Math.max.apply(null, Xm), xmin = Math.min.apply(null, Xm);
+      var x0 = (xmax + xmin) / 2, sx = (xmax - xmin) / 2;
+      if (sx === 0) sx = 1;
+
+      //Generate matrix G = [Ro Pm; Pm' 0]
+      var G = zeros(nn + m, nn + m);
+      for (i = 0; i < nn; i++) {
+          for (n = 0; n < nn; n++) {
+              ri = Math.abs(Xm[i] - Xm[n]); // distance
+              G[n][i] = exp(-ac * (ri / dc) * (ri / dc));
+          }
+          x = (Xm[i] - x0) / sx;
+          for (k = 1; k <= m; k++) {
+              G[i][nn + k - 1] = pow(x, k - 1);
+              G[nn + k - 1][i] = pow(x, k - 1);
+          }
+      }
+
+      //Generate matrix [RT(x) pT(x)] - one row per point
+      var d0 = 1e-99; //adjustment to avoid 0/0
+      var R = zeros(np, nn + m), dR1 = zeros(np, nn + m), dR11 = zeros(np, nn + m);
+      var dc2 = dc * dc, dc4 = dc2 * dc2;
+      for (i = 0; i < np; i++) {
+          for (n = 0; n < nn; n++) {
+              ri = Math.abs(Xp[i] - Xm[n]); // distance
+              E = exp(-ac * (ri / dc) * (ri / dc));
+              R[i][n] = E;
+              dR1[i][n] = -(ac * E * (2 * Xp[i] - 2 * Xm[n])) / dc2;
+              dR11[i][n] = (ac * ac * E * (2 * Xp[i] - 2 * Xm[n]) * (2 * Xp[i] - 2 * Xm[n])) / dc4 - (2 * ac * E) / dc2;
+          }
+          x = (Xp[i] - x0) / sx;
+          for (k = 1; k <= m; k++) {
+              R[i][nn + k - 1] = pow(x, k - 1);
+              dR1[i][nn + k - 1] = (k - 1) * pow(x + d0, k - 2) / sx;
+              dR11[i][nn + k - 1] = (k - 1) * (k - 2) * pow(x + d0, k - 3) / (sx * sx);
+          }
+      }
+
+      //Calculate SF (Nx) & derivatives
+      var S = rdivs([R, dR1, dR11], G);
+      var out = S.map(function (N0) {
+          return N0.map(function (row) { return row.slice(0, nn); });
+      });
+      out.rcond = rcond(G);
+
+      return out;
+  }
+
+  /* ── SF_EFG.js ───────────────────────────────────────────────── */
+  // Title: 2D SF Code considering Meshfree-EFG
+  // Attempt: port of SF_EFG.py for the Interpolation Functions Explorer (SF & 1st & 2nd derivatives)
+  // Created on: 13/11/2026 by Claude (not yet double checked by Razin)
+  //   from SF_EFG.py (Razin 05/07/2021; updated 11/11/2026), line by line
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //   (1) inv(A) is calculated once for each point: A\B is written Ai*B and B/A is written B*Ai
+  //   (2) the number of skipped points & the smallest rcond(A) are attached to the output
+  //       (out.nskip, out.rcond) instead of being printed
+  //   (3) SF_EFG_1D (new): nodes on a line, basis P = [1 x x^2] (m = 3) or [1 x] (m = 2),
+  //       the same weight function and the same order of calculation
+
+  function SF_EFG(points, nodes, r) {
+      var zeros = UT_LinAlg.zeros, mtimes = UT_LinAlg.mtimes, vm = UT_LinAlg.vm;
+      var inv = UT_LinAlg.inv, rcond = UT_LinAlg.rcond;
+      var exp = Math.exp, sqrt = Math.sqrt;
+      var a, b, n, q;
+
+      //shape parameters in EFG
+      var c = r / 4;
+
+      //number of terms in P = [1 x y x^2 xy y^2]
+      var nP = 6;
+
+      //(w.*P)*P' & w.*P for a weight vector w
+      function WPP(w, P) {
+          var A = zeros(nP, nP);
+          for (var n = 0; n < w.length; n++)
+              for (var a = 0; a < nP; a++)
+                  for (var b = 0; b < nP; b++) A[a][b] += w[n] * P[a][n] * P[b][n];
+          return A;
+      }
+      function WP(w, P) {
+          var B = zeros(nP, w.length);
+          for (var a = 0; a < nP; a++)
+              for (var n = 0; n < w.length; n++) B[a][n] = w[n] * P[a][n];
+          return B;
+      }
+      //-(X*Y*Z), X+Y
+      function neg3(X, Y, Z) {
+          var M = mtimes(mtimes(X, Y), Z);
+          for (var a = 0; a < nP; a++) for (var b = 0; b < nP; b++) M[a][b] = -M[a][b];
+          return M;
+      }
+      function plus(X, Y) {
+          var M = zeros(nP, nP);
+          for (var a = 0; a < nP; a++) for (var b = 0; b < nP; b++) M[a][b] = X[a][b] + Y[a][b];
+          return M;
+      }
+
+      //calculate the shape function & derivatives
+      var np = points.length, nn = nodes.length;
+      var Nx = zeros(np, nn), dNx = zeros(np, nn), dNy = zeros(np, nn);
+      var dNxx = zeros(np, nn), dNxy = zeros(np, nn), dNyy = zeros(np, nn);
+      var nskip = 0, rcmin = Infinity;
+      var Er = exp(-(r / c) * (r / c));
+      for (var i = 0; i < np; i++) { //loop over gauss points
+
+          //weight function, w  &  derivatives of wx, wy, wxx, wxy, wyy
+          //(only the nodes with wi~=0 are kept: j)
+          var j = [], wi = [], dw1 = [], dw2 = [], dw11 = [], dw12 = [], dw22 = [];
+          var x = [], y = [];
+          for (n = 0; n < nn; n++) {
+              var dd1 = points[i][0] - nodes[n][0];
+              var dd2 = points[i][1] - nodes[n][1];
+              var d = sqrt(dd1 * dd1 + dd2 * dd2); //distance
+              if (!(d <= r)) continue;
+              var w = (exp(-(d / c) * (d / c)) - Er) / (1 - Er);
+              if (w === 0) continue;
+              j.push(n);
+              wi.push(w);
+              //d=0 is included: dw11 & dw22 are not zero on a node
+              var Ed = exp(-(d * d) / (c * c));
+              dw1.push(-(2 * dd1 * Ed) / (c * c * (1 - Er)));
+              dw2.push(-(2 * dd2 * Ed) / (c * c * (1 - Er)));
+              var D = exp((dd1 * dd1 + dd2 * dd2) / (c * c)) * (1 / exp((r * r) / (c * c)) - 1);
+              dw11.push(2 / (c * c * D) - (4 * dd1 * dd1) / (c * c * c * c * D));
+              dw12.push(-(4 * dd1 * dd2) / (c * c * c * c * D));
+              dw22.push(2 / (c * c * D) - (4 * dd2 * dd2) / (c * c * c * c * D));
+              //P in local coordinates (xi-x)/r, so A does not depend on units or mesh size
+              x.push((nodes[n][0] - points[i][0]) / r);
+              y.push((nodes[n][1] - points[i][1]) / r);
+          }
+          var nj = j.length;
+          if (nj === 0) { nskip = nskip + 1; rcmin = 0; continue; }
+
+          //calculate matrix A & B (vectorised)
+          var P = zeros(nP, nj);
+          for (n = 0; n < nj; n++) {
+              P[0][n] = 1; P[1][n] = x[n]; P[2][n] = y[n];
+              P[3][n] = x[n] * x[n]; P[4][n] = x[n] * y[n]; P[5][n] = y[n] * y[n];
+          }
+          var A = WPP(wi, P);
+          var B = WP(wi, P);
+
+          //matrix pT(x) (the point is the local origin; each derivative carries 1/r)
+          // Px = [1 0 0 0 0 0], dPx1 = [0 1 0 0 0 0]/r, dPx2 = [0 0 1 0 0 0]/r,
+          // dPx11 = [0 0 0 2 0 0]/r^2, dPx12 = [0 0 0 0 1 0]/r^2, dPx22 = [0 0 0 0 0 2]/r^2
+          // so Px*M is row 1 of M, dPx1*M is row 2 of M divided by r, and so on
+
+          var Ai = inv(A);
+          var rc = rcond(A, Ai);
+          if (rc < rcmin) rcmin = rc;
+          if (rc > 1e-12) {
+              //to avoid warning: matrix singular to machine precision
+
+              //shape function: Px*(A\B)
+              var AiB = mtimes(Ai, B);
+
+              //with respect to x
+              var dAx1 = WPP(dw1, P);
+              var dAix1 = neg3(Ai, dAx1, Ai);         // (-(A\dAx1))/A
+              var dBx1 = WP(dw1, P);
+              var AidBx1 = mtimes(Ai, dBx1);          // A\dBx1
+              var dAix1B = mtimes(dAix1, B);
+
+              //with respect to y
+              var dAx2 = WPP(dw2, P);
+              var dAix2 = neg3(Ai, dAx2, Ai);
+              var dBx2 = WP(dw2, P);
+              var AidBx2 = mtimes(Ai, dBx2);
+              var dAix2B = mtimes(dAix2, B);
+
+              //with respect to xx
+              var dAx11 = WPP(dw11, P);
+              // dAix11 = -dAix1*(dAx1/A) - A\((dAx11/A)+(dAx1*dAix1))
+              var dAix11 = plus(neg3(dAix1, dAx1, Ai),
+                  neg3(Ai, plus(mtimes(dAx11, Ai), mtimes(dAx1, dAix1)), UT_LinAlg.eye(nP)));
+              var dBx11 = WP(dw11, P);
+
+              //with respect to xy
+              var dAx12 = WPP(dw12, P);
+              var dBx12 = WP(dw12, P);
+              // dAix12 = -dAix2*(dAx1/A) - A\((dAx12/A)+(dAx1*dAix2))
+              var dAix12 = plus(neg3(dAix2, dAx1, Ai),
+                  neg3(Ai, plus(mtimes(dAx12, Ai), mtimes(dAx1, dAix2)), UT_LinAlg.eye(nP)));
+
+              //with respect to yy
+              var dAx22 = WPP(dw22, P);
+              // dAix22 = -dAix2*(dAx2/A) - A\((dAx22/A)+(dAx2*dAix2))
+              var dAix22 = plus(neg3(dAix2, dAx2, Ai),
+                  neg3(Ai, plus(mtimes(dAx22, Ai), mtimes(dAx2, dAix2)), UT_LinAlg.eye(nP)));
+              var dBx22 = WP(dw22, P);
+
+              //rows that are needed (Px*... is row 1)
+              var t11 = vm(dAix11[0], B), u11 = vm(Ai[0], dBx11), v11 = vm(dAix1[0], dBx1);
+              var t12 = vm(dAix12[0], B), u12 = vm(Ai[0], dBx12);
+              var v12 = vm(dAix1[0], dBx2), v21 = vm(dAix2[0], dBx1);
+              var t22 = vm(dAix22[0], B), u22 = vm(Ai[0], dBx22), v22 = vm(dAix2[0], dBx2);
+
+              for (n = 0; n < nj; n++) {
+                  q = j[n];
+                  Nx[i][q] = AiB[0][n];
+                  // dNx = dPx1*(A\B) + Px*dAix1*B + Px*(A\dBx1)
+                  dNx[i][q] = AiB[1][n] / r + dAix1B[0][n] + AidBx1[0][n];
+                  dNy[i][q] = AiB[2][n] / r + dAix2B[0][n] + AidBx2[0][n];
+                  // dNxx = dPx11*(A\B) + Px*(dAix11*B) + Px*(A\dBx11)
+                  //      + 2*dPx1*(dAix1*B) + 2*dPx1*(A\dBx1) + 2*Px*(dAix1*dBx1)
+                  dNxx[i][q] = 2 * AiB[3][n] / (r * r) + t11[n] + u11[n] +
+                      2 * dAix1B[1][n] / r + 2 * AidBx1[1][n] / r + 2 * v11[n];
+                  // dNxy = dPx12*(A\B) + Px*(dAix12*B) + Px*(A\dBx12)
+                  //      + dPx1*(dAix2*B) + dPx2*(dAix1*B) + dPx1*(A\dBx2)
+                  //      + dPx2*(A\dBx1) + Px*(dAix1*dBx2) + Px*(dAix2*dBx1)
+                  dNxy[i][q] = AiB[4][n] / (r * r) + t12[n] + u12[n] +
+                      dAix2B[1][n] / r + dAix1B[2][n] / r + AidBx2[1][n] / r +
+                      AidBx1[2][n] / r + v12[n] + v21[n];
+                  // dNyy = dPx22*(A\B) + Px*(dAix22*B) + Px*(A\dBx22)
+                  //      + 2*dPx2*(dAix2*B) + 2*dPx2*(A\dBx2) + 2*Px*(dAix2*dBx2)
+                  dNyy[i][q] = 2 * AiB[5][n] / (r * r) + t22[n] + u22[n] +
+                      2 * dAix2B[2][n] / r + 2 * AidBx2[2][n] / r + 2 * v22[n];
+              }
+
+          } else { nskip = nskip + 1; }
+      }
+
+      var out = [Nx, dNx, dNy, dNxx, dNxy, dNyy];
+      out.nskip = nskip; //points skipped (A is singular; increase r)
+      out.rcond = rcmin;
+
+      return out;
+  }
+
+  function SF_EFG_1D(Xp, Xm, r, m) {
+      // nodes on a line; m = number of terms in P = [1 x x^2] (3) or [1 x] (2)
+      var zeros = UT_LinAlg.zeros, mtimes = UT_LinAlg.mtimes, vm = UT_LinAlg.vm;
+      var inv = UT_LinAlg.inv, rcond = UT_LinAlg.rcond, eye = UT_LinAlg.eye;
+      var exp = Math.exp;
+      var n, q;
+
+      //shape parameters in EFG
+      var c = r / 4;
+
+      //number of terms in P
+      var nP = m;
+
+      function WPP(w, P) {
+          var A = zeros(nP, nP);
+          for (var n = 0; n < w.length; n++)
+              for (var a = 0; a < nP; a++)
+                  for (var b = 0; b < nP; b++) A[a][b] += w[n] * P[a][n] * P[b][n];
+          return A;
+      }
+      function WP(w, P) {
+          var B = zeros(nP, w.length);
+          for (var a = 0; a < nP; a++)
+              for (var n = 0; n < w.length; n++) B[a][n] = w[n] * P[a][n];
+          return B;
+      }
+      function neg3(X, Y, Z) {
+          var M = mtimes(mtimes(X, Y), Z);
+          for (var a = 0; a < nP; a++) for (var b = 0; b < nP; b++) M[a][b] = -M[a][b];
+          return M;
+      }
+      function plus(X, Y) {
+          var M = zeros(nP, nP);
+          for (var a = 0; a < nP; a++) for (var b = 0; b < nP; b++) M[a][b] = X[a][b] + Y[a][b];
+          return M;
+      }
+
+      var np = Xp.length, nn = Xm.length;
+      var Nx = zeros(np, nn), dNx = zeros(np, nn), dNxx = zeros(np, nn);
+      var nskip = 0, rcmin = Infinity;
+      var Er = exp(-(r / c) * (r / c));
+      for (var i = 0; i < np; i++) { //loop over points
+
+          //weight function, w  &  derivatives wx, wxx (nodes with wi~=0: j)
+          var j = [], wi = [], dw1 = [], dw11 = [], x = [];
+          for (n = 0; n < nn; n++) {
+              var dd1 = Xp[i] - Xm[n];
+              var d = Math.abs(dd1); //distance
+              if (!(d <= r)) continue;
+              var w = (exp(-(d / c) * (d / c)) - Er) / (1 - Er);
+              if (w === 0) continue;
+              j.push(n);
+              wi.push(w);
+              var Ed = exp(-(d * d) / (c * c));
+              dw1.push(-(2 * dd1 * Ed) / (c * c * (1 - Er)));
+              var D = exp((dd1 * dd1) / (c * c)) * (1 / exp((r * r) / (c * c)) - 1);
+              dw11.push(2 / (c * c * D) - (4 * dd1 * dd1) / (c * c * c * c * D));
+              x.push((Xm[n] - Xp[i]) / r); //local coordinate (xi-x)/r
+          }
+          var nj = j.length;
+          if (nj === 0) { nskip = nskip + 1; rcmin = 0; continue; }
+
+          //calculate matrix A & B
+          var P = zeros(nP, nj);
+          for (n = 0; n < nj; n++) {
+              P[0][n] = 1;
+              if (nP > 1) P[1][n] = x[n];
+              if (nP > 2) P[2][n] = x[n] * x[n];
+          }
+          var A = WPP(wi, P);
+          var B = WP(wi, P);
+
+          // Px = [1 0 0], dPx1 = [0 1 0]/r, dPx11 = [0 0 2]/r^2
+          var Ai = inv(A);
+          var rc = rcond(A, Ai);
+          if (rc < rcmin) rcmin = rc;
+          if (rc > 1e-12) {
+
+              //shape function: Px*(A\B)
+              var AiB = mtimes(Ai, B);
+
+              //with respect to x
+              var dAx1 = WPP(dw1, P);
+              var dAix1 = neg3(Ai, dAx1, Ai);
+              var dBx1 = WP(dw1, P);
+              var AidBx1 = mtimes(Ai, dBx1);
+              var dAix1B = mtimes(dAix1, B);
+
+              //with respect to xx
+              var dAx11 = WPP(dw11, P);
+              var dAix11 = plus(neg3(dAix1, dAx1, Ai),
+                  neg3(Ai, plus(mtimes(dAx11, Ai), mtimes(dAx1, dAix1)), eye(nP)));
+              var dBx11 = WP(dw11, P);
+              var t11 = vm(dAix11[0], B), u11 = vm(Ai[0], dBx11), v11 = vm(dAix1[0], dBx1);
+
+              for (n = 0; n < nj; n++) {
+                  q = j[n];
+                  Nx[i][q] = AiB[0][n];
+                  dNx[i][q] = (nP > 1 ? AiB[1][n] / r : 0) + dAix1B[0][n] + AidBx1[0][n];
+                  dNxx[i][q] = (nP > 2 ? 2 * AiB[2][n] / (r * r) : 0) + t11[n] + u11[n] +
+                      (nP > 1 ? 2 * dAix1B[1][n] / r + 2 * AidBx1[1][n] / r : 0) + 2 * v11[n];
+              }
+
+          } else { nskip = nskip + 1; }
+      }
+
+      var out = [Nx, dNx, dNxx];
+      out.nskip = nskip;
+      out.rcond = rcmin;
+
+      return out;
+  }
+
+  /* ── SF_SPH.js ───────────────────────────────────────────────── */
+  // Title: 2D SF Code considering Meshfree-SPH
+  // Attempt: port of SF_SPH.py for the Interpolation Functions Explorer (SF & 1st & 2nd derivatives)
+  // Created on: 13/11/2026 by Claude (not yet double checked by Razin)
+  //   from SF_SPH.py (Claude 12/11/2026, 2D form of the 1D notes SPH_meshfreeConvert.m,
+  //   Razin 2021, equations (3), (9) & (12)), line by line
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //   (1) SF_SPH_1D: the form of the 1D notes, W = 1/(h*sqrt(pi))*exp(-ri^2/h^2),
+  //       with the same derivatives (quotient rule)
+
+  function SF_SPH(points, nodes, h) {
+      // UDF to calculates
+      // shape function [Nx] and its derivatives [dNx],[dNy],[dNxx],[dNxy],[dNyy]
+      // from given domain nodes (nodes) and points to be evaluated (points)
+      // and the smoothing length (h)
+      var zeros = UT_LinAlg.zeros;
+      var n;
+
+      var np = points.length, nn = nodes.length;
+      var m = new Float64Array(nn).fill(1); // particle mass - assumed constant
+
+      var Nx = zeros(np, nn), dNx = zeros(np, nn), dNy = zeros(np, nn);
+      var dNxx = zeros(np, nn), dNxy = zeros(np, nn), dNyy = zeros(np, nn);
+      var Wx = new Float64Array(nn), dW1 = new Float64Array(nn), dW2 = new Float64Array(nn);
+      var dW11 = new Float64Array(nn), dW12 = new Float64Array(nn), dW22 = new Float64Array(nn);
+      var h2 = h * h, h4 = h2 * h2;
+      for (var i = 0; i < np; i++) { // loop over points
+          var xc = points[i][0]; // x coordinate of reference point
+          var yc = points[i][1]; // y coordinate of reference point
+
+          var px = 0, dp1 = 0, dp2 = 0, dp11 = 0, dp12 = 0, dp22 = 0;
+          for (n = 0; n < nn; n++) {
+              var xi = nodes[n][0], yi = nodes[n][1];
+              var ri = Math.sqrt((xc - xi) * (xc - xi) + (yc - yi) * (yc - yi)); // distance
+
+              //smoothing function, W(x-xi) = 1/(h^2*pi)*exp(-ri^2/h^2) (Gaussian in 2D)
+              Wx[n] = 1 / (h2 * Math.PI) * Math.exp(-(ri * ri / h2));
+
+              //derivatives of Wx: x, y, xx, xy, yy
+              dW1[n] = -2 * (xc - xi) / h2 * Wx[n];
+              dW2[n] = -2 * (yc - yi) / h2 * Wx[n];
+              dW11[n] = (4 * (xc - xi) * (xc - xi) / h4 - 2 / h2) * Wx[n];
+              dW12[n] = 4 * (xc - xi) * (yc - yi) / h4 * Wx[n];
+              dW22[n] = (4 * (yc - yi) * (yc - yi) / h4 - 2 / h2) * Wx[n];
+
+              //density, p(x) = sum(mj*Wj(x)), and its derivatives
+              px += m[n] * Wx[n];
+              dp1 += m[n] * dW1[n];
+              dp2 += m[n] * dW2[n];
+              dp11 += m[n] * dW11[n];
+              dp12 += m[n] * dW12[n];
+              dp22 += m[n] * dW22[n];
+          }
+
+          var px2 = px * px, px3 = px2 * px;
+          for (n = 0; n < nn; n++) {
+              //shape function, phi = m*W/p
+              Nx[i][n] = 1 / px * m[n] * Wx[n];
+
+              //with respect to x & y (quotient rule)
+              dNx[i][n] = m[n] * (dW1[n] / px - Wx[n] * dp1 / px2);
+              dNy[i][n] = m[n] * (dW2[n] / px - Wx[n] * dp2 / px2);
+
+              //with respect to xx, xy & yy
+              dNxx[i][n] = m[n] * (dW11[n] / px - 2 * dW1[n] * dp1 / px2 - Wx[n] * dp11 / px2 +
+                  2 * Wx[n] * dp1 * dp1 / px3);
+              dNxy[i][n] = m[n] * (dW12[n] / px - dW1[n] * dp2 / px2 - dW2[n] * dp1 / px2 -
+                  Wx[n] * dp12 / px2 + 2 * Wx[n] * dp1 * dp2 / px3);
+              dNyy[i][n] = m[n] * (dW22[n] / px - 2 * dW2[n] * dp2 / px2 - Wx[n] * dp22 / px2 +
+                  2 * Wx[n] * dp2 * dp2 / px3);
+          }
+      }
+
+      return [Nx, dNx, dNy, dNxx, dNxy, dNyy];
+  }
+
+  function SF_SPH_1D(Xp, Xm, h) {
+      // nodes on a line (the 1D notes)
+      var zeros = UT_LinAlg.zeros;
+      var n;
+
+      var np = Xp.length, nn = Xm.length;
+      var m = new Float64Array(nn).fill(1); // particle mass - assumed constant
+
+      var Nx = zeros(np, nn), dNx = zeros(np, nn), dNxx = zeros(np, nn);
+      var Wx = new Float64Array(nn), dW1 = new Float64Array(nn), dW11 = new Float64Array(nn);
+      var h2 = h * h, h4 = h2 * h2;
+      for (var i = 0; i < np; i++) { // loop over x
+          var xx = Xp[i]; // reference node j
+
+          var px = 0, dp1 = 0, dp11 = 0;
+          for (n = 0; n < nn; n++) {
+              var ri = Math.abs(xx - Xm[n]); // distance
+              Wx[n] = 1 / (h * Math.sqrt(Math.PI)) * Math.exp(-(ri * ri / h2)); // smoothing Wx
+              dW1[n] = -2 * (xx - Xm[n]) / h2 * Wx[n];
+              dW11[n] = (4 * (xx - Xm[n]) * (xx - Xm[n]) / h4 - 2 / h2) * Wx[n];
+              px += m[n] * Wx[n]; // density
+              dp1 += m[n] * dW1[n];
+              dp11 += m[n] * dW11[n];
+          }
+
+          var px2 = px * px, px3 = px2 * px;
+          for (n = 0; n < nn; n++) {
+              Nx[i][n] = 1 / px * m[n] * Wx[n]; // shape function
+              dNx[i][n] = m[n] * (dW1[n] / px - Wx[n] * dp1 / px2);
+              dNxx[i][n] = m[n] * (dW11[n] / px - 2 * dW1[n] * dp1 / px2 - Wx[n] * dp11 / px2 +
+                  2 * Wx[n] * dp1 * dp1 / px3);
+          }
+      }
+
+      return [Nx, dNx, dNxx];
+  }
+
+  /* ── SF_RKPM.js ──────────────────────────────────────────────── */
+  // Title: 2D SF Code considering Meshfree-RKPM
+  // Attempt: port of SF_RKPM.py for the Interpolation Functions Explorer (SF & 1st & 2nd derivatives)
+  // Created on: 13/11/2026 by Claude (not yet double checked by Razin)
+  //   from SF_RKPM.py (Claude 12/11/2026, 2D form of the 1D notes RKPM_meshfreeConvert.m,
+  //   Razin 2021, equations (3), (15)-(18) & (23)), line by line
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //   (1) inv(M) is calculated once for each point: M\b is written Mi*b
+  //   (2) the number of skipped points & the smallest rcond(M) are attached to the output
+  //       (out.nskip, out.rcond) instead of being printed
+  //   (3) SF_RKPM_1D: the form of the 1D notes with k correction terms
+  //       C = c0 + c1*x + ... + c(k-1)*x^(k-1), x = (x-xi)/h (k = 3 in the notes)
+
+  function SF_RKPM(points, nodes, h) {
+      // UDF to calculates
+      // shape function [Nx] and its derivatives [dNx],[dNy],[dNxx],[dNxy],[dNyy]
+      // from given domain nodes (nodes) and points to be evaluated (points)
+      // and the smoothing length (h)
+      var zeros = UT_LinAlg.zeros, mv = UT_LinAlg.mv, inv = UT_LinAlg.inv, rcond = UT_LinAlg.rcond;
+      var a, b, n;
+
+      var dvi = 1; // particle volume - assumed constant
+
+      //number of terms in the correction function
+      //C = c0 + c1*x + c2*y + c3*x^2 + c4*x*y + c5*y^2, x = (x-xi)/h, y = (y-yi)/h
+      var k = 6;
+
+      var np = points.length, nn = nodes.length;
+
+      //moment of A & B with weight w - equation (16)
+      function mm(A, B, w) {
+          var M = zeros(k, k);
+          for (var n = 0; n < nn; n++) {
+              var wn = w[n] * dvi;
+              for (var a = 0; a < k; a++) {
+                  var s = A[a][n] * wn;
+                  if (s === 0) continue;
+                  for (var b = 0; b < k; b++) M[a][b] += s * B[b][n];
+              }
+          }
+          return M;
+      }
+      //sum of matrices with factors: f1*M1 + f2*M2 + ...
+      function msum() {
+          var M = zeros(k, k);
+          for (var q = 0; q < arguments.length; q += 2) {
+              var f = arguments[q], X = arguments[q + 1];
+              for (var a = 0; a < k; a++) for (var b = 0; b < k; b++) M[a][b] += f * X[a][b];
+          }
+          return M;
+      }
+      //-(Mi*(sum of vectors with factors)): -M\(f1*v1 + f2*v2 + ...)
+      function nsolve(Mi) {
+          var v = new Float64Array(k);
+          for (var q = 1; q < arguments.length; q += 2) {
+              var f = arguments[q], u = arguments[q + 1];
+              for (var a = 0; a < k; a++) v[a] += f * u[a];
+          }
+          var c = mv(Mi, v);
+          for (var a2 = 0; a2 < k; a2++) c[a2] = -c[a2];
+          return c;
+      }
+      //H'*c for all nodes
+      function Htc(H, c) {
+          var C = new Float64Array(nn);
+          for (var a = 0; a < k; a++) {
+              if (c[a] === 0) continue;
+              for (var n = 0; n < nn; n++) C[n] += H[a][n] * c[a];
+          }
+          return C;
+      }
+
+      var Nx = zeros(np, nn), dNx = zeros(np, nn), dNy = zeros(np, nn);
+      var dNxx = zeros(np, nn), dNxy = zeros(np, nn), dNyy = zeros(np, nn);
+      var Wx = new Float64Array(nn), dW1 = new Float64Array(nn), dW2 = new Float64Array(nn);
+      var dW11 = new Float64Array(nn), dW12 = new Float64Array(nn), dW22 = new Float64Array(nn);
+      var H = zeros(k, nn), H1 = zeros(k, nn), H2 = zeros(k, nn);
+      var H11 = zeros(k, nn), H12 = zeros(k, nn), H22 = zeros(k, nn);
+      var h2 = h * h, h4 = h2 * h2;
+      var nskip = 0, rcmin = Infinity;
+      for (var i = 0; i < np; i++) { // loop over points
+          var xc = points[i][0]; // x coordinate of reference point
+          var yc = points[i][1]; // y coordinate of reference point
+
+          for (n = 0; n < nn; n++) {
+              var xi = nodes[n][0], yi = nodes[n][1];
+              var ri = Math.sqrt((xc - xi) * (xc - xi) + (yc - yi) * (yc - yi)); // distance
+
+              //smoothing function, W(x-xi) = 1/(h^2*pi)*exp(-ri^2/h^2) (Gaussian in 2D)
+              Wx[n] = 1 / (h2 * Math.PI) * Math.exp(-(ri * ri / h2));
+
+              //derivatives of Wx: x, y, xx, xy, yy
+              dW1[n] = -2 * (xc - xi) / h2 * Wx[n];
+              dW2[n] = -2 * (yc - yi) / h2 * Wx[n];
+              dW11[n] = (4 * (xc - xi) * (xc - xi) / h4 - 2 / h2) * Wx[n];
+              dW12[n] = 4 * (xc - xi) * (yc - yi) / h4 * Wx[n];
+              dW22[n] = (4 * (yc - yi) * (yc - yi) / h4 - 2 / h2) * Wx[n];
+
+              //vector H = [1 x y x^2 xy y^2]' for all nodes & its derivatives
+              //(each derivative carries 1/h)
+              var x = (xc - xi) / h;
+              var y = (yc - yi) / h;
+              H[0][n] = 1; H[1][n] = x; H[2][n] = y; H[3][n] = x * x; H[4][n] = x * y; H[5][n] = y * y;
+              H1[1][n] = 1 / h; H1[3][n] = 2 * x / h; H1[4][n] = y / h;
+              H2[2][n] = 1 / h; H2[4][n] = x / h; H2[5][n] = 2 * y / h;
+              H11[3][n] = 2 / h2;
+              H12[4][n] = 1 / h2;
+              H22[5][n] = 2 / h2;
+          }
+
+          //the moment matrix - equation (15)
+          var M = mm(H, H, Wx);
+
+          var Mi = inv(M);
+          var rc = rcond(M, Mi);
+          if (rc < rcmin) rcmin = rc;
+          if (rc > 1e-12) {
+              //to avoid warning: matrix singular to machine precision
+
+              //derivatives of M
+              var M1 = msum(1, mm(H1, H, Wx), 1, mm(H, H1, Wx), 1, mm(H, H, dW1));
+              var M2 = msum(1, mm(H2, H, Wx), 1, mm(H, H2, Wx), 1, mm(H, H, dW2));
+              var M11 = msum(1, mm(H11, H, Wx), 2, mm(H1, H1, Wx), 1, mm(H, H11, Wx),
+                  2, mm(H1, H, dW1), 2, mm(H, H1, dW1), 1, mm(H, H, dW11));
+              var M12 = msum(1, mm(H12, H, Wx), 1, mm(H1, H2, Wx), 1, mm(H2, H1, Wx), 1, mm(H, H12, Wx),
+                  1, mm(H1, H, dW2), 1, mm(H, H1, dW2), 1, mm(H2, H, dW1), 1, mm(H, H2, dW1),
+                  1, mm(H, H, dW12));
+              var M22 = msum(1, mm(H22, H, Wx), 2, mm(H2, H2, Wx), 1, mm(H, H22, Wx),
+                  2, mm(H2, H, dW2), 2, mm(H, H2, dW2), 1, mm(H, H, dW22));
+
+              //unknowns c(x) = inv(M)*[1 0 0 0 0 0]' - equation (17)
+              var c = new Float64Array(k);
+              for (a = 0; a < k; a++) c[a] = Mi[a][0];
+              var c1 = nsolve(Mi, 1, mv(M1, c));
+              var c2 = nsolve(Mi, 1, mv(M2, c));
+              var c11 = nsolve(Mi, 1, mv(M11, c), 2, mv(M1, c1));
+              var c12 = nsolve(Mi, 1, mv(M12, c), 1, mv(M1, c2), 1, mv(M2, c1));
+              var c22 = nsolve(Mi, 1, mv(M22, c), 2, mv(M2, c2));
+
+              //correction function - equation (18)
+              var C = Htc(H, c);
+              var C1a = Htc(H1, c), C1b = Htc(H, c1);
+              var C2a = Htc(H2, c), C2b = Htc(H, c2);
+              var C11a = Htc(H11, c), C11b = Htc(H1, c1), C11c = Htc(H, c11);
+              var C12a = Htc(H12, c), C12b = Htc(H1, c2), C12c = Htc(H2, c1), C12d = Htc(H, c12);
+              var C22a = Htc(H22, c), C22b = Htc(H2, c2), C22c = Htc(H, c22);
+
+              for (n = 0; n < nn; n++) {
+                  var C1 = C1a[n] + C1b[n];
+                  var C2 = C2a[n] + C2b[n];
+                  var C11 = C11a[n] + 2 * C11b[n] + C11c[n];
+                  var C12 = C12a[n] + C12b[n] + C12c[n] + C12d[n];
+                  var C22 = C22a[n] + 2 * C22b[n] + C22c[n];
+
+                  //shape function, phi = C*W*dvi - equation (23)
+                  Nx[i][n] = C[n] * Wx[n] * dvi;
+
+                  //with respect to x & y
+                  dNx[i][n] = (C1 * Wx[n] + C[n] * dW1[n]) * dvi;
+                  dNy[i][n] = (C2 * Wx[n] + C[n] * dW2[n]) * dvi;
+
+                  //with respect to xx, xy & yy
+                  dNxx[i][n] = (C11 * Wx[n] + 2 * C1 * dW1[n] + C[n] * dW11[n]) * dvi;
+                  dNxy[i][n] = (C12 * Wx[n] + C1 * dW2[n] + C2 * dW1[n] + C[n] * dW12[n]) * dvi;
+                  dNyy[i][n] = (C22 * Wx[n] + 2 * C2 * dW2[n] + C[n] * dW22[n]) * dvi;
+              }
+
+          } else { nskip = nskip + 1; }
+      }
+
+      var out = [Nx, dNx, dNy, dNxx, dNxy, dNyy];
+      out.nskip = nskip; //points skipped (M is singular; increase h)
+      out.rcond = rcmin;
+
+      return out;
+  }
+
+  function SF_RKPM_1D(Xp, Xm, h, k) {
+      // nodes on a line (the 1D notes); k = number of terms in the correction function
+      var zeros = UT_LinAlg.zeros, mv = UT_LinAlg.mv, inv = UT_LinAlg.inv, rcond = UT_LinAlg.rcond;
+      var a, b, n;
+
+      var dvi = 1; // particle volume - assumed constant
+
+      var np = Xp.length, nn = Xm.length;
+
+      function mm(A, B, w) {
+          var M = zeros(k, k);
+          for (var n = 0; n < nn; n++) {
+              var wn = w[n] * dvi;
+              for (var a = 0; a < k; a++) {
+                  var s = A[a][n] * wn;
+                  if (s === 0) continue;
+                  for (var b = 0; b < k; b++) M[a][b] += s * B[b][n];
+              }
+          }
+          return M;
+      }
+      function msum() {
+          var M = zeros(k, k);
+          for (var q = 0; q < arguments.length; q += 2) {
+              var f = arguments[q], X = arguments[q + 1];
+              for (var a = 0; a < k; a++) for (var b = 0; b < k; b++) M[a][b] += f * X[a][b];
+          }
+          return M;
+      }
+      function nsolve(Mi) {
+          var v = new Float64Array(k);
+          for (var q = 1; q < arguments.length; q += 2) {
+              var f = arguments[q], u = arguments[q + 1];
+              for (var a = 0; a < k; a++) v[a] += f * u[a];
+          }
+          var c = mv(Mi, v);
+          for (var a2 = 0; a2 < k; a2++) c[a2] = -c[a2];
+          return c;
+      }
+      function Htc(H, c) {
+          var C = new Float64Array(nn);
+          for (var a = 0; a < k; a++) {
+              if (c[a] === 0) continue;
+              for (var n = 0; n < nn; n++) C[n] += H[a][n] * c[a];
+          }
+          return C;
+      }
+
+      var Nx = zeros(np, nn), dNx = zeros(np, nn), dNxx = zeros(np, nn);
+      var Wx = new Float64Array(nn), dW1 = new Float64Array(nn), dW11 = new Float64Array(nn);
+      var H = zeros(k, nn), H1 = zeros(k, nn), H11 = zeros(k, nn);
+      var h2 = h * h, h4 = h2 * h2;
+      var nskip = 0, rcmin = Infinity;
+      for (var i = 0; i < np; i++) { // loop over x
+          var xx = Xp[i]; // reference node j
+
+          for (n = 0; n < nn; n++) {
+              var ri = Math.abs(xx - Xm[n]); // distance
+              Wx[n] = 1 / (h * Math.sqrt(Math.PI)) * Math.exp(-(ri * ri / h2)); // smoothing Wx
+              dW1[n] = -2 * (xx - Xm[n]) / h2 * Wx[n];
+              dW11[n] = (4 * (xx - Xm[n]) * (xx - Xm[n]) / h4 - 2 / h2) * Wx[n];
+
+              //vector H = [1 x x^2 ...]' & its derivatives, x = (x-xi)/h
+              var x = (xx - Xm[n]) / h;
+              for (a = 0; a < k; a++) {
+                  H[a][n] = Math.pow(x, a);
+                  H1[a][n] = a > 0 ? a * Math.pow(x, a - 1) / h : 0;
+                  H11[a][n] = a > 1 ? a * (a - 1) * Math.pow(x, a - 2) / h2 : 0;
+              }
+          }
+
+          //the moment matrix - equation (15)
+          var M = mm(H, H, Wx);
+
+          var Mi = inv(M);
+          var rc = rcond(M, Mi);
+          if (rc < rcmin) rcmin = rc;
+          if (rc > 1e-12) {
+
+              //derivatives of M
+              var M1 = msum(1, mm(H1, H, Wx), 1, mm(H, H1, Wx), 1, mm(H, H, dW1));
+              var M11 = msum(1, mm(H11, H, Wx), 2, mm(H1, H1, Wx), 1, mm(H, H11, Wx),
+                  2, mm(H1, H, dW1), 2, mm(H, H1, dW1), 1, mm(H, H, dW11));
+
+              //unknowns c(x) = inv(M)*[1 0 0]' - equation (17)
+              var c = new Float64Array(k);
+              for (a = 0; a < k; a++) c[a] = Mi[a][0];
+              var c1 = nsolve(Mi, 1, mv(M1, c));
+              var c11 = nsolve(Mi, 1, mv(M11, c), 2, mv(M1, c1));
+
+              //correction function - equation (18)
+              var C = Htc(H, c);
+              var C1a = Htc(H1, c), C1b = Htc(H, c1);
+              var C11a = Htc(H11, c), C11b = Htc(H1, c1), C11c = Htc(H, c11);
+
+              for (n = 0; n < nn; n++) {
+                  var C1 = C1a[n] + C1b[n];
+                  var C11 = C11a[n] + 2 * C11b[n] + C11c[n];
+                  Nx[i][n] = C[n] * Wx[n] * dvi; // shape function - equation (23)
+                  dNx[i][n] = (C1 * Wx[n] + C[n] * dW1[n]) * dvi;
+                  dNxx[i][n] = (C11 * Wx[n] + 2 * C1 * dW1[n] + C[n] * dW11[n]) * dvi;
+              }
+
+          } else { nskip = nskip + 1; }
+      }
+
+      var out = [Nx, dNx, dNxx];
+      out.nskip = nskip;
+      out.rcond = rcmin;
+
+      return out;
+  }
+
+  /* ── SF_NURBS.js ─────────────────────────────────────────────── */
+  // Title: 2D SF Code considering NURBS
+  // Attempt: SF & 1st & 2nd derivatives of NURBS (B-spline when all weights are 1)
+  // Created on: 13/11/2026 by Claude (not yet double checked by Razin)
+  //   after NURBS_SF.m (MSNM 05/07/2021, BACKUP/CODING/MODULES/SHAPE_FUNCTION):
+  //   the same Cox-de Boor recursion, knot-span rule and quotient rule
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //   (1) 2nd derivatives are new (NURBS_SF.m gives Ri, dRds, dRdn only)
+  //   (2) the basis is calculated for the knot span of the point only
+  //       (NURBS_SF.m calculates it for all spans, then selects one)
+  //   (3) derivatives are over the knot coordinate; with the knot vector written in x
+  //       (0...L) and the control points at the Greville abscissae, that coordinate is x
+  //   (4) cpw = [x , y , weight] of every control point, as in NURBS_SF.m (only the
+  //       weight is used); for SF_NURBS_1D, w = vector of weights
+
+  //basis functions of degree P at x: [N , dN , ddN] (vectors over the control points)
+  function SF_NURBS_Basis(x, P, knotv) {
+      var nk = knotv.length;  //no.of knot vector
+      var ncp = nk - P - 1;   //no.of control points
+      var i, j;
+
+      //select the knot span: sum(knotv(1:end-P-1)<=x)
+      var s = 0;
+      for (i = 0; i < ncp; i++) if (knotv[i] <= x) s = s + 1;
+      s = Math.max(s, 1) - 1; //0-based
+
+      //N(d)(i) for d = 0...P ; D1(d)(i) = 1st derivative of degree d
+      var N = [], D1 = [];
+      for (j = 0; j <= P; j++) { N.push(new Float64Array(ncp + 1)); D1.push(new Float64Array(ncp + 1)); }
+
+      //for P=0
+      N[0][s] = 1;
+
+      //for P=1,2,3...
+      for (j = 1; j <= P; j++) {
+          var pp = j;
+          for (i = 0; i < ncp; i++) {
+              if (i + pp + 1 >= nk) continue;
+              //numerators & denominators
+              var num1 = x - knotv[i];
+              var num2 = knotv[i + pp + 1] - x;
+              var den1 = knotv[i + pp] - knotv[i];
+              var den2 = knotv[i + pp + 1] - knotv[i + 1];
+
+              //terms 1 & 2 (0/0 = 0)
+              var term1 = den1 !== 0 ? num1 / den1 : 0;
+              var term2 = den2 !== 0 ? num2 / den2 : 0;
+
+              //terms 1 & 2 (for derivative)
+              var term1d = den1 !== 0 ? pp / den1 : 0;
+              var term2d = den2 !== 0 ? -pp / den2 : 0;
+
+              //calculate according to the formula
+              N[j][i] = term1 * N[j - 1][i] + term2 * N[j - 1][i + 1];
+              D1[j][i] = term1d * N[j - 1][i] + term2d * N[j - 1][i + 1];
+          }
+      }
+
+      //2nd derivative of degree P, from the 1st derivative of degree P-1
+      var D2 = new Float64Array(ncp);
+      if (P >= 2) {
+          for (i = 0; i < ncp; i++) {
+              var e1 = knotv[i + P] - knotv[i];
+              var e2 = knotv[i + P + 1] - knotv[i + 1];
+              D2[i] = (e1 !== 0 ? P / e1 : 0) * D1[P - 1][i] + (e2 !== 0 ? -P / e2 : 0) * D1[P - 1][i + 1];
+          }
+      }
+
+      return [N[P].slice(0, ncp), D1[P].slice(0, ncp), D2];
+  }
+
+  function SF_NURBS(points, cpw, p, q, xi, eta) {
+      // NURBS SF (Ri) & derivatives over the knot coordinates (a,b)
+      var zeros = UT_LinAlg.zeros;
+      var i, j, k;
+
+      var nx = xi.length - p - 1, ny = eta.length - q - 1; //control points along a & b
+      var np = points.length, nn = nx * ny;
+      var Ri = zeros(np, nn), dRa = zeros(np, nn), dRb = zeros(np, nn);
+      var dRaa = zeros(np, nn), dRab = zeros(np, nn), dRbb = zeros(np, nn);
+      for (var n = 0; n < np; n++) {
+          var a = points[n][0];
+          var b = points[n][1];
+
+          //get the basis function (BF)
+          var BN = SF_NURBS_Basis(a, p, xi);
+          var BM = SF_NURBS_Basis(b, q, eta);
+
+          //B-spline surface: Ni*Mj*w & derivatives, and the terms W, dWa, dWb, ...
+          var W = 0, Wa = 0, Wb = 0, Waa = 0, Wab = 0, Wbb = 0;
+          k = 0;
+          for (j = 0; j < ny; j++) {
+              for (i = 0; i < nx; i++) {
+                  var w = cpw[k][2]; // weights
+                  Ri[n][k] = BN[0][i] * BM[0][j] * w;
+                  dRa[n][k] = BN[1][i] * BM[0][j] * w;
+                  dRb[n][k] = BN[0][i] * BM[1][j] * w;
+                  dRaa[n][k] = BN[2][i] * BM[0][j] * w;
+                  dRab[n][k] = BN[1][i] * BM[1][j] * w;
+                  dRbb[n][k] = BN[0][i] * BM[2][j] * w;
+                  W += Ri[n][k]; Wa += dRa[n][k]; Wb += dRb[n][k];
+                  Waa += dRaa[n][k]; Wab += dRab[n][k]; Wbb += dRbb[n][k];
+                  k = k + 1;
+              }
+          }
+
+          //quotient rule: R = A/W
+          for (k = 0; k < nn; k++) {
+              var R = Ri[n][k] / W;                       //shape function
+              var Ra = (dRa[n][k] - R * Wa) / W;          //derivative over a
+              var Rb = (dRb[n][k] - R * Wb) / W;          //derivative over b
+              dRaa[n][k] = (dRaa[n][k] - 2 * Ra * Wa - R * Waa) / W;
+              dRab[n][k] = (dRab[n][k] - Ra * Wb - Rb * Wa - R * Wab) / W;
+              dRbb[n][k] = (dRbb[n][k] - 2 * Rb * Wb - R * Wbb) / W;
+              Ri[n][k] = R; dRa[n][k] = Ra; dRb[n][k] = Rb;
+          }
+      }
+
+      return [Ri, dRa, dRb, dRaa, dRab, dRbb];
+  }
+
+  function SF_NURBS_1D(Xp, w, p, knotv) {
+      // NURBS SF on a line; w = weights of the control points
+      var zeros = UT_LinAlg.zeros;
+      var k;
+
+      var nn = knotv.length - p - 1, np = Xp.length;
+      var Ri = zeros(np, nn), dRa = zeros(np, nn), dRaa = zeros(np, nn);
+      for (var n = 0; n < np; n++) {
+          var BN = SF_NURBS_Basis(Xp[n], p, knotv);
+          var W = 0, Wa = 0, Waa = 0;
+          for (k = 0; k < nn; k++) {
+              Ri[n][k] = BN[0][k] * w[k];
+              dRa[n][k] = BN[1][k] * w[k];
+              dRaa[n][k] = BN[2][k] * w[k];
+              W += Ri[n][k]; Wa += dRa[n][k]; Waa += dRaa[n][k];
+          }
+          for (k = 0; k < nn; k++) {
+              var R = Ri[n][k] / W;
+              var Ra = (dRa[n][k] - R * Wa) / W;
+              dRaa[n][k] = (dRaa[n][k] - 2 * Ra * Wa - R * Waa) / W;
+              Ri[n][k] = R; dRa[n][k] = Ra;
+          }
+      }
+
+      return [Ri, dRa, dRaa];
+  }
+
+  //open (clamped) uniform knot vector for n control points of degree p on 0...L
+  function SF_NURBS_Knots(n, p, L) {
+      var knotv = [], i;
+      for (i = 0; i <= p; i++) knotv.push(0);
+      for (i = 1; i <= n - p - 1; i++) knotv.push(L * i / (n - p));
+      for (i = 0; i <= p; i++) knotv.push(L);
+      return knotv;
+  }
+
+  //Greville abscissae: the knot coordinate of every control point
+  function SF_NURBS_Greville(p, knotv) {
+      var n = knotv.length - p - 1, g = [];
+      for (var i = 0; i < n; i++) {
+          var s = 0;
+          for (var j = 1; j <= p; j++) s += knotv[i + j];
+          g.push(s / p);
+      }
+      return g;
+  }
+
+  /* ── TF_TestFunctions.js ─────────────────────────────────────── */
+  // Title: Test functions for comparing the performance of various SF
+  // Attempt: the table TF of MAIN_CompareSF.py, with the analytic derivatives
+  // Created on: 13/11/2026 by Claude (not yet double checked by Razin)
+  //   from MAIN_CompareSF.py (Claude 12/11/2026), line by line
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //   every function is written for one point (x,y)
+  //   1D (stage 1 of the Explorer) = the same function along the centre line y = 0.5
+
+  var TF = (function () {
+      var pi = Math.PI, sin = Math.sin, cos = Math.cos, exp = Math.exp, tanh = Math.tanh;
+      var abs = Math.abs, sign = Math.sign;
+
+      //gaussian bump at the centre
+      var c = 0.1;
+      function G(x, y) { return exp(-((x - 0.5) * (x - 0.5) + (y - 0.5) * (y - 0.5)) / c); }
+
+      //cubic B-spline B(t) on -2<=t<=2 & its derivatives (t = 4x-2 covers 0<=x<=1)
+      function B(t) {
+          if (abs(t) <= 1) return 2 / 3 - t * t + abs(t) * abs(t) * abs(t) / 2;
+          if (abs(t) <= 2) return (2 - abs(t)) * (2 - abs(t)) * (2 - abs(t)) / 6;
+          return 0;
+      }
+      function dB(t) {
+          if (abs(t) <= 1) return -2 * t + 3 * t * abs(t) / 2;
+          if (abs(t) <= 2) return -sign(t) * (2 - abs(t)) * (2 - abs(t)) / 2;
+          return 0;
+      }
+      function ddB(t) {
+          if (abs(t) <= 1) return -2 + 3 * abs(t);
+          if (abs(t) <= 2) return 2 - abs(t);
+          return 0;
+      }
+
+      //runge function at the centre, 1/Q
+      function Q(x, y) { return 1 + 25 * ((x - 0.5) * (x - 0.5) + (y - 0.5) * (y - 0.5)); }
+
+      //steep front along the diagonal x+y = 1
+      var k = 5;
+      function T(x, y) { return tanh(k * (x + y - 1)); }
+
+      // [name , u , du/dx , du/dy , d2u/dx2 , d2u/dxdy , d2u/dy2]
+      return [
+          //polynomial, degree 2: x^2 + x*y + y^2
+          ['poly2', function (x, y) { return x * x + x * y + y * y; },
+              function (x, y) { return 2 * x + y; }, function (x, y) { return x + 2 * y; },
+              function (x, y) { return 2; }, function (x, y) { return 1; }, function (x, y) { return 2; }],
+          //polynomial, degree 3 in x & y: x^3*y^3
+          ['poly3', function (x, y) { return x * x * x * y * y * y; },
+              function (x, y) { return 3 * x * x * y * y * y; }, function (x, y) { return 3 * x * x * x * y * y; },
+              function (x, y) { return 6 * x * y * y * y; }, function (x, y) { return 9 * x * x * y * y; },
+              function (x, y) { return 6 * x * x * x * y; }],
+          //trigonometric, half wave: sin(pi*x)*sin(pi*y)
+          ['trig', function (x, y) { return sin(pi * x) * sin(pi * y); },
+              function (x, y) { return pi * cos(pi * x) * sin(pi * y); },
+              function (x, y) { return pi * sin(pi * x) * cos(pi * y); },
+              function (x, y) { return -pi * pi * sin(pi * x) * sin(pi * y); },
+              function (x, y) { return pi * pi * cos(pi * x) * cos(pi * y); },
+              function (x, y) { return -pi * pi * sin(pi * x) * sin(pi * y); }],
+          //trigonometric, shorter waves: sin(3*pi*x)*cos(2*pi*y)
+          ['trig2', function (x, y) { return sin(3 * pi * x) * cos(2 * pi * y); },
+              function (x, y) { return 3 * pi * cos(3 * pi * x) * cos(2 * pi * y); },
+              function (x, y) { return -2 * pi * sin(3 * pi * x) * sin(2 * pi * y); },
+              function (x, y) { return -9 * pi * pi * sin(3 * pi * x) * cos(2 * pi * y); },
+              function (x, y) { return -6 * pi * pi * cos(3 * pi * x) * sin(2 * pi * y); },
+              function (x, y) { return -4 * pi * pi * sin(3 * pi * x) * cos(2 * pi * y); }],
+          //exponential: exp(2*x-y)
+          ['exp', function (x, y) { return exp(2 * x - y); },
+              function (x, y) { return 2 * exp(2 * x - y); }, function (x, y) { return -exp(2 * x - y); },
+              function (x, y) { return 4 * exp(2 * x - y); }, function (x, y) { return -2 * exp(2 * x - y); },
+              function (x, y) { return exp(2 * x - y); }],
+          //gaussian bump: exp(-((x-0.5)^2+(y-0.5)^2)/c)
+          ['gauss', function (x, y) { return G(x, y); },
+              function (x, y) { return -2 * (x - 0.5) / c * G(x, y); },
+              function (x, y) { return -2 * (y - 0.5) / c * G(x, y); },
+              function (x, y) { return (4 * (x - 0.5) * (x - 0.5) / (c * c) - 2 / c) * G(x, y); },
+              function (x, y) { return 4 * (x - 0.5) * (y - 0.5) / (c * c) * G(x, y); },
+              function (x, y) { return (4 * (y - 0.5) * (y - 0.5) / (c * c) - 2 / c) * G(x, y); }],
+          //cubic B-spline bump (piecewise cubic, C2): B(4x-2)*B(4y-2)
+          ['spline', function (x, y) { return B(4 * x - 2) * B(4 * y - 2); },
+              function (x, y) { return 4 * dB(4 * x - 2) * B(4 * y - 2); },
+              function (x, y) { return 4 * B(4 * x - 2) * dB(4 * y - 2); },
+              function (x, y) { return 16 * ddB(4 * x - 2) * B(4 * y - 2); },
+              function (x, y) { return 16 * dB(4 * x - 2) * dB(4 * y - 2); },
+              function (x, y) { return 16 * B(4 * x - 2) * ddB(4 * y - 2); }],
+          //rational (runge): 1/(1+25*((x-0.5)^2+(y-0.5)^2))
+          ['runge', function (x, y) { return 1 / Q(x, y); },
+              function (x, y) { return -50 * (x - 0.5) / (Q(x, y) * Q(x, y)); },
+              function (x, y) { return -50 * (y - 0.5) / (Q(x, y) * Q(x, y)); },
+              function (x, y) { return -50 / (Q(x, y) * Q(x, y)) + 5000 * (x - 0.5) * (x - 0.5) / (Q(x, y) * Q(x, y) * Q(x, y)); },
+              function (x, y) { return 5000 * (x - 0.5) * (y - 0.5) / (Q(x, y) * Q(x, y) * Q(x, y)); },
+              function (x, y) { return -50 / (Q(x, y) * Q(x, y)) + 5000 * (y - 0.5) * (y - 0.5) / (Q(x, y) * Q(x, y) * Q(x, y)); }],
+          //steep front: tanh(k*(x+y-1))
+          ['tanh', function (x, y) { return T(x, y); },
+              function (x, y) { return k * (1 - T(x, y) * T(x, y)); },
+              function (x, y) { return k * (1 - T(x, y) * T(x, y)); },
+              function (x, y) { return -2 * k * k * T(x, y) * (1 - T(x, y) * T(x, y)); },
+              function (x, y) { return -2 * k * k * T(x, y) * (1 - T(x, y) * T(x, y)); },
+              function (x, y) { return -2 * k * k * T(x, y) * (1 - T(x, y) * T(x, y)); }]
+      ];
+  })();
+
+  /* ── EX_Model.js ─────────────────────────────────────────────── */
+  // Title: Calculation layer of the SF Explorer
+  // Attempt: to call the SF codes for the chosen method, fit a test function & measure the SF properties
+  // Created on: 13/11/2026 by Claude (not yet double checked by Razin)
+  // Last updated: 13/11/2026 by Claude
+  // Double checked on: -
+  //
+  // The fitting follows MAIN_CompareSF.py: nodal parameters Us = u(nodes), approximate = N*Us,
+  // relative error = ||approximate - exact|| / ||exact||, PU = max|sum(N)-1|, KD = max|N(nodes)-I|.
+
+  var EX_Model = (function () {
+
+      // [id , name , family , colour slot , dash , marker , parameters {key: [default, min, max, step]}]
+      // SF parameters are the values of MAIN_CompareSF.py: ac = 1, dc = h, r = 3h, SF_SPH 0.45h, SF_RKPM h
+      var METHODS = [
+          { id: 'FEM1', name: 'FEM linear', code: 'SF_FEM (p = 1)', fam: 'fem', col: 'blue', dash: [], mk: 'circle', par: {} },
+          { id: 'FEM2', name: 'FEM quadratic', code: 'SF_FEM (p = 2)', fam: 'fem', col: 'blue', dash: [7, 4], mk: 'square', par: {} },
+          { id: 'FEMLG', name: 'Lagrange, one global element', code: 'SF_FEMLG', fam: 'fem', col: 'blue', dash: [2, 3], mk: 'triangle', par: {} },
+          { id: 'HERM', name: 'Hermite cubic', code: 'SF_HERMITE', fam: 'fem', col: 'violet', dash: [], mk: 'diamond', par: {} },
+          { id: 'NURBS', name: 'B-spline / NURBS (IGA)', code: 'SF_NURBS', fam: 'iga', col: 'violet', dash: [9, 3, 2, 3], mk: 'cross',
+              par: { p: [3, 1, 4, 1], w: [1, 0.2, 5, 0.1] } },
+          { id: 'PIM', name: 'PIM', code: 'SF_PIM', fam: 'mf', col: 'orange', dash: [7, 4], mk: 'plus', par: {} },
+          { id: 'RBF', name: 'RBF', code: 'SF_RBF', fam: 'mf', col: 'yellow', dash: [2, 3], mk: 'circle', par: { ac: [1, 0.2, 5, 0.1], dc: [1, 0.2, 3, 0.1] } },
+          { id: 'RPIM', name: 'RPIM', code: 'SF_RPIM', fam: 'mf', col: 'red', dash: [], mk: 'square',
+              par: { ac: [1, 0.2, 5, 0.1], dc: [1, 0.2, 3, 0.1], m: [5, 1, 5, 1] } },
+          { id: 'EFG', name: 'MLS (EFG)', code: 'SF_EFG', fam: 'mf', col: 'aqua', dash: [], mk: 'triangle', par: { r: [3, 1.2, 6, 0.1], m: [3, 2, 3, 1] } },
+          { id: 'RKPM', name: 'RKPM', code: 'SF_RKPM', fam: 'mf', col: 'green', dash: [9, 4], mk: 'diamond', par: { hs: [1, 0.4, 2.5, 0.05], k: [3, 1, 4, 1] } },
+          { id: 'SPH', name: 'SPH', code: 'SF_SPH', fam: 'mf', col: 'magenta', dash: [2, 3], mk: 'cross', par: { hs: [0.45, 0.2, 1.5, 0.05] } }
+      ];
+
+      function method(id) { for (var i = 0; i < METHODS.length; i++) if (METHODS[i].id === id) return METHODS[i]; return null; }
+      function defaults(id) { var m = method(id), p = {}; Object.keys(m.par).forEach(function (k) { p[k] = m.par[k][0]; }); return p; }
+      function linspace(a, b, n) { var v = []; for (var i = 0; i < n; i++) v.push(a + (b - a) * i / (n - 1)); return v; }
+
+      // ------------------------------------------------------------------ 1D
+      // nodes (or control points) of the method on 0...1
+      function sites1D(id, n, p) {
+          if (id === 'NURBS') {
+              var P = Math.min(p.p, n - 1);
+              return SF_NURBS_Greville(P, SF_NURBS_Knots(n, P, 1));
+          }
+          return linspace(0, 1, n);
+      }
+
+      // SF & derivatives [N , dN , ddN] at points x ; sel = selected node (for the NURBS weight)
+      function sf1D(id, n, p, x, sel) {
+          var h = 1 / (n - 1), xn = linspace(0, 1, n);
+          if (id === 'FEM1') return SF_FEM_1D(x, xn, 1);
+          if (id === 'FEM2') return SF_FEM_1D(x, xn, 2);
+          if (id === 'FEMLG') return SF_FEMLG_1D(x, xn);
+          if (id === 'HERM') return SF_HERMITE_1D(x, xn);
+          if (id === 'PIM') return SF_PIM_1D(x, xn);
+          if (id === 'RBF') return SF_RBF_1D(x, xn, p.ac, p.dc * h);
+          if (id === 'RPIM') return SF_RPIM_1D(x, xn, p.ac, p.dc * h, p.m);
+          if (id === 'EFG') return SF_EFG_1D(x, xn, p.r * h, p.m);
+          if (id === 'RKPM') return SF_RKPM_1D(x, xn, p.hs * h, p.k);
+          if (id === 'SPH') return SF_SPH_1D(x, xn, p.hs * h);
+          if (id === 'NURBS') {
+              var P = Math.min(p.p, n - 1), w = [];
+              for (var i = 0; i < n; i++) w.push(i === sel ? p.w : 1);
+              return SF_NURBS_1D(x, w, P, SF_NURBS_Knots(n, P, 1));
+          }
+          return null;
+      }
+
+      // ------------------------------------------------------------------ 2D
+      function grid2D(xs, ys) { // sorted by y then x, as in MAIN_CompareSF.py
+          var g = [];
+          for (var j = 0; j < ys.length; j++) for (var i = 0; i < xs.length; i++) g.push([xs[i], ys[j]]);
+          return g;
+      }
+      function sites2D(id, n, p) {
+          var s = sites1D(id, n, p);
+          return grid2D(s, s);
+      }
+      function sf2D(id, n, p, points) {
+          var h = 1 / (n - 1), xn = linspace(0, 1, n), nodes = grid2D(xn, xn);
+          if (id === 'FEM1') return SF_FEM(points, nodes, 1);
+          if (id === 'FEM2') return SF_FEM(points, nodes, 2);
+          if (id === 'FEMLG') return SF_FEMLG(points, nodes);
+          if (id === 'HERM') return SF_HERMITE(points, nodes);
+          if (id === 'PIM') return SF_PIM(points, nodes, n - 1, n - 1);
+          if (id === 'RBF') return SF_RBF(points, nodes, p.ac, p.dc * h);
+          if (id === 'RPIM') return SF_RPIM(points, nodes, p.ac, p.dc * h);
+          if (id === 'EFG') return SF_EFG(points, nodes, p.r * h);
+          if (id === 'RKPM') return SF_RKPM(points, nodes, p.hs * h);
+          if (id === 'SPH') return SF_SPH(points, nodes, p.hs * h);
+          if (id === 'NURBS') {
+              var P = Math.min(p.p, n - 1), kn = SF_NURBS_Knots(n, P, 1), cpw = [];
+              for (var i = 0; i < n * n; i++) cpw.push([0, 0, 1]);
+              return SF_NURBS(points, cpw, P, P, kn, kn);
+          }
+          return null;
+      }
+
+      // ------------------------------------------------------------------ fitting & properties
+      function matvec(A, u) {
+          var v = new Float64Array(A.length);
+          for (var i = 0; i < A.length; i++) { var s = 0, Ai = A[i]; for (var j = 0; j < u.length; j++) s += Ai[j] * u[j]; v[i] = s; }
+          return v;
+      }
+
+      var KEEP = {};
+
+      // run one method. o = { dim: 1|2, id, n, p (parameters), sel, fitted, tf (row of TF),
+      //   x (1D points) | points (2D points), uni (flags: point counts in the error), q (output index) }
+      function run(o) {
+          var t0 = (typeof performance !== 'undefined' ? performance.now() : 0);
+          var herm = o.id === 'HERM', d1 = o.dim === 1;
+          var S = d1 ? sf1D(o.id, o.n, o.p, o.x, o.sel) : sf2D(o.id, o.n, o.p, o.points);
+          var sites = d1 ? sites1D(o.id, o.n, o.p) : sites2D(o.id, o.n, o.p);
+          // SF at the nodes: kept from the last call when the method, the nodes & the parameters are the same
+          var key = o.dim + '|' + o.id + '|' + o.n + '|' + JSON.stringify(o.p) + '|' + (d1 && o.id === 'NURBS' ? o.sel : '');
+          var Sn = KEEP[o.id] && KEEP[o.id].key === key ? KEEP[o.id].Sn : null;
+          if (!Sn) { Sn = d1 ? sf1D(o.id, o.n, o.p, sites, o.sel) : sf2D(o.id, o.n, o.p, sites); KEEP[o.id] = { key: key, Sn: Sn }; }
+          var ns = sites.length, nd = S[0][0].length, per = herm ? (d1 ? 2 : 4) : 1; // dof per node
+          var i, j, k;
+
+          // PU = max|sum(N)-1| over the value SF ; KD = max|N(nodes)-I|
+          var PU = 0, KD = 0;
+          for (i = 0; i < S[0].length; i++) {
+              var s = 0;
+              for (j = 0; j < nd; j += per) s += S[0][i][j];
+              var e = Math.abs(s - 1);
+              if (!(e <= PU)) PU = e;
+          }
+          for (i = 0; i < ns; i++) for (j = 0; j < ns; j++) {
+              var v = Math.abs(Sn[0][i][j * per] - (i === j ? 1 : 0));
+              if (!(v <= KD)) KD = v;
+          }
+
+          // nodal parameters Us
+          var tf = o.tf, Us = new Float64Array(nd), Y = 0.5;
+          function at(f, P) { return d1 ? f(P, Y) : f(P[0], P[1]); }
+          for (i = 0; i < ns; i++) {
+              Us[i * per] = at(tf[1], sites[i]);
+              if (herm && d1) Us[i * per + 1] = at(tf[2], sites[i]);
+              if (herm && !d1) { Us[i * per + 1] = at(tf[2], sites[i]); Us[i * per + 2] = at(tf[3], sites[i]); Us[i * per + 3] = at(tf[5], sites[i]); }
+          }
+          var fitted = false;
+          if (o.fitted && !herm) { // parameters solved so that the curve passes through the nodes: N(nodes)*Us = u(nodes)
+              var sol = UT_LinAlg.ldiv(Sn[0], Array.from(Us)), ok = true;
+              for (i = 0; i < nd; i++) if (!isFinite(sol[i])) ok = false;
+              if (ok) { Us = sol; fitted = true; }
+          }
+
+          // approximate & relative error of the chosen output
+          var approx = matvec(S[o.q], Us), fx = d1 ? [1, 2, 4][o.q] : o.q + 1;
+          var pts = d1 ? o.x : o.points, exact = new Float64Array(pts.length), num = 0, den = 0;
+          for (i = 0; i < pts.length; i++) {
+              exact[i] = at(tf[fx], pts[i]);
+              if (!o.uni || o.uni[i]) { num += (approx[i] - exact[i]) * (approx[i] - exact[i]); den += exact[i] * exact[i]; }
+          }
+          var err = den > 1e-28 ? Math.sqrt(num / den) : Math.sqrt(num);
+
+          return { id: o.id, S: S, sites: sites, per: per, nd: nd, Us: Us, approx: approx, exact: exact,
+              PU: PU, KD: KD, err: err, relative: den > 1e-28, fitted: fitted,
+              rcond: S.rcond === undefined ? null : S.rcond, nskip: S.nskip || 0,
+              ms: (typeof performance !== 'undefined' ? performance.now() : 0) - t0 };
+      }
+
+      // length of the region where |N| of column c is above tol*max|N| (uniform points only), in the units of x
+      function support(S0, c, x, uni, tol) {
+          var mx = 0, i, cnt = 0, tot = 0;
+          for (i = 0; i < x.length; i++) mx = Math.max(mx, Math.abs(S0[i][c]));
+          for (i = 0; i < x.length; i++) if (!uni || uni[i]) { tot++; if (Math.abs(S0[i][c]) > tol * mx) cnt++; }
+          return (x[x.length - 1] - x[0]) * cnt / Math.max(tot - 1, 1);
+      }
+
+      return { METHODS: METHODS, method: method, defaults: defaults, linspace: linspace,
+          sites1D: sites1D, sf1D: sf1D, sites2D: sites2D, sf2D: sf2D, run: run, support: support };
+  })();
+
+  root.RZINTERP = {
+    LinAlg: UT_LinAlg, TF: TF, Model: EX_Model,
+    SF: { SF_FEMLG: SF_FEMLG, SF_FEMLG_1D: SF_FEMLG_1D, SF_FEM: SF_FEM, SF_FEM_1D: SF_FEM_1D,
+          SF_HERMITE: SF_HERMITE, SF_HERMITE_1D: SF_HERMITE_1D, SF_PIM: SF_PIM, SF_PIM_1D: SF_PIM_1D,
+          SF_RBF: SF_RBF, SF_RBF_1D: SF_RBF_1D, SF_RPIM: SF_RPIM, SF_RPIM_1D: SF_RPIM_1D,
+          SF_EFG: SF_EFG, SF_EFG_1D: SF_EFG_1D, SF_SPH: SF_SPH, SF_SPH_1D: SF_SPH_1D,
+          SF_RKPM: SF_RKPM, SF_RKPM_1D: SF_RKPM_1D, SF_NURBS: SF_NURBS, SF_NURBS_1D: SF_NURBS_1D,
+          SF_NURBS_Basis: SF_NURBS_Basis, SF_NURBS_Knots: SF_NURBS_Knots, SF_NURBS_Greville: SF_NURBS_Greville }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ═══════════════════════════════════════════════════════════════
+   Interpolation Functions Explorer — UI
+   Registered as RZTools tool 'interp'; mount with <div data-rz-tool="interp"></div>
+   Three columns: the controls, the plots and the table of properties, and the
+   scripted guide Dr RJ (Dr Razin Junior). Reads colours from the host page's
+   CSS tokens, follows the site language (body[data-rzlang]) and theme, and
+   typesets the equations of the explanation blocks (.rzt-doc [data-tex]).
+   Nothing is sent anywhere; the guide's progress and the settings are kept in
+   the reader's browser (localStorage 'rzt-interp-v1').
+   © 2026 Universiti Teknologi Malaysia - All Rights Reserved.
+   The avatar of Dr RJ is a likeness of the author; it may not be reused.
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var RZT = window.RZTools, U = RZT.util, X = window.RZINTERP, M = X.Model, TF = X.TF;
+  var KEY = 'rzt-interp-v1';
+
+  // the avatar poses live in assets/avatar/ beside dist/ (same commit as the bundle on jsDelivr)
+  var BASE = (function () {
+    var s = document.currentScript || document.getElementById('rz-tools-js');
+    var src = s && s.src ? s.src : '';
+    if (/\/dist\/[^\/]*$/.test(src)) return src.replace(/dist\/[^\/]*$/, '');
+    return 'https://cdn.jsdelivr.net/gh/RazinUTM/rz-tools@main/'; // previews with the bundle inlined
+  })();
+  var POSE = { offer: 'welcome', present: 'present', ok: 'ok', think: 'think', crossed: 'arms-crossed', thumbs: 'thumbs-up', cheer: 'cheer' };
+
+  var T = {
+    en: {
+      stage: 'Stage', st1: '1D: nodes on a line', st2: '2D: a line through a plate', fn: 'Test function', qty: 'Quantity',
+      nodes: 'Nodes', sel: 'Selected node', line: 'Line', alongx: 'along x', alongy: 'along y', par: 'Nodal parameters',
+      parU: 'u at the nodes', parS: 'solved to pass through the nodes',
+      parNote: '“u at the nodes” is what the author’s comparison driver does. “Solved” finds the parameters that make the curve pass through the nodes; it changes only the methods that do not already do so.',
+      tf1d: 'In 1D the test function is taken along the centre line y = 0.5.', tf2d: 'The plate is 1 × 1; every method uses the same grid of nodes.',
+      methods: 'Methods', methodsNote: 'Switch a method on to see its curve and its parameters. Parameters are multiples of the node spacing.',
+      famFem: 'Finite elements', famIga: 'IGA', famMf: 'Meshfree', fixed2d: '(fixed in 2D)', reset: 'Back to the starting settings',
+      pFit: 'Fit against the exact curve', pFitS: 'Every active method and the exact curve. Markers sit at the nodes of each method (B-spline: its control points; in 2D, where the line crosses the grid lines of the nodes). Move the pointer over the plot to read the values.',
+      cut: 'The y-axis follows the exact curve, so a curve that is far from it is cut.',
+      pNode: 'Shape function of the selected node', pNodeS: 'Every active method; a marker is 1 at the node itself and 0 at the others when the method has the Kronecker delta property.',
+      pAll: 'Every shape function of', pAllS: 'Dashed line: the sum of the shape functions (1 for u when the method is a partition of unity; 0 for a derivative).',
+      pTab: 'Properties, calculated live', exact: 'exact',
+      tabNote: 'max |ΣN − 1|: partition of unity. max |N(xⱼ) − δᵢⱼ|: Kronecker delta at the nodes. Support: length where |N| of the selected node is above 10⁻⁶ of its peak. Error: ‖approximate − exact‖ ÷ ‖exact‖ at the plotted points. rcond: reciprocal condition number of the matrix that is solved (near 10⁻¹⁶ the matrix is singular to working precision). ms: time in this browser.',
+      thM: 'Method', thN: 'unknowns', thSup: 'support ÷ spacing', thErr: 'error of', thNotes: 'notes',
+      rjHead: 'Guide · Dr Razin Junior (RJ)', step: 'Step', goto: 'Go to', hint: 'Hint', skip: 'Skip', back: 'Bring back skipped steps', again: 'Start the guide again',
+      done: 'Well done. You have finished every step. You can keep exploring: change one thing at a time and watch the table.',
+      ended: 'You have reached the end of the list. Some steps were skipped; you can bring them back whenever you are ready.'
+    },
+    ms: {
+      stage: 'Peringkat', st1: '1D: nod pada satu garis', st2: '2D: satu garis merentas plat', fn: 'Fungsi ujian', qty: 'Kuantiti',
+      nodes: 'Bilangan nod', sel: 'Nod terpilih', line: 'Garis', alongx: 'sepanjang x', alongy: 'sepanjang y', par: 'Nodal parameter',
+      parU: 'u di nod', parS: 'diselesaikan supaya melalui nod',
+      parNote: '“u di nod” ialah cara pemacu perbandingan penulis. “Diselesaikan” mencari parameter yang menjadikan lengkung melalui nod; ia hanya mengubah kaedah yang belum berbuat demikian.',
+      tf1d: 'Dalam 1D, fungsi ujian diambil sepanjang garis tengah y = 0.5.', tf2d: 'Plat berukuran 1 × 1; setiap kaedah menggunakan grid nod yang sama.',
+      methods: 'Kaedah', methodsNote: 'Hidupkan sesuatu kaedah untuk melihat lengkung dan parameternya. Parameter ialah gandaan jarak nod.',
+      famFem: 'Finite element', famIga: 'IGA', famMf: 'Meshfree', fixed2d: '(tetap dalam 2D)', reset: 'Kembali ke tetapan permulaan',
+      pFit: 'Fitting lawan lengkung tepat', pFitS: 'Setiap kaedah aktif dan lengkung tepat. Marker berada di nod setiap kaedah (B-spline: control point-nya; dalam 2D, di tempat garis memotong garis grid nod). Gerakkan penunjuk di atas plot untuk membaca nilai.',
+      cut: 'Paksi-y mengikut lengkung tepat, jadi lengkung yang jauh tersasar dipotong.',
+      pNode: 'Shape function bagi nod terpilih', pNodeS: 'Setiap kaedah aktif; marker bernilai 1 di nod sendiri dan 0 di nod lain apabila kaedah itu mempunyai sifat Kronecker delta.',
+      pAll: 'Semua shape function bagi', pAllS: 'Garis putus-putus: jumlah shape function (1 bagi u apabila kaedah itu partition of unity; 0 bagi terbitan).',
+      pTab: 'Sifat, dikira secara langsung', exact: 'tepat',
+      tabNote: 'max |ΣN − 1|: partition of unity. max |N(xⱼ) − δᵢⱼ|: Kronecker delta di nod. Support: panjang di mana |N| bagi nod terpilih melebihi 10⁻⁶ daripada puncaknya. Ralat: ‖anggaran − tepat‖ ÷ ‖tepat‖ pada titik yang diplot. rcond: reciprocal condition number bagi matriks yang diselesaikan (sekitar 10⁻¹⁶ matriks itu singular pada ketepatan kiraan). ms: masa dalam browser ini.',
+      thM: 'Kaedah', thN: 'unknown', thSup: 'support ÷ jarak', thErr: 'ralat', thNotes: 'catatan',
+      rjHead: 'Panduan · Dr Razin Junior (RJ)', step: 'Langkah', goto: 'Go to', hint: 'Hint', skip: 'Skip', back: 'Buka semula langkah yang dilangkau', again: 'Mulakan panduan semula',
+      done: 'Syabas. Anda sudah menyelesaikan semua langkah. Anda boleh terus meneroka: ubah satu perkara pada satu masa dan perhatikan jadual.',
+      ended: 'Anda sudah sampai ke hujung senarai. Ada langkah yang dilangkau; anda boleh membukanya semula apabila anda bersedia.'
+    }
+  };
+
+  // ---------------------------------------------------------------- methods: colour, line style and marker
+  var PAL = {
+    light: { blue: '#2a78d6', orange: '#eb6834', aqua: '#1baf7a', yellow: '#eda100', magenta: '#e87ba4', green: '#008300', violet: '#6250d6', red: '#e34948' },
+    dark: { blue: '#3987e5', orange: '#d95926', aqua: '#199e70', yellow: '#c98500', magenta: '#d55181', green: '#008300', violet: '#9085e9', red: '#e66767' }
+  };
+  var MNAME = { FEM1: ['FEM linear', 'FEM linear'], FEM2: ['FEM quadratic', 'FEM quadratic'], FEMLG: ['Lagrange, one global element', 'Lagrange, satu elemen global'],
+    HERM: ['Hermite cubic', 'Hermite cubic'], NURBS: ['B-spline / NURBS (IGA)', 'B-spline / NURBS (IGA)'], PIM: ['PIM', 'PIM'], RBF: ['RBF', 'RBF'],
+    RPIM: ['RPIM', 'RPIM'], EFG: ['MLS (EFG)', 'MLS (EFG)'], RKPM: ['RKPM', 'RKPM'], SPH: ['SPH', 'SPH'] };
+  var PARL = { ac: ['shape parameter ac', 'shape parameter ac'], dc: ['dc ÷ node spacing', 'dc ÷ jarak nod'], m: ['polynomial terms m', 'bilangan sebutan polinomial m'],
+    r: ['support radius r ÷ node spacing', 'jejari support r ÷ jarak nod'], hs: ['smoothing length h ÷ node spacing', 'smoothing length h ÷ jarak nod'],
+    k: ['correction terms k', 'bilangan sebutan correction k'], p: ['degree p', 'darjah p'], w: ['weight of the selected control point', 'weight bagi control point terpilih'] };
+  var TFL = { poly2: ['x² + xy + y²', 'polynomial, degree 2', 'polinomial, darjah 2'], poly3: ['x³y³', 'polynomial, degree 3', 'polinomial, darjah 3'],
+    trig: ['sin(πx) sin(πy)', 'half wave', 'separuh gelombang'], trig2: ['sin(3πx) cos(2πy)', 'shorter waves', 'gelombang lebih pendek'],
+    exp: ['exp(2x − y)', 'exponential', 'eksponen'], gauss: ['exp(−((x−½)² + (y−½)²)/0.1)', 'Gaussian bump', 'bonggol Gaussian'],
+    spline: ['B(4x−2) B(4y−2)', 'cubic B-spline bump, C² only', 'bonggol B-spline kubik, C² sahaja'],
+    runge: ['1/(1 + 25((x−½)² + (y−½)²))', 'Runge function', 'fungsi Runge'], tanh: ['tanh(5(x + y − 1))', 'steep front', 'cerun curam'] };
+  var Q1 = ['u', 'du/dx', 'd²u/dx²'], Q2 = ['u', '∂u/∂x', '∂u/∂y', '∂²u/∂x²', '∂²u/∂x∂y', '∂²u/∂y²'];
+  var N1 = ['N', 'dN/dx', 'd²N/dx²'], N2 = ['N', '∂N/∂x', '∂N/∂y', '∂²N/∂x²', '∂²N/∂x∂y', '∂²N/∂y²'];
+
+  // ---------------------------------------------------------------- Dr RJ: the steps (text, hint, label = [EN, MS])
+  // read: explanation blocks below the tool (details id 'ix-<id>'), done when opened; ms: Explorer milestones
+  var STEPS = [
+    { id: 'g1', read: ['n1'], go: 'doc:n1', label: ['Notes: one idea', 'Nota: satu idea'],
+      text: ['Welcome. I am Dr RJ, and I will go through this tool with you, one step at a time. Let us begin with the one idea behind every method: open “One idea, many bases” in the notes below the tool.', 'Selamat datang. Saya Dr RJ, dan saya akan menemani anda dalam alatan ini, satu langkah pada satu masa. Mari kita mulakan dengan satu idea di sebalik setiap kaedah: buka “Satu idea, banyak basis” dalam nota di bawah alatan ini.'],
+      hint: ['Look for the five properties: partition of unity, Kronecker delta, reproduction, support and continuity.', 'Cari lima sifat: partition of unity, Kronecker delta, reproduction, support dan continuity.'] },
+    { id: 'g2', read: ['n2'], go: 'doc:n2', label: ['Notes: key features', 'Nota: ciri utama'],
+      text: ['Good. Now look at the table of key features. You do not need to memorise it; notice which methods pass through the nodes and which do not.', 'Bagus. Sekarang lihat jadual ciri utama. Anda tidak perlu menghafalnya; perhatikan kaedah yang melalui nod dan kaedah yang tidak.'],
+      hint: ['Read the second column from top to bottom, then the column of known weaknesses.', 'Baca lajur kedua dari atas ke bawah, kemudian lajur kelemahan yang diketahui.'] },
+    { id: 'x1', ms: 'x1', go: 'ui:methods', label: ['Methods', 'Kaedah'],
+      text: ['Let us use the tool. Switch on FEM linear and FEM quadratic together, then compare the two curves and the shape function of the selected node.', 'Mari kita gunakan alatan ini. Hidupkan FEM linear dan FEM quadratic bersama, kemudian bandingkan dua lengkung itu dan shape function bagi nod terpilih.'],
+      hint: ['Set the quantity to du/dx. Where does the derivative jump, and how large is the jump for each element type?', 'Tetapkan kuantiti kepada du/dx. Di manakah terbitan melompat, dan berapa besar lompatan itu bagi setiap jenis elemen?'] },
+    { id: 'x2', ms: 'x2', go: 'ui:fn', label: ['Test function', 'Fungsi ujian'],
+      text: ['Now one polynomial through all the nodes. Choose the runge function, switch on “Lagrange, one global element”, and raise the number of nodes to 13 or more.', 'Sekarang satu polinomial melalui semua nod. Pilih fungsi runge, hidupkan “Lagrange, satu elemen global”, dan naikkan bilangan nod kepada 13 atau lebih.'],
+      hint: ['Watch the two ends of the curve as you add nodes, and compare the error in the table with FEM quadratic for the same nodes.', 'Perhatikan dua hujung lengkung semasa anda menambah nod, dan bandingkan ralat dalam jadual dengan FEM quadratic bagi nod yang sama.'] },
+    { id: 'x3', ms: 'x3', go: 'ui:table', label: ['Properties', 'Sifat'],
+      text: ['Well done. Next, a method that does not pass through the nodes. Switch on MLS (EFG), RKPM or SPH, and read the Kronecker delta column of the table.', 'Syabas. Seterusnya, kaedah yang tidak melalui nod. Hidupkan MLS (EFG), RKPM atau SPH, dan baca lajur Kronecker delta dalam jadual.'],
+      hint: ['A value near 0 means the curve passes through the nodal values. Try changing the support radius r or the smoothing length h and see how the value moves.', 'Nilai hampir 0 bermaksud lengkung melalui nodal value. Cuba ubah jejari support r atau smoothing length h dan lihat bagaimana nilai itu berubah.'] },
+    { id: 'x4', ms: 'x4', go: 'ui:q', label: ['Quantity', 'Kuantiti'],
+      text: ['Switch on SPH and set the quantity to du/dx. The shape functions still add up to 1; look at what happens to the derivative.', 'Hidupkan SPH dan tetapkan kuantiti kepada du/dx. Jumlah shape function masih 1; lihat apa yang berlaku pada terbitannya.'],
+      hint: ['Compare the error of u with the error of du/dx in the table. A partition of unity reproduces a constant, not a slope.', 'Bandingkan ralat u dengan ralat du/dx dalam jadual. Partition of unity menghasilkan semula pemalar, bukan cerun.'] },
+    { id: 'x5', ms: 'x5', go: 'ui:fitted', label: ['Nodal parameters', 'Nodal parameter'],
+      text: ['Now isogeometric analysis. Switch on B-spline / NURBS, then change the nodal parameters from “u at the nodes” to “solved to pass through the nodes”.', 'Sekarang isogeometric analysis. Hidupkan B-spline / NURBS, kemudian tukar nodal parameter daripada “u di nod” kepada “diselesaikan supaya melalui nod”.'],
+      hint: ['Read the error before and after. Control values are not nodal values, so they must be solved from the data.', 'Baca ralat sebelum dan selepas. Control value bukan nodal value, jadi ia perlu diselesaikan daripada data.'] },
+    { id: 'x6', ms: 'x6', go: 'ui:stage', label: ['Stage', 'Peringkat'],
+      text: ['The last task in the tool: go to stage 2D, where every method fits a surface on a plate, and move the line away from the centre or turn it along y.', 'Tugasan terakhir dalam alatan ini: pergi ke peringkat 2D, di mana setiap kaedah fit satu permukaan pada plat, dan gerakkan garis dari tengah atau pusingkannya sepanjang y.'],
+      hint: ['Try the tanh function with the quantity ∂²u/∂x². Which methods stay close to the exact curve near the steep front?', 'Cuba fungsi tanh dengan kuantiti ∂²u/∂x². Kaedah yang mana kekal hampir dengan lengkung tepat berhampiran cerun curam?'] },
+    { id: 'g9', read: ['n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9', 'n10', 'n11'], need: 2, go: 'doc:n3', label: ['Notes: the methods', 'Nota: kaedah'],
+      text: ['To finish, open the notes of two methods that you compared. If one step of a derivation is not clear, note which step and bring it to class.', 'Untuk menutup, buka nota bagi dua kaedah yang anda bandingkan. Jika ada satu langkah terbitan yang kurang jelas, catat langkah yang mana dan bawa ke kelas.'],
+      hint: ['The sections on PIM, RBF, RPIM, SPH and RKPM follow the author’s own 1D notes; each ends with a remark on the weakness of the method.', 'Seksyen PIM, RBF, RPIM, SPH dan RKPM mengikut nota 1D penulis sendiri; setiap satunya berakhir dengan catatan tentang kelemahan kaedah itu.'] }
+  ];
+  var MILESTONES = ['x1', 'x2', 'x3', 'x4', 'x5', 'x6'];
+
+  // ---------------------------------------------------------------- storage (per-viewer convenience; the tool works without it)
+  function ld() { try { var v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+  function sv(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+
+  // ---------------------------------------------------------------- equations: a LaTeX subset drawn with HTML and CSS
+  var SYM = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', eta: 'η', theta: 'θ', lambda: 'λ', mu: 'μ', xi: 'ξ', pi: 'π', rho: 'ρ', sigma: 'σ', phi: 'ϕ', omega: 'ω', partial: '∂', ell: 'ℓ' };
+  var UPS = { Delta: 'Δ', Phi: 'Φ', Omega: 'Ω', Xi: 'Ξ', infty: '∞' };
+  var BIN = { cdot: '·', times: '×', ne: '≠', neq: '≠', le: '≤', ge: '≥', approx: '≈', to: '→', pm: '±', 'in': '∈' };
+  var ORD = { ldots: '…', dots: '…', cdots: '⋯', vdots: '⋮', ddots: '⋱', lbrace: '{', rbrace: '}', lbrack: '[', rbrack: ']', '{': '{', '}': '}', '|': '‖' };
+  var FUN = { sin: 1, cos: 1, tan: 1, exp: 1, log: 1, ln: 1, tanh: 1, max: 1, min: 1, det: 1 };
+  var SPC = { ',': '.17em', ';': '.28em', ':': '.22em', '!': '-.1em', quad: '1em', qquad: '2em', ' ': '.28em' };
+  var FEN = { // stretchy delimiters as SVG paths in a 10 x 100 box (stretched in height only, stroke width kept)
+    '(': 'M8 1 C1 25 1 75 8 99', ')': 'M2 1 C9 25 9 75 2 99', '[': 'M8 1 H3 V99 H8', ']': 'M2 1 H7 V99 H2',
+    '{': 'M8 1 C4 1 5 6 5 12 V40 C5 46 4 50 1 50 C4 50 5 54 5 60 V88 C5 94 4 99 8 99', '}': 'M2 1 C6 1 5 6 5 12 V40 C5 46 6 50 9 50 C6 50 5 54 5 60 V88 C5 94 6 99 2 99',
+    '|': 'M5 1 V99', '‖': 'M3 1 V99 M7 1 V99' };
+  var esc = U.esc;
+  function tex2html(src, display) {
+    var toks = src.match(/\\[a-zA-Z]+|\\[^a-zA-Z]|[0-9]+(?:\.[0-9]+)?|\s+|[^\s]/g) || [], i = 0, big = false;
+    function ws() { while (i < toks.length && /^\s+$/.test(toks[i])) i++; }
+    function peek() { ws(); return toks[i]; }
+    function next() { ws(); return toks[i++]; }
+    function raw() { // text of a {group}, spaces kept
+      var s = ''; if (peek() !== '{') return next(); next();
+      var depth = 1; while (i < toks.length) { var t = toks[i++]; if (t === '{') depth++; if (t === '}') { depth--; if (!depth) break; } s += t; }
+      return s;
+    }
+    function row(stops) {
+      var out = '';
+      while (i < toks.length) { var t = peek(); if (t === undefined || stops.indexOf(t) >= 0) break; out += scripted(); }
+      return out;
+    }
+    function arg() { if (peek() === '{') { next(); var r = row(['}']); next(); return r; } return atom(); }
+    function fence(d) {
+      var m = { '.': '', '\\{': '{', '\\}': '}', '\\lbrace': '{', '\\rbrace': '}', '\\lbrack': '[', '\\rbrack': ']', '\\|': '‖' };
+      d = m[d] !== undefined ? m[d] : d;
+      return d && FEN[d] ? '<span class="fn" aria-hidden="true"><svg viewBox="0 0 10 100" preserveAspectRatio="none"><path d="' + FEN[d] + '"/></svg></span>' : '';
+    }
+    function lr(a, inner, b) { return '<span class="lr">' + fence(a) + '<span class="in"><span>' + inner + '</span></span>' + fence(b) + '</span>'; }
+    function table(env) {
+      if (env === 'array' && peek() === '{') raw();
+      var rows = [[]];
+      while (i < toks.length) {
+        rows[rows.length - 1].push(row(['&', '\\\\', '\\end']));
+        var t = next();
+        if (t === '&') continue;
+        if (t === '\\\\') { rows.push([]); continue; }
+        raw(); break; // \end{env}
+      }
+      if (rows.length > 1 && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') rows.pop();
+      var nc = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+      var t2 = '<span class="mt' + (env === 'cases' ? ' lft' : '') + '" style="grid-template-columns:repeat(' + nc + ',auto)">' + rows.map(function (r) { var c = ''; for (var k = 0; k < nc; k++) c += '<span class="mc">' + (r[k] || '') + '</span>'; return c; }).join('') + '</span>';
+      if (env === 'bmatrix') return lr('[', t2, ']');
+      if (env === 'pmatrix') return lr('(', t2, ')');
+      if (env === 'cases') return lr('{', t2, '.');
+      return t2;
+    }
+    function atom() {
+      var t = next(); big = false;
+      if (t === undefined) return '';
+      if (t === '{') { var r = row(['}']); next(); return r; }
+      if (/^[0-9]/.test(t)) return t;
+      if (/^[a-zA-Z]$/.test(t)) return '<i>' + t + '</i>';
+      if (t === "'") return '′';
+      if (t.charAt(0) === '\\') {
+        var c = t.slice(1);
+        if (c === 'frac') { var a = arg(), b = arg(); return '<span class="fr"><span class="nu">' + a + '</span><span class="de">' + b + '</span></span>'; }
+        if (c === 'sqrt') return '<span class="sq">√<span class="rd">' + arg() + '</span></span>';
+        if (c === 'mathbf' || c === 'boldsymbol' || c === 'bm') return '<b class="bf">' + arg().replace(/<\/?i>/g, '') + '</b>';
+        if (c === 'mathrm') return '<span class="rm">' + esc(raw()) + '</span>';
+        if (c === 'text') return '<span class="tx">' + esc(raw()) + '</span>';
+        if (c === 'hat' || c === 'bar' || c === 'tilde') return '<span class="ac ' + c + '">' + arg() + '</span>';
+        if (c === 'left') { var d = next(), inner = row(['\\right']); next(); var d2 = next(); return lr(d, inner, d2); }
+        if (c === 'begin') return table(raw());
+        if (SPC[c] !== undefined) return '<span class="sp" style="margin-left:' + SPC[c] + '"></span>';
+        if (SYM[c]) return '<i>' + SYM[c] + '</i>';
+        if (UPS[c]) return UPS[c];
+        if (FUN[c]) return '<span class="rm fnm">' + c + '</span>';
+        if (BIN[c]) return '<span class="bn">' + BIN[c] + '</span>';
+        if (ORD[c]) return ORD[c];
+        if (c === 'sum' || c === 'prod' || c === 'int') { big = c; return '<span class="bg ' + c + '">' + { sum: '∑', prod: '∏', 'int': '∫' }[c] + '</span>'; }
+        return esc(t);
+      }
+      if (t === '-') return '<span class="bn">−</span>';
+      if (t === '=' || t === '+' || t === '<' || t === '>') return '<span class="bn">' + esc(t) + '</span>';
+      if (t === ',') return '<span class="pc">,</span>';
+      return esc(t);
+    }
+    function scripted() {
+      var first = (i === 0), base = atom(), wasBig = big, sub = null, sup = null;
+      if (first && base === '<span class="bn">−</span>') base = '−'; // a leading minus is a sign, not an operation
+      while (peek() === '_' || peek() === '^') { var c = next(), a = arg(); if (c === '_') sub = a; else sup = a; }
+      if (wasBig && display && wasBig !== 'int' && (sub !== null || sup !== null))
+        return '<span class="bo"><span class="lm">' + (sup || '') + '</span>' + base + '<span class="lm">' + (sub || '') + '</span></span>';
+      if (sub !== null && sup !== null) return base + '<span class="ss"><span>' + sup + '</span><span>' + sub + '</span></span>';
+      if (sub !== null) return base + '<sub>' + sub + '</sub>';
+      if (sup !== null) return base + '<sup>' + sup + '</sup>';
+      return base;
+    }
+    return '<span class="rzt-m' + (display ? ' dm' : '') + '" role="math" aria-label="' + esc(src) + '">' + row([]) + '</span>';
+  }
+  RZT.tex2html = tex2html;
+  // the explanation blocks carry the LaTeX source in data-tex (display: .rzt-ix-eq with data-n; inline: .rzt-ix-tex)
+  function typesetDoc() {
+    Array.prototype.forEach.call(document.querySelectorAll('.rzt-doc [data-tex]:not([data-done])'), function (el) {
+      var src = el.getAttribute('data-tex'), disp = el.classList.contains('rzt-ix-eq');
+      el.setAttribute('data-done', '1');
+      try {
+        el.innerHTML = disp ? '<span class="rzt-ix-eqm">' + tex2html(src, true) + '</span>' + (el.getAttribute('data-n') ? '<span class="rzt-ix-eqn">(' + esc(el.getAttribute('data-n')) + ')</span>' : '') : tex2html(src, false);
+      } catch (e) { el.textContent = src; }
+    });
+  }
+
+  // ---------------------------------------------------------------- canvas chart with a hover read-out and markers at the nodes
+  function Chart(host, env) {
+    host.innerHTML = '<canvas class="rzt-ix-cv" role="img"></canvas><div class="rzt-ix-tip" hidden></div>';
+    var cv = host.firstChild, tip = host.lastChild, D = null, self = this, hover = null;
+    function nice(lo, hi, n) {
+      var span = hi - lo; if (!(span > 0)) { span = Math.abs(lo) || 1; lo -= span / 2; hi += span / 2; span = hi - lo; }
+      var step = U.niceStep(span, n), t = [], v = Math.ceil(lo / step - 1e-9) * step;
+      for (; v <= hi + step * 1e-9; v += step) t.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+      return t;
+    }
+    function tick(v) { var a = Math.abs(v); if (a === 0) return '0'; if (a >= 1e4 || a < 1e-3) return U.sci(v); return String(+v.toPrecision(4)).replace(/^-/, '−'); }
+    function marker(g, kind, x, y, r) {
+      g.beginPath();
+      if (kind === 'circle') g.arc(x, y, r, 0, 6.2832);
+      else if (kind === 'square') g.rect(x - r, y - r, 2 * r, 2 * r);
+      else if (kind === 'triangle') { g.moveTo(x, y - r * 1.2); g.lineTo(x + r * 1.1, y + r); g.lineTo(x - r * 1.1, y + r); g.closePath(); }
+      else if (kind === 'diamond') { g.moveTo(x, y - r * 1.3); g.lineTo(x + r * 1.3, y); g.lineTo(x, y + r * 1.3); g.lineTo(x - r * 1.3, y); g.closePath(); }
+      else if (kind === 'cross') { g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); }
+      else { g.moveTo(x - r * 1.2, y); g.lineTo(x + r * 1.2, y); g.moveTo(x, y - r * 1.2); g.lineTo(x, y + r * 1.2); }
+    }
+    function valueAt(s, xm) { // value of the curve at xm: the plotted point there, or between its two neighbours
+      var x = s.x, lo = 0, hi = x.length - 1;
+      if (xm <= x[0]) return s.y[0];
+      if (xm >= x[hi]) return s.y[hi];
+      while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (x[mid] < xm) lo = mid; else hi = mid; }
+      if (x[hi] === xm || x[hi] === x[lo]) return s.y[hi];
+      return s.y[lo] + (xm - x[lo]) / (x[hi] - x[lo]) * (s.y[hi] - s.y[lo]);
+    }
+    this.draw = function (d) {
+      if (d) D = d; if (!D) return;
+      var C = env.C, W = host.clientWidth || 600, H = Math.round(Math.min(Math.max(W * (D.aspect || 0.5), 200), 380));
+      var dpr = window.devicePixelRatio || 1;
+      cv.style.height = H + 'px'; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      var ml = 52, mr = 10, mt = 10, mb = 38, pw = W - ml - mr, ph = H - mt - mb;
+      var x0 = D.xlim[0], x1 = D.xlim[1], y0 = D.ylim[0], y1 = D.ylim[1];
+      var X = function (x) { return ml + (x - x0) / (x1 - x0) * pw; }, Y = function (y) { return mt + (1 - (y - y0) / (y1 - y0)) * ph; };
+      self.geom = { ml: ml, mt: mt, pw: pw, ph: ph, x0: x0, x1: x1 };
+      g.font = '11px "IBM Plex Mono", ui-monospace, monospace'; g.lineWidth = 1;
+      g.textAlign = 'right'; g.textBaseline = 'middle';
+      nice(y0, y1, Math.max(3, Math.round(ph / 46))).forEach(function (v) {
+        g.strokeStyle = v === 0 ? C.fg2 : C.border; g.globalAlpha = v === 0 ? 0.6 : 1;
+        g.beginPath(); g.moveTo(ml, Math.round(Y(v)) + 0.5); g.lineTo(ml + pw, Math.round(Y(v)) + 0.5); g.stroke(); g.globalAlpha = 1;
+        g.fillStyle = C.fg2; g.fillText(tick(v), ml - 6, Y(v));
+      });
+      g.textAlign = 'center'; g.textBaseline = 'top';
+      nice(x0, x1, Math.max(4, Math.round(pw / 80))).forEach(function (v) {
+        g.strokeStyle = C.border; g.beginPath(); g.moveTo(Math.round(X(v)) + 0.5, mt); g.lineTo(Math.round(X(v)) + 0.5, mt + ph); g.stroke();
+        g.fillStyle = C.fg2; g.fillText(tick(v), X(v), mt + ph + 6);
+      });
+      g.fillStyle = C.fg2; g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(D.xlab || 'x', ml + pw, H - 2);
+      g.save(); g.translate(12, mt + ph / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(D.ylab || '', 0, 0); g.restore();
+      // nodes of the grid as triangles on the x-axis; the selected node larger and darker
+      (D.nodes || []).forEach(function (xn, i) {
+        var s = i === D.sel; g.fillStyle = s ? C.fg : C.fg2; g.globalAlpha = s ? 1 : 0.55; g.beginPath();
+        g.moveTo(X(xn), mt + ph - (s ? 9 : 6)); g.lineTo(X(xn) + (s ? 5 : 3.5), mt + ph); g.lineTo(X(xn) - (s ? 5 : 3.5), mt + ph); g.closePath(); g.fill(); g.globalAlpha = 1;
+      });
+      g.save(); g.beginPath(); g.rect(ml, mt, pw, ph); g.clip();
+      var clipped = false;
+      D.series.forEach(function (s) {
+        g.strokeStyle = s.color; g.fillStyle = s.color; g.lineWidth = s.width || 2; g.setLineDash(s.dash || []); g.globalAlpha = s.alpha || 1; g.lineJoin = 'round';
+        g.beginPath(); var pen = false;
+        for (var i = 0; i < s.x.length; i++) {
+          var v = s.y[i];
+          if (!isFinite(v)) { pen = false; continue; }
+          if (v > y1 || v < y0) clipped = true;
+          var py = Math.max(-1e4, Math.min(1e4, Y(v)));
+          if (pen) g.lineTo(X(s.x[i]), py); else { g.moveTo(X(s.x[i]), py); pen = true; }
+        }
+        g.stroke(); g.setLineDash([]);
+        if (s.mk && s.mkx) { // markers at the nodes of the method, on the curve
+          g.lineWidth = 1.6;
+          for (var k = 0; k < s.mkx.length; k++) {
+            var vm = valueAt(s, s.mkx[k]);
+            if (isFinite(vm)) { marker(g, s.mk, X(s.mkx[k]), Y(vm), 3.8); if (s.mk === 'cross' || s.mk === 'plus') g.stroke(); else g.fill(); }
+          }
+        }
+        g.globalAlpha = 1;
+      });
+      if (hover !== null) { g.strokeStyle = C.fg2; g.lineWidth = 1; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X(hover), mt); g.lineTo(X(hover), mt + ph); g.stroke(); g.setLineDash([]); }
+      g.restore();
+      self.clipped = clipped;
+      cv.setAttribute('aria-label', D.aria || '');
+    };
+    function at(ev) {
+      if (!D || !self.geom) return;
+      var r = cv.getBoundingClientRect(), G = self.geom, px = ev.clientX - r.left;
+      if (px < G.ml || px > G.ml + G.pw) { leave(); return; }
+      var x = G.x0 + (px - G.ml) / G.pw * (G.x1 - G.x0), rows = [];
+      hover = x;
+      D.series.forEach(function (s) {
+        if (s.quiet) return;
+        var b = 0, bd = Infinity; for (var i = 0; i < s.x.length; i++) { var dd = Math.abs(s.x[i] - x); if (dd < bd) { bd = dd; b = i; } }
+        rows.push('<div><i style="background:' + s.color + '"></i><span>' + esc(s.label) + '</span><b>' + env.fmt(s.y[b]) + '</b></div>');
+      });
+      tip.innerHTML = '<div class="h">' + esc(D.xlab || 'x') + ' = ' + x.toFixed(3) + '</div>' + rows.join('');
+      tip.hidden = false;
+      var tw = tip.offsetWidth, left = px + 14; if (left + tw > r.width - 4) left = px - tw - 14; if (left < 4) left = 4;
+      tip.style.left = left + 'px'; tip.style.top = (G.mt + 6) + 'px';
+      self.draw();
+    }
+    function leave() { if (hover !== null) { hover = null; tip.hidden = true; self.draw(); } }
+    cv.addEventListener('pointermove', at); cv.addEventListener('pointerdown', at); cv.addEventListener('pointerleave', leave);
+  }
+
+  /* ── markup ──────────────────────────────────────────────────── */
+  var HTML =
+    '<div class="rzt-body rzt-ix">' +
+      '<div class="rzt-ctrl rzt-ix-ctrl">' +
+        '<div class="rzt-field rzt-wide" data-at="stage"><span class="rzt-lab" data-k="stage"></span><div class="rzt-seg" data-seg="stage"></div></div>' +
+        '<label class="rzt-field rzt-wide" data-at="fn"><span class="rzt-lab" data-k="fn"></span><select class="rzt-sel" data-in="tf"></select><span class="rzt-size" data-out="tfnote"></span></label>' +
+        '<div class="rzt-field rzt-wide" data-at="q"><span class="rzt-lab" data-k="qty"></span><div class="rzt-seg rzt-ix-wrap" data-seg="q"></div></div>' +
+        '<label class="rzt-field"><span class="rzt-lab"><span data-k="nodes"></span><output data-out="n"></output></span><input class="rzt-rng" type="range" data-in="n"></label>' +
+        '<label class="rzt-field" data-box="sel"><span class="rzt-lab"><span data-k="sel"></span><output data-out="sel"></output></span><input class="rzt-rng" type="range" min="1" step="1" data-in="sel"></label>' +
+        '<div class="rzt-field" data-box="line" hidden><span class="rzt-lab"><span data-k="line"></span><output data-out="pos"></output></span><div class="rzt-seg" data-seg="dir"></div><input class="rzt-rng" type="range" min="0" max="1" step="0.05" data-in="pos"></div>' +
+        '<div class="rzt-field rzt-wide" data-at="fitted"><span class="rzt-lab" data-k="par"></span><div class="rzt-seg rzt-ix-col" data-seg="fitted"></div><span class="rzt-size" data-k="parNote"></span></div>' +
+        '<div class="rzt-grp" data-k="methods"></div>' +
+        '<p class="rzt-size rzt-wide" data-k="methodsNote"></p>' +
+        '<div class="rzt-wide rzt-ix-methods" data-at="methods" data-box="methods"></div>' +
+        '<button type="button" class="rzt-btn rzt-reset rzt-wide" data-act="reset" data-k="reset"></button>' +
+      '</div>' +
+      '<div class="rzt-main rzt-ix-main">' +
+        '<div class="rzt-plot"><div class="rzt-ph"><span class="rzt-h" data-k="pFit"></span><span class="rzt-sub" data-k="pFitS"></span><div class="rzt-legend" data-lg="fit"></div></div><div class="rzt-ix-plot" data-cv="fit"></div><p class="rzt-size" data-out="cut"></p></div>' +
+        '<div class="rzt-pair" data-box="shape">' +
+          '<div class="rzt-plot"><div class="rzt-ph"><span class="rzt-h" data-k="pNode"></span><span class="rzt-sub" data-k="pNodeS"></span></div><div class="rzt-ix-plot" data-cv="node"></div></div>' +
+          '<div class="rzt-plot"><div class="rzt-ph"><span class="rzt-h"><span data-k="pAll"></span> <select class="rzt-sel rzt-sel-inline" data-in="focus"></select></span><span class="rzt-sub" data-k="pAllS"></span></div><div class="rzt-ix-plot" data-cv="all"></div></div>' +
+        '</div>' +
+        '<div class="rzt-plot" data-at="table"><div class="rzt-ph"><span class="rzt-h" data-k="pTab"></span></div>' +
+          '<div class="rzt-ix-tbl"><table class="rzt-tbl"><thead><tr data-th></tr></thead><tbody data-tb></tbody></table></div>' +
+          '<p class="rzt-size" data-k="tabNote"></p></div>' +
+      '</div>' +
+      '<aside class="rzt-rj" data-box="rj">' +
+        '<div class="rzt-rj-head"><i></i><span data-k="rjHead"></span></div>' +
+        '<div class="rzt-rj-box"><div class="rzt-rj-bubble" data-rj="bubble">' +
+          '<span class="rzt-rj-badge">Dr RJ</span><span class="rzt-rj-step" data-rj="step"></span>' +
+          '<div class="rzt-rj-say" data-rj="say" aria-live="polite"></div><div class="rzt-rj-act" data-rj="act"></div><div class="rzt-rj-dots" data-rj="dots" aria-hidden="true"></div>' +
+        '</div><img class="rzt-rj-av" data-rj="av" alt="" aria-hidden="true" decoding="async"></div>' +
+      '</aside>' +
+    '</div>';
+
+  var DEF = { stage: 1, tf: 2, q: 0, n: 7, sel: 3, fitted: false, n2: 7, dir: 'x', pos: 0.5, focus: 'FEM1', on: { FEM1: true, RPIM: true, NURBS: true } };
+
+  RZT.register('interp', function (root) {
+    root.classList.add('rzt', 'rzt-on', 'rzt-ix-root');
+    root.innerHTML = HTML;
+    typesetDoc();
+
+    var P = ld(); if (!P.read || typeof P.read !== 'object') P.read = {}; if (!P.ms || typeof P.ms !== 'object') P.ms = {}; if (!P.skip || typeof P.skip !== 'object') P.skip = {};
+    var S = JSON.parse(JSON.stringify(DEF)); S.par = {};
+    M.METHODS.forEach(function (m) { S.par[m.id] = M.defaults(m.id); });
+    restore(P.x);
+    var lang = 'en', env = { C: U.readColors(root), fmt: fmtE }, R = { runs: [], s: [], exact: [] }, hintOpen = false;
+    function q(sel) { return root.querySelector(sel); }
+    function qa(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+    function t(k) { return (T[lang] || T.en)[k] || T.en[k] || k; }
+    function L(en, ms) { return lang === 'ms' ? ms : en; }
+    function col(m) { return PAL[env.C.dark ? 'dark' : 'light'][m.col]; }
+    function name(id) { return MNAME[id][lang === 'ms' ? 1 : 0]; }
+    function fmtE(v) { if (v === null || v === undefined || isNaN(v)) return '—'; if (v === 0) return '0'; var a = Math.abs(v); if (a >= 0.01 && a < 1000) return String(+v.toPrecision(3)).replace(/^-/, '−'); return U.sci(v).replace(/^-/, '−'); }
+
+    function restore(st) {
+      if (!st || typeof st !== 'object') return;
+      ['stage', 'tf', 'q', 'n', 'sel', 'fitted', 'n2', 'dir', 'pos', 'focus'].forEach(function (k) { if (st[k] !== undefined && typeof st[k] === typeof S[k]) S[k] = st[k]; });
+      if (st.on && typeof st.on === 'object') { S.on = {}; M.METHODS.forEach(function (m) { if (st.on[m.id]) S.on[m.id] = true; }); }
+      if (st.par) M.METHODS.forEach(function (m) { Object.keys(m.par).forEach(function (k) { var v = st.par[m.id] && st.par[m.id][k], p = m.par[k]; if (typeof v === 'number' && v >= p[1] && v <= p[2]) S.par[m.id][k] = v; }); });
+      S.n = Math.min(21, Math.max(3, S.n | 0)); S.n2 = [5, 7, 9, 11].indexOf(S.n2) < 0 ? 7 : S.n2; S.sel = Math.min(S.n - 1, Math.max(0, S.sel | 0));
+      S.tf = Math.min(TF.length - 1, Math.max(0, S.tf | 0)); if (S.stage !== 2) S.stage = 1; S.q = Math.min(S.stage === 1 ? 2 : 5, Math.max(0, S.q | 0));
+      S.pos = Math.min(1, Math.max(0, S.pos)); if (S.dir !== 'y') S.dir = 'x';
+    }
+    function save() { P.x = JSON.parse(JSON.stringify(S)); sv(P); }
+    function active() { return M.METHODS.filter(function (m) { return S.on[m.id]; }); }
+
+    /* ── calculation ─────────────────────────────────────────── */
+    function points1D(n, ids) { // uniform points + a point just left of every interior node and knot (to draw the jumps)
+      var Mx = 20 * (n - 1) * Math.max(1, Math.round(12 / (n - 1))), x = [], uni = [], i, extra = {};
+      for (i = 1; i < n - 1; i++) extra[(i / (n - 1) - 1e-9).toFixed(12)] = 1;
+      if (ids.indexOf('NURBS') >= 0) {
+        var Pd = Math.min(S.par.NURBS.p, n - 1), kn = X.SF.SF_NURBS_Knots(n, Pd, 1);
+        for (i = Pd + 1; i < kn.length - Pd - 1; i++) extra[(kn[i] - 1e-9).toFixed(12)] = 1;
+      }
+      var all = [];
+      for (i = 0; i <= Mx; i++) all.push([i / Mx, 1]);
+      Object.keys(extra).forEach(function (k) { all.push([+k, 0]); });
+      all.sort(function (a, b) { return a[0] - b[0]; });
+      all.forEach(function (a) { x.push(a[0]); uni.push(a[1]); });
+      return { x: x, uni: uni };
+    }
+    function compute() {
+      var ids = active().map(function (m) { return m.id; }), tf = TF[S.tf];
+      R.runs = []; R.err = null;
+      try {
+        if (S.stage === 1) {
+          var Pt = points1D(S.n, ids);
+          R.x = Pt.x; R.uni = Pt.uni; R.s = Pt.x;
+          R.exact = Pt.x.map(function (x) { return tf[[1, 2, 4][S.q]](x, 0.5); });
+          ids.forEach(function (id) { R.runs.push(M.run({ dim: 1, id: id, n: S.n, p: S.par[id], sel: S.sel, fitted: S.fitted, tf: tf, x: Pt.x, uni: Pt.uni, q: S.q })); });
+        } else {
+          var s = M.linspace(0, 1, 101), pts = s.map(function (v) { return S.dir === 'x' ? [v, S.pos] : [S.pos, v]; });
+          R.x = s; R.uni = null; R.s = s;
+          R.exact = pts.map(function (p) { return tf[S.q + 1](p[0], p[1]); });
+          ids.forEach(function (id) { R.runs.push(M.run({ dim: 2, id: id, n: S.n2, p: S.par[id], sel: -1, fitted: S.fitted, tf: tf, points: pts, uni: null, q: S.q })); });
+        }
+      } catch (e) { R.err = String(e && e.message || e); }
+    }
+
+    /* ── drawing ─────────────────────────────────────────────── */
+    var chFit = new Chart(q('[data-cv="fit"]'), env), chNode = new Chart(q('[data-cv="node"]'), env), chAll = new Chart(q('[data-cv="all"]'), env);
+    function robust(series) { // limits that are not taken over by one wild curve
+      var spans = [], lo = Infinity, hi = -Infinity;
+      series.forEach(function (s) { var a = Infinity, b = -Infinity; s.y.forEach(function (v) { if (isFinite(v)) { if (v < a) a = v; if (v > b) b = v; } }); if (b >= a) spans.push([a, b]); });
+      if (!spans.length) return [-1, 1];
+      var w = spans.map(function (p) { return p[1] - p[0]; }).sort(function (a, b) { return a - b; }), med = w[Math.floor((w.length - 1) / 2)] || 1;
+      spans.forEach(function (p) { var c = (p[0] + p[1]) / 2, half = Math.min((p[1] - p[0]) / 2, 2.5 * med); lo = Math.min(lo, c - half, Math.max(p[0], c - half)); hi = Math.max(hi, Math.min(p[1], c + half)); });
+      if (!(hi > lo)) { lo -= 0.5; hi += 0.5; }
+      var pad = 0.06 * (hi - lo); return [lo - pad, hi + pad];
+    }
+    function sitesAlong(r) { // nodes of the method along the plotted axis (B-spline: its control points)
+      if (S.stage === 1) return r.sites;
+      var k = S.dir === 'x' ? 0 : 1, seen = {}, out = [];
+      r.sites.forEach(function (p) { if (!seen[p[k]]) { seen[p[k]] = 1; out.push(p[k]); } });
+      return out.sort(function (a, b) { return a - b; });
+    }
+    var MKSVG = { circle: '<circle cx="17" cy="6" r="3.4"/>', square: '<rect x="13.6" y="2.6" width="6.8" height="6.8"/>', triangle: '<path d="M17 1.8 21 9.6H13z"/>',
+      diamond: '<path d="M17 1.4 21.6 6 17 10.6 12.4 6z"/>', cross: '<path d="M13.6 2.6 20.4 9.4M20.4 2.6 13.6 9.4" fill="none" stroke-width="1.6"/>', plus: '<path d="M12.6 6H21.4M17 1.6V10.4" fill="none" stroke-width="1.6"/>' };
+    function swatch(c, dash, mk, w) {
+      return '<svg class="rzt-ix-sw" width="34" height="12" aria-hidden="true"><line x1="1" y1="6" x2="33" y2="6" stroke="' + c + '" stroke-width="' + (w || 2) + '" stroke-dasharray="' + (dash || []).join(' ') + '"/>' + (mk ? '<g fill="' + c + '" stroke="' + c + '">' + MKSVG[mk] + '</g>' : '') + '</svg>';
+    }
+    function draw() {
+      var d1 = S.stage === 1, qn = d1 ? Q1[S.q] : Q2[S.q], nn = d1 ? N1[S.q] : N2[S.q], C = env.C;
+      var xlab = d1 ? 'x' : (S.dir === 'x' ? 'x  (y = ' + S.pos.toFixed(2) + ')' : 'y  (x = ' + S.pos.toFixed(2) + ')');
+      var nodes = M.linspace(0, 1, d1 ? S.n : S.n2);
+      // 1. fit: every active method against the exact curve; the y-axis follows the exact curve (as in MAIN_CompareSF)
+      var F = R.exact, fmin = Math.min.apply(null, F), fmax = Math.max.apply(null, F), amax = Math.max(Math.abs(fmin), Math.abs(fmax));
+      var dd = Math.max(fmax - fmin, 0.1 * amax, 1e-9);
+      var series = R.runs.map(function (r) { var m = M.method(r.id); return { label: name(r.id), color: col(m), dash: m.dash, mk: m.mk, mkx: sitesAlong(r), x: R.s, y: Array.from(r.approx) }; });
+      series.push({ label: t('exact'), color: C.fg, dash: [5, 4], width: 1.6, x: R.s, y: F });
+      chFit.draw({ series: series, xlim: [0, 1], ylim: [fmin - 0.25 * dd, fmax + 0.25 * dd], xlab: xlab, ylab: qn, nodes: nodes, sel: d1 ? S.sel : -1, aspect: 0.5,
+        aria: t('pFit') + ': ' + TF[S.tf][0] + ', ' + qn });
+      q('[data-out="cut"]').textContent = chFit.clipped ? t('cut') : '';
+      q('[data-lg="fit"]').innerHTML = series.map(function (s) { return '<span>' + swatch(s.color, s.dash, s.mk, s.width) + esc(s.label) + '</span>'; }).join('');
+      // 2. the SF of the selected node, every active method; 3. every SF of one method (1D only)
+      q('[data-box="shape"]').hidden = !d1;
+      if (d1) {
+        var s2 = R.runs.map(function (r) { var m = M.method(r.id), c = S.sel * r.per; return { label: name(r.id), color: col(m), dash: m.dash, mk: m.mk, mkx: r.sites, x: R.s, y: R.s.map(function (_, i) { return r.S[S.q][i][c]; }) }; });
+        chNode.draw({ series: s2, xlim: [0, 1], ylim: robust(s2), xlab: 'x', ylab: nn + ', ' + L('node', 'nod') + ' ' + (S.sel + 1), nodes: nodes, sel: S.sel, aspect: 0.62, aria: t('pNode') });
+        var fr = null; R.runs.forEach(function (r) { if (r.id === S.focus) fr = r; }); if (!fr && R.runs.length) { fr = R.runs[0]; S.focus = fr.id; }
+        q('[data-in="focus"]').innerHTML = R.runs.map(function (r) { return '<option value="' + r.id + '"' + (r.id === S.focus ? ' selected' : '') + '>' + esc(name(r.id)) + '</option>'; }).join('');
+        var s3 = [];
+        if (fr) {
+          var m3 = M.method(fr.id), c3 = col(m3), cs = S.sel * fr.per;
+          for (var c = 0; c < fr.nd; c++) if (c !== cs) (function (c) {
+            s3.push({ label: (fr.per > 1 && c % fr.per ? L('slope ', 'cerun ') : 'N') + (Math.floor(c / fr.per) + 1), color: c3, alpha: 0.4, width: 1.2, dash: fr.per > 1 && c % fr.per ? [4, 3] : [], quiet: fr.nd > 9, x: R.s, y: R.s.map(function (_, i) { return fr.S[S.q][i][c]; }) });
+          })(c);
+          s3.push({ label: nn + ' ' + (S.sel + 1), color: c3, width: 2.6, mk: m3.mk, mkx: fr.sites, x: R.s, y: R.s.map(function (_, i) { return fr.S[S.q][i][cs]; }) });
+          s3.push({ label: 'Σ ' + nn, color: C.fg, dash: [5, 4], width: 1.4, x: R.s, y: R.s.map(function (_, i) { var v = 0; for (var c = 0; c < fr.nd; c += fr.per) v += fr.S[S.q][i][c]; return v; }) });
+        }
+        chAll.draw({ series: s3, xlim: [0, 1], ylim: robust(s3), xlab: 'x', ylab: nn, nodes: fr ? fr.sites : nodes, sel: S.sel, aspect: 0.62, aria: t('pAll') });
+      }
+      table();
+    }
+    function table() {
+      var d1 = S.stage === 1, h = 1 / ((d1 ? S.n : S.n2) - 1), rows = '';
+      q('[data-th]').innerHTML = '<th>' + t('thM') + '</th><th>' + t('thN') + '</th><th>max |ΣN − 1|</th><th>max |N(xⱼ) − δᵢⱼ|</th><th>' + (d1 ? t('thSup') + ', ' + L('node', 'nod') + ' ' + (S.sel + 1) : 'support') + '</th><th>' + t('thErr') + ' ' + (d1 ? Q1[S.q] : Q2[S.q]) + '</th><th>rcond</th><th>ms</th><th>' + t('thNotes') + '</th>';
+      R.runs.forEach(function (r) {
+        var m = M.method(r.id), notes = [];
+        if (r.rcond !== null && r.rcond < 1e-12) notes.push(L('matrix close to singular', 'matriks hampir singular'));
+        if (r.nskip) notes.push(r.nskip + L(' points skipped: increase r or h', ' titik dilangkau: besarkan r atau h'));
+        if (r.fitted) notes.push(L('parameters solved', 'parameter diselesaikan'));
+        if (r.id === 'HERM') notes.push(L('uses u and its slope at the nodes', 'guna u dan cerunnya di nod'));
+        if (r.id === 'NURBS') notes.push(L('control points at the Greville abscissae', 'control point di Greville abscissae'));
+        if (r.id === 'RBF') notes.push(L('dc × 5 inside SF_RBF', 'dc × 5 di dalam SF_RBF'));
+        var sup = d1 ? fmtE(M.support(r.S[0], S.sel * r.per, R.x, R.uni, 1e-6) / h) : '—';
+        rows += '<tr><td><i class="rzt-ix-dot" style="background:' + col(m) + '"></i>' + esc(name(r.id)) + '</td><td>' + r.nd + '</td><td>' + fmtE(r.PU) + '</td><td>' + fmtE(r.KD) + '</td><td>' + sup + '</td><td><b>' + fmtE(r.err) + '</b>' + (r.relative ? '' : ' abs') + '</td><td>' + (r.rcond === null ? '—' : fmtE(r.rcond)) + '</td><td>' + (r.ms < 10 ? r.ms.toFixed(1) : Math.round(r.ms)) + '</td><td class="rzt-ix-notes">' + notes.join('; ') + '</td></tr>';
+      });
+      if (!R.runs.length) rows = '<tr><td colspan="9">' + L('Switch on at least one method.', 'Hidupkan sekurang-kurangnya satu kaedah.') + '</td></tr>';
+      if (R.err) rows = '<tr><td colspan="9">' + L('The calculation stopped: ', 'Kiraan terhenti: ') + esc(R.err) + '</td></tr>';
+      q('[data-tb]').innerHTML = rows;
+    }
+
+    /* ── controls ────────────────────────────────────────────── */
+    function seg(name, items, cur) {
+      q('[data-seg="' + name + '"]').innerHTML = items.map(function (it) { return '<button type="button" data-v="' + it[0] + '" aria-pressed="' + (String(it[0]) === String(cur)) + '">' + esc(it[1]) + '</button>'; }).join('');
+    }
+    function methodsUI() {
+      var d1 = S.stage === 1, fam = { fem: t('famFem'), iga: t('famIga'), mf: t('famMf') }, last = '', html = '';
+      M.METHODS.forEach(function (m) {
+        if (m.fam !== last) { html += '<div class="rzt-ix-fam">' + fam[m.fam] + '</div>'; last = m.fam; }
+        var on = !!S.on[m.id], pars = '';
+        Object.keys(m.par).forEach(function (k) {
+          var p = m.par[k], fixed = !d1 && (k === 'm' || k === 'k' || k === 'w'), v = S.par[m.id][k];
+          var fx = !d1 && k === 'm' ? (m.id === 'RPIM' ? '5 × 5' : '6') : !d1 && k === 'k' ? '6' : !d1 && k === 'w' ? '1' : null;
+          pars += '<label class="rzt-ix-par' + (fixed ? ' is-off' : '') + '"><span>' + esc(PARL[k][lang === 'ms' ? 1 : 0]) + '</span><output>' + (fixed ? fx + ' <em>' + t('fixed2d') + '</em>' : v) + '</output>' +
+            '<input class="rzt-rng" type="range" min="' + p[1] + '" max="' + p[2] + '" step="' + p[3] + '" value="' + v + '" data-m="' + m.id + '" data-k="' + k + '"' + (fixed ? ' disabled' : '') + ' aria-label="' + esc(name(m.id) + ': ' + PARL[k][lang === 'ms' ? 1 : 0]) + '"></label>';
+        });
+        html += '<div class="rzt-ix-m' + (on ? ' is-on' : '') + '" data-mrow="' + m.id + '"><label class="rzt-ix-msw"><input type="checkbox" data-m="' + m.id + '"' + (on ? ' checked' : '') + '>' + swatch(col(m), m.dash, m.mk, 2.2) + '<b>' + esc(name(m.id)) + '</b><code>' + esc(m.code) + '</code></label>' + (on && pars ? '<div class="rzt-ix-pars">' + pars + '</div>' : '') + '</div>';
+      });
+      q('[data-box="methods"]').innerHTML = html;
+    }
+    function controlsUI() {
+      var d1 = S.stage === 1;
+      seg('stage', [[1, t('st1')], [2, t('st2')]], S.stage);
+      q('[data-in="tf"]').innerHTML = TF.map(function (f, i) { var d = TFL[f[0]]; return '<option value="' + i + '"' + (i === S.tf ? ' selected' : '') + '>' + f[0] + ': ' + d[0] + ' (' + (lang === 'ms' ? d[2] : d[1]) + ')</option>'; }).join('');
+      q('[data-out="tfnote"]').textContent = d1 ? t('tf1d') : t('tf2d');
+      seg('q', (d1 ? Q1 : Q2).map(function (v, i) { return [i, v]; }), S.q);
+      seg('fitted', [[0, t('parU')], [1, t('parS')]], S.fitted ? 1 : 0);
+      seg('dir', [['x', t('alongx')], ['y', t('alongy')]], S.dir);
+      var n = q('[data-in="n"]'); n.min = d1 ? 3 : 5; n.max = d1 ? 21 : 11; n.step = d1 ? 1 : 2; n.value = d1 ? S.n : S.n2;
+      q('[data-out="n"]').textContent = d1 ? S.n : S.n2 + ' × ' + S.n2;
+      q('[data-box="sel"]').hidden = !d1; q('[data-box="line"]').hidden = d1;
+      var sl = q('[data-in="sel"]'); sl.max = S.n; sl.value = S.sel + 1; q('[data-out="sel"]').textContent = S.sel + 1;
+      q('[data-in="pos"]').value = S.pos; q('[data-out="pos"]').textContent = (S.dir === 'x' ? 'y = ' : 'x = ') + S.pos.toFixed(2);
+      methodsUI();
+    }
+    var timer = 0;
+    function refresh(full) {
+      if (full) controlsUI();
+      clearTimeout(timer); // a timer, not requestAnimationFrame: a page in a background tab still finishes its calculation
+      timer = setTimeout(function () { compute(); draw(); milestones(); save(); }, 12);
+    }
+    function set(k, v) { S[k] = v; if (k === 'stage' && v === 1 && S.q > 2) S.q = 0; if (S.sel > S.n - 1) S.sel = S.n - 1; refresh(true); }
+
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-seg] button');
+      if (b) {
+        var g = b.parentNode.getAttribute('data-seg'), v = b.getAttribute('data-v');
+        if (g === 'stage') set('stage', +v); else if (g === 'q') set('q', +v); else if (g === 'fitted') set('fitted', v === '1'); else if (g === 'dir') set('dir', v);
+        return;
+      }
+      if (e.target.closest('[data-act="reset"]')) {
+        var keep = S.par; S = JSON.parse(JSON.stringify(DEF)); S.par = keep; M.METHODS.forEach(function (m) { S.par[m.id] = M.defaults(m.id); }); refresh(true); return;
+      }
+      var a = e.target.closest('[data-rj-act]');
+      if (a) {
+        var act = a.getAttribute('data-rj-act');
+        if (act === 'go') go(); else if (act === 'hint') { hintOpen = !hintOpen; paint(); }
+        else if (act === 'skip') { var st = STEPS[current()]; if (st) { P.skip[st.id] = 1; sv(P); hintOpen = false; paint(); } }
+        else if (act === 'back') { P.skip = {}; sv(P); paint(); }
+        else if (act === 'again') { P.read = {}; P.ms = {}; P.skip = {}; sv(P); paint(); }
+      }
+    });
+    root.addEventListener('change', function (e) {
+      var el = e.target;
+      if (el.matches('[data-in="tf"]')) set('tf', +el.value);
+      else if (el.matches('[data-in="focus"]')) { S.focus = el.value; refresh(false); }
+      else if (el.type === 'checkbox' && el.getAttribute('data-m')) {
+        var id = el.getAttribute('data-m'); if (el.checked) S.on[id] = true; else delete S.on[id];
+        refresh(true);
+        var again = q('[data-mrow="' + id + '"] input[type=checkbox]'); if (again) again.focus();
+      }
+    });
+    root.addEventListener('input', function (e) {
+      var el = e.target, k = el.getAttribute('data-in');
+      if (k === 'n') { if (S.stage === 1) { S.n = +el.value; if (S.sel > S.n - 1) S.sel = S.n - 1; } else S.n2 = +el.value; refresh(true); }
+      else if (k === 'sel') { S.sel = +el.value - 1; q('[data-out="sel"]').textContent = el.value; refresh(false); }
+      else if (k === 'pos') { S.pos = +el.value; q('[data-out="pos"]').textContent = (S.dir === 'x' ? 'y = ' : 'x = ') + S.pos.toFixed(2); refresh(false); }
+      else if (el.type === 'range' && el.getAttribute('data-m')) { S.par[el.getAttribute('data-m')][el.getAttribute('data-k')] = +el.value; el.previousElementSibling.textContent = el.value; refresh(false); }
+    });
+
+    /* ── Dr RJ: the scripted guide ───────────────────────────── */
+    function docEl(id) { return document.getElementById('ix-' + id); }
+    function stepDone(st) {
+      if (st.read) {
+        var there = st.read.filter(function (id) { return docEl(id); });
+        if (!there.length) return true; // the explanation blocks are not on this page
+        return there.filter(function (id) { return P.read[id]; }).length >= Math.min(st.need || there.length, there.length);
+      }
+      return !!P.ms[st.ms];
+    }
+    function current() { for (var i = 0; i < STEPS.length; i++) if (!stepDone(STEPS[i]) && !P.skip[STEPS[i].id]) return i; return -1; }
+    var av = q('[data-rj="av"]');
+    function pose(p) {
+      var f = POSE[p]; if (!f || av.getAttribute('data-pose') === f) return;
+      av.setAttribute('data-pose', f); av.classList.add('is-swap');
+      setTimeout(function () { av.src = BASE + 'assets/avatar/' + f + '.webp'; av.classList.remove('is-swap'); }, 110);
+    }
+    av.addEventListener('error', function () { av.hidden = true; });
+    function paint() {
+      var i = current(), k = lang === 'ms' ? 1 : 0, say = q('[data-rj="say"]'), act = q('[data-rj="act"]'), bub = q('[data-rj="bubble"]');
+      q('[data-rj="dots"]').innerHTML = STEPS.map(function (st, j) { return '<i class="' + (stepDone(st) ? 'is-done' : P.skip[st.id] ? 'is-skip' : j === i ? 'is-cur' : '') + '"></i>'; }).join('');
+      if (i < 0) {
+        var all = STEPS.every(stepDone);
+        say.textContent = all ? t('done') : t('ended');
+        act.innerHTML = '<button type="button" class="rzt-btn" data-rj-act="' + (all ? 'again' : 'back') + '">' + t(all ? 'again' : 'back') + '</button>';
+        q('[data-rj="step"]').textContent = ''; bub.className = 'rzt-rj-bubble' + (all ? ' is-ok' : ''); pose(all ? 'cheer' : 'crossed'); return;
+      }
+      var st = STEPS[i];
+      q('[data-rj="step"]').textContent = t('step') + ' ' + (i + 1) + ' / ' + STEPS.length;
+      say.innerHTML = esc(st.text[k]) + (hintOpen && st.hint ? '<span class="rzt-rj-hint">' + esc(st.hint[k]) + '</span>' : '');
+      act.innerHTML = '<button type="button" class="rzt-btn rzt-primary" data-rj-act="go">' + t('goto') + ': ' + esc(st.label[k]) + '</button>' +
+        (st.hint ? '<button type="button" class="rzt-btn" data-rj-act="hint" aria-expanded="' + hintOpen + '">' + t('hint') + '</button>' : '') +
+        '<button type="button" class="rzt-btn rzt-rj-link" data-rj-act="skip">' + t('skip') + '</button>';
+      bub.className = 'rzt-rj-bubble is-new';
+      pose(hintOpen ? 'think' : i === 0 ? 'offer' : 'present');
+    }
+    function spotlight(el) { el.classList.remove('rzt-coach'); void el.offsetWidth; el.classList.add('rzt-coach'); setTimeout(function () { el.classList.remove('rzt-coach'); }, 4200); }
+    function go() {
+      var st = STEPS[current()]; if (!st) return;
+      var p = st.go.split(':'), el = null;
+      if (p[0] === 'doc') {
+        el = docEl(p[1]);
+        if (el) { var d = el.tagName === 'DETAILS' ? el : el.closest('details'); if (d && !d.open) d.open = true; }
+      } else el = q('[data-at="' + p[1] + '"]');
+      pose('ok');
+      if (el) {
+        el.scrollIntoView({ block: 'center', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        spotlight(el);
+        var f = el.querySelector && el.querySelector('summary, button, select, input'); if (f && p[0] === 'ui') try { f.focus({ preventScroll: true }); } catch (e) {}
+      }
+    }
+    // the explanation blocks: opening one counts as reading it
+    STEPS.forEach(function (st) { (st.read || []).forEach(function (id) {
+      var d = docEl(id); if (!d) return;
+      d.addEventListener('toggle', function () { if (d.open && !P.read[id]) { P.read[id] = 1; sv(P); hintOpen = false; paint(); } });
+    }); });
+    function milestone(id) {
+      if (P.ms[id] || MILESTONES.indexOf(id) < 0) return;
+      P.ms[id] = 1; sv(P); hintOpen = false; paint();
+      q('[data-rj="bubble"]').className = 'rzt-rj-bubble is-ok'; pose('thumbs');
+      clearTimeout(milestone.t); milestone.t = setTimeout(paint, 2600);
+    }
+    function milestones() {
+      var on = S.on, d1 = S.stage === 1;
+      if (on.FEM1 && on.FEM2) milestone('x1');
+      if (d1 && on.FEMLG && TF[S.tf][0] === 'runge' && S.n >= 13) milestone('x2');
+      if (on.EFG || on.RKPM || on.SPH) milestone('x3');
+      if (on.SPH && S.q >= 1) milestone('x4');
+      if (on.NURBS && S.fitted) milestone('x5');
+      if (!d1 && (S.dir !== 'x' || Math.abs(S.pos - 0.5) > 1e-9)) milestone('x6');
+    }
+
+    /* ── language, theme, size ───────────────────────────────── */
+    function applyLang() {
+      var b = document.body && document.body.getAttribute('data-rzlang'); lang = b === 'ms' ? 'ms' : 'en';
+      qa('[data-k]').forEach(function (el) { if (el.closest('[data-box="methods"]')) return; var k = el.getAttribute('data-k'); if (T.en[k]) el.textContent = t(k); });
+      q('[data-box="rj"]').setAttribute('aria-label', t('rjHead'));
+      controlsUI(); paint();
+      if (R.runs.length || R.err) draw();
+    }
+    applyLang();
+    refresh(true);
+    if ('ResizeObserver' in window) { var rw = 0; new ResizeObserver(function () { var w = root.clientWidth; if (w !== rw) { rw = w; if (R.s.length) draw(); } }).observe(root); }
+    else window.addEventListener('resize', function () { if (R.s.length) draw(); });
+    function themeChanged() { env.C = U.readColors(root); methodsUI(); if (R.s.length) draw(); }
+    var mo = new MutationObserver(function (list) {
+      // a language switch and a theme switch can arrive in the same batch: handle both
+      var langCh = list.some(function (m) { return m.attributeName === 'data-rzlang'; }), other = list.some(function (m) { return m.attributeName !== 'data-rzlang'; });
+      if (other) env.C = U.readColors(root);
+      if (langCh) applyLang(); else if (other) themeChanged();
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+    if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-rzlang', 'data-theme'] });
+    if (window.matchMedia) { var mq = window.matchMedia('(prefers-color-scheme: dark)'); (mq.addEventListener ? mq.addEventListener('change', themeChanged) : mq.addListener(themeChanged)); }
+  });
+})();
+
+window.RZTools.version='1.6.0';
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.RZTools.boot);else window.RZTools.boot();

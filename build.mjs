@@ -24,6 +24,8 @@ const TOOLS = [
   { name: 'nurbs2d', files: ['src/geo/core.js', 'src/geo/ui.js'] },
   // uses RZNURBS, RZNURBS.view and RZGEO, loaded above
   { name: 'form2d', files: ['src/form/core.js', 'src/form/math.js', 'src/form/notes.js', 'src/form/notes-content.js', 'src/form/python.js', 'src/form/ui.js'] },
+  // Interpolation Functions Explorer: shape functions of FEM, meshfree methods and IGA, with the guide Dr RJ (avatar poses in assets/avatar/)
+  { name: 'interp', files: ['src/interp/core.js', 'src/interp/ui.js'] },
 ];
 
 const css = read('./src/base.css');
@@ -46,7 +48,8 @@ const pyJs = 'window.RZFORM._py=' + JSON.stringify(read('./src/form/python-templ
 const pre = { 'src/form/ui.js': katexJs, 'src/form/python.js': pyJs };
 const body = [...SHARED, ...TOOLS.flatMap((t) => t.files)].map((f) => (pre[f] || '') + read('./' + f)).join('\n');
 const notice = `/*! 2D NURBS-based Geometry Explorer (nurbs2d): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. Copyright filing no. LY2026E09924. */\n`
-  + `/*! 2D Formulation and Discretization Explorer (form2d): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. */\n`;
+  + `/*! 2D Formulation and Discretization Explorer (form2d): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. */\n`
+  + `/*! Interpolation Functions Explorer (interp): © 2026 Universiti Teknologi Malaysia - All Rights Reserved. The avatar of Dr RJ is a likeness of the author and may not be reused. */\n`;
 const bundle = banner + notice + injectCss + body + '\n' + boot;
 
 const min = await minify(bundle, {
@@ -100,6 +103,10 @@ const DEMOS = {
     desc: 'Interactive derivation from a PDE (heat conduction or plane stress) to its matrix system: Galerkin weak form or divergence theorem, NURBS, finite element or meshfree geometry and field, with the integration cells, one cell\u2019s local matrix and the sparsity pattern drawn.',
     en: 'Choose the problem, the integral form, how the geometry is represented and how the field is interpolated, and follow the derivation from the strong form to the matrix system, step by step, with the numbers of your model. The tool assembles the system but does not solve it: the point is to see how NURBS, finite elements and meshfree shape functions enter the same equations. For every choice, a detailed derivation with a worked example can be saved as a PDF or a LaTeX file, and a Python script rebuilds the same system, checks it against the tool and goes one step further: it solves the system and plots the field.',
     ms: 'Pilih masalah, integral form, cara geometri diwakili dan cara field diinterpolasi, dan ikuti derivation daripada strong form hingga matrix system, langkah demi langkah, dengan nombor model anda. Tool ini meng-assemble sistem tetapi tidak menyelesaikannya: tujuannya ialah melihat bagaimana NURBS, finite element dan shape functions meshfree masuk ke dalam persamaan yang sama. Bagi setiap pilihan, derivation terperinci dengan contoh berangka boleh disimpan sebagai PDF atau fail LaTeX, dan skrip Python membina semula sistem yang sama, menyemaknya dengan tool dan melangkah setapak lagi: menyelesaikan sistem itu dan memplot field.' },
+  interp: { title: 'Interpolation Functions Explorer', eyebrow: 'Finite elements · Meshfree methods · IGA', doc: 'src/interp/doc.html',
+    desc: 'Interactive comparison of the interpolation (shape) functions of finite elements, meshfree methods and isogeometric analysis: Lagrange, Hermite, PIM, RBF, RPIM, MLS, RKPM, SPH and B-spline / NURBS, with their derivatives, on nine test functions in 1D and along a line through a plate.',
+    en: 'How finite elements, meshfree methods and isogeometric analysis build their interpolation (shape) functions, and what each choice costs. Switch methods on and off, pick a test function and a derivative, and read the partition of unity, the Kronecker delta, the support and the error as they are calculated. Dr RJ guides you one step at a time; the notes below the tool derive every method.',
+    ms: 'Cara finite element, kaedah meshfree dan isogeometric analysis membina fungsi interpolasi (shape function) masing-masing, serta harga bagi setiap pilihan. Hidup dan matikan kaedah, pilih fungsi ujian dan terbitan, dan baca partition of unity, Kronecker delta, support dan ralat yang dikira secara langsung. Dr RJ membimbing anda satu langkah pada satu masa; nota di bawah alatan ini menerbitkan setiap kaedah.' },
 };
 const tpl = read('./demo/template.html');
 for (const [name, d] of Object.entries(DEMOS)) {

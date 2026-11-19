@@ -19,6 +19,7 @@ Assoc. Prof. Ts. Dr. Ahmad Razin Zainal Abidin, Faculty of Civil Engineering, Un
 | `ndm2d` | 2D NDM Explorer | NURBS-Divergence-Meshless method for steady heat conduction (Rasin et al., 2025): one balance equation per cell from the divergence theorem, written as four line integrals in the parameter space; MLS or Gaussian RBF approximation; non-overlapping or overlapping cells; 1, 3 or 5 Gauss points per side; direct Dirichlet rows. Radial flow with an exact solution, the paper's quarter annulus and fan blade, and a patch test. A cell inspector shows the four side integrals of any node. |
 | `nurbs2d` | 2D NURBS-based Geometry Explorer | What a NURBS patch is: drag control points, change weights, insert knots, h-refine and p-elevate without moving the shape. Shapes from basic patches and exact conics (disc, quarter annulus, arch, Hughes' plate with a hole) to the geometries of our papers (quarter annulus, plate, fan blade, cellular-beam unit cell). Compares NURBS with a B-spline (weights 1), Q4/Q9 Lagrange meshes and two meshfree node views (EFG-type nodes in x, y; N-RPIM/NDM-type nodes in the parameter space): area, radius error on circular edges, det J, basis functions and Greville points in the parameter space. |
 | `form2d` | 2D Formulation and Discretization Explorer | From a PDE (steady heat conduction or plane stress) to its matrix system, without solving: Galerkin weak form or the divergence theorem cell by cell; geometry as an exact NURBS patch, a Q4/Q9 mesh or a meshfree map (MLS or RBF); field as NURBS, Lagrange or meshfree (MLS, RPIM, in the parameter or the physical space). The six-step derivation is rewritten for every pairing with the numbers of the model; the physical and parameter spaces, Gauss points, one cell's local matrix and the sparsity pattern are drawn; essential conditions by partition, penalty, Nitsche's method (symmetric; β_N = 100 k/h or 100 E/h with h the local width of the cell at Γ_D; optimal convergence checked by `npm test`) or Lagrange multipliers; every pairing is named (IGA, CVFEM, CV-IGA, N-RPIM, NDM, NDFEM, EFG, MLPG5-type, …). A detailed derivation of the current choice, with a worked example of one cell and a verification table, opens as a PDF print view or downloads as a LaTeX file; a Python script of the same choice (numpy) rebuilds the matrix system, checks it against the numbers of the tool, then solves it and plots the field. Mathematics typeset by KaTeX in the notation of the MSNM textbooks and the NDM paper (script loaded from jsDelivr on mount, stylesheet vendored; the only run-time dependency). |
+| `interp` | Interpolation Functions Explorer | The shape functions of finite elements (Lagrange: linear and quadratic elements and one global element; cubic Hermite), meshfree methods (PIM, RBF, RPIM, MLS as in EFG, RKPM, SPH) and B-spline / NURBS (IGA), side by side, with their first and second derivatives. Nodes on a line (1D) or a line through a plate (2D, as in the author's comparison driver `MAIN_CompareSF`); nine test functions with exact derivatives; the fit of each method against the exact curve with markers at its nodes, the shape function of any node, and a live table of partition of unity, Kronecker delta, support, error and the condition of the matrix that is solved. A scripted guide, Dr RJ (the author's avatar), takes the reader through nine steps; the notes below the tool derive every method, five of them from the author's 1D notes of 2021. |
 
 ## Copyright and use
 
@@ -29,6 +30,10 @@ Assoc. Prof. Ts. Dr. Ahmad Razin Zainal Abidin, Faculty of Civil Engineering, Un
   `test/python.test.mjs`, the `form2d` demo and its part of the bundle): **© 2026 Universiti Teknologi Malaysia - All Rights
   Reserved.** Authors: A. R. Zainal Abidin (UTM), A. Y. Mohd Yassin (Heriot-Watt University Malaysia), H. Hirol (UTM),
   M. H. Mokhtaram and M. A. A. Mohd Noor (Universiti Selangor) and N. Rasin (MILA University).
+- **Interpolation Functions Explorer** (`interp`: `src/interp/`, `assets/avatar/`, `test/interp.test.mjs`, `test/interp/`, the
+  `interp` demo and its part of the bundle): **© 2026 Universiti Teknologi Malaysia - All Rights Reserved.** Author: A. R. Zainal
+  Abidin (UTM). Its B-spline / NURBS functions follow `NURBS_SF.m` (MSNM, 2021), used with MSNM's permission. The avatar of the
+  guide Dr RJ (`assets/avatar/`) is a likeness of the author and may not be reused or adapted.
 - No open-source licence is granted for this repository. Any licensing or agreement with a third party is handled by
   UTM ICC; please contact the author first.
 - The tools are provided for teaching and learning on [people.utm.my/arazin](https://people.utm.my/arazin/). They are
@@ -52,8 +57,13 @@ Assoc. Prof. Ts. Dr. Ahmad Razin Zainal Abidin, Faculty of Civil Engineering, Un
 > *2D Formulation and Discretization Explorer* (Version 1.5.0) [Computer software]. Universiti Teknologi Malaysia.
 > https://people.utm.my/arazin/2d-formulation-and-discretization-explorer/
 
+Interpolation Functions Explorer:
+
+> Zainal Abidin, A. R. (2026). *Interpolation Functions Explorer* (Version 1.6.0) [Computer software]. Universiti Teknologi Malaysia.
+> https://people.utm.my/arazin/interpolation-functions-explorer/
+
 The collection as a whole: Zainal Abidin, A. R. (2026). *rz-tools: interactive teaching tools for computational
-mechanics* (Version 1.5.0) [Computer software]. https://github.com/RazinUTM/rz-tools
+mechanics* (Version 1.6.0) [Computer software]. https://github.com/RazinUTM/rz-tools
 
 `CITATION.cff` holds the same information (GitHub shows it under "Cite this repository").
 
@@ -84,7 +94,7 @@ npm run build   # dist/rz-tools.js, dist/rz-tools.min.js, demo/<tool>.html
 npm test        # numerical checks of every core
 ```
 
-Open any page in `demo/` (mls, fem2d, efg2d, bar1d, nrpim2d, ndm2d, nurbs2d, form2d) in a browser to try the tools without the website.
+Open any page in `demo/` (mls, fem2d, efg2d, bar1d, nrpim2d, ndm2d, nurbs2d, form2d, interp) in a browser to try the tools without the website.
 
 ```
 src/registry.js     RZTools.register / mount / boot
@@ -118,6 +128,14 @@ src/form/python.js  Formulation and Discretization Explorer: cuts the template f
                     build.mjs injects the template into the bundle as RZFORM._py
 src/form/ui.js      Formulation and Discretization Explorer user interface; loads KaTeX 0.16.11 (SRI-pinned) when mounted
 src/form/katex.min.css  KaTeX stylesheet (MIT, see KATEX-LICENSE), injected into the bundle by build.mjs
+src/interp/core.js  Interpolation Functions Explorer: the shape functions of every method in 2D and 1D (window.RZINTERP); one section per
+                    original file, with the names and the arithmetic of the author's Python codes SF_*.py
+src/interp/ui.js    Interpolation Functions Explorer user interface: three columns (controls, plots and table, guide Dr RJ), and the
+                    typesetting of the equations of its explanation blocks (data-tex → HTML/CSS, RZTools.tex2html)
+src/interp/doc.html Interpolation Functions Explorer: explanation blocks (notes per method, key features, glossary, how it was checked)
+assets/avatar/      the seven poses of Dr RJ, loaded by the interp tool from beside dist/ (same commit on jsDelivr)
+test/interp/        reference data for test/interp.test.mjs: inputs and outputs of the Python codes and of the original NURBS_SF.m /
+                    HERMITE_CON_SF.m (export_reference.py, check_originals_matlab.m)
 demo/template.html  demo page template (build writes demo/<tool>.html)
 ```
 
@@ -251,3 +269,23 @@ browser refuse any file that differs from the reviewed build.
   geometric error rates of about 2 (Q4) and 3 (Q9) in the radius, fold detection, the three outcomes of a typed
   knot vector, exact and approximate knot removal, the meshfree supports (none across the boundary for convex shapes or in the
   parameter space, some for holes and re-entrant corners in x, y) and MLS reproduction, and the text format (round trip for every shape, sequential rows, errors).
+
+## Notes on the Interpolation Functions Explorer
+
+- The 2D functions keep the names, inputs and outputs of the author's Python codes (`SF_FEMLG`, `SF_PIM`, `SF_RBF`, `SF_RPIM`,
+  `SF_EFG`, `SF_SPH`, `SF_RKPM`: `[Nx, dNx, dNy, dNxx, dNxy, dNyy]`), including their choices: `SF_RBF` multiplies `dc` by 5, which
+  makes its matrix close to singular on fine grids; `SF_RPIM` adds 5 × 5 polynomial terms in coordinates scaled to −1…1; `SF_EFG`
+  uses the exponential weight with c = r/4 and a quadratic basis in local coordinates; `SF_RKPM` divides (x − xᵢ) by h. Each also
+  has a 1D form `<name>_1D` returning `[N, dN, ddN]`. `SF_FEM` (element-wise Lagrange), `SF_HERMITE` (cubic, 2 unknowns per node in
+  1D and 4 in 2D) and the second derivatives of `SF_NURBS` are new.
+- Fitting as in `MAIN_CompareSF`: nodal parameters = u at the nodes (or, with the switch, solved so that the curve passes through
+  them); relative error ‖approximate − exact‖ / ‖exact‖ at the plotted points; PU = max |ΣN − 1|; Kronecker delta =
+  max |N(xⱼ) − δᵢⱼ|. B-spline control points sit at the Greville abscissae of an open uniform knot vector.
+- `npm test` (`test/interp.test.mjs`) compares every function with the Python codes on three sets of nodes (5 × 5, 7 × 6 on
+  2 × 1.5, 11 × 11): ≤ 2 × 10⁻¹³ of the largest value for FEMLG, SPH, RKPM, RPIM, MLS. PIM and RBF agree to 4 × 10⁻¹³ and
+  6 × 10⁻⁷ on 5 × 5 nodes; on 11 × 11 nodes their matrices are singular to working precision (rcond ≈ 10⁻¹⁷, 10⁻¹⁸) and the
+  tolerance grows with 1/rcond; RBF with dc = h/5 agrees to 8 × 10⁻¹⁶. The 1D forms, FEM, Hermite and NURBS are checked against
+  references that follow another route (the 1D notes, numpy `polyfit`, scipy `CubicHermiteSpline` and `BSpline`), and NURBS and
+  Hermite against the original `NURBS_SF.m` and `HERMITE_CON_SF.m` run in MATLAB R2026a (≤ 2 × 10⁻¹⁶). Partition of unity,
+  derivatives against central differences and polynomial reproduction are checked as well.
+- The guide's progress and the tool's settings are kept in the reader's browser (`localStorage['rzt-interp-v1']`); nothing is sent.
