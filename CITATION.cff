@@ -18,8 +18,8 @@ authors:
   - family-names: Zainal Abidin
     given-names: Ahmad Razin
     affiliation: Universiti Teknologi Malaysia
-version: 1.6.1
-date-released: "2026-11-19"
+version: 1.7.0
+date-released: "2026-11-28"
 repository-code: "https://github.com/RazinUTM/rz-tools"
 url: "https://people.utm.my/arazin/"
 keywords:
@@ -80,7 +80,7 @@ references:
       (c) 2026 Universiti Teknologi Malaysia - All Rights Reserved.
   - type: software
     title: "Interpolation Functions Explorer"
-    version: 1.6.0
+    version: 1.7.0
     year: 2026
     authors:
       - family-names: Zainal Abidin

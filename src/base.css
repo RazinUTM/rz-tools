@@ -314,6 +314,14 @@ body.razin-dark .rzt.rzt-on, .rzt.rzt-on.is-dark {
 .rzt.rzt-on .rzt-ix-tip b { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 600; font-variant-numeric: tabular-nums; }
 .rzt.rzt-on .rzt-ix-tbl { overflow-x: auto; margin: 0 0 6px; }
 .rzt.rzt-on .rzt-ix-tbl .rzt-tbl th { white-space: normal; vertical-align: bottom; }
+/* a column heading that opens its glossary entry; inline-block so that a heading wrapped on two lines has no dead gap */
+.rzt.rzt-on .rzt-ix-gl { display: inline-block; color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.rzt.rzt-on .rzt-ix-gl:hover { color: var(--accent, #7B1535); }
+.rzt.rzt-on .rzt-ix-gl:focus-visible { outline: 2px solid var(--accent, #7B1535); outline-offset: 2px; }
+.rzt.rzt-on .rzt-ix-errh { margin: 14px 0 6px; }
+/* jumps from the guide, the Try buttons and the glossary links land below the site's sticky header */
+.rzt.rzt-on [data-at], .rzt-doc details, .rzt-doc dt { scroll-margin-top: calc(var(--rz-nav-h, 0px) + 14px); }
+.rzt.rzt-on [data-at="plot"]:focus:not(:focus-visible):not(.rzt-coach), .rzt-doc dt[tabindex="-1"]:focus:not(:focus-visible):not(.rzt-coach) { outline: none; }
 .rzt.rzt-on .rzt-ix-tbl .rzt-tbl td.rzt-ix-notes { white-space: normal; min-width: 12em; font-size: 12px; color: var(--fg2, #5D6B85); }
 .rzt.rzt-on .rzt-ix-dot { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; }
 /* guide Dr RJ: the bubble takes the width, Dr RJ stands in front of its bottom-right corner, mirrored to face the text */
@@ -328,6 +336,12 @@ body.razin-dark .rzt.rzt-on, .rzt.rzt-on.is-dark {
 .rzt.rzt-on .rzt-rj-step { margin-left: 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; color: var(--fg2, #5D6B85); }
 .rzt.rzt-on .rzt-rj-say { margin: 8px var(--rj-clear) 8px 0; font-size: 14px; line-height: 1.5; color: var(--fg, #0F1624); }
 .rzt.rzt-on .rzt-rj-hint { display: block; margin-top: 8px; padding: 7px 9px; font-size: 13px; background: var(--surface, #fff); border: 1px dashed var(--gold, #C8A020); border-radius: 6px; }
+/* predict, observe, explain: the question, the options as buttons, the prediction recalled above the task and the explanation */
+.rzt.rzt-on .rzt-rj-intro { display: block; margin-bottom: 8px; }
+.rzt.rzt-on .rzt-rj-q { display: block; font-weight: 600; }
+.rzt.rzt-on .rzt-rj-pred { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: var(--fg2, #5D6B85); }
+.rzt.rzt-on .rzt-rj-opts { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.rzt.rzt-on .rzt-rj-act .rzt-rj-opts .rzt-btn { align-self: stretch; width: 100%; white-space: normal; line-height: 1.35; }
 .rzt.rzt-on .rzt-rj-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-right: var(--rj-clear); }
 .rzt.rzt-on .rzt-rj-act .rzt-btn { align-self: auto; text-align: left; }
 .rzt.rzt-on .rzt-rj-link { padding: 6px 2px; border: 0; background: none; color: var(--accent, #7B1535); text-decoration: underline; }
@@ -351,6 +365,12 @@ body.razin-dark .rzt.rzt-on, .rzt.rzt-on.is-dark {
 .rzt-doc .rzt-ix-def .rzt-ix-eq { margin: .3em 0; justify-content: flex-start; }
 .rzt-doc .rzt-ix-note { margin: 12px 0; padding: 9px 13px; font-size: 13.5px; background: rgba(200, 160, 32, .11); border-left: 3px solid var(--gold, #C8A020); border-radius: 0 4px 4px 0; }
 .rzt-doc .rzt-ix-src { display: inline-block; margin: 0 0 8px; padding: 2px 9px; font-size: 12px; color: var(--fg, #0F1624); background: var(--tag-bg, #F8EEF0); border-radius: 4px; }
+/* "Try it in the tool" at the top of an explanation block (outside .rzt, so the theme's button rules are undone here) */
+.rzt-doc .rzt-ix-try { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 2px 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--fg2, #5D6B85); }
+.rzt-doc .rzt-ix-try button { -webkit-appearance: none; appearance: none; margin: 0; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: normal; text-transform: none; cursor: pointer; color: var(--accent, #7B1535); background: var(--surface, #fff); border: 1px solid var(--accent, #7B1535); border-radius: 4px; box-shadow: none; }
+.rzt-doc .rzt-ix-try button::before { content: '\2191'; margin-right: 6px; }
+.rzt-doc .rzt-ix-try button:hover { color: #fff; background: var(--accent, #7B1535); }
+.rzt-doc .rzt-ix-try button:focus-visible { outline: 2px solid var(--accent, #7B1535); outline-offset: 2px; }
 .rzt-doc .rzt-ix-wrap { overflow-x: auto; margin: 10px 0 6px; }
 .rzt-doc table.rzt-ix-feat { border-collapse: collapse; font-size: 12.5px; line-height: 1.4; min-width: 980px; }
 .rzt-doc table.rzt-ix-feat th, .rzt-doc table.rzt-ix-feat td { padding: 6px 8px; text-align: left; vertical-align: top; border: 1px solid var(--border, #DDE3EF); color: var(--fg, #0F1624); background: transparent; }

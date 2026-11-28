@@ -77,3 +77,19 @@ pseudo-element for it, and a fill set from JS would go stale whenever a tool set
 Alternatives: `appearance: auto` on `.rzt-rng` (one line, keeps the native fill, but the look then varies by browser and the
 unfilled track stays light on a dark page); a fill from a CSS variable updated by every tool.
 Decided by: Claude, for the owner to confirm
+
+## 2026-11-28 Predict, observe, explain in the interp tool, v1.7.0
+Decision: Dr RJ asks for a prediction (two or three options) before each of the six tasks in the tool, shows the task only
+after the choice, and once the task is done explains the result against the prediction; a milestone met before the prediction
+counts only after it, and hints no longer give the answer away. The guide starts in the tool (FEM linear alone on screen; the
+first prediction is what FEM quadratic will do) and sends the reader to the notes after that. Each block of the notes on a
+method gets a “Try it in the tool” button, added by the bundle when the tool mounts, so the WordPress page stays as it is; the
+headings of the table open the glossary; a pointwise error plot on a log scale sits under the fit. The texts are in
+`src/interp/guide.js`, and `test/interp-guide.test.mjs` checks every option marked correct and every number quoted against the
+calculation. Progress saved before v1.7.0 keeps its finished steps. “Start the guide again” also restores the starting settings
+(otherwise most milestones are already met and the predictions jump to their explanations), x4 begins from the starting
+settings and x5/x6 count only with the quantity u, so the numbers quoted hold where they are read. The 2D line is sampled at 121
+points, so every grid line of the nodes (5, 7, 9 or 11 per side) is a sample point and the error plot dips there.
+Alternatives: a quiz after the steps (tests recall, not the reasoning before the result is seen); free-text predictions (no
+feedback possible without a server).
+Decided by: Ahmad Razin Zainal Abidin (package 1 of the proposed upgrades); questions and texts by Claude, for the owner to review

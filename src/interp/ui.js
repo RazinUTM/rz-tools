@@ -2,17 +2,20 @@
    Interpolation Functions Explorer — UI
    Registered as RZTools tool 'interp'; mount with <div data-rz-tool="interp"></div>
    Three columns: the controls, the plots and the table of properties, and the
-   scripted guide Dr RJ (Dr Razin Junior). Reads colours from the host page's
-   CSS tokens, follows the site language (body[data-rzlang]) and theme, and
-   typesets the equations of the explanation blocks (.rzt-doc [data-tex]).
-   Nothing is sent anywhere; the guide's progress and the settings are kept in
-   the reader's browser (localStorage 'rzt-interp-v1').
+   scripted guide Dr RJ (Dr Razin Junior), who asks for a prediction before each
+   task in the tool and explains the result after it. The steps, the predictions,
+   the "Try it in the tool" settings and the glossary links are in guide.js.
+   Reads colours from the host page's CSS tokens, follows the site language
+   (body[data-rzlang]) and theme, typesets the equations of the explanation blocks
+   (.rzt-doc [data-tex]) and puts a "Try it in the tool" button on each of them.
+   Nothing is sent anywhere; the guide's progress, the predictions and the settings
+   are kept in the reader's browser (localStorage 'rzt-interp-v1').
    © 2026 Universiti Teknologi Malaysia - All Rights Reserved.
    The avatar of Dr RJ is a likeness of the author; it may not be reused.
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var RZT = window.RZTools, U = RZT.util, X = window.RZINTERP, M = X.Model, TF = X.TF;
+  var RZT = window.RZTools, U = RZT.util, X = window.RZINTERP, M = X.Model, TF = X.TF, G = X.Guide;
   var KEY = 'rzt-interp-v1';
 
   // the avatar poses live in assets/avatar/ beside dist/ (same commit as the bundle on jsDelivr)
@@ -35,12 +38,14 @@
       famFem: 'Finite elements', famIga: 'IGA', famMf: 'Meshfree', fixed2d: '(fixed in 2D)', reset: 'Back to the starting settings',
       pFit: 'Fit against the exact curve', pFitS: 'Every active method and the exact curve. Markers sit at the nodes of each method (B-spline: its control points; in 2D, where the line crosses the grid lines of the nodes). Move the pointer over the plot to read the values.',
       cut: 'The y-axis follows the exact curve, so a curve that is far from it is cut.',
+      pErr: 'Pointwise error, log scale', pErrS: 'The distance |approximate − exact| at every point. An interpolating method dips towards zero at its nodes; an approximating one does not.', errLab: '|error|',
       pNode: 'Shape function of the selected node', pNodeS: 'Every active method; a marker is 1 at the node itself and 0 at the others when the method has the Kronecker delta property.',
       pAll: 'Every shape function of', pAllS: 'Dashed line: the sum of the shape functions (1 for u when the method is a partition of unity; 0 for a derivative).',
       pTab: 'Properties, calculated live', exact: 'exact',
       tabNote: 'max |ΣN − 1|: partition of unity. max |N(xⱼ) − δᵢⱼ|: Kronecker delta at the nodes. Support: length where |N| of the selected node is above 10⁻⁶ of its peak. Error: ‖approximate − exact‖ ÷ ‖exact‖ at the plotted points. rcond: reciprocal condition number of the matrix that is solved (near 10⁻¹⁶ the matrix is singular to working precision). ms: time in this browser.',
       thM: 'Method', thN: 'unknowns', thSup: 'support ÷ spacing', thErr: 'error of', thNotes: 'notes',
       rjHead: 'Guide · Dr Razin Junior (RJ)', step: 'Step', goto: 'Go to', hint: 'Hint', skip: 'Skip', back: 'Bring back skipped steps', again: 'Start the guide again',
+      predQ: 'Your prediction', predYours: 'Your prediction: ', predRight: 'Your prediction was right.', predWrong: 'Not quite: you predicted “{p}”.', next: 'Next', gloss: 'Glossary: ',
       done: 'Well done. You have finished every step. You can keep exploring: change one thing at a time and watch the table.',
       ended: 'You have reached the end of the list. Some steps were skipped; you can bring them back whenever you are ready.'
     },
@@ -54,12 +59,14 @@
       famFem: 'Finite element', famIga: 'IGA', famMf: 'Meshfree', fixed2d: '(tetap dalam 2D)', reset: 'Kembali ke tetapan permulaan',
       pFit: 'Fitting lawan lengkung tepat', pFitS: 'Setiap kaedah aktif dan lengkung tepat. Marker berada di nod setiap kaedah (B-spline: control point-nya; dalam 2D, di tempat garis memotong garis grid nod). Gerakkan penunjuk di atas plot untuk membaca nilai.',
       cut: 'Paksi-y mengikut lengkung tepat, jadi lengkung yang jauh tersasar dipotong.',
+      pErr: 'Ralat titik demi titik, skala log', pErrS: 'Jarak |anggaran − tepat| pada setiap titik. Kaedah interpolation menjunam ke arah sifar di nodnya; kaedah approximation tidak.', errLab: '|ralat|',
       pNode: 'Shape function bagi nod terpilih', pNodeS: 'Setiap kaedah aktif; marker bernilai 1 di nod sendiri dan 0 di nod lain apabila kaedah itu mempunyai sifat Kronecker delta.',
       pAll: 'Semua shape function bagi', pAllS: 'Garis putus-putus: jumlah shape function (1 bagi u apabila kaedah itu partition of unity; 0 bagi terbitan).',
       pTab: 'Sifat, dikira secara langsung', exact: 'tepat',
       tabNote: 'max |ΣN − 1|: partition of unity. max |N(xⱼ) − δᵢⱼ|: Kronecker delta di nod. Support: panjang di mana |N| bagi nod terpilih melebihi 10⁻⁶ daripada puncaknya. Ralat: ‖anggaran − tepat‖ ÷ ‖tepat‖ pada titik yang diplot. rcond: reciprocal condition number bagi matriks yang diselesaikan (sekitar 10⁻¹⁶ matriks itu singular pada ketepatan kiraan). ms: masa dalam browser ini.',
       thM: 'Kaedah', thN: 'unknown', thSup: 'support ÷ jarak', thErr: 'ralat', thNotes: 'catatan',
       rjHead: 'Panduan · Dr Razin Junior (RJ)', step: 'Langkah', goto: 'Go to', hint: 'Hint', skip: 'Skip', back: 'Buka semula langkah yang dilangkau', again: 'Mulakan panduan semula',
+      predQ: 'Ramalan anda', predYours: 'Ramalan anda: ', predRight: 'Ramalan anda tepat.', predWrong: 'Belum tepat: anda meramalkan “{p}”.', next: 'Seterusnya', gloss: 'Glosari: ',
       done: 'Syabas. Anda sudah menyelesaikan semua langkah. Anda boleh terus meneroka: ubah satu perkara pada satu masa dan perhatikan jadual.',
       ended: 'Anda sudah sampai ke hujung senarai. Ada langkah yang dilangkau; anda boleh membukanya semula apabila anda bersedia.'
     }
@@ -84,38 +91,9 @@
   var Q1 = ['u', 'du/dx', 'd²u/dx²'], Q2 = ['u', '∂u/∂x', '∂u/∂y', '∂²u/∂x²', '∂²u/∂x∂y', '∂²u/∂y²'];
   var N1 = ['N', 'dN/dx', 'd²N/dx²'], N2 = ['N', '∂N/∂x', '∂N/∂y', '∂²N/∂x²', '∂²N/∂x∂y', '∂²N/∂y²'];
 
-  // ---------------------------------------------------------------- Dr RJ: the steps (text, hint, label = [EN, MS])
+  // ---------------------------------------------------------------- Dr RJ: the steps and their predictions (guide.js)
   // read: explanation blocks below the tool (details id 'ix-<id>'), done when opened; ms: Explorer milestones
-  var STEPS = [
-    { id: 'g1', read: ['n1'], go: 'doc:n1', label: ['Notes: one idea', 'Nota: satu idea'],
-      text: ['Welcome. I am Dr RJ, and I will go through this tool with you, one step at a time. Let us begin with the one idea behind every method: open “One idea, many bases” in the notes below the tool.', 'Selamat datang. Saya Dr RJ, dan saya akan menemani anda dalam alatan ini, satu langkah pada satu masa. Mari kita mulakan dengan satu idea di sebalik setiap kaedah: buka “Satu idea, banyak basis” dalam nota di bawah alatan ini.'],
-      hint: ['Look for the five properties: partition of unity, Kronecker delta, reproduction, support and continuity.', 'Cari lima sifat: partition of unity, Kronecker delta, reproduction, support dan continuity.'] },
-    { id: 'g2', read: ['n2'], go: 'doc:n2', label: ['Notes: key features', 'Nota: ciri utama'],
-      text: ['Good. Now look at the table of key features. You do not need to memorise it; notice which methods pass through the nodes and which do not.', 'Bagus. Sekarang lihat jadual ciri utama. Anda tidak perlu menghafalnya; perhatikan kaedah yang melalui nod dan kaedah yang tidak.'],
-      hint: ['Read the second column from top to bottom, then the column of known weaknesses.', 'Baca lajur kedua dari atas ke bawah, kemudian lajur kelemahan yang diketahui.'] },
-    { id: 'x1', ms: 'x1', go: 'ui:methods', label: ['Methods', 'Kaedah'],
-      text: ['Let us use the tool. Switch on FEM linear and FEM quadratic together, then compare the two curves and the shape function of the selected node.', 'Mari kita gunakan alatan ini. Hidupkan FEM linear dan FEM quadratic bersama, kemudian bandingkan dua lengkung itu dan shape function bagi nod terpilih.'],
-      hint: ['Set the quantity to du/dx. Where does the derivative jump, and how large is the jump for each element type?', 'Tetapkan kuantiti kepada du/dx. Di manakah terbitan melompat, dan berapa besar lompatan itu bagi setiap jenis elemen?'] },
-    { id: 'x2', ms: 'x2', go: 'ui:fn', label: ['Test function', 'Fungsi ujian'],
-      text: ['Now one polynomial through all the nodes. Choose the runge function, switch on “Lagrange, one global element”, and raise the number of nodes to 13 or more.', 'Sekarang satu polinomial melalui semua nod. Pilih fungsi runge, hidupkan “Lagrange, satu elemen global”, dan naikkan bilangan nod kepada 13 atau lebih.'],
-      hint: ['Watch the two ends of the curve as you add nodes, and compare the error in the table with FEM quadratic for the same nodes.', 'Perhatikan dua hujung lengkung semasa anda menambah nod, dan bandingkan ralat dalam jadual dengan FEM quadratic bagi nod yang sama.'] },
-    { id: 'x3', ms: 'x3', go: 'ui:table', label: ['Properties', 'Sifat'],
-      text: ['Well done. Next, a method that does not pass through the nodes. Switch on MLS (EFG), RKPM or SPH, and read the Kronecker delta column of the table.', 'Syabas. Seterusnya, kaedah yang tidak melalui nod. Hidupkan MLS (EFG), RKPM atau SPH, dan baca lajur Kronecker delta dalam jadual.'],
-      hint: ['A value near 0 means the curve passes through the nodal values. Try changing the support radius r or the smoothing length h and see how the value moves.', 'Nilai hampir 0 bermaksud lengkung melalui nodal value. Cuba ubah jejari support r atau smoothing length h dan lihat bagaimana nilai itu berubah.'] },
-    { id: 'x4', ms: 'x4', go: 'ui:q', label: ['Quantity', 'Kuantiti'],
-      text: ['Switch on SPH and set the quantity to du/dx. The shape functions still add up to 1; look at what happens to the derivative.', 'Hidupkan SPH dan tetapkan kuantiti kepada du/dx. Jumlah shape function masih 1; lihat apa yang berlaku pada terbitannya.'],
-      hint: ['Compare the error of u with the error of du/dx in the table. A partition of unity reproduces a constant, not a slope.', 'Bandingkan ralat u dengan ralat du/dx dalam jadual. Partition of unity menghasilkan semula pemalar, bukan cerun.'] },
-    { id: 'x5', ms: 'x5', go: 'ui:fitted', label: ['Nodal parameters', 'Nodal parameter'],
-      text: ['Now isogeometric analysis. Switch on B-spline / NURBS, then change the nodal parameters from “u at the nodes” to “solved to pass through the nodes”.', 'Sekarang isogeometric analysis. Hidupkan B-spline / NURBS, kemudian tukar nodal parameter daripada “u di nod” kepada “diselesaikan supaya melalui nod”.'],
-      hint: ['Read the error before and after. Control values are not nodal values, so they must be solved from the data.', 'Baca ralat sebelum dan selepas. Control value bukan nodal value, jadi ia perlu diselesaikan daripada data.'] },
-    { id: 'x6', ms: 'x6', go: 'ui:stage', label: ['Stage', 'Peringkat'],
-      text: ['The last task in the tool: go to stage 2D, where every method fits a surface on a plate, and move the line away from the centre or turn it along y.', 'Tugasan terakhir dalam alatan ini: pergi ke peringkat 2D, di mana setiap kaedah fit satu permukaan pada plat, dan gerakkan garis dari tengah atau pusingkannya sepanjang y.'],
-      hint: ['Try the tanh function with the quantity ∂²u/∂x². Which methods stay close to the exact curve near the steep front?', 'Cuba fungsi tanh dengan kuantiti ∂²u/∂x². Kaedah yang mana kekal hampir dengan lengkung tepat berhampiran cerun curam?'] },
-    { id: 'g9', read: ['n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9', 'n10', 'n11'], need: 2, go: 'doc:n3', label: ['Notes: the methods', 'Nota: kaedah'],
-      text: ['To finish, open the notes of two methods that you compared. If one step of a derivation is not clear, note which step and bring it to class.', 'Untuk menutup, buka nota bagi dua kaedah yang anda bandingkan. Jika ada satu langkah terbitan yang kurang jelas, catat langkah yang mana dan bawa ke kelas.'],
-      hint: ['The sections on PIM, RBF, RPIM, SPH and RKPM follow the author’s own 1D notes; each ends with a remark on the weakness of the method.', 'Seksyen PIM, RBF, RPIM, SPH dan RKPM mengikut nota 1D penulis sendiri; setiap satunya berakhir dengan catatan tentang kelemahan kaedah itu.'] }
-  ];
-  var MILESTONES = ['x1', 'x2', 'x3', 'x4', 'x5', 'x6'];
+  var STEPS = G.STEPS, MILESTONES = G.MILESTONES;
 
   // ---------------------------------------------------------------- storage (per-viewer convenience; the tool works without it)
   function ld() { try { var v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
@@ -269,10 +247,17 @@
       self.geom = { ml: ml, mt: mt, pw: pw, ph: ph, x0: x0, x1: x1 };
       g.font = '11px "IBM Plex Mono", ui-monospace, monospace'; g.lineWidth = 1;
       g.textAlign = 'right'; g.textBaseline = 'middle';
-      nice(y0, y1, Math.max(3, Math.round(ph / 46))).forEach(function (v) {
-        g.strokeStyle = v === 0 ? C.fg2 : C.border; g.globalAlpha = v === 0 ? 0.6 : 1;
+      // logy: the values are log10 of the data; ticks at whole decades, labelled 10ᵏ
+      var yt = D.logy ? (function () {
+        var a = Math.ceil(y0 - 1e-9), b = Math.floor(y1 + 1e-9), st = Math.max(1, Math.ceil((b - a) / Math.max(2, Math.round(ph / 30)))), out = [];
+        for (var v = b; v >= a; v -= st) out.push(v);
+        return out;
+      })() : nice(y0, y1, Math.max(3, Math.round(ph / 46)));
+      yt.forEach(function (v) {
+        var axis = !D.logy && v === 0;
+        g.strokeStyle = axis ? C.fg2 : C.border; g.globalAlpha = axis ? 0.6 : 1;
         g.beginPath(); g.moveTo(ml, Math.round(Y(v)) + 0.5); g.lineTo(ml + pw, Math.round(Y(v)) + 0.5); g.stroke(); g.globalAlpha = 1;
-        g.fillStyle = C.fg2; g.fillText(tick(v), ml - 6, Y(v));
+        g.fillStyle = C.fg2; g.fillText(D.logy ? (v === 0 ? '1' : v === 1 ? '10' : U.pow10Label(v)) : tick(v), ml - 6, Y(v));
       });
       g.textAlign = 'center'; g.textBaseline = 'top';
       nice(x0, x1, Math.max(4, Math.round(pw / 80))).forEach(function (v) {
@@ -322,7 +307,7 @@
       D.series.forEach(function (s) {
         if (s.quiet) return;
         var b = 0, bd = Infinity; for (var i = 0; i < s.x.length; i++) { var dd = Math.abs(s.x[i] - x); if (dd < bd) { bd = dd; b = i; } }
-        rows.push('<div><i style="background:' + s.color + '"></i><span>' + esc(s.label) + '</span><b>' + env.fmt(s.y[b]) + '</b></div>');
+        rows.push('<div><i style="background:' + s.color + '"></i><span>' + esc(s.label) + '</span><b>' + env.fmt(s.raw ? s.raw[b] : s.y[b]) + '</b></div>');
       });
       tip.innerHTML = '<div class="h">' + esc(D.xlab || 'x') + ' = ' + x.toFixed(3) + '</div>' + rows.join('');
       tip.hidden = false;
@@ -351,7 +336,8 @@
         '<button type="button" class="rzt-btn rzt-reset rzt-wide" data-act="reset" data-k="reset"></button>' +
       '</div>' +
       '<div class="rzt-main rzt-ix-main">' +
-        '<div class="rzt-plot"><div class="rzt-ph"><span class="rzt-h" data-k="pFit"></span><span class="rzt-sub" data-k="pFitS"></span><div class="rzt-legend" data-lg="fit"></div></div><div class="rzt-ix-plot" data-cv="fit"></div><p class="rzt-size" data-out="cut"></p></div>' +
+        '<div class="rzt-plot" data-at="plot" tabindex="-1" role="region"><div class="rzt-ph"><span class="rzt-h" data-k="pFit"></span><span class="rzt-sub" data-k="pFitS"></span><div class="rzt-legend" data-lg="fit"></div></div><div class="rzt-ix-plot" data-cv="fit"></div><p class="rzt-size" data-out="cut"></p>' +
+          '<div class="rzt-ph rzt-ix-errh"><span class="rzt-h" data-k="pErr"></span><span class="rzt-sub" data-k="pErrS"></span></div><div class="rzt-ix-plot" data-cv="err"></div></div>' +
         '<div class="rzt-pair" data-box="shape">' +
           '<div class="rzt-plot"><div class="rzt-ph"><span class="rzt-h" data-k="pNode"></span><span class="rzt-sub" data-k="pNodeS"></span></div><div class="rzt-ix-plot" data-cv="node"></div></div>' +
           '<div class="rzt-plot"><div class="rzt-ph"><span class="rzt-h"><span data-k="pAll"></span> <select class="rzt-sel rzt-sel-inline" data-in="focus"></select></span><span class="rzt-sub" data-k="pAllS"></span></div><div class="rzt-ix-plot" data-cv="all"></div></div>' +
@@ -369,14 +355,20 @@
       '</aside>' +
     '</div>';
 
-  var DEF = { stage: 1, tf: 2, q: 0, n: 7, sel: 3, fitted: false, n2: 7, dir: 'x', pos: 0.5, focus: 'FEM1', on: { FEM1: true, RPIM: true, NURBS: true } };
+  // one method at the start: the guide's first step asks what a second one will do
+  var DEF = { stage: 1, tf: 2, q: 0, n: 7, sel: 3, fitted: false, n2: 7, dir: 'x', pos: 0.5, focus: 'FEM1', on: { FEM1: true } };
 
   RZT.register('interp', function (root) {
     root.classList.add('rzt', 'rzt-on', 'rzt-ix-root');
     root.innerHTML = HTML;
     typesetDoc();
 
-    var P = ld(); if (!P.read || typeof P.read !== 'object') P.read = {}; if (!P.ms || typeof P.ms !== 'object') P.ms = {}; if (!P.skip || typeof P.skip !== 'object') P.skip = {};
+    // progress: read (blocks opened), ms (milestones), skip, pred (the option predicted), ack (explanation read)
+    var P = ld(); ['read', 'ms', 'skip', 'pred', 'ack'].forEach(function (k) { if (!P[k] || typeof P[k] !== 'object') P[k] = {}; });
+    if (P.v !== 2) { // progress saved before the predictions (v1.6): a milestone already reached counts as explained
+      STEPS.forEach(function (st) { if (st.ms && P.ms[st.ms]) P.ack[st.id] = 1; });
+      P.v = 2; if (Object.keys(P.ms).length) sv(P);
+    }
     var S = JSON.parse(JSON.stringify(DEF)); S.par = {};
     M.METHODS.forEach(function (m) { S.par[m.id] = M.defaults(m.id); });
     restore(P.x);
@@ -426,7 +418,7 @@
           R.exact = Pt.x.map(function (x) { return tf[[1, 2, 4][S.q]](x, 0.5); });
           ids.forEach(function (id) { R.runs.push(M.run({ dim: 1, id: id, n: S.n, p: S.par[id], sel: S.sel, fitted: S.fitted, tf: tf, x: Pt.x, uni: Pt.uni, q: S.q })); });
         } else {
-          var s = M.linspace(0, 1, 101), pts = s.map(function (v) { return S.dir === 'x' ? [v, S.pos] : [S.pos, v]; });
+          var s = M.linspace(0, 1, 121), pts = s.map(function (v) { return S.dir === 'x' ? [v, S.pos] : [S.pos, v]; });
           R.x = s; R.uni = null; R.s = s;
           R.exact = pts.map(function (p) { return tf[S.q + 1](p[0], p[1]); });
           ids.forEach(function (id) { R.runs.push(M.run({ dim: 2, id: id, n: S.n2, p: S.par[id], sel: -1, fitted: S.fitted, tf: tf, points: pts, uni: null, q: S.q })); });
@@ -435,7 +427,21 @@
     }
 
     /* ── drawing ─────────────────────────────────────────────── */
-    var chFit = new Chart(q('[data-cv="fit"]'), env), chNode = new Chart(q('[data-cv="node"]'), env), chAll = new Chart(q('[data-cv="all"]'), env);
+    var chFit = new Chart(q('[data-cv="fit"]'), env), chErr = new Chart(q('[data-cv="err"]'), env), chNode = new Chart(q('[data-cv="node"]'), env), chAll = new Chart(q('[data-cv="all"]'), env);
+    // pointwise error |approximate − exact| on a log scale: at most 8 decades below the largest error; anything smaller (the
+    // exact zeros of an interpolating method at its nodes, or a method that is exact) runs along the bottom edge
+    function errSeries(F) {
+      var hi = 0, lo = Infinity;
+      var out = R.runs.map(function (r) {
+        var m = M.method(r.id), raw = Array.from(r.approx, function (v, i) { var e = Math.abs(v - F[i]); if (isFinite(e)) { if (e > hi) hi = e; if (e > 0 && e < lo) lo = e; } return e; });
+        return { label: name(r.id), color: col(m), dash: m.dash, x: R.s, raw: raw };
+      });
+      var top = Math.ceil(Math.log10(Math.max(hi, 1e-300)) - 1e-9), bot = Math.max(isFinite(lo) ? Math.floor(Math.log10(lo)) : top - 2, top - 8);
+      if (!(hi > 0)) { top = -14; bot = -16; } else if (top - bot < 2) bot = top - 2;
+      var floor = Math.pow(10, bot - 0.1); // at or below 10^bot: drawn just inside the bottom edge
+      out.forEach(function (s) { s.y = s.raw.map(function (e) { return isFinite(e) ? Math.log10(Math.max(e, floor)) : NaN; }); });
+      return { series: out, ylim: [bot - 0.2, top] };
+    }
     function robust(series) { // limits that are not taken over by one wild curve
       var spans = [], lo = Infinity, hi = -Infinity;
       series.forEach(function (s) { var a = Infinity, b = -Infinity; s.y.forEach(function (v) { if (isFinite(v)) { if (v < a) a = v; if (v > b) b = v; } }); if (b >= a) spans.push([a, b]); });
@@ -468,6 +474,9 @@
       chFit.draw({ series: series, xlim: [0, 1], ylim: [fmin - 0.25 * dd, fmax + 0.25 * dd], xlab: xlab, ylab: qn, nodes: nodes, sel: d1 ? S.sel : -1, aspect: 0.5,
         aria: t('pFit') + ': ' + TF[S.tf][0] + ', ' + qn });
       q('[data-out="cut"]').textContent = chFit.clipped ? t('cut') : '';
+      var E = errSeries(F);
+      chErr.draw({ series: E.series, xlim: [0, 1], ylim: E.ylim, logy: true, xlab: xlab, ylab: t('errLab') + ' ' + qn, nodes: nodes, sel: d1 ? S.sel : -1, aspect: 0.3,
+        aria: t('pErr') + ': ' + TF[S.tf][0] + ', ' + qn });
       q('[data-lg="fit"]').innerHTML = series.map(function (s) { return '<span>' + swatch(s.color, s.dash, s.mk, s.width) + esc(s.label) + '</span>'; }).join('');
       // 2. the SF of the selected node, every active method; 3. every SF of one method (1D only)
       q('[data-box="shape"]').hidden = !d1;
@@ -489,9 +498,27 @@
       }
       table();
     }
+    // a column heading that opens its glossary entry in the notes (plain text when the notes are not on the page)
+    function dtText(el) {
+      var c = el.cloneNode(true);
+      Array.prototype.forEach.call(c.querySelectorAll('[lang]'), function (s) { if (s.getAttribute('lang') !== lang) s.parentNode.removeChild(s); });
+      return c.textContent.replace(/\s+/g, ' ').trim();
+    }
+    function gl(key, label) {
+      var id = G.GLOSS[key], el = id && document.getElementById(id);
+      return el ? '<a class="rzt-ix-gl" href="#' + id + '" data-gl="' + id + '" title="' + esc(t('gloss') + dtText(el)) + '">' + label + '</a>' : label;
+    }
+    function openDoc(el) { // open the block that holds el, bring el into view and mark it
+      var d = el.tagName === 'DETAILS' ? el : el.closest('details'); if (d && !d.open) d.open = true;
+      el.scrollIntoView({ block: 'center', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      spotlight(el);
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      try { el.focus({ preventScroll: true }); } catch (e) {}
+    }
     function table() {
       var d1 = S.stage === 1, h = 1 / ((d1 ? S.n : S.n2) - 1), rows = '';
-      q('[data-th]').innerHTML = '<th>' + t('thM') + '</th><th>' + t('thN') + '</th><th>max |ΣN − 1|</th><th>max |N(xⱼ) − δᵢⱼ|</th><th>' + (d1 ? t('thSup') + ', ' + L('node', 'nod') + ' ' + (S.sel + 1) : 'support') + '</th><th>' + t('thErr') + ' ' + (d1 ? Q1[S.q] : Q2[S.q]) + '</th><th>rcond</th><th>ms</th><th>' + t('thNotes') + '</th>';
+      q('[data-th]').innerHTML = '<th>' + t('thM') + '</th><th>' + gl('unknowns', t('thN')) + '</th><th>' + gl('pu', 'max |ΣN − 1|') + '</th><th>' + gl('kd', 'max |N(xⱼ) − δᵢⱼ|') + '</th><th>' +
+        gl('support', d1 ? t('thSup') + ', ' + L('node', 'nod') + ' ' + (S.sel + 1) : 'support') + '</th><th>' + t('thErr') + ' ' + (d1 ? Q1[S.q] : Q2[S.q]) + '</th><th>' + gl('rcond', 'rcond') + '</th><th>ms</th><th>' + t('thNotes') + '</th>';
       R.runs.forEach(function (r) {
         var m = M.method(r.id), notes = [];
         if (r.rcond !== null && r.rcond < 1e-12) notes.push(L('matrix close to singular', 'matriks hampir singular'));
@@ -548,6 +575,7 @@
       clearTimeout(timer); // a timer, not requestAnimationFrame: a page in a background tab still finishes its calculation
       timer = setTimeout(function () { compute(); draw(); milestones(); save(); }, 12);
     }
+    function resetS() { S = JSON.parse(JSON.stringify(DEF)); S.par = {}; M.METHODS.forEach(function (m) { S.par[m.id] = M.defaults(m.id); }); refresh(true); }
     function set(k, v) { S[k] = v; if (k === 'stage' && v === 1 && S.q > 2) S.q = 0; if (S.sel > S.n - 1) S.sel = S.n - 1; refresh(true); }
 
     root.addEventListener('click', function (e) {
@@ -557,16 +585,25 @@
         if (g === 'stage') set('stage', +v); else if (g === 'q') set('q', +v); else if (g === 'fitted') set('fitted', v === '1'); else if (g === 'dir') set('dir', v);
         return;
       }
-      if (e.target.closest('[data-act="reset"]')) {
-        var keep = S.par; S = JSON.parse(JSON.stringify(DEF)); S.par = keep; M.METHODS.forEach(function (m) { S.par[m.id] = M.defaults(m.id); }); refresh(true); return;
-      }
+      if (e.target.closest('[data-act="reset"]')) { resetS(); return; }
+      var gle = e.target.closest('[data-gl]');
+      if (gle) { var gt = document.getElementById(gle.getAttribute('data-gl')); if (gt) { e.preventDefault(); openDoc(gt); } return; }
       var a = e.target.closest('[data-rj-act]');
       if (a) {
-        var act = a.getAttribute('data-rj-act');
-        if (act === 'go') go(); else if (act === 'hint') { hintOpen = !hintOpen; paint(); }
-        else if (act === 'skip') { var st = STEPS[current()]; if (st) { P.skip[st.id] = 1; sv(P); hintOpen = false; paint(); } }
-        else if (act === 'back') { P.skip = {}; sv(P); paint(); }
-        else if (act === 'again') { P.read = {}; P.ms = {}; P.skip = {}; sv(P); paint(); }
+        var act = a.getAttribute('data-rj-act'), cur = STEPS[current()];
+        if (act === 'go') go();
+        else if (act === 'hint') { hintOpen = !hintOpen; paint(); var hb = q('[data-rj-act="hint"]'); if (hb) try { hb.focus({ preventScroll: true }); } catch (e2) {} }
+        else if (act === 'skip') { if (cur) { P.skip[cur.id] = 1; sv(P); hintOpen = false; paint(); focusAct(); } }
+        else if (act === 'pred') { // the prediction is kept; a milestone already met counts at once
+          if (cur && cur.ask) { P.pred[cur.id] = +a.getAttribute('data-v'); sv(P); hintOpen = false; milestones(); paint(); focusAct(); }
+        }
+        else if (act === 'ack') { if (cur) { P.ack[cur.id] = 1; sv(P); hintOpen = false; paint(); focusAct(); } }
+        else if (act === 'back') { P.skip = {}; sv(P); paint(); focusAct(); }
+        else if (act === 'again') { // a fresh start: the progress, the tool's starting settings, and the reading steps' blocks closed again
+          P.read = {}; P.ms = {}; P.skip = {}; P.pred = {}; P.ack = {}; sv(P); hintOpen = false;
+          STEPS.forEach(function (st) { (st.read || []).forEach(function (id) { var d = docEl(id); if (d) d.open = false; }); });
+          resetS(); paint(); focusAct();
+        }
       }
     });
     root.addEventListener('change', function (e) {
@@ -589,7 +626,7 @@
 
     /* ── Dr RJ: the scripted guide ───────────────────────────── */
     function docEl(id) { return document.getElementById('ix-' + id); }
-    function stepDone(st) {
+    function reached(st) { // the blocks are read, or the milestone is met
       if (st.read) {
         var there = st.read.filter(function (id) { return docEl(id); });
         if (!there.length) return true; // the explanation blocks are not on this page
@@ -597,6 +634,10 @@
       }
       return !!P.ms[st.ms];
     }
+    // a step with a prediction is done once its explanation has been read as well: predict, observe, explain
+    function stepDone(st) { return reached(st) && (!st.ask || !!P.ack[st.id]); }
+    function predicted(st) { var v = st.ask && P.pred[st.id]; return typeof v === 'number' && !!st.ask.opts[v]; }
+    function focusAct() { var f = q('[data-rj="act"] button'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {} }
     function current() { for (var i = 0; i < STEPS.length; i++) if (!stepDone(STEPS[i]) && !P.skip[STEPS[i].id]) return i; return -1; }
     var av = q('[data-rj="av"]');
     function pose(p) {
@@ -614,28 +655,52 @@
         act.innerHTML = '<button type="button" class="rzt-btn" data-rj-act="' + (all ? 'again' : 'back') + '">' + t(all ? 'again' : 'back') + '</button>';
         q('[data-rj="step"]').textContent = ''; bub.className = 'rzt-rj-bubble' + (all ? ' is-ok' : ''); pose(all ? 'cheer' : 'crossed'); return;
       }
-      var st = STEPS[i];
+      var st = STEPS[i], A = st.ask, has = predicted(st), pr = has ? P.pred[st.id] : -1;
       q('[data-rj="step"]').textContent = t('step') + ' ' + (i + 1) + ' / ' + STEPS.length;
-      say.innerHTML = esc(st.text[k]) + (hintOpen && st.hint ? '<span class="rzt-rj-hint">' + esc(st.hint[k]) + '</span>' : '');
+      if (A && reached(st)) { // 3. explain what the reader saw, against the prediction
+        var right = has && pr === A.ok;
+        say.innerHTML = (has ? '<span class="rzt-rj-pred">' + esc(right ? t('predRight') : U.fill(t('predWrong'), { p: A.opts[pr][k] })) + '</span>' : '') + esc(A.why[k]);
+        act.innerHTML = '<button type="button" class="rzt-btn rzt-primary" data-rj-act="ack">' + t('next') + '</button>';
+        bub.className = 'rzt-rj-bubble' + (right ? ' is-ok' : '');
+        pose(right ? 'thumbs' : has ? 'think' : 'ok');
+        return;
+      }
+      if (A && !has) { // 1. predict first: the task is shown only after a choice
+        say.innerHTML = (st.intro ? '<span class="rzt-rj-intro">' + esc(st.intro[k]) + '</span>' : '') + '<span class="rzt-rj-q">' + esc(A.q[k]) + '</span>';
+        act.innerHTML = '<div class="rzt-rj-opts" role="group" aria-label="' + esc(t('predQ')) + '">' +
+          A.opts.map(function (o, j) { return '<button type="button" class="rzt-btn" data-rj-act="pred" data-v="' + j + '">' + esc(o[k]) + '</button>'; }).join('') + '</div>' +
+          '<button type="button" class="rzt-btn rzt-rj-link" data-rj-act="skip">' + t('skip') + '</button>';
+        bub.className = 'rzt-rj-bubble is-new';
+        pose(st.intro ? 'offer' : 'think');
+        return;
+      }
+      // 2. the task (with the prediction recalled), or a reading step
+      say.innerHTML = (has ? '<span class="rzt-rj-pred">' + esc(t('predYours') + A.opts[pr][k]) + '</span>' : '') + esc(st.text[k]) +
+        (hintOpen && st.hint ? '<span class="rzt-rj-hint">' + esc(st.hint[k]) + '</span>' : '');
       act.innerHTML = '<button type="button" class="rzt-btn rzt-primary" data-rj-act="go">' + t('goto') + ': ' + esc(st.label[k]) + '</button>' +
         (st.hint ? '<button type="button" class="rzt-btn" data-rj-act="hint" aria-expanded="' + hintOpen + '">' + t('hint') + '</button>' : '') +
         '<button type="button" class="rzt-btn rzt-rj-link" data-rj-act="skip">' + t('skip') + '</button>';
       bub.className = 'rzt-rj-bubble is-new';
-      pose(hintOpen ? 'think' : i === 0 ? 'offer' : 'present');
+      pose(hintOpen ? 'think' : 'present');
     }
     function spotlight(el) { el.classList.remove('rzt-coach'); void el.offsetWidth; el.classList.add('rzt-coach'); setTimeout(function () { el.classList.remove('rzt-coach'); }, 4200); }
     function go() {
       var st = STEPS[current()]; if (!st) return;
-      var p = st.go.split(':'), el = null;
-      if (p[0] === 'doc') {
+      var p = st.go.split(':'), el = null, doc = p[0] === 'doc';
+      if (doc) {
         el = docEl(p[1]);
-        if (el) { var d = el.tagName === 'DETAILS' ? el : el.closest('details'); if (d && !d.open) d.open = true; }
+        if (el) {
+          var d = el.tagName === 'DETAILS' ? el : el.closest('details');
+          if (d && !d.open) d.open = true;
+          else if (d && st.read && st.read.indexOf(p[1]) >= 0 && !P.read[p[1]]) { P.read[p[1]] = 1; sv(P); hintOpen = false; paint(); } // already open: no toggle event comes
+        }
       } else el = q('[data-at="' + p[1] + '"]');
       pose('ok');
       if (el) {
-        el.scrollIntoView({ block: 'center', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        // a block of the notes is taller than the screen: show its top (summary, source, Try button), not its middle
+        el.scrollIntoView({ block: doc ? 'start' : 'center', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         spotlight(el);
-        var f = el.querySelector && el.querySelector('summary, button, select, input'); if (f && p[0] === 'ui') try { f.focus({ preventScroll: true }); } catch (e) {}
+        var f = el.querySelector && el.querySelector(doc ? 'summary' : 'summary, button, select, input'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
       }
     }
     // the explanation blocks: opening one counts as reading it
@@ -645,7 +710,10 @@
     }); });
     function milestone(id) {
       if (P.ms[id] || MILESTONES.indexOf(id) < 0) return;
+      var st = null; STEPS.forEach(function (s) { if (s.ms === id) st = s; });
+      if (st && st.ask && !predicted(st)) return; // met before the prediction: it counts once the reader has predicted
       P.ms[id] = 1; sv(P); hintOpen = false; paint();
+      if (st && st.ask) return; // paint() now explains the result
       q('[data-rj="bubble"]').className = 'rzt-rj-bubble is-ok'; pose('thumbs');
       clearTimeout(milestone.t); milestone.t = setTimeout(paint, 2600);
     }
@@ -655,15 +723,38 @@
       if (d1 && on.FEMLG && TF[S.tf][0] === 'runge' && S.n >= 13) milestone('x2');
       if (on.EFG || on.RKPM || on.SPH) milestone('x3');
       if (on.SPH && S.q >= 1) milestone('x4');
-      if (on.NURBS && S.fitted) milestone('x5');
-      if (!d1 && (S.dir !== 'x' || Math.abs(S.pos - 0.5) > 1e-9)) milestone('x6');
+      if (on.NURBS && S.fitted && S.q === 0) milestone('x5');
+      // x6: FEM linear and u, on a line between two rows (or columns) of nodes: not the centre, not any grid line of the nodes
+      if (!d1 && on.FEM1 && S.q === 0 && Math.abs(S.pos * (S.n2 - 1) - Math.round(S.pos * (S.n2 - 1))) > 1e-9) milestone('x6');
     }
+
+    /* ── "Try it in the tool": a button at the top of an explanation block ── */
+    // added when the tool mounts, so the page content stays as it is; the labels follow the page language like the notes
+    function tryIt(id) {
+      var tr = G.TRY[id]; if (!tr) return;
+      S.stage = 1; S.tf = tr.tf; S.q = tr.q; S.n = tr.n; S.fitted = !!tr.fitted; S.sel = Math.floor((tr.n - 1) / 2);
+      S.on = {}; tr.on.forEach(function (m) { S.on[m] = true; S.par[m] = M.defaults(m); }); S.focus = tr.on[0];
+      refresh(true);
+      var el = q('[data-at="plot"]');
+      el.scrollIntoView({ block: 'start', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      spotlight(el);
+      try { el.focus({ preventScroll: true }); } catch (e) {}
+    }
+    Object.keys(G.TRY).forEach(function (id) {
+      var d = docEl(id), box = d && d.querySelector(':scope > div'); if (!box || box.querySelector('.rzt-ix-try')) return;
+      var tr = G.TRY[id], p = document.createElement('p'), src = box.querySelector(':scope > .rzt-ix-src');
+      p.className = 'rzt-ix-try';
+      p.innerHTML = '<button type="button"><span lang="en">Try it in the tool</span><span lang="ms">Cuba dalam alatan</span></button>' +
+        '<span><span lang="en">' + esc(tr.say[0]) + '</span><span lang="ms">' + esc(tr.say[1]) + '</span></span>';
+      box.insertBefore(p, src ? src.nextSibling : box.firstChild);
+      p.querySelector('button').addEventListener('click', function () { tryIt(id); });
+    });
 
     /* ── language, theme, size ───────────────────────────────── */
     function applyLang() {
       var b = document.body && document.body.getAttribute('data-rzlang'); lang = b === 'ms' ? 'ms' : 'en';
       qa('[data-k]').forEach(function (el) { if (el.closest('[data-box="methods"]')) return; var k = el.getAttribute('data-k'); if (T.en[k]) el.textContent = t(k); });
-      q('[data-box="rj"]').setAttribute('aria-label', t('rjHead'));
+      q('[data-box="rj"]').setAttribute('aria-label', t('rjHead')); q('[data-at="plot"]').setAttribute('aria-label', t('pFit'));
       controlsUI(); paint();
       if (R.runs.length || R.err) draw();
     }

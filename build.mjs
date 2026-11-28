@@ -25,7 +25,7 @@ const TOOLS = [
   // uses RZNURBS, RZNURBS.view and RZGEO, loaded above
   { name: 'form2d', files: ['src/form/core.js', 'src/form/math.js', 'src/form/notes.js', 'src/form/notes-content.js', 'src/form/python.js', 'src/form/ui.js'] },
   // Interpolation Functions Explorer: shape functions of FEM, meshfree methods and IGA, with the guide Dr RJ (avatar poses in assets/avatar/)
-  { name: 'interp', files: ['src/interp/core.js', 'src/interp/ui.js'] },
+  { name: 'interp', files: ['src/interp/core.js', 'src/interp/guide.js', 'src/interp/ui.js'] },
 ];
 
 const css = read('./src/base.css');
