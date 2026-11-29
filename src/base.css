@@ -316,6 +316,8 @@ body.razin-dark .rzt.rzt-on, .rzt.rzt-on.is-dark {
 .rzt.rzt-on .rzt-ix-tbl .rzt-tbl th { white-space: normal; vertical-align: bottom; }
 /* a column heading that opens its glossary entry; inline-block so that a heading wrapped on two lines has no dead gap */
 .rzt.rzt-on .rzt-ix-gl { display: inline-block; color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.rzt.rzt-on .rzt-ix-thn { display: block; margin-bottom: 1px; font-family: 'Poppins', system-ui, -apple-system, sans-serif; font-size: 11px; }
+.rzt.rzt-on .rzt-ix-thf { white-space: nowrap; }
 .rzt.rzt-on .rzt-ix-gl:hover { color: var(--accent, #7B1535); }
 .rzt.rzt-on .rzt-ix-gl:focus-visible { outline: 2px solid var(--accent, #7B1535); outline-offset: 2px; }
 .rzt.rzt-on .rzt-ix-errh { margin: 14px 0 6px; }

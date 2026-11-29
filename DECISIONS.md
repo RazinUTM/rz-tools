@@ -93,3 +93,27 @@ points, so every grid line of the nodes (5, 7, 9 or 11 per side) is a sample poi
 Alternatives: a quiz after the steps (tests recall, not the reasoning before the result is seen); free-text predictions (no
 feedback possible without a server).
 Decided by: Ahmad Razin Zainal Abidin (package 1 of the proposed upgrades); questions and texts by Claude, for the owner to review
+
+## 2026-11-29 Dr RJ texts revised after a review, v1.7.1
+Decision: the texts of `src/interp/guide.js` follow a review from four sides (pedagogy, accuracy against `core.js`, Malay,
+a student's view), each suggestion checked by a skeptic who re-ran the numbers; the owner chose "apply as recommended".
+x4 now asks how the error of SPH in du/dx changes from 7 to 13 nodes (it stays at 0.81 while FEM linear halves): the old
+question, du/dx against u, was answered right by every method, so it did not test partition of unity against reproduction.
+The table of key features (g2) moves after the six predictions, because read first it gave their answers away (x5 word for
+word); it is now a summary. Hints help with the task instead of opening another topic, wrong options are real
+misconceptions, each explanation names its methods (it is shown without the question), the numbers are quoted as the table
+prints them, and Nᵢ replaces N_i (the bubble is plain text). The table headings carry a short name above the formula
+(partition of unity, Kronecker delta), which the guide and the notes name in words. The Malay buttons of Dr RJ are Malay
+(Pergi ke, Petunjuk, Langkau). The milestones check the settings that their numbers need: x1 the starting settings (1D, the
+half wave, u, 7 nodes); x2 the quantity u; x3 1D and “u at the nodes”; x4 du/dx, the half wave and the starting h, seen at 7
+nodes after the last reset and then at 13 or more; x5 1D, u, 7 nodes, the half wave and the starting degree and weight. Each
+task text says how to reach those settings (x1 and x5 start from “Back to the starting settings”), so a step skipped and
+brought back later, or settings restored from an earlier visit, cannot show numbers that the table does not. The tests check
+these conditions, the step order, plain text, and every new number. Progress is stored by step id, so saved progress is kept.
+An independent review of the change (accuracy, Malay, code and tests; each finding checked by a skeptic) confirmed 13
+findings, all applied, and refuted 6.
+Not done: per-option feedback, a pause before the explanation, glossary links in the bubble (they need code and were left for
+later); “alatan” stays (Kamus Dewan: “peralatan bermacam-macam alat”; change it everywhere at once or not at all); doc.html
+is unchanged, so the WordPress page needs no paste for this release.
+Alternatives: x4 kept as it was with the numbers corrected (text only, but the question still does not single out SPH).
+Decided by: Ahmad Razin Zainal Abidin ("Ya, ikut syor", 29 Nov 2026); texts by Claude, for the owner to review

@@ -65,9 +65,9 @@
       pTab: 'Sifat, dikira secara langsung', exact: 'tepat',
       tabNote: 'max |ΣN − 1|: partition of unity. max |N(xⱼ) − δᵢⱼ|: Kronecker delta di nod. Support: panjang di mana |N| bagi nod terpilih melebihi 10⁻⁶ daripada puncaknya. Ralat: ‖anggaran − tepat‖ ÷ ‖tepat‖ pada titik yang diplot. rcond: reciprocal condition number bagi matriks yang diselesaikan (sekitar 10⁻¹⁶ matriks itu singular pada ketepatan kiraan). ms: masa dalam browser ini.',
       thM: 'Kaedah', thN: 'unknown', thSup: 'support ÷ jarak', thErr: 'ralat', thNotes: 'catatan',
-      rjHead: 'Panduan · Dr Razin Junior (RJ)', step: 'Langkah', goto: 'Go to', hint: 'Hint', skip: 'Skip', back: 'Buka semula langkah yang dilangkau', again: 'Mulakan panduan semula',
+      rjHead: 'Panduan · Dr Razin Junior (RJ)', step: 'Langkah', goto: 'Pergi ke', hint: 'Petunjuk', skip: 'Langkau', back: 'Buka semula langkah yang dilangkau', again: 'Mulakan panduan semula',
       predQ: 'Ramalan anda', predYours: 'Ramalan anda: ', predRight: 'Ramalan anda tepat.', predWrong: 'Belum tepat: anda meramalkan “{p}”.', next: 'Seterusnya', gloss: 'Glosari: ',
-      done: 'Syabas. Anda sudah menyelesaikan semua langkah. Anda boleh terus meneroka: ubah satu perkara pada satu masa dan perhatikan jadual.',
+      done: 'Syabas. Anda sudah menyelesaikan semua langkah. Anda boleh terus meneroka: ubah satu perkara sahaja setiap kali dan perhatikan jadual.',
       ended: 'Anda sudah sampai ke hujung senarai. Ada langkah yang dilangkau; anda boleh membukanya semula apabila anda bersedia.'
     }
   };
@@ -517,7 +517,7 @@
     }
     function table() {
       var d1 = S.stage === 1, h = 1 / ((d1 ? S.n : S.n2) - 1), rows = '';
-      q('[data-th]').innerHTML = '<th>' + t('thM') + '</th><th>' + gl('unknowns', t('thN')) + '</th><th>' + gl('pu', 'max |ΣN − 1|') + '</th><th>' + gl('kd', 'max |N(xⱼ) − δᵢⱼ|') + '</th><th>' +
+      q('[data-th]').innerHTML = '<th>' + t('thM') + '</th><th>' + gl('unknowns', t('thN')) + '</th><th>' + gl('pu', '<span class="rzt-ix-thn">partition of unity</span><span class="rzt-ix-thf">max |ΣN − 1|</span>') + '</th><th>' + gl('kd', '<span class="rzt-ix-thn">Kronecker delta</span><span class="rzt-ix-thf">max |N(xⱼ) − δᵢⱼ|</span>') + '</th><th>' +
         gl('support', d1 ? t('thSup') + ', ' + L('node', 'nod') + ' ' + (S.sel + 1) : 'support') + '</th><th>' + t('thErr') + ' ' + (d1 ? Q1[S.q] : Q2[S.q]) + '</th><th>' + gl('rcond', 'rcond') + '</th><th>ms</th><th>' + t('thNotes') + '</th>';
       R.runs.forEach(function (r) {
         var m = M.method(r.id), notes = [];
@@ -575,7 +575,7 @@
       clearTimeout(timer); // a timer, not requestAnimationFrame: a page in a background tab still finishes its calculation
       timer = setTimeout(function () { compute(); draw(); milestones(); save(); }, 12);
     }
-    function resetS() { S = JSON.parse(JSON.stringify(DEF)); S.par = {}; M.METHODS.forEach(function (m) { S.par[m.id] = M.defaults(m.id); }); refresh(true); }
+    function resetS() { S = JSON.parse(JSON.stringify(DEF)); S.par = {}; M.METHODS.forEach(function (m) { S.par[m.id] = M.defaults(m.id); }); x4from7 = false; refresh(true); }
     function set(k, v) { S[k] = v; if (k === 'stage' && v === 1 && S.q > 2) S.q = 0; if (S.sel > S.n - 1) S.sel = S.n - 1; refresh(true); }
 
     root.addEventListener('click', function (e) {
@@ -717,13 +717,17 @@
       q('[data-rj="bubble"]').className = 'rzt-rj-bubble is-ok'; pose('thumbs');
       clearTimeout(milestone.t); milestone.t = setTimeout(paint, 2600);
     }
+    // a milestone checks the settings that the numbers in its explanation need (guide.js, test/interp-guide.test.mjs)
+    var x4from7 = false; // x4 compares 7 nodes with 13: the reader has seen SPH in du/dx at 7 nodes first
     function milestones() {
       var on = S.on, d1 = S.stage === 1;
-      if (on.FEM1 && on.FEM2) milestone('x1');
-      if (d1 && on.FEMLG && TF[S.tf][0] === 'runge' && S.n >= 13) milestone('x2');
-      if (on.EFG || on.RKPM || on.SPH) milestone('x3');
-      if (on.SPH && S.q >= 1) milestone('x4');
-      if (on.NURBS && S.fitted && S.q === 0) milestone('x5');
+      if (d1 && on.FEM1 && on.FEM2 && TF[S.tf][0] === 'trig' && S.q === 0 && S.n === 7) milestone('x1');
+      if (d1 && on.FEMLG && TF[S.tf][0] === 'runge' && S.q === 0 && S.n >= 13) milestone('x2');
+      if (d1 && !S.fitted && (on.EFG || on.RKPM || on.SPH)) milestone('x3');
+      var x4 = d1 && on.SPH && S.q === 1 && TF[S.tf][0] === 'trig' && S.par.SPH.hs === M.defaults('SPH').hs;
+      if (x4 && S.n === 7) x4from7 = true;
+      if (x4 && x4from7 && S.n >= 13) milestone('x4');
+      if (d1 && on.NURBS && S.fitted && S.q === 0 && S.n === 7 && TF[S.tf][0] === 'trig' && S.par.NURBS.p === M.defaults('NURBS').p && S.par.NURBS.w === M.defaults('NURBS').w) milestone('x5');
       // x6: FEM linear and u, on a line between two rows (or columns) of nodes: not the centre, not any grid line of the nodes
       if (!d1 && on.FEM1 && S.q === 0 && Math.abs(S.pos * (S.n2 - 1) - Math.round(S.pos * (S.n2 - 1))) > 1e-9) milestone('x6');
     }
